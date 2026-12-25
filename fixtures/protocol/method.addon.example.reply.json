@@ -1,0 +1,90 @@
+{
+  "pending": {
+    "type": "addon",
+    "id": "p_1",
+    "threadId": "",
+    "at": 1764633600000,
+    "addonId": "standup",
+    "name": "Standup",
+    "version": "1.0.0",
+    "hash": "77ab",
+    "parts": [
+      {
+        "kind": "command",
+        "id": "standup",
+        "name": "standup",
+        "handler": "standup",
+        "active": true
+      }
+    ],
+    "asked": {
+      "threads": "read",
+      "logic": true
+    },
+    "from": "0.9.0",
+    "adds": [
+      "threads:read"
+    ],
+    "addon": {
+      "id": "deploys",
+      "name": "Deploys",
+      "version": "1.0.0",
+      "description": "Deploy status.",
+      "author": "Sam",
+      "licence": "MIT",
+      "credits": [
+        {
+          "for": "code",
+          "name": "Deploys",
+          "author": "Sam",
+          "licence": "MIT"
+        }
+      ],
+      "icon": "icon:rocket",
+      "origin": "agent",
+      "hash": "9f2c1a",
+      "parts": [
+        {
+          "kind": "pane",
+          "id": "status",
+          "title": "Deploys",
+          "entry": "pane.html",
+          "scope": "global",
+          "active": true
+        },
+        {
+          "kind": "hook",
+          "id": "done",
+          "on": [
+            "computer"
+          ],
+          "when": "turn.finished",
+          "handler": "done",
+          "match": {
+            "project": "shop"
+          },
+          "active": false,
+          "why": "events:turn.finished"
+        }
+      ],
+      "asked": {
+        "threads": "read",
+        "net": [
+          "api.vercel.com"
+        ],
+        "secrets": [
+          "VERCEL_TOKEN"
+        ],
+        "events": [
+          "turn.finished"
+        ],
+        "logic": true
+      },
+      "granted": {},
+      "enabled": true,
+      "installedAt": 1764633600000,
+      "updatedAt": 1764637200000,
+      "logic": true
+    }
+  }
+}

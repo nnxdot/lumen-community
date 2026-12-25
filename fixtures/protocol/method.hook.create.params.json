@@ -1,0 +1,7 @@
+{
+  "name": "Deploy failed",
+  "botId": "b-Sc2",
+  "text": "Tell me what failed in the deploy.",
+  "access": "plan",
+  "perHour": 20
+}

@@ -1,0 +1,98 @@
+/* Polish 12 (lane alerts, round 23): the quiet hours on a bar of the day. The bar is the card's sunken ground with
+   the quiet hours shaded in the question's blue (the colour the Inbox gives a state that waits), a 2 px line in the
+   accent at now, and a handle at each end that a pointer drags or the keys move. Colours are tokens only, corners the
+   radius tokens, spacing multiples of --spacing. */
+.qclock {
+  padding: 0 calc(var(--spacing) * 12) calc(var(--spacing) * 10);
+}
+.qclock .qbar {
+  position: relative;
+  height: 26px;
+  border-radius: var(--radius-8);
+  background: var(--color-s1);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  touch-action: none;
+}
+.qclock .qsh {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--color-ask) 22%, transparent) 0 5px, transparent 5px 9px),
+    color-mix(in srgb, var(--color-ask) 16%, transparent);
+}
+/* The shading and the line at now are clipped to the bar's corners; the handles are not, so one at midnight shows whole. */
+.qclock .qfill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.qclock.qoff .qsh {
+  background: color-mix(in srgb, var(--color-m2) 14%, transparent);
+}
+.qclock .qnowl {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: var(--radius-pill);
+  background: var(--color-acc);
+}
+/* A handle: a 14 px knob on a 28 px target, centred on its time. */
+.qclock .qh {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  border-radius: var(--radius-pill);
+  outline: none;
+  z-index: 1;
+}
+.qclock .qh::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-knob);
+  box-shadow:
+    0 0 0 1.5px var(--color-ask),
+    0 1px 2px color-mix(in srgb, var(--color-shade) 25%, transparent);
+}
+.qclock.qoff .qh::after {
+  box-shadow:
+    0 0 0 1.5px var(--color-m2),
+    0 1px 2px color-mix(in srgb, var(--color-shade) 25%, transparent);
+}
+.qclock .qh:focus-visible::after,
+.qclock .qh.drag::after {
+  box-shadow:
+    0 0 0 1.5px var(--color-ask),
+    0 0 0 4px var(--color-acc-ring);
+}
+.qclock .qticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(var(--spacing) * 5);
+  font-size: 11px;
+  color: var(--color-m2);
+}
+.qclock .qticks span:first-child {
+  margin-left: calc(var(--spacing) * -2);
+}
+.qclock .qticks span:last-child {
+  margin-right: calc(var(--spacing) * -2);
+}
+/* A phone and a Fold: a bigger target for a finger. */
+.ph .qclock .qh {
+  width: 36px;
+  height: 36px;
+}
+.ph .qclock .qbar {
+  height: 30px;
+}

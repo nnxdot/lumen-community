@@ -1,0 +1,18 @@
+{
+  "type": "agent",
+  "id": "e-a2",
+  "at": 1795000000500,
+  "agentId": "codex",
+  "state": "failed",
+  "text": "",
+  "steps": [],
+  "workedMs": 2100,
+  "failure": {
+    "message": "Error: Cannot find module 'vite'",
+    "exitCode": 1,
+    "log": [
+      "node:internal/modules/cjs/loader:1228",
+      "Error: Cannot find module 'vite'"
+    ]
+  }
+}

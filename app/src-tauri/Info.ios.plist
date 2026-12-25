@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged by Tauri into the iPhone and iPad app's Info.plist, after Info.plist (the Mac's), so a key here wins.
+     The phone app steers a computer: it reaches the computer's engine on the same network, over Tailscale or through
+     the relay (docs/REMOTE.md), reads the pairing code with the camera, and hears for dictation.
+     ITSAppUsesNonExemptEncryption is false: the app uses the system's TLS and Lumen's own end-to-end encryption and
+     signatures for its own connections, which App Store Connect's export questions count as exempt (as old Lumen's
+     answer was). -->
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>Lumen</string>
+  <key>ITSAppUsesNonExemptEncryption</key>
+  <false/>
+  <key>NSCameraUsageDescription</key>
+  <string>Lumen uses the camera to scan pairing codes and take photos you choose to attach to messages.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Lumen connects this device to Lumen on your computer when they are on the same network, so you can run and answer your agents.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Lumen hears you when you press the mic key to dictate a message or talk with a bot.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>Lumen turns what you say into words when you dictate or talk with a bot.</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+</dict>
+</plist>

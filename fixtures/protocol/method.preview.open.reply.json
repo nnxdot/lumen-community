@@ -1,0 +1,8 @@
+{
+  "forwardId": "pf_1",
+  "origin": "http://localhost:5173",
+  "check": {
+    "state": "ok",
+    "url": "http://localhost:5173/"
+  }
+}

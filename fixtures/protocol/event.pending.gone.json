@@ -1,0 +1,9 @@
+{
+  "event": "pending.gone",
+  "seq": 517,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "id": "q-8sKw2",
+    "outcome": "allowed"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "job": {
+    "id": "pj_mv1",
+    "kind": "move",
+    "machineId": "m_mac01",
+    "source": "/Users/dev/Developer/lumen",
+    "path": "DELTA",
+    "state": "working",
+    "startedAt": 1764068400000,
+    "output": [
+      "Packing lumen: 46 MB."
+    ]
+  }
+}

@@ -1,0 +1,857 @@
+/* Spending, a thread's usage, the budgets and the line over the message box (PROTOCOL-2.md "Spend and budgets", round
+   9 lane spend). Loaded with them (state/lazy.svelte.ts). Every value from UI-RULES.md's scales; colours from the
+   tokens; nothing animates. */
+
+/* ---------- a computer: one page in the place of the list and the detail ---------- */
+.spplace {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--color-ground-detail);
+}
+.spscroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 28px 40px;
+}
+.spg {
+  max-width: 880px;
+  min-width: 0;
+}
+.spload,
+.spnone {
+  color: var(--m2);
+  font-size: 13px;
+  margin: 0;
+  padding: 24px 0;
+}
+.spnone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--m1);
+}
+
+/* ---------- the month's figures (as a review's, 27) ---------- */
+.spfig {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  margin: 0 0 18px;
+  padding: 2px 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.spfig > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.spfig dt {
+  order: 2;
+  font-size: 11.5px;
+  color: var(--m1);
+}
+.spfig dd {
+  order: 1;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.spfig dd.spnd {
+  color: var(--m2);
+}
+.spfig .spsub {
+  order: 3;
+  font-size: 11.5px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- the budgets ---------- */
+.spbud {
+  margin-bottom: 4px;
+}
+.spbh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 14px;
+  min-height: 48px;
+}
+.spbh h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  min-width: 0;
+}
+.spbl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.spbr {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 5px;
+  padding: 10px 14px 11px;
+  border-top: 1px solid var(--rule);
+}
+.spbi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m1);
+}
+.spbn {
+  font-size: 13px;
+  font-weight: 500;
+}
+.spbv {
+  font-size: 13px;
+  color: var(--tx);
+  white-space: nowrap;
+}
+.spbc {
+  font-size: 13px;
+}
+.spbm,
+.spbar,
+.tubar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.spbm {
+  grid-column: 2 / -1;
+}
+.spbm > b,
+.spbar > b,
+.tubar > b {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+}
+.spbar > b {
+  background: var(--color-m2);
+}
+.spbs {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--m2);
+  min-width: 0;
+}
+.spbs .ic {
+  flex: none;
+}
+.spbhelp {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 12px;
+  color: var(--m2);
+}
+.spbr + .spbr {
+  border-top-color: var(--rule);
+}
+.spbl + .spbhelp {
+  padding-top: 2px;
+}
+.spbhelp.spfirst {
+  padding-top: 0;
+}
+
+/* ---------- sections, the chart, the breakdowns ---------- */
+.spsec {
+  margin-top: 22px;
+  min-width: 0;
+}
+.spsec h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.dbars {
+  position: relative;
+  min-width: 0;
+}
+.dbtop {
+  height: 16px;
+  font-size: 11px;
+  color: var(--m2);
+}
+.dbplot {
+  display: grid;
+  align-items: end;
+  column-gap: 2px;
+  height: 96px;
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--rule);
+}
+.dbb {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 2px 2px 0 0;
+}
+.dbb > b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-m2);
+  transform-origin: center bottom;
+  border-radius: 2px 2px 0 0;
+}
+.dbb.on > b {
+  background: var(--color-acc);
+}
+.dbb.to {
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dbb:hover:not(.on) > b {
+    background: var(--color-tx);
+  }
+}
+.dbb:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+.dbx {
+  position: relative;
+  height: 18px;
+  font-size: 11px;
+  color: var(--m2);
+}
+.dbx > span {
+  position: absolute;
+  top: 3px;
+  transform: translateX(-50%);
+}
+.dbline {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--m1);
+  min-height: 18px;
+}
+.spgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+.splist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sprow {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+  width: 100%;
+  padding: 8px 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  color: var(--tx);
+  font: inherit;
+}
+li + li > .sprow {
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  button.sprow:hover .spn {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+.spi {
+  grid-row: 1 / span 3;
+  align-self: start;
+  margin-top: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m1);
+}
+.spn {
+  font-size: 13px;
+  font-weight: 500;
+}
+.sprow.spgone .spn {
+  color: var(--m1);
+  font-weight: 400;
+}
+.spv {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.spbar {
+  grid-column: 2 / -1;
+  height: 3px;
+}
+.sps {
+  grid-column: 2 / -1;
+  font-size: 12px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+.spfoot {
+  margin: 20px 0 0;
+  font-size: 12px;
+  color: var(--m2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.spempty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 0 24px;
+  color: var(--m2);
+  text-align: center;
+  font-size: 13px;
+}
+.spempty b {
+  color: var(--tx);
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ---------- a phone, the Fold ---------- */
+.psp {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--g);
+}
+.psptop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: calc(8px + var(--sat, 0px)) 12px 8px;
+  min-height: 56px;
+  flex: none;
+}
+.psptop h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  min-width: 0;
+}
+.psp.fold .psptop h1 {
+  font-size: 17px;
+}
+.pspbody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 16px calc(24px + var(--sab, 0px));
+}
+.psp.fold[data-side='right'] .pspbody {
+  padding-top: 18px;
+}
+.spg.sptouch .spfig {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.spg.sptouch .spfig .spsub {
+  white-space: normal;
+}
+.spg.sptouch .spgrid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.spg.sptouch .spbh {
+  flex-wrap: wrap;
+  padding: 12px 14px;
+}
+.spg.sptouch .spbh h3 {
+  flex: 1 0 100%;
+  font-size: 15.5px;
+}
+.spg.sptouch .spbh .btn,
+.spg.sptouch .spbc {
+  position: relative;
+  min-height: 32px;
+  font-size: 14px;
+}
+.spg.sptouch .spbh .btn::after,
+.spg.sptouch .spbc::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+.spg.sptouch .spbn,
+.spg.sptouch .spbv,
+.spg.sptouch .spn,
+.spg.sptouch .spv {
+  font-size: 15px;
+}
+.spg.sptouch .spbs,
+.spg.sptouch .sps,
+.spg.sptouch .spbhelp {
+  font-size: 13px;
+}
+.spg.sptouch .sprow {
+  padding: 11px 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+.spg.sptouch .spsec h3 {
+  font-size: 13px;
+}
+.spg.sptouch .dbplot {
+  height: 88px;
+  column-gap: 1px;
+}
+.spg.sptouch .dbline {
+  font-size: 14px;
+}
+/* The Fold's left page holds the figures and the budgets; the right one the rest. */
+.psp.fold[data-side='right'] .spg > .spsec:first-child {
+  margin-top: 0;
+}
+/* On touch a budget's figures go under its bar, so its name keeps the row's width. */
+.spg.sptouch .spbr {
+  grid-template-columns: 22px auto minmax(0, 1fr) auto;
+  grid-template-areas: 'i n n c' '. m m m' '. v v v' '. s s s';
+  row-gap: 4px;
+  column-gap: 8px;
+}
+.spg.sptouch .spbi {
+  grid-area: i;
+}
+.spg.sptouch .spbn {
+  grid-area: n;
+}
+.spg.sptouch .spbc {
+  grid-area: c;
+}
+.spg.sptouch .spbm {
+  grid-area: m;
+}
+.spg.sptouch .spbv {
+  grid-area: v;
+  font-size: 13px;
+}
+.spg.sptouch .spbs {
+  grid-area: s;
+}
+
+
+/* ---------- the budget's editor ---------- */
+.dialog.bedlg {
+  width: 400px;
+  margin-left: -200px;
+}
+.bedit p {
+  margin: 0 0 12px;
+}
+.befield {
+  position: relative;
+  display: block;
+}
+.becur {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--m1);
+  font-size: 13px;
+  pointer-events: none;
+}
+.befield .field {
+  height: 34px;
+  padding-left: 22px;
+  font-size: 13px;
+}
+.bespent {
+  margin: 8px 0 0 !important;
+  font-size: 12px !important;
+  color: var(--m2) !important;
+}
+.beerr {
+  margin: 6px 0 0 !important;
+  font-size: 12px !important;
+  color: var(--color-red) !important;
+}
+.bedit .row {
+  margin-top: 16px;
+  align-items: center;
+}
+.bedit .row .sp {
+  flex: 1;
+}
+.btn.out.red {
+  color: var(--color-red);
+}
+.bedlg .bepick {
+  margin: 4px -6px 12px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.bedlg .bepr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  text-align: left;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bedlg .bepr:hover {
+    background: var(--hov);
+  }
+}
+.ph .sheet .bedit p {
+  font-size: 14px;
+  color: var(--m1);
+}
+.ph .sheet .befield .field {
+  height: 50px;
+  border-radius: 12px;
+  font-size: 16px;
+  padding-left: 26px;
+}
+.ph .sheet .becur {
+  font-size: 16px;
+  left: 13px;
+}
+.ph .sheet .bedit .row.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
+}
+.ph .sheet .bedit .row.two > .btn {
+  height: 50px;
+  border-radius: 25px;
+  font-size: 16px;
+}
+.ph .sheet .bespent,
+.ph .sheet .beerr {
+  font-size: 13px !important;
+}
+
+/* ---------- a thread's usage ---------- */
+.dialog.tudlg {
+  width: 440px;
+  margin-left: -220px;
+  top: 90px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+.tutitle {
+  margin: -2px 0 6px !important;
+  font-size: 13px;
+  color: var(--m1);
+}
+.tuwho {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px !important;
+  font-size: 12.5px !important;
+  color: var(--m1);
+  min-width: 0;
+}
+.tu-agent > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.tu-agent > summary::-webkit-details-marker {
+  display: none;
+}
+.tu-agent[open] > summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.sptouch .tu-agent > summary {
+  min-height: 44px;
+}
+.tusec {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.tusec h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.tusub {
+  font-weight: 400;
+}
+.tuctx {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.tuctx b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.tuctx span {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.tunote {
+  margin: 8px 0 0 !important;
+  font-size: 12.5px !important;
+  color: var(--m1);
+}
+.tunote.est {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.tunote.est .ic {
+  flex: none;
+  margin-top: 2px;
+}
+.tufig {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+.tufig > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tufig dt {
+  order: 2;
+  font-size: 11.5px;
+  color: var(--m1);
+}
+.tufig dd {
+  order: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.tukv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.tukv + .tukv {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.tukv dt {
+  color: var(--m1);
+  min-width: 0;
+}
+.tukv dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tusid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.tusid code {
+  flex: 1;
+  min-width: 0;
+  font: 12px/1.45 var(--font-mono);
+  color: var(--m1);
+}
+.tukeys {
+  margin-top: 16px;
+  align-items: center;
+}
+.tukeys .sp {
+  flex: 1;
+}
+.ph .sheet .tu {
+  padding-bottom: 4px;
+}
+.ph .sheet .tu h4 {
+  font-size: 13px;
+}
+.ph .sheet .tuwho,
+.ph .sheet .tunote,
+.ph .sheet .tukv,
+.ph .sheet .tuctx span {
+  font-size: 14px !important;
+}
+.ph .sheet .tufig dd,
+.ph .sheet .tuctx b {
+  font-size: 17px;
+  line-height: 22px;
+}
+.ph .sheet .tukeys .btn {
+  height: 50px;
+  border-radius: 25px;
+  width: 100%;
+  justify-content: center;
+  font-size: 16px;
+}
+.ph .sheet .tusid .btn {
+  min-height: 36px;
+}
+
+/* ---------- Settings, Notifications: Spending and limits ---------- */
+.spset .spsetr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spset .spsetr .swt {
+  flex: 1;
+  min-width: 0;
+}
+.spset .spseti {
+  display: inline-flex;
+  flex: none;
+}
+.spset .spsetw {
+  color: var(--m2);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ---------- r11-more: Spending as a place like the others ---------- */
+/* Round 26 (Sam's 28): one page with no list column or list of pages (spend-r26.css); the chosen page's rules went. */
+.spgrid.spone {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The quiet two-way switch, $ or Tokens (as Usage's Left / Used). */
+.spunit {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--color-s1);
+}
+.spunit > .k {
+  height: 24px;
+  min-width: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.spunit > .k.on {
+  background: var(--color-ground-detail);
+  box-shadow: var(--shadow-row);
+  color: var(--tx);
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spunit > .k:not(.on):hover {
+    color: var(--tx);
+  }
+}
+.spunit.sptouch > .k {
+  height: 32px;
+  min-width: 56px;
+  font-size: 14px;
+  position: relative;
+}
+.spunit.sptouch > .k::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.sptop {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 12px;
+}
+
+/* The limits: the usage view's agents, at the page's width. */
+.splim .splimh {
+  margin: -2px 0 10px;
+  font-size: 12.5px;
+  color: var(--m1);
+  max-width: 560px;
+}
+.splim .uv {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--g);
+  max-width: 560px;
+  overflow: hidden;
+}
+.splim .uv:not(.insheet) .uvh h2 {
+  display: none;
+}
+.spg.sptouch .splim .uv {
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* The budget's editor: what it is counted in. */
+.beunit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 8px;
+}
+.beunit .beul {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+/* A budget in tokens has no "$" before its number. */
+.befield.betok .field,
+.ph .sheet .befield.betok .field {
+  padding-left: 11px;
+}
+.spunit > .k {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

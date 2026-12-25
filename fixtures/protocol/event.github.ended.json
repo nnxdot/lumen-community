@@ -1,0 +1,15 @@
+{
+  "event": "github",
+  "seq": 526,
+  "data": {
+    "machineId": "m-workpc",
+    "status": {
+      "gh": "signed-out",
+      "signIn": {
+        "id": "g-1",
+        "state": "failed",
+        "why": "denied"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "addon": {
+    "id": "deploys",
+    "name": "Deploys",
+    "version": "1.0.0",
+    "description": "Deploy status.",
+    "author": "Sam",
+    "licence": "MIT",
+    "credits": [
+      {
+        "for": "code",
+        "name": "Deploys",
+        "author": "Sam",
+        "licence": "MIT"
+      }
+    ],
+    "icon": "icon:rocket",
+    "origin": "agent",
+    "hash": "9f2c1a",
+    "parts": [
+      {
+        "kind": "pane",
+        "id": "status",
+        "title": "Deploys",
+        "entry": "pane.html",
+        "scope": "global",
+        "active": true
+      },
+      {
+        "kind": "hook",
+        "id": "done",
+        "on": [
+          "computer"
+        ],
+        "when": "turn.finished",
+        "handler": "done",
+        "match": {
+          "project": "shop"
+        },
+        "active": false,
+        "why": "events:turn.finished"
+      }
+    ],
+    "asked": {
+      "threads": "read",
+      "net": [
+        "api.vercel.com"
+      ],
+      "secrets": [
+        "VERCEL_TOKEN"
+      ],
+      "events": [
+        "turn.finished"
+      ],
+      "logic": true
+    },
+    "granted": {
+      "threads": "read",
+      "net": [
+        "api.vercel.com"
+      ],
+      "secrets": [
+        "VERCEL_TOKEN"
+      ],
+      "logic": true
+    },
+    "enabled": true,
+    "devices": {
+      "phone-1": {
+        "name": "Sam's Fold",
+        "on": false
+      }
+    },
+    "held": {
+      "version": "1.1.0",
+      "hash": "77ab",
+      "adds": [
+        "net:api.github.com",
+        "part:template"
+      ],
+      "asked": {
+        "net": [
+          "api.vercel.com",
+          "api.github.com"
+        ]
+      }
+    },
+    "secretsSet": [
+      "VERCEL_TOKEN"
+    ],
+    "installedAt": 1764633600000,
+    "updatedAt": 1764637200000,
+    "logic": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "sc-n1",
+  "when": {
+    "kind": "hours",
+    "every": 6,
+    "from": 1795392000000
+  },
+  "overlap": "queue"
+}

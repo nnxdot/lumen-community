@@ -1,0 +1,9 @@
+{
+  "id": "s-8",
+  "kind": "read",
+  "state": "ok",
+  "startedAt": 1795000008100,
+  "ms": 8,
+  "path": "src/api.ts",
+  "parent": "s-7"
+}

@@ -1,0 +1,8 @@
+{
+  "machineId": "m-Pc2",
+  "routes": [
+    "workpc.tail1234.ts.net:47611",
+    "100.101.7.10"
+  ],
+  "order": "fastest"
+}

@@ -1,0 +1,403 @@
+/* The dark theme (polish 26; Next/docs/UI-RULES.md rule 14 and the Dark columns of section 2; reports/R8-DARK.md).
+   On the root as data-theme="dark", put there before the first paint by static/accent.js (src/lib/theme.ts). One dark
+   theme, the same app with the lights off: warm near-black neutrals (browner since round 14's Warm paper) mirroring the light ones step for step, depth by
+   lighter surfaces rather than shadows, each accent's own dark steps, every coloured thing given its dark value by its
+   job. Every value here comes from tools/dark.mjs, which checks each pair that carries text at 4.5:1; run it again
+   (`node tools/dark.mjs --write`) after changing a light value it mirrors. Loaded last, so it wins at the same weight. */
+
+/* ---------- tokens light had as raw values ----------
+   Each is what the components drew before, so the light theme is unchanged; dark gives each its own below. */
+:root {
+  color-scheme: light;
+  /* Pop-ups, menus, dialogs, sheets and the command menu: the raised paper in light, a step above the card in dark. */
+  --color-pop: #ffffff;
+  /* What is chosen and raised on a soft fill (a segmented control's chosen segment, Settings' chosen section). Until
+     round 14 this was --color-raise. */
+  --color-chosen: #ffffff;
+  /* Round 14, the Warm paper finish (Sam, 2026-11-30; r14-composer/fx-fc.png, fx-fc-light.png), the shared tokens
+     every lane uses: the message box and what is raised like it (--color-raise), its floating toolbar
+     (--color-raise-bar), their warm edge and shadows; the Send key with its arrow (ink with a white arrow in light, an
+     off-white key with a dark arrow in dark); your own message's bubble and its words (a warm grey, no longer the
+     accent, so the accent is left for its small marks: the New key, focus rings, links, Allow, working marks). */
+  --color-raise: #ffffff;
+  --color-raise-bar: #ffffff;
+  --color-raise-line: rgba(60, 45, 25, 0.12);
+  --shadow-raise: 0 0 0 1px var(--color-raise-line), 0 2px 0 rgba(60, 45, 25, 0.04), 0 14px 30px -18px rgba(60, 45, 25, 0.28);
+  --shadow-raise-bar: 0 0 0 1px var(--color-raise-line), 0 4px 10px -4px rgba(60, 45, 25, 0.18);
+  /* Round 14, lane solar (Sam's concept 5): Send is a solid key in the accent, its arrow in the accent's words colour. */
+  --color-send: var(--color-acc);
+  --color-send-tx: var(--color-acc-on);
+  --color-send-hov: var(--color-acc-hov);
+  /* Round 14, lane solar (Sam's pick E, r14-allow/e-icon-keys-light.png): a request's Allow, the ink key (Warm paper's
+     Send before concept 5 put Send in the accent): ink with white words in light, off-white with dark words in dark. */
+  --color-ink-key: var(--color-acc);
+  --color-ink-key-tx: var(--color-acc-on);
+  --color-ink-key-hov: var(--color-acc-hov);
+  /* Round 14, lane solar (Sam's "do the comet"): each agent's colour for its comet, its working circle, the dot
+     before Working and the beam while it works; a mark, held at 3:1 on every ground (tools/dark.mjs for dark). */
+  --color-ag-claude: #c15a2e;
+  --color-ag-codex: #3567d4;
+  --color-ag-opencode: #3a3835;
+  --color-ag-cursor: #5a6370;
+  --color-ag-antigravity: #2f8a66;
+  --color-ag-muse: #b0457a;
+  --color-ag-devin: #2f62b8;
+  --color-ag-pi: #a5513e;
+  --color-ag-other: #0c6f61;
+  /* Round 26 (lane look, item 35): what works (a working row's state words and ring, its count) is the accent as text,
+     as the approved drawing has it (it was its own teal in places/places.css, the same whatever the accent). */
+  --color-work: var(--color-acc-tx);
+  --color-mine: #e8e3d8;
+  --color-mine-tx: var(--color-tx);
+  /* A switch's knob, off and on. */
+  --color-knob: var(--color-g);
+  --color-knob-on: var(--color-g);
+  /* The "is writing" pill and its card (71): ink with the card's colour on it. */
+  --color-pill: var(--color-tx);
+  --color-pill-tx: var(--color-g);
+  /* The phone's quiet fills (tab pills, the scope row, Deny, the comment key, the terminal's keys). */
+  --color-pfill: #e9e6de;
+  --color-pfill2: #eae6df;
+  /* Deep fills under white words: a request's Allow, Finish review, a red key, a swipe's grounds, a rail's badge. */
+  --color-fill-green: var(--color-green);
+  --color-fill-red: var(--color-red);
+  /* Round 23 (lane themes): the words and marks drawn on those deep fills, on the key's tooltip and on a toast (white in
+     both modes; THEMES.md holds it at 4.5:1 on fill-green, fill-red, fill-amber, fill-grey and key), and the ink of every
+     soft shadow (a warm brown in light, black in dark), so no stylesheet writes a colour of its own. */
+  --color-on-fill: #ffffff;
+  --color-shade: #3c2d19;
+  /* Round 28 (lane themes, items 106 and 107): the effort capsule's own colours, the start, middle and end of its fill,
+     its track, its knob and the level's name on the fill. A theme may set each; one it leaves out is worked out from
+     its accent at run time (theme/effort.ts writes --effort-ramp-*: three shades of the accent, the name at 4.5:1 on
+     all of them), and before that has run, the accent itself. */
+  --color-effort-1: var(--effort-ramp-1, var(--color-acc));
+  --color-effort-2: var(--effort-ramp-2, var(--color-acc));
+  --color-effort-3: var(--effort-ramp-3, var(--color-acc));
+  --color-effort-word: var(--effort-ramp-word, var(--color-acc-on));
+  --color-effort-track: var(--color-s2);
+  --color-effort-knob: var(--color-pop);
+  /* Not a token: the white of a face's letter and a project tile's mark, on colours that are data (an agent's, a bot's,
+     a project's), each darkened by faces.ts only as far as this white needs. A theme can't change those colours, so it
+     doesn't change this one either. */
+  --face-ink: #fff;
+  /* Settings' pop-up and New thread's scrims, and Settings' section tiles: here rather than in their own lazily loaded
+     sheets, so Next's own theme file (tools/theme-lumen.mjs) has their light values too. */
+  /* Round 26 (lane pop, Sam's 23): behind every dialog (styles/r12-dialogs.css), 40% in light. */
+  --color-scrim-dialog: rgba(38, 30, 20, 0.4);
+  --color-scrim-new: rgba(38, 30, 20, 0.4);
+  --color-tile-general: #595956;
+  --color-tile-agents: #6d52a8;
+  --color-tile-projects: #237a6e;
+  --color-tile-devices: #2459b8;
+  --color-tile-notifications: #c4242a;
+  --color-tile-keys: #a35c00;
+  --color-tile-about: #247b50;
+  --color-tile-account: #3d4f8f;
+  --color-fill-amber: var(--color-amber);
+  --color-fill-grey: var(--color-m2);
+  /* The accent swatches in Settings: each accent's key as this theme draws it. */
+  --color-sw-teal: #0c6f61;
+  --color-sw-blue: #2459b8;
+  --color-sw-plum: #7a3e8e;
+  --color-sw-orange: #b8501f;
+  --color-sw-ink: #1d1d1c;
+  /* The page in the Preview pane is someone's own: white in either theme. */
+  --color-page: #ffffff;
+  /* A phone's scrim. */
+  --color-scrim-phone: rgba(38, 30, 20, 0.22);
+  /* A hairline round a face or a project's icon, so a dark one still has an edge: none in light. */
+  --color-face-line: transparent;
+  /* r24-usage (Sam: "Claude Code should be orange and Codex blue, do this for all agents"): each agent kind's colour
+     in Spending and the usage bars (lib/agent-colour.ts). An agent with a coloured logo follows its own colour (its
+     comet's ag-*, so a theme that changes one changes both); one whose logo is black or white has a colour of its own
+     that no other agent uses. Each 3:1 or more on every ground in light and dark (tests/agent-colour.test.ts). */
+  --color-sp-claude: var(--color-ag-claude);
+  --color-sp-codex: var(--color-ag-codex);
+  --color-sp-antigravity: var(--color-ag-antigravity);
+  --color-sp-muse: var(--color-ag-muse);
+  --color-sp-opencode: #7a4fc4;
+  --color-sp-cursor: #18809a;
+  --color-sp-devin: #6f7d16;
+  --color-sp-pi: #a87610;
+  --color-sp-demo: #5e6a7c;
+  --color-sp-other: #b03a52;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /* tool:begin (tools/dark.mjs --write) */
+  --color-g: #1e1d1b;
+  --color-ground-detail: #1e1d1b;
+  --color-ground-list: #141312;
+  --color-side: #141312;
+  --color-ground-side: #12100f;
+  --color-s1: #292826;
+  --color-s2: #32302d;
+  --color-hov: #2c2a29;
+  --color-sel: var(--color-acc-pale);
+  --color-rule: #2d2b28;
+  --color-line: #3d3b37;
+  --color-ctl: #4d4c4a;
+  --color-head: #242120;
+  --color-pop: #292724;
+  --color-key: #3e3d3b;
+  --color-keyhov: #494745;
+  --color-tx: #f0ece6;
+  --color-m1: #c2beb8;
+  --color-m2: #a39f99;
+  --color-side-hov: #181715;
+  --color-side-sel: var(--color-acc-pale);
+  --color-key-soft: #32302d;
+  --color-key-soft-hov: #3b3937;
+  --color-amberbg: #3b2c14;
+  --color-amber: #e3a550;
+  --color-amberline: #6a4e22;
+  --color-redbg: #352321;
+  --color-ddel: #392522;
+  --color-red: #ed7169;
+  --color-redline: #623733;
+  --color-greenbg: #222923;
+  --color-dadd: #242d25;
+  --color-green: #6fc493;
+  --color-greenline: #33483a;
+  --color-blue: #82abf2;
+  --color-ask: #6895e5;
+  --color-askbg: #252a33;
+  --color-askline: #35445e;
+  --color-amberlab: #c4995d;
+  --color-denyline: #834440;
+  --color-badline: rgba(240, 110, 100, 0.12);
+  --color-allowhov: #2f8458;
+  --color-toasttick: #199f68;
+  --color-meter-ok: #209451;
+  --color-meter-mid: #b97024;
+  --color-meter-low: #d45a54;
+  --color-dot-on: #209451;
+  --color-dot-off: #575553;
+  --color-bar: #b9b7b5;
+  --color-needbg: #513d2b;
+  --color-needtx: #e5af80;
+  --color-chgbg: #314336;
+  --color-chgtx: #8cc2a1;
+  --color-lv-plan: #6c9ceb;
+  --color-lv-edit: #c98e57;
+  --color-lv-auto: #62a77e;
+  --color-lv-full: #e47b73;
+  --color-edited: #a086e1;
+  --color-botbg: #312c3c;
+  --color-bot: #a28de6;
+  --color-saysedge: #6e56cf;
+  --color-saysbg: #23202a;
+  --color-saystx: #8a7fed;
+  --color-noproj: #383633;
+  --color-noproj-mark: #9a958d;
+  --color-dhunk: #242931;
+  --color-dhunktx: #7d96be;
+  --color-code: #d9d7d5;
+  --color-revtx: #81af91;
+  --color-addsel: #59a277;
+  --color-wdel: #623733;
+  --color-wadd: #324638;
+  --color-typing: #73716f;
+  --color-syn-kw: #9e88d9;
+  --color-syn-kw-mk: #b9a9dc;
+  --color-syn-str: #c98648;
+  --color-syn-str-mk: #d5a87e;
+  --color-syn-num: #e46f90;
+  --color-syn-num-mk: #e699ad;
+  --color-syn-call: #6a95df;
+  --color-syn-call-mk: #97b2e0;
+  --color-syn-type: #539eb9;
+  --color-syn-type-mk: #88b8c8;
+  --color-scrim: rgba(0, 0, 0, 0.42);
+  --color-mark: #ece8e1;
+  --color-chosen: #484645;
+  --color-raise: #292724;
+  --color-raise-bar: #2e2c29;
+  --color-send: var(--color-acc);
+  --color-send-tx: var(--color-acc-on);
+  --color-send-hov: var(--color-acc-hov);
+  --color-ink-key: var(--color-acc);
+  --color-ink-key-tx: var(--color-acc-on);
+  --color-ink-key-hov: var(--color-acc-hov);
+  --color-ag-claude: #e3784a;
+  --color-ag-codex: #7ea4f4;
+  --color-ag-opencode: #d8d3cb;
+  --color-ag-cursor: #aab3bf;
+  --color-ag-antigravity: #5fc199;
+  --color-ag-muse: #e483b2;
+  --color-ag-devin: #7da0e6;
+  --color-ag-pi: #de8a72;
+  --color-ag-other: #63c4b1;
+  --color-mine: #34312d;
+  --color-mine-tx: #f0ece6;
+  --color-knob: #eae7e5;
+  --color-pill: #3e3d3b;
+  --color-pill-tx: #f0ece6;
+  --color-pfill: #292826;
+  --color-pfill2: #292826;
+  --color-fill-green: #287e53;
+  --color-fill-red: #d33537;
+  --color-fill-amber: #a8600b;
+  --color-fill-grey: #72726d;
+  --color-sw-teal: #1f8373;
+  --color-sw-blue: #3167c8;
+  --color-sw-plum: #8f53a4;
+  --color-sw-orange: #b24b18;
+  --color-sw-ink: #d3d0ce;
+  --color-page: #ffffff;
+  --color-scrim-phone: rgba(0, 0, 0, 0.5);
+  --color-face-line: rgba(255, 255, 255, 0.1);
+  /* tool:end */
+  --color-work: var(--color-acc-tx);
+  --color-knob-on: var(--color-acc-on);
+  /* Settings' section tiles keep their colours: their white icons hold 3:1 or more on them in either theme. */
+  --color-tile-general: #595956;
+  --color-tile-agents: #6d52a8;
+  --color-tile-projects: #237a6e;
+  --color-tile-devices: #2459b8;
+  --color-tile-notifications: #c4242a;
+  --color-tile-keys: #a35c00;
+  --color-tile-about: #247b50;
+  --color-tile-account: #3d4f8f;
+  /* Round 23 (lane themes): the words on deep fills stay white; shadows are black on near-black. */
+  --color-on-fill: #ffffff;
+  --color-shade: #000000;
+  /* r12-settings: Spending's graphs, six series and the rest (screens/spend/trend.css), each 3:1 or more on the card
+     (tools/dark.mjs checks them). */
+  --color-sp0: #6f9be0;
+  --color-sp1: #5fb894;
+  --color-sp2: #d99c4a;
+  --color-sp3: #ab88e0;
+  --color-sp4: #e07f78;
+  --color-sp5: #5fb7cb;
+  --color-spr: #7d7b76;
+  /* r24-usage: the agent kinds with a colour of their own (the rest follow their ag-* token). */
+  --color-sp-opencode: #a98be6;
+  --color-sp-cursor: #5ab9d0;
+  --color-sp-devin: #a8bb4c;
+  --color-sp-pi: #dcae4a;
+  --color-sp-demo: #9aa6b8;
+  --color-sp-other: #e07a8e;
+  /* Round 14, Warm paper: the raised surfaces' edge, a faint warm light, and their soft deep shadows. */
+  --color-raise-line: rgba(255, 240, 220, 0.08);
+  --shadow-raise: 0 0 0 1px var(--color-raise-line), inset 0 1px 0 rgba(255, 240, 220, 0.05), 0 16px 36px -20px rgba(0, 0, 0, 0.8);
+  --shadow-raise-bar: 0 0 0 1px rgba(255, 240, 220, 0.09), 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+  /* The soft red key under a mouse (keys.css). */
+  --color-key-red-hov: #4a2b28;
+  /* Depth by lighter surfaces: what rests on the page has a hairline, not a shadow; only what floats keeps a soft
+     shadow, deeper than light's so it still reads on near-black. */
+  /* Round 26 (lane pop, Sam's 23): the same four layers in black, deeper, with a faintly lit edge (the raised
+     surfaces' warm light). Round 27 (lane look, Sam's 85): no lit top edge inside it any more; that inner line followed
+     the corners just inside the edge and read as a second, smaller ground in every pop-up. */
+  --shadow-pop: 0 0 0 1px var(--color-raise-line), 0 2px 4px color-mix(in srgb, var(--color-shade) 35%, transparent), 0 10px 24px -6px color-mix(in srgb, var(--color-shade) 55%, transparent), 0 28px 48px -24px color-mix(in srgb, var(--color-shade) 65%, transparent);
+  --shadow-menu: 0 0 0 1px var(--color-raise-line), 0 2px 4px color-mix(in srgb, var(--color-shade) 40%, transparent), 0 14px 28px -8px color-mix(in srgb, var(--color-shade) 60%, transparent), 0 36px 60px -24px color-mix(in srgb, var(--color-shade) 80%, transparent);
+  --shadow-toast: 0 0 0 1px var(--color-raise-line), 0 2px 4px color-mix(in srgb, var(--color-shade) 35%, transparent), 0 10px 24px -6px color-mix(in srgb, var(--color-shade) 55%, transparent), 0 28px 48px -24px color-mix(in srgb, var(--color-shade) 65%, transparent);
+  --shadow-sheet: 0 0 0 1px var(--color-raise-line), 0 -2px 4px color-mix(in srgb, var(--color-shade) 30%, transparent), 0 -12px 32px -8px color-mix(in srgb, var(--color-shade) 55%, transparent), 0 -32px 64px -24px color-mix(in srgb, var(--color-shade) 65%, transparent);
+  --shadow-writing: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-row: 0 0 0 1px var(--color-line);
+  --shadow-usage: 0 0 #0000;
+  --shadow-lift: 0 0 0 1px var(--color-rule);
+  --shadow-dialog: var(--shadow-menu);
+  --shadow-new: var(--shadow-menu);
+  /* Round 26 (lane pop, Sam's 23): behind a dialog, 55% in dark. */
+  --color-scrim-dialog: rgba(0, 0, 0, 0.55);
+  --color-scrim-new: rgba(0, 0, 0, 0.55);
+  /* The beam (70): the amber of a waiting request (a working beam is one colour, the agent's, since round 14). */
+  --beam-amber: 227 165 80;
+}
+/* tool:accents:begin */
+:root[data-theme='dark'] {
+  --color-acc-hov: #0a7969;
+  --color-acc: #1f8373;
+  --color-acc-on: #ffffff;
+  --color-acc-ring: #1e3e37;
+  --color-acc-pale: #19332d;
+  --color-acc-tx: #63c4b1;
+  --color-ground-side: #12100f;
+  --color-side-hov: #181715;
+  --color-side-sel: var(--color-acc-pale);
+  --color-key-soft: #32302d;
+  --color-key-soft-hov: #3b3937;
+}
+:root[data-theme='dark'][data-accent='blue'] {
+  --color-acc-hov: #3c72d3;
+  --color-acc: #3167c8;
+  --color-acc-on: #ffffff;
+  --color-acc-ring: #243552;
+  --color-acc-pale: #222c3e;
+  --color-acc-tx: #679efe;
+  --color-ground-side: #12100f;
+  --color-side-hov: #181715;
+  --color-side-sel: var(--color-acc-pale);
+  --color-key-soft: #32302d;
+  --color-key-soft-hov: #3b3937;
+}
+:root[data-theme='dark'][data-accent='plum'] {
+  --color-acc-hov: #9a5daf;
+  --color-acc: #8f53a4;
+  --color-acc-on: #ffffff;
+  --color-acc-ring: #422e47;
+  --color-acc-pale: #352836;
+  --color-acc-tx: #c687dd;
+  --color-ground-side: #12100f;
+  --color-side-hov: #181715;
+  --color-side-sel: var(--color-acc-pale);
+  --color-key-soft: #32302d;
+  --color-key-soft-hov: #3b3937;
+}
+:root[data-theme='dark'][data-accent='orange'] {
+  --color-acc-hov: #be5626;
+  --color-acc: #b24b18;
+  --color-acc-on: #ffffff;
+  --color-acc-ring: #4d2c1a;
+  --color-acc-pale: #3c261a;
+  --color-acc-tx: #ed8052;
+  --color-ground-side: #12100f;
+  --color-side-hov: #181715;
+  --color-side-sel: var(--color-acc-pale);
+  --color-key-soft: #32302d;
+  --color-key-soft-hov: #3b3937;
+}
+:root[data-theme='dark'][data-accent='ink'] {
+  --color-acc: #d3d0ce;
+  --color-acc-hov: #eae7e5;
+  --color-acc-on: #1c1c1b;
+  --color-acc-ring: #4d4c4a;
+  --color-acc-pale: #373634;
+  --color-acc-tx: #ebe7e3;
+  --color-ground-side: #12100f;
+  --color-side-hov: #181715;
+  --color-side-sel: var(--color-acc-pale);
+  --color-key-soft: #32302d;
+  --color-key-soft-hov: #3b3937;
+}
+/* tool:accents:end */
+
+/* ---------- what keeps its own colours ----------
+   An agent's mark drawn in plain black (Cursor, Muse, OpenCode: `currentColor` in a picture is black) is drawn in
+   the ink instead; the coloured marks and Codex's white plate stay as they are. */
+:root[data-theme='dark'] img.agi[src$='/cursor.svg'],
+:root[data-theme='dark'] img.agi[src$='/muse.svg'],
+:root[data-theme='dark'] img.agi[src$='/opencode.svg'],
+:root[data-theme='dark'] img.agi[src$='/goose.svg'],
+:root[data-theme='dark'] img.agi[src$='/kimi.svg'],
+:root[data-theme='dark'] img.agi[src$='/copilot.svg'],
+:root[data-theme='dark'] img.agi[src$='/devin.svg'] {
+  filter: invert(0.91);
+}
+/* The page inside the Preview pane is someone's own page: it stays a light page. */
+:root[data-theme='dark'] .pvstage,
+:root[data-theme='dark'] .pvstage iframe {
+  background: var(--color-page);
+  color-scheme: light;
+}
+/* A face or a project's icon keeps an edge on the dark card, however dark its colour (Codex's, Cursor's): a hairline
+   drawn by outline, so it never meets the ring a badge or a chip draws with box-shadow. */
+:root[data-theme='dark'] .fa,
+:root[data-theme='dark'] .av .f,
+:root[data-theme='dark'] .pji,
+:root[data-theme='dark'] .bface {
+  outline: 1px solid var(--color-face-line);
+  outline-offset: -1px;
+}

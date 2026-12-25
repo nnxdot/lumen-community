@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "port": 47611,
+  "addresses": [
+    "192.168.1.20:47611"
+  ],
+  "devices": [
+    {
+      "id": "d-Fq9zL2",
+      "name": "Sam's Fold",
+      "os": "android",
+      "pairedAt": 1794913600000,
+      "lastSeenAt": 1795000009000,
+      "online": true
+    }
+  ],
+  "pairing": {
+    "link": "lumen-next://pair?v=1&a=192.168.1.20:47611,workpc.local:47611&f=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&c=K7Q2MZ4XWA3PB6RJ5TN2LC7YDE",
+    "expiresAt": 1795000600000
+  }
+}

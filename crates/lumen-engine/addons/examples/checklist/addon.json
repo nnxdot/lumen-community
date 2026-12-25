@@ -1,0 +1,30 @@
+{
+  "format": "lumen-addon/1",
+  "id": "checklist",
+  "name": "Checklist",
+  "version": "1.0.0",
+  "description": "Turns an agent's ```addon:checklist/list block into a checklist you can tick, kept on every device.",
+  "author": "Lumen",
+  "licence": "MIT",
+  "credits": [],
+  "icon": "icon:list-checks",
+  "parts": [
+    { "kind": "card", "id": "list", "on": ["all"], "title": "Checklist", "entry": "list.html", "height": 160 },
+    {
+      "kind": "template",
+      "id": "as-checklist",
+      "on": ["all"],
+      "title": "Plan as a checklist",
+      "text": "Before you start, write the plan as a checklist I can tick: a fenced block that opens with ```addon:checklist/list, one step per line, each starting with \"- [ ] \"."
+    },
+    {
+      "kind": "share",
+      "id": "from-share",
+      "on": ["phone", "fold"],
+      "title": "Checklist",
+      "prompt": "Make a checklist of the steps in this, as a fenced block that opens with ```addon:checklist/list, one step per line, each starting with \"- [ ] \":\n\n{{shared}}",
+      "thread": "pick"
+    }
+  ],
+  "permissions": {}
+}

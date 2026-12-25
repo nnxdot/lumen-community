@@ -1,0 +1,12 @@
+{
+  "id": "lumen-2026-11-25-0900-daily.lumenbackup",
+  "at": 1795338000000,
+  "bytes": 4718592,
+  "why": "auto",
+  "counts": {
+    "projects": 4,
+    "threads": 31,
+    "messages": 1204
+  },
+  "version": "0.1.0"
+}

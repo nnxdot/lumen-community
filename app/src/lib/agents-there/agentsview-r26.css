@@ -1,0 +1,196 @@
+/* Round 26 (Sam's 27): Settings → Agents, one grid of fixed columns, so the state, what is left and the version line
+   up down the list (AgentLine.svelte). The agent | what is left (or Sign in…) | the version | ›. A column with nothing
+   in it keeps its width. Under 640 px of list (a short window, a phone, the Fold) the row stacks in the same order:
+   the agent, then what is left at the left and the version at the right. Only the app's tokens. */
+.avlist {
+  container: avlist / inline-size;
+}
+.avlist .avl {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 176px 148px 16px;
+  grid-template-areas: 'mk w left ver chev';
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 0;
+}
+.avlist .avl > .avl-mk {
+  grid-area: mk;
+}
+.avlist .avl > .avl-w {
+  grid-area: w;
+}
+.avlist .avl > .avl-left {
+  grid-area: left;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  width: auto;
+}
+.avlist .avl > .avl-ver {
+  grid-area: ver;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  width: auto;
+  min-width: 0;
+  overflow: visible;
+  text-align: right;
+}
+.avlist .avl > .avl-chev {
+  grid-area: chev;
+  display: grid;
+  place-items: center;
+  color: var(--color-m2);
+}
+.avlist .avl .avl-n {
+  min-width: 0;
+}
+.avlist .avl .avl-n > b {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.avlist .avl .avl-n > :is(.stl, .botl) {
+  flex: none;
+}
+
+/* What is left: its number and window over a bar as wide as the column. */
+.avlist .avl-left .aleft {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  font-size: 12px;
+}
+.avlist .avl-left .aleft > .num {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.avlist .avl-left .aleft .abar {
+  width: 100%;
+  height: 4px;
+  flex: none;
+}
+.avlist .avl-left .avl-sign {
+  flex: none;
+}
+.avlist .avl-left .avl-run {
+  min-width: 0;
+  width: 100%;
+}
+
+/* The version in the quiet colour; its update under it, as a link in the accent. */
+.avlist .avl-ver .avl-vn {
+  display: block;
+  max-width: 100%;
+  font-size: 12.5px;
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.avlist .avl-ver .avl-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-acc-tx);
+  text-decoration: none;
+}
+.avlist .avl-ver .avl-with {
+  display: block;
+  max-width: 100%;
+  font-size: 12px;
+}
+.avlist .avl :is(.avl-left, .avl-ver) :is(button, .avl-vn[data-tip], .avl-with) {
+  pointer-events: auto;
+}
+
+/* Sam's 17: an agent's program as its path. The folders give way in the middle with an ellipsis; the last folder and
+   the program's name stay whole; the whole path is in its tip, with a copy key beside it. */
+.avp-prog .avp-pw {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.avp-prog .avp-path {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--color-tx);
+  white-space: nowrap;
+}
+.avp-prog .avp-ph {
+  flex: 0 1 auto;
+  min-width: 1ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.avp-prog .avp-pt {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.avp-prog .avp-ph:empty {
+  display: none;
+}
+.avp-prog .avp-copy {
+  flex: none;
+}
+
+/* A narrow list: the agent, then what is left and the version under it. */
+@container avlist (max-width: 640px) {
+  .avlist .avl {
+    grid-template-columns: 28px minmax(0, 1fr) auto 16px;
+    grid-template-areas:
+      'mk w w chev'
+      '. left ver chev';
+    align-items: center;
+  }
+  .avlist .avl > .avl-mk {
+    align-self: start;
+  }
+  .avlist .avl > :is(.avl-left, .avl-ver):not(:empty) {
+    margin-top: 6px;
+  }
+  .avlist .avl > .avl-ver {
+    max-width: 150px;
+    align-self: center;
+  }
+  /* A row with an update: what is left has its line, and the version with its update the line under it. */
+  .avlist .avl.has-up {
+    grid-template-areas:
+      'mk w w chev'
+      '. left left chev'
+      '. ver ver chev';
+  }
+  .avlist .avl.has-up > .avl-ver {
+    max-width: none;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .avlist .avl.has-up > .avl-left:empty {
+    display: none;
+  }
+  .avlist .avl-left .aleft {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .avlist .avl-left .aleft .abar {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 40px;
+    max-width: 160px;
+  }
+}

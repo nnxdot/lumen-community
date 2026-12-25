@@ -1,0 +1,40 @@
+{
+  "start": 1793516400000,
+  "end": 1796108400000,
+  "now": 1793520000000,
+  "month": {
+    "usd": 0.0,
+    "replies": 0,
+    "priced": 0,
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "today": {
+    "usd": 0.0,
+    "replies": 0,
+    "priced": 0,
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "days": [
+    {
+      "day": 1793516400000,
+      "usd": 0.0,
+      "replies": 0,
+      "priced": 0,
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  ],
+  "projects": [],
+  "agents": [],
+  "models": [],
+  "threads": [],
+  "budgets": []
+}

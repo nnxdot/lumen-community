@@ -1,0 +1,14 @@
+/* During the slide only the travelling surface draws the selected fill. */
+:is(.pl-strip,.tcap,.z14 .zk) > .k[data-travelling] {
+  isolation: isolate;
+  background: transparent !important;
+  transition: none !important;
+}
+.tab-slide39 {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  transform-origin: left center;
+}

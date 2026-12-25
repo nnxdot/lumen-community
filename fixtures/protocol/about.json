@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "protocol": 1,
+  "os": "windows",
+  "arch": "x86_64",
+  "hostName": "workpc",
+  "startedAt": 1794999940000,
+  "pid": 1234,
+  "dataDir": "C:\\Users\\dev\\AppData\\Roaming\\LumenNext"
+}

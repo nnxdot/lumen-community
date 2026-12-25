@@ -1,0 +1,13 @@
+{
+  "entryId": "k3vq7m2xa4bzd5ce6gfh8jn9pq",
+  "at": 1764000000000,
+  "locked": false,
+  "name": "Sam's Mac",
+  "os": "mac",
+  "relay": {
+    "address": "relay.example",
+    "hostId": "abcdefghijklmnopqrstuvwxyz234567"
+  },
+  "self": true,
+  "joined": true
+}

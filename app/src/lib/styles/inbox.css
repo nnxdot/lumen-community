@@ -1,0 +1,2631 @@
+/* The Inbox style for a computer, ported from docs/prototype/src (inbox.css, added.css, polish.css; polish wins).
+   Every value is from UI-RULES.md. The short names below are the prototype's, pointing at the @theme tokens. */
+:root {
+  --g: var(--color-g);
+  --side: var(--color-side);
+  --s1: var(--color-s1);
+  --s2: var(--color-s2);
+  --hov: var(--color-hov);
+  --sel: var(--color-sel);
+  --rule: var(--color-rule);
+  --line: var(--color-line);
+  --ctl: var(--color-ctl);
+  --tx: var(--color-tx);
+  --m1: var(--color-m1);
+  --m2: var(--color-m2);
+  --amber: var(--color-amber);
+  --amberbg: var(--color-amberbg);
+  --red: var(--color-red);
+  --redbg: var(--color-redbg);
+  --green: var(--color-green);
+  --greenbg: var(--color-greenbg);
+  --blue: var(--color-blue);
+  /* The left inset a Mac's overlaid traffic lights need. 0 on Windows and Linux, where the system draws the title bar. */
+  --inset-left: 0px;
+  /* The room the window's own keys take at the right of the detail column's bar on Windows and Linux (0 elsewhere):
+     three 44 px keys and the bar's 8 px gap before them. */
+  --inset-right: 0px;
+  --side-w: 214px;
+  --list-w: 348px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--g);
+  color: var(--tx);
+  font: 13.5px/1.45 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+textarea,
+input {
+  background: none;
+  border: 0;
+  outline: none;
+  resize: none;
+}
+::placeholder {
+  color: var(--m2);
+  opacity: 1;
+}
+.mono,
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+.num,
+.a,
+.c,
+.tm,
+.ad,
+.rm,
+.ln,
+.sumrow,
+.dfoot,
+.tabs,
+.after,
+.usage,
+.log {
+  font-variant-numeric: tabular-nums;
+}
+.ell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.bidi {
+  unicode-bidi: plaintext;
+}
+
+/* icons: Lucide, stroke 1.8, in the text's colour */
+.ic {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+/* every control */
+.k {
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 0;
+  /* Colour fades only under a mouse (below): a state a key or an event changes changes at once. */
+  transition: transform 0.16s var(--ease-out);
+}
+.k:active {
+  transform: scale(0.97);
+}
+.k:focus {
+  outline: none;
+}
+.k:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.k[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+.k[aria-expanded='true'],
+.k[data-state='open'] {
+  background: var(--sel);
+  color: var(--tx);
+}
+.ib {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m1);
+  flex: none;
+}
+.ib.sm {
+  width: 24px;
+  height: 24px;
+}
+.kbd {
+  font: 500 11px/1 var(--font-mono);
+  color: var(--m2);
+  background: var(--color-g);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 2px 5px;
+  white-space: nowrap;
+}
+.sq {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  display: block;
+  flex: none;
+}
+.sq.big {
+  width: 10px;
+  height: 10px;
+}
+
+/* faces: the agent's mark, a badge for the event, an oil ring while it writes */
+.av {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.av .f {
+  position: absolute;
+  inset: 3.5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 11px/1 var(--font-sans);
+  color: var(--face-ink);
+  box-shadow: 0 0 0 1.5px var(--color-g);
+}
+.av canvas {
+  position: absolute;
+  inset: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.av .bd {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--color-g);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.av .bd .ic {
+  width: 13px;
+  height: 13px;
+}
+.bd.request {
+  color: var(--amber);
+}
+.bd.failure {
+  color: var(--red);
+}
+.bd.review {
+  color: var(--green);
+}
+.bd.done,
+.bd.finished {
+  color: var(--m2);
+}
+.bd.question {
+  color: var(--blue);
+}
+.fa {
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--face-ink);
+  font-weight: 700;
+  flex: none;
+}
+.fr {
+  position: relative;
+  flex: none;
+}
+.fr canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.fr .fa {
+  position: absolute;
+  box-shadow: 0 0 0 1.5px var(--color-g);
+}
+
+/* the window */
+.win {
+  display: grid;
+  grid-template-columns: var(--side-w) var(--list-w) minmax(0, 1fr);
+  height: 100vh;
+  min-width: 640px;
+  position: relative;
+  overflow: hidden;
+}
+.win.noside {
+  grid-template-columns: 0 var(--list-w) minmax(0, 1fr);
+}
+.side {
+  background: var(--side);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.win.noside > .side {
+  border-right: 0;
+}
+.side.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--side-w);
+  z-index: 35;
+  border-right: 1px solid var(--rule);
+  box-shadow: var(--shadow-pop);
+}
+.side .tb {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px 0 calc(8px + var(--inset-left));
+  flex: none;
+}
+.ws {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 14px 12px 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+/* 69: Lumen's mark (ui/Mark.svelte), still, on whatever ground it is on; in the sidebar at 22 px, then its name in
+   plain ink. */
+.lmark {
+  display: block;
+  flex: none;
+  user-select: none;
+}
+.ws .wm {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-tx);
+}
+.nav {
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+}
+.ni {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  color: var(--m1);
+  width: 100%;
+  text-align: left;
+  flex: none;
+}
+.ni.on {
+  background: var(--sel);
+  color: var(--tx);
+  font-weight: 600;
+}
+.ni .c {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--m2);
+  flex: none;
+}
+.ni.on .c {
+  color: var(--tx);
+}
+.ni.on > .ic {
+  color: var(--color-acc-tx);
+}
+.ni .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  display: block;
+}
+.ni .dot.off {
+  background: var(--color-dot-off);
+}
+.sh {
+  padding: 16px 16px 4px;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+.sh .ib {
+  margin: -6px -8px -6px auto;
+}
+.sidescroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 6px;
+}
+.usage {
+  margin: 0 10px 10px;
+  background: var(--color-g);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px 12px;
+  flex: none;
+}
+.usage h5 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+}
+.usage h5 span {
+  margin-left: auto;
+  font-weight: 400;
+  color: var(--m2);
+}
+.usage .u {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 12px;
+  color: var(--m1);
+  gap: 3px 8px;
+  padding: 3px 0;
+}
+.usage .bar {
+  grid-column: 1/3;
+  height: 4px;
+  background: var(--color-s2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.usage .bar b {
+  display: block;
+  height: 100%;
+  background: var(--color-bar);
+  border-radius: 2px;
+}
+.usage .bar.low b {
+  background: var(--amber);
+}
+.usage .nd {
+  color: var(--m2);
+}
+.sfoot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px 10px;
+  flex: none;
+}
+
+/* the list */
+.lst {
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--g);
+}
+.lh {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 16px;
+  position: relative;
+  flex: none;
+}
+.win.noside .lh {
+  padding-left: calc(10px + var(--inset-left));
+}
+.lhh {
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1;
+  margin: 0;
+  line-height: inherit;
+  min-width: 0;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 2px 12px 8px 16px;
+  flex: none;
+  flex-wrap: wrap;
+}
+.tabs > * {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--m1);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.tabs > *.on {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  border-color: var(--color-acc);
+}
+.tabs .on .c {
+  /* Whole white on the accent: at 0.7 it fell under 4.5:1 (noted 2026-11-24). */
+  opacity: 1;
+}
+.tabs > .k:active {
+  transform: none;
+}
+.rows {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 6px;
+  overscroll-behavior: contain;
+}
+.ir {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  column-gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+  cursor: default;
+}
+.ir.k:active {
+  transform: none;
+  background: var(--sel);
+}
+.ir.k:focus-visible {
+  outline-offset: -2px;
+}
+/* 65: the raised card (styles/shell.css). */
+.ir.sel {
+  background: var(--color-raise);
+}
+.ir .t {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  unicode-bidi: plaintext;
+}
+.ir.un .t {
+  font-weight: 700;
+}
+.ir .t .u {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex: none;
+}
+.ir .a {
+  font-size: 12px;
+  color: var(--m2);
+  padding-top: 1px;
+}
+.ir .s {
+  grid-column: 2/4;
+  font-size: 12.5px;
+  color: var(--m1);
+  margin-top: 1px;
+  unicode-bidi: plaintext;
+}
+.ir .m {
+  grid-column: 2/4;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: 12px;
+  color: var(--m2);
+  margin-top: 3px;
+  min-width: 0;
+}
+.ir .av {
+  grid-row: span 3;
+}
+/* Round 2 on a row: the pin beside the title, a pull request's number and checks in the meta line. */
+.ir .t .pin,
+.pr .t .pin {
+  flex: none;
+  color: var(--m2);
+}
+.prm {
+  flex: none;
+  white-space: nowrap;
+}
+.prm.ok {
+  color: var(--green);
+}
+.prm.bad {
+  color: var(--red);
+}
+.unt {
+  color: var(--m2);
+  font-weight: 500;
+}
+.gh {
+  padding: 10px 12px 4px;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lfoot {
+  border-top: 1px solid var(--rule);
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--m2);
+  flex: none;
+}
+.lfoot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.lfoot .kbd + .kbd {
+  margin-left: -2px;
+}
+.clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.clear .ic {
+  color: var(--green);
+  width: 15px;
+  height: 15px;
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 28px 16px;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.empty b {
+  font-size: 13.5px;
+  color: var(--tx);
+  font-weight: 600;
+}
+.empty .btn {
+  margin-top: 10px;
+  align-self: flex-start;
+}
+.zero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 40px 24px 28px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.zero .zi {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--s1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m1);
+  margin-bottom: 6px;
+}
+.zero b {
+  font-size: 15px;
+  color: var(--tx);
+  font-weight: 600;
+}
+.zero .btn {
+  margin-top: 10px;
+}
+
+/* the detail */
+.det {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--g);
+}
+.dh {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 calc(10px + var(--inset-right)) 0 28px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  flex: none;
+}
+/* The window's own keys on Windows and Linux (window/WindowKeys.svelte): the bars' icon buttons, 44 px wide, at the top
+   right of the detail column's bar, over every screen's bar there. Each answers a press over the bar's whole 46 px
+   height. Above the folded sidebar's scrim and panel (34, 35), under a dialog's scrim (40). */
+.det.wkeys-on {
+  --inset-right: 140px;
+}
+.wkeys {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  display: flex;
+  z-index: 39;
+}
+.winkey.ib {
+  width: 44px;
+  position: relative;
+}
+/* A thread's Back key gives way first when its bar is full (the worst data on Windows and Linux, with the window's
+   keys beside it), after the title has: its words end in an ellipsis, its arrow and Esc stay, and no key is pushed under the window's. */
+.dh .dhback {
+  flex: 0 0.5 auto;
+  /* Its padding, arrow, Esc and two gaps: never less. */
+  min-width: 88px;
+}
+.dh .dhback > :not(.ell) {
+  flex: none;
+}
+.winkey::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--m1);
+  font-size: 13px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.crumb b {
+  color: var(--tx);
+  font-weight: 600;
+  unicode-bidi: plaintext;
+}
+.crumb .cp {
+  max-width: 160px;
+  flex: none;
+}
+.crumb .ic {
+  width: 13px;
+  height: 13px;
+  color: var(--m2);
+}
+.btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+.btn .ic {
+  width: 14px;
+  height: 14px;
+}
+.btn.pri {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+/* A request's Allow is green (polish 30; decided: on a request it wins over the accent). Deny is red: requests.css. */
+.btn.pri.allow {
+  background: var(--color-fill-green);
+  color: var(--color-on-fill);
+}
+.btn.out {
+  border: 1px solid var(--ctl);
+  color: var(--tx);
+  background: var(--color-g);
+}
+.btn .kbd {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  /* Whole: 80% of the key's words on the accent's lighter cap fell under 4.5:1 with teal (noted 2026-11-24). Round 23
+     (lane themes): the key's own words colour (acc-on on a primary key, on-fill on Allow), not white written in. */
+  color: inherit;
+  border-bottom-width: 1px;
+}
+.btn.out .kbd {
+  background: var(--color-g);
+  border-color: var(--line);
+  color: var(--m2);
+}
+.btn.pri[aria-disabled='true'] {
+  opacity: 1;
+  background: var(--s2);
+  color: var(--m1);
+}
+.btn.pri[aria-disabled='true'] .kbd {
+  background: var(--color-g);
+  border-color: var(--line);
+  color: var(--m2);
+}
+.btn.sm {
+  height: 26px;
+  font-size: 12px;
+  padding: 0 10px;
+}
+.db {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 22px 28px 0;
+  overscroll-behavior: contain;
+}
+.db .in {
+  max-width: 580px;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--m1);
+  min-width: 0;
+}
+.who .wl {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tt {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 8px 0 14px;
+  line-height: 1.3;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.cmd {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--color-head);
+  font: 13px/1.45 var(--font-mono);
+  border-bottom: 1px solid var(--line);
+}
+.cmd:last-child {
+  border-bottom: 0;
+}
+.cmd > .ic {
+  margin-top: 2px;
+  width: 15px;
+  height: 15px;
+}
+.cmd .ib {
+  margin: -3px 0;
+}
+.cmd .sp {
+  flex: 1;
+}
+.cmd .cm {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmd .cm.wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+.ex {
+  font: 600 11.5px var(--font-sans);
+  color: var(--red);
+  background: var(--redbg);
+  border-radius: 6px;
+  padding: 2px 7px;
+  flex: none;
+  white-space: nowrap;
+}
+.kv {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 6px 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 0;
+}
+.kv dt {
+  color: var(--m2);
+}
+.kv dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.opts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.opts.two {
+  grid-template-columns: 1fr 1fr;
+}
+.opt {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 12.5px;
+  color: var(--m1);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  background: var(--color-g);
+}
+.opt b {
+  display: block;
+  color: var(--tx);
+  font-weight: 600;
+  font-size: 13px;
+  unicode-bidi: plaintext;
+}
+.opt b .kbd {
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+.opt span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.opt .r {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ctl);
+  flex: none;
+  margin-top: 2px;
+}
+.opt.on {
+  border: 2px solid var(--color-acc);
+  padding: 8px 9px;
+}
+.opt.on .r {
+  border: 4px solid var(--color-acc);
+}
+.opt.k:active {
+  transform: scale(0.985);
+}
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.keys .lk {
+  margin-left: 6px;
+}
+.lk {
+  color: var(--m1);
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+  cursor: pointer;
+}
+.lk.k:active {
+  transform: none;
+  color: var(--tx);
+}
+h4.hd {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--m1);
+  margin: 0 0 8px;
+}
+.tl {
+  position: relative;
+  margin-bottom: 16px;
+}
+.tl .e {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 2px 8px;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.tl .e > .ic {
+  color: var(--green);
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+}
+.tl .e > .ic.bad {
+  color: var(--red);
+}
+.tl .e > .ic.ask {
+  color: var(--amber);
+}
+.tl .e > .ic.dim {
+  color: var(--m2);
+}
+.tl .e .w {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tl .e small {
+  grid-column: 2;
+  color: var(--m2);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.tl .e .tm {
+  color: var(--m2);
+  font-size: 12px;
+}
+.quote {
+  border-left: 2px solid var(--line);
+  padding: 2px 0 2px 12px;
+  color: var(--m1);
+  font-size: 13.5px;
+  margin-bottom: 12px;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+}
+.dfoot {
+  border-top: 1px solid var(--rule);
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px 0 28px;
+  font-size: 12px;
+  color: var(--m2);
+  flex: none;
+}
+.dfoot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dfoot .ic {
+  width: 13px;
+  height: 13px;
+}
+.after {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.after .nx {
+  color: var(--m2);
+}
+.after > .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--m2);
+}
+.qq {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--tx);
+  margin: 0 0 14px;
+  max-width: 62ch;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+}
+.log {
+  padding: 9px 12px;
+  font: 12px/19px var(--font-mono);
+  color: var(--color-code);
+  background: var(--color-g);
+}
+.log div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.log .bad {
+  color: var(--red);
+}
+.fl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.fl:first-child {
+  border-top: 0;
+}
+.fl .sp {
+  flex: 1;
+}
+.fl.more {
+  width: 100%;
+  color: var(--m1);
+  justify-content: center;
+  font-weight: 500;
+}
+.fl.more.k:active {
+  transform: none;
+}
+.emptybox {
+  border: 1px dashed var(--ctl);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.none {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--m2);
+  font-size: 13px;
+}
+
+/* review */
+.seg2 {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 22px 0 28px;
+  flex: none;
+}
+.seg2 > * {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--m1);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.seg2 > *.on {
+  color: var(--tx);
+  font-weight: 600;
+  border-color: var(--color-acc);
+}
+.seg2 > .k:active {
+  transform: none;
+}
+.chipst {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--s1);
+  color: var(--m1);
+  flex: none;
+}
+.chipst .ic {
+  width: 13px;
+  height: 13px;
+}
+.chipst.rev {
+  background: var(--greenbg);
+  color: var(--color-revtx);
+}
+.ad {
+  color: var(--green);
+}
+.rm {
+  color: var(--red);
+}
+.sumrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 14px;
+  font-size: 12.5px;
+  color: var(--m1);
+  white-space: nowrap;
+  min-width: 0;
+}
+.df {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.df .h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--color-head);
+  font-size: 12.5px;
+  min-width: 0;
+}
+.df.open .h {
+  border-bottom: 1px solid var(--line);
+}
+.df .h .sp {
+  flex: 1;
+}
+.df .h .ad,
+.df .h .rm {
+  flex: none;
+}
+.fhd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+.fhd .ic {
+  width: 14px;
+  height: 14px;
+}
+.fhd.k:active {
+  transform: none;
+}
+.vw {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--m1);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 7px;
+  background: var(--color-g);
+  cursor: pointer;
+  flex: none;
+}
+.vw .bx {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--ctl);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-acc-on);
+}
+.vw .bx.on {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+.vw .bx .ic {
+  width: 10px;
+  height: 10px;
+  stroke-width: 3.2;
+}
+.ln {
+  display: grid;
+  grid-template-columns: 46px 46px 14px 1fr;
+  font: 12px/20px var(--font-mono);
+  color: var(--color-code);
+  height: 20px;
+}
+.ln > span {
+  color: var(--m2);
+  text-align: right;
+  padding-right: 8px;
+  overflow: hidden;
+}
+.ln > button.n {
+  color: var(--m2);
+  text-align: right;
+  padding-right: 8px;
+  overflow: hidden;
+  font: inherit;
+  height: 20px;
+}
+.ln > button.n.k:active {
+  transform: none;
+}
+.ln .sg {
+  text-align: center;
+  padding: 0;
+  color: inherit;
+}
+.ln.hunk {
+  background: var(--color-dhunk);
+  color: var(--color-dhunktx);
+}
+.ln.add {
+  background: var(--color-dadd);
+}
+.ln.add .sg {
+  color: var(--green);
+}
+.ln.del {
+  background: var(--color-ddel);
+}
+.ln.del .sg {
+  color: var(--red);
+}
+.ln code {
+  font-size: 12px;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nolines {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--m2);
+  background: var(--color-g);
+}
+.cmt {
+  margin: 6px 10px 8px 106px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--color-g);
+  box-shadow: var(--shadow-writing);
+}
+.cmt:focus-within {
+  border-color: var(--ctl);
+}
+.cmt .ta {
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.cmt .cb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--rule);
+}
+.cmt .cb .sp {
+  flex: 1;
+}
+.cmt.sent {
+  box-shadow: none;
+  background: var(--color-head);
+}
+.cmt .pend {
+  font-size: 12px;
+  color: var(--m2);
+}
+.addc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 10px 6px 106px;
+  font-size: 12px;
+  color: var(--m1);
+}
+.chk {
+  display: grid;
+  grid-template-columns: 22px 160px 1fr;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+
+/* a thread as a conversation */
+.conv .in {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-bottom: 8px;
+}
+.msg {
+  padding-bottom: 18px;
+}
+.msg.me {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.msg .bub {
+  background: var(--s1);
+  border-radius: 12px;
+  padding: 9px 12px;
+  max-width: 82%;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.msg.q .bub {
+  background: var(--color-g);
+  border: 1px dashed var(--ctl);
+}
+.msg .ql {
+  font-size: 12px;
+  color: var(--m2);
+  margin-top: 4px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.msg.ag .who {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--tx);
+  font-size: 13px;
+}
+.msg.ag .who .wk {
+  font-weight: 400;
+  color: var(--m2);
+}
+.md {
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.md p,
+.md ul,
+.md ol,
+.md blockquote,
+.md pre,
+.md h3 {
+  margin: 4px 0 10px;
+}
+/* The pieces of a very long paragraph cut while it streamed (markdown/parse.ts) sit together as one paragraph; each
+   stays a block of its own, so a new batch lays out only the last piece. */
+.md p.cut {
+  margin-bottom: 0;
+}
+.md p.cont {
+  margin-top: 0;
+}
+.md ul,
+.md ol {
+  padding-left: 20px;
+}
+.md li {
+  margin: 2px 0;
+}
+.md h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.md blockquote {
+  border-left: 2px solid var(--line);
+  padding: 2px 0 2px 12px;
+  color: var(--m1);
+}
+.md pre {
+  background: var(--color-head);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font: 12px/19px var(--font-mono);
+  color: var(--color-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.md pre code {
+  font-size: inherit;
+}
+.md a {
+  color: var(--tx);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ctl);
+}
+.md strong {
+  font-weight: 600;
+}
+.wd {
+  margin: 2px 0 6px;
+}
+.wd > .k {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--m2);
+  padding: 2px 6px;
+  margin-inline: -6px;
+  border-radius: var(--radius-7);
+}
+.wd > .k:active {
+  transform: none;
+}
+.wd > .k .ic {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.15s var(--ease-out);
+}
+.wd.open > .k .ic {
+  transform: rotate(90deg);
+}
+/* A sub-agent's own steps, under its step. */
+.tl .sub {
+  margin-left: 7px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.wd .tl {
+  margin: 6px 0 4px 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--m2);
+  padding-bottom: 18px;
+}
+.plan .ph2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--color-head);
+  font-size: 13px;
+}
+.plan .ph2 .ic {
+  width: 15px;
+  height: 15px;
+}
+.plan .ph2 span {
+  margin-left: auto;
+  color: var(--m2);
+  font-size: 12px;
+}
+.plan .pr2 {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.plan .pr2 .ic {
+  width: 15px;
+  height: 15px;
+}
+.plan .pr2.now {
+  color: var(--tx);
+  font-weight: 600;
+}
+.run .tm {
+  font: 12px var(--font-sans);
+  color: var(--m2);
+}
+.askc {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+.askc .ah {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+.askc .ah .ic {
+  margin-top: 2px;
+  width: 15px;
+  height: 15px;
+}
+.askc .ah b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.askc .cmd {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.askc .cmd:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.askc .keys {
+  margin: 0;
+}
+.cwrap {
+  padding: 0 28px 18px;
+  flex: none;
+}
+.comp {
+  max-width: 640px;
+  margin: 0 auto;
+  border: 1px solid var(--ctl);
+  border-radius: 12px;
+  background: var(--color-raise);
+  padding: 10px 10px 8px 12px;
+  cursor: text;
+}
+.comp:focus-within {
+  border-color: var(--color-typing);
+}
+.comp textarea {
+  display: block;
+  width: 100%;
+  font-size: 13.5px;
+  line-height: 1.45;
+  min-height: 20px;
+  max-height: calc(13.5px * 1.45 * 8);
+  overflow-y: auto;
+  padding: 0;
+  unicode-bidi: plaintext;
+}
+.comp .cr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  cursor: default;
+}
+.comp .cr .sp {
+  flex: 1;
+}
+.comp .chip {
+  height: 26px;
+}
+.comp .mdl {
+  font-size: 12.5px;
+  color: var(--m1);
+  padding: 0 6px;
+  height: 26px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.send,
+.stop {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.send {
+  background: var(--color-send);
+  color: var(--color-send-tx);
+}
+.send[aria-disabled='true'] {
+  opacity: 1;
+  background: var(--s2);
+  color: var(--m1);
+}
+.stop {
+  border: 1px solid var(--ctl);
+  color: var(--tx);
+  background: var(--color-g);
+}
+.chip {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--m1);
+  border: 1px solid var(--line);
+  background: var(--color-g);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.chip .ic {
+  width: 13px;
+  height: 13px;
+}
+.chip.on {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  border-color: var(--color-acc);
+}
+.chip.on .fa {
+  box-shadow: 0 0 0 1.5px var(--color-g);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+/* Under the agent chips when the demo agent is chosen: which words it acts out. */
+.demohint {
+  margin: -10px 0 16px;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.field {
+  display: block;
+  width: 100%;
+  height: 30px;
+  border: 1px solid var(--ctl);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 13px;
+  background: var(--color-g);
+}
+.field:focus {
+  border-color: var(--color-typing);
+}
+
+/* floating things: popovers (Bits UI, restyled), the command menu, toasts, tooltips */
+.pop {
+  z-index: 30;
+  min-width: 210px;
+  max-width: 320px;
+  background: var(--color-pop);
+  /* Round 26 (lane pop, Sam's 23): the edge is the shadow's first layer, so the border is kept only for its size. */
+  border: 1px solid transparent;
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-pop);
+  padding: 4px;
+  outline: none;
+  transform-origin: var(--bits-dropdown-menu-content-transform-origin, var(--bits-popover-content-transform-origin, var(--bits-context-menu-content-transform-origin, top right)));
+}
+/* Round 26 (lane pop, Sam's 23): a pop-up grows out of its key in 220 ms from 90% and goes back toward it in 140 ms
+   (Bits UI keeps it drawn until its animation ends; a closing one takes no clicks). Rule 9, reduced motion, Effects
+   Off and the dissolve: styles/r12-dialogs.css. */
+.pop[data-state='open'] {
+  animation: pop-in 0.22s var(--ease-out);
+}
+.pop[data-state='closed'] {
+  animation: pop-out 0.14s var(--ease-in) forwards;
+  pointer-events: none !important;
+}
+.pop.still[data-state='open'] {
+  animation: none;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.pop .pgh {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+}
+.pop .pi {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--tx);
+  cursor: default;
+  outline: none;
+  user-select: none;
+}
+.pop .pi .ic {
+  color: var(--m1);
+  width: 14px;
+  height: 14px;
+}
+.pop .pi .sp {
+  flex: 1;
+}
+.pop .pi .tick {
+  margin-left: auto;
+}
+.pop .pi[data-highlighted] {
+  background: var(--hov);
+}
+.pop .pi[data-highlighted]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.pop .pi[data-disabled] {
+  opacity: 0.45;
+}
+.pop .pi.red {
+  color: var(--red);
+}
+.pop .pi.red .ic {
+  color: var(--red);
+}
+.pop .sepr {
+  height: 1px;
+  background: var(--rule);
+  margin: 4px 0;
+}
+.pop .form {
+  padding: 6px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 300px;
+}
+.pop .form small {
+  font-size: 12px;
+  color: var(--m2);
+}
+.pop .form .row {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+/* Round 26 (lane pop, Sam's 23): behind a dialog the scrim is 40% (55% in dark); the command menu keeps its light one. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--color-scrim-dialog);
+  z-index: 40;
+}
+.scrim:has(~ .menu) {
+  background: var(--color-scrim);
+}
+.scrim[data-state='open'] {
+  animation: fade 0.22s ease;
+}
+.scrim[data-state='closed'] {
+  animation: fade-out 0.14s ease forwards;
+  pointer-events: none !important;
+}
+.menu {
+  position: fixed;
+  top: 86px;
+  left: 50%;
+  width: 560px;
+  margin-left: -280px;
+  background: var(--color-pop);
+  border: 1px solid transparent;
+  border-radius: var(--radius-14);
+  box-shadow: var(--shadow-menu);
+  overflow: hidden;
+  z-index: 41;
+  outline: none;
+  transform-origin: 50% 0;
+}
+.menu[data-state='open'] {
+  animation: pop-in 0.22s var(--ease-out);
+}
+.menu[data-state='closed'] {
+  animation: pop-out 0.14s var(--ease-in) forwards;
+  pointer-events: none !important;
+}
+.menu .mq {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--m2);
+}
+.menu .mq input {
+  flex: 1;
+  font-size: 14.5px;
+  color: var(--tx);
+  min-width: 0;
+  height: 100%;
+}
+/* Its keys at the right: Ctrl K, Ctrl T (each opens it and closes it again) and Esc; a phone shows Esc alone. */
+.menu .mkeys {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+.ph .menu .mkeys > :not(:last-child) {
+  display: none;
+}
+.menu .ml {
+  max-height: 360px;
+  overflow: auto;
+  padding: 4px;
+  overscroll-behavior: contain;
+}
+.menu .mg {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+}
+.menu .mi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  color: var(--tx);
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+.menu .mi .ic {
+  color: var(--m1);
+  width: 15px;
+  height: 15px;
+}
+.menu .mi .sp {
+  flex: 1;
+}
+.menu .mi[data-selected],
+.menu .mi.on {
+  background: var(--sel);
+}
+.menu .mnone {
+  padding: 18px 12px;
+  color: var(--m2);
+  font-size: 13px;
+}
+.dialog {
+  position: fixed;
+  top: 120px;
+  left: 50%;
+  width: 380px;
+  margin-left: -190px;
+  background: var(--color-pop);
+  border: 1px solid transparent;
+  border-radius: var(--radius-16);
+  box-shadow: var(--shadow-menu);
+  z-index: 41;
+  padding: 16px;
+  outline: none;
+  /* A dialog no key opened grows from just below its centre (ui/pop-motion.ts moves this to the key that did). */
+  transform-origin: 50% 65%;
+}
+.dialog[data-state='open'] {
+  animation: pop-in 0.22s var(--ease-out);
+}
+.dialog[data-state='closed'] {
+  animation: pop-out 0.14s var(--ease-in) forwards;
+  pointer-events: none !important;
+}
+/* Bits UI draws a dialog's title as a div with role heading. */
+.dialog h2,
+.dialog [role='heading'] {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.dialog p {
+  font-size: 13px;
+  color: var(--m1);
+  margin: 0 0 14px;
+}
+.dialog .row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.btn.danger {
+  background: var(--color-fill-red);
+  color: var(--color-on-fill);
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  /* 10 px above a thread's composer when one is on screen (round 7: it covered the composer's keys; round 9, p12),
+     else 22 px up. */
+  bottom: max(22px, calc(var(--toast-room, 0px) + 10px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-pop);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-toast);
+  padding: 8px 12px 8px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+  z-index: 50;
+  max-width: calc(100% - 32px);
+}
+.toast.low {
+  bottom: 22px;
+}
+.tip {
+  z-index: 60;
+  pointer-events: none;
+  background: var(--color-key);
+  color: var(--color-on-fill);
+  font-size: 12px;
+  line-height: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  max-width: 320px;
+}
+.tip[data-state='delayed-open'],
+.tip[data-state='instant-open'] {
+  animation: tipin 0.125s var(--ease-out);
+}
+.tip[data-state='instant-open'] {
+  animation: none;
+}
+@keyframes tipin {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.tip .kbd {
+  background: color-mix(in srgb, var(--color-on-fill) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-on-fill) 24%, transparent);
+  color: var(--color-on-fill);
+  border-bottom-width: 1px;
+  margin-left: 4px;
+  font-size: 11px;
+  padding: 1px 4px;
+}
+.banner {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+}
+
+/* windowed lists: only rows near the screen exist */
+.vl {
+  position: relative;
+}
+.vl > .vi {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+/* a new row arriving fades in from 6 px above; rows below slide (UI-RULES.md section 8) */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.arrive {
+  animation: arrive 0.22s var(--ease-out) 0.06s backwards;
+}
+
+/* hover, for a mouse only */
+@media (hover: hover) and (pointer: fine) {
+  .ib:hover,
+  .ni:hover,
+  .ir:hover,
+  .btn.out:hover,
+  .stop:hover,
+  .tabs > .k:not(.on):hover,
+  .chip.k:not(.on):hover,
+  .fl.more:hover,
+  .mdl.k:hover {
+    background: var(--hov);
+  }
+  .ib:hover {
+    color: var(--tx);
+  }
+  .winkey.close:hover {
+    background: var(--color-fill-red);
+    color: var(--color-on-fill);
+  }
+  .ni.on:hover {
+    background: var(--sel);
+  }
+  .ir.sel:hover {
+    background: var(--color-raise);
+  }
+  .btn.pri:not([aria-disabled='true']):hover {
+    background: var(--color-acc-hov);
+  }
+  .send:not([aria-disabled='true']):hover {
+    background: var(--color-send-hov);
+  }
+  .btn.pri.allow:not([aria-disabled='true']):hover {
+    background: var(--color-allowhov);
+  }
+  .opt.k:not(.on):hover,
+  .vw.k:hover {
+    border-color: var(--ctl);
+  }
+  .lk:hover,
+  .addc:hover,
+  .wd > .k:hover,
+  .seg2 > .k:not(.on):hover {
+    color: var(--tx);
+  }
+  .lk:hover {
+    text-decoration-color: var(--ctl);
+  }
+  .fhd.k:hover .mono {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--ctl);
+  }
+  .ln > button.n:hover {
+    color: var(--tx);
+    background: var(--hov);
+  }
+}
+
+/* reduced motion: nothing slides or scales; toasts and scrims fade */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .k:active,
+  .opt.k:active {
+    transform: none;
+  }
+  .toast,
+  .scrim {
+    animation: fade 0.15s ease !important;
+  }
+  /* Round 26 (lane pop, Sam's 23): a pop-up only fades, in and out. */
+  :is(.pop, .dialog, .menu, .sdlg)[data-state='open'] {
+    animation: fade 0.12s ease !important;
+  }
+  :is(.pop, .dialog, .menu, .sdlg, .scrim)[data-state='closed'] {
+    animation: fade-out 0.1s ease forwards !important;
+  }
+  .arrive {
+    animation: fade 0.12s ease !important;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.moving > .vl > .vi {
+  transition: transform 0.26s var(--ease-out);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 12px 0;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.plan .pr2 .ic.ok {
+  color: var(--green);
+}
+.plan .pr2 .ic.todo {
+  color: var(--ctl);
+}
+.plan .pr2 .md {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.plan .pr2 .md p {
+  margin: 0;
+}
+.cmd .ic.bad {
+  color: var(--red);
+}
+.ic.amber {
+  color: var(--amber);
+}
+.ic.blue {
+  color: var(--blue);
+}
+.ic.green {
+  color: var(--green);
+}
+.ic.bad {
+  color: var(--red);
+}
+.path {
+  display: inline-flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+.path .dir {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.path .base {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.ic.dim {
+  color: var(--m2);
+}
+/* What a key or a selection changes changes at once (UI-RULES.md section 8): rows, tabs, nav items, option cards,
+   chips and menu items keep no colour transition. The 150 ms colour change stays on buttons' hover and press. */
+.ir.k,
+.ni.k,
+.tabs > .k,
+.seg2 > .k,
+.opt.k,
+.chip.k,
+.vw.k,
+.fhd.k,
+.fl.k,
+.wd > .k,
+.ln > button.n {
+  transition: transform 0.16s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.k:hover,
+  .ib.k:hover,
+  .send.k:hover,
+  .stop.k:hover,
+  .lk.k:hover,
+  .mdl.k:hover,
+  .addc:hover {
+    transition:
+      transform 0.16s var(--ease-out),
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+}
+.ib.on {
+  background: var(--sel);
+  color: var(--tx);
+}
+
+
+/* ---------- the polish kit (Next/docs/reports/R4-KIT.md; values noted by Sam on 2026-11-24) ---------- */
+
+/* An agent's name where it leads a line (way A): its mark, then its name in ink, 500. */
+.agn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  color: var(--color-tx);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ir .m .prm {
+  margin-left: 0.3em;
+  flex: none;
+}
+.ph .pr .s .agi {
+  vertical-align: -1px;
+}
+
+/* A state's label (1): 11 px, 600, line height 17, padding 0 6, radius 5, 6 px before what follows. */
+.stl {
+  display: inline-block;
+  font: 600 11px/17px var(--font-sans);
+  padding: 0 6px;
+  border-radius: 5px;
+  margin-right: 6px;
+  white-space: nowrap;
+  vertical-align: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.stl.work {
+  color: var(--thread-working, var(--color-acc-tx));
+  background: var(--thread-working-bg, var(--color-acc-pale));
+}
+.stl.amber {
+  color: var(--color-amber);
+  background: var(--color-amberbg);
+}
+.stl.blue {
+  color: var(--color-ask);
+  background: var(--color-askbg);
+}
+.stl.green {
+  color: var(--color-green);
+  background: var(--color-greenbg);
+}
+.stl.red {
+  color: var(--color-red);
+  background: var(--color-redbg);
+}
+.stl.grey {
+  color: var(--color-m1);
+  background: var(--color-s2);
+}
+
+/* A project's icon (way A): a rounded square, its letter white and 700. */
+.pji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+  color: var(--face-ink);
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pji.none {
+  /* Round 29 (124): a pale tile with a muted mark and a soft edge in the mark's colour, so it holds on a hover or a
+     chosen row; a theme's old dark noproj (with a white mark, theme/compile.ts) gets a faint light edge. */
+  background: var(--color-noproj);
+  color: var(--color-noproj-mark);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-noproj-mark) 22%, transparent);
+}
+.pji.none .ic {
+  stroke-width: 2.2;
+}
+.pji.img {
+  background: var(--color-g);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.pji img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+/* A row's picture: the icon inside the 34 px box (40 on a phone), the square ring round it while the agent writes. */
+.av.pj .pji {
+  position: absolute;
+  inset: 3px;
+  box-shadow: 0 0 0 1.5px var(--color-g);
+}
+.av.pj .pji.img {
+  box-shadow: 0 0 0 1.5px var(--color-g), inset 0 0 0 1px var(--color-line);
+}
+.av.pj canvas {
+  border-radius: 11px;
+}
+
+/* An agent's own mark (37), or its letter in a small neutral tile. */
+.agi {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.agi.lt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-s2);
+  color: var(--color-m1);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The bot label (way A): 10.5 px, 600, radius 4. */
+.botl {
+  display: inline-block;
+  font: 600 10.5px/15px var(--font-sans);
+  padding: 0 4px;
+  border-radius: 4px;
+  color: var(--color-bot);
+  background: var(--color-botbg);
+  margin-left: 5px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+/* Access levels (8, 48): tinted chip at rest, filled when on; `acl` is the word with its icon in its colour. */
+.acc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.acc-chip.lv-plan {
+  color: var(--color-lv-plan);
+  background: var(--color-askbg);
+  border-color: var(--color-askline);
+}
+.acc-chip.lv-edit {
+  color: var(--color-lv-edit);
+  background: var(--color-amberbg);
+  border-color: var(--color-amberline);
+}
+.acc-chip.lv-auto {
+  color: var(--color-lv-auto);
+  background: var(--color-greenbg);
+  border-color: var(--color-greenline);
+}
+.acc-chip.lv-full {
+  color: var(--color-lv-full);
+  background: var(--color-redbg);
+  border-color: var(--color-redline);
+}
+.acc-chip.on {
+  color: var(--color-g);
+}
+.acc-chip.on.lv-plan {
+  background: var(--color-ask);
+  border-color: var(--color-ask);
+}
+.acc-chip.on.lv-edit {
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+}
+.acc-chip.on.lv-auto {
+  background: var(--color-green);
+  border-color: var(--color-green);
+}
+.acc-chip.on.lv-full {
+  background: var(--color-red);
+  border-color: var(--color-red);
+}
+.acl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.acl.lv-plan .ic,
+.lvi.lv-plan {
+  color: var(--color-ask);
+}
+.acl.lv-edit .ic,
+.lvi.lv-edit {
+  color: var(--color-amber);
+}
+.acl.lv-auto .ic,
+.lvi.lv-auto {
+  color: var(--color-green);
+}
+.acl.lv-full .ic,
+.lvi.lv-full {
+  color: var(--color-red);
+}
+
+/* A change's five squares (1): 6 px, radius 1.5, 1.5 px apart. */
+.dsq {
+  display: inline-flex;
+  gap: 1.5px;
+  margin-left: 6px;
+  vertical-align: 0;
+}
+.dsq i {
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--color-green);
+  display: block;
+}
+.dsq i.r {
+  background: var(--color-red);
+}
+
+/* The usage meter's colours (5): put one class on the bar's fill. */
+.mt-ok {
+  background: var(--color-meter-ok);
+}
+.mt-mid {
+  background: var(--color-meter-mid);
+}
+.mt-low {
+  background: var(--color-meter-low);
+}
+.mtx-ok {
+  color: var(--color-green);
+}
+.mtx-mid {
+  color: var(--color-amber);
+}
+.mtx-low {
+  color: var(--color-red);
+}
+
+/* A count that needs you (11): a pill, 11 px, 600. */
+.cpill {
+  display: inline-block;
+  min-width: 17px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font: 600 11px/17px var(--font-sans);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cpill.need {
+  color: var(--color-needtx);
+  background: var(--color-needbg);
+}
+.cpill.chg {
+  color: var(--color-chgtx);
+  background: var(--color-chgbg);
+}
+
+/* A key hint that looks like a key (52). */
+.kbd.cap {
+  border-color: var(--color-ctl);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* Shadows at rest (6, 51), for the lanes that lift a row or a card. */
+.lift {
+  box-shadow: var(--shadow-lift);
+  border-color: transparent;
+}
+/* Where a project's icon took the 8 or 10 px square's place: the sidebar's 18 px icon keeps a nav icon's 16 px room. */
+.ni > .pji {
+  margin: -1px;
+}
+.usage .u .un {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.crumb .pji {
+  margin-right: 1px;
+}
+
+/* ---------- lane C, a thread (Next/docs/reports/R4-THREAD.md; POLISH.md 2, 10, 55) ---------- */
+/* 55: the Working label and the word fade in when the agent begins on screen (the band's wipe went with the band:
+   the composer's beam fades in instead, styles/effects.css). */
+.lc-fade {
+  animation: oilfade 200ms 120ms ease both;
+}
+@keyframes oilfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc-fade {
+    animation: none;
+  }
+}
+/* Code in colour (3; code/CodeLine.svelte, CodeBlock.svelte): the terminal's own colours; a comment is the third grey in
+   italic. Each holds 4.5:1 on white, a code block's ground and the added and removed lines' grounds. */
+.sy-kw {
+  color: var(--color-syn-kw);
+}
+.sy-str {
+  color: var(--color-syn-str);
+}
+.sy-num {
+  color: var(--color-syn-num);
+}
+.sy-call {
+  color: var(--color-syn-call);
+}
+.sy-type {
+  color: var(--color-syn-type);
+}
+.sy-com {
+  color: var(--color-m2);
+  font-style: italic;
+}
+
+.menu .mi.cmd-action[data-selected] { height: auto; min-height: 34px; padding-block: 5px; }
+.menu .mi.cmd-action[data-selected] > .ell {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 18px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.menu .mi.cmd-action > .ic { flex: none; }
+.menu .mi.cmd-action[data-selected] > .ic { color: var(--color-acc-tx); }
+.qline .qpos { font-variant-numeric: tabular-nums; color: var(--color-m1); flex: none; }
+:root[data-look="lumen-offset"] .comp .send { border-radius: var(--radius-12); }
+:root[data-look="lumen-offset"] .comp .send[aria-disabled="false"]:focus-visible { outline-offset: 3px; }

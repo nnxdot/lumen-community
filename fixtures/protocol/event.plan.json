@@ -1,0 +1,22 @@
+{
+  "event": "plan",
+  "seq": 514,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "entryId": "e-a1",
+    "plan": [
+      {
+        "text": "Reproduce the failure",
+        "state": "done"
+      },
+      {
+        "text": "Find the race",
+        "state": "doing"
+      },
+      {
+        "text": "Fix and rerun",
+        "state": "todo"
+      }
+    ]
+  }
+}

@@ -1,0 +1,281 @@
+/* Round 27 (lane lists, docs/reports/R27-LISTS.md): Sam's 74, grouping the Inbox and Threads lists (drawing
+   lumen-next-drawings/r27-notes/7-grouping.html), and 75, the Inbox without Changed's heading (8-inbox-no-changed.html,
+   A). On a computer, a phone and the Fold. Colours are theme tokens only, radii radius tokens, spacing multiples of
+   --spacing (1 px, scaled by a theme's density); keys keep the app's own key classes (.k, .ib). */
+
+/* ---------- a group's head: its picture, name and count, the chevron at its right ---------- */
+.gh.fold.r27g {
+  gap: calc(var(--spacing) * 7);
+  padding-top: calc(var(--spacing) * 10);
+  color: var(--color-m1);
+  font-weight: 600;
+}
+.gh.fold.r27g > .ell {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.gh.fold.r27g > .gn {
+  margin-left: 0;
+  font-weight: 500;
+}
+.gh.fold.r27g > .r27sp {
+  flex: 1;
+}
+/* No hairline after it (the drawing's): the chevron stands at the right edge. */
+.lst .rows .gh.fold.r27g::after {
+  display: none;
+}
+.gh.fold.r27g > .fch {
+  flex: none;
+  color: var(--color-m2);
+}
+.gh.fold.r27g > .r27gi {
+  color: var(--color-m2);
+}
+.r27ga {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.r27off {
+  flex: none;
+  font-weight: 500;
+  color: var(--color-m2);
+}
+/* A folded group says so by its chevron turned and its words a step quieter; the count stays. */
+.gh.fold.r27g.shut > .ell {
+  color: var(--color-m2);
+}
+.ph .gh.fold.r27g {
+  padding-top: calc(var(--spacing) * 12);
+}
+
+/* ---------- 75: where Changed's heading was, only a little space ---------- */
+.r27gap {
+  height: calc(var(--spacing) * 10);
+}
+
+/* ---------- the Group key in the filter row, beside the project chip ---------- */
+.pl-filt .r27gk.k {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 5);
+  min-width: 0;
+  max-width: 100%;
+  height: calc(var(--spacing) * 26);
+  padding: 0 calc(var(--spacing) * 9);
+  border-radius: var(--radius-pill);
+  background: var(--color-key-soft);
+  color: var(--color-m1);
+  font: 500 12.5px/1 var(--font-sans);
+  white-space: nowrap;
+  flex: 0 1 auto;
+}
+.pl-filt .r27gk.k > b {
+  font-weight: 600;
+  color: var(--color-tx);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-filt .r27gk.k > .ic {
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pl-filt .r27gk.k:hover {
+    background: var(--color-key-soft-hov);
+    color: var(--color-tx);
+  }
+}
+.pl-filt .r27gk.k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+/* In Threads the row holds the state chips too (round 10's lock: All, Working and Waiting in view, then More): the key
+   is its icon alone, round, as the filter key beside it is; its name says the choice ("Group: Project") to a screen
+   reader and in its tip. */
+.pl-filt .r27gk.k.r27short > .r27w,
+.pl-filt .r27gk.k.r27short > b,
+.pl-filt .r27gk.k.r27short > .ic:last-child {
+  display: none;
+}
+.pl-filt .r27gk.k.r27short {
+  flex: none;
+  justify-content: center;
+  width: calc(var(--spacing) * 26);
+  padding: 0;
+}
+
+/* ---------- helpers under their thread ---------- */
+.r27kids {
+  margin: 0 0 calc(var(--spacing) * 2) calc(var(--spacing) * 25);
+  padding-left: calc(var(--spacing) * 12);
+  border-left: 1.5px solid var(--color-rule);
+}
+.r27kid.k {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--spacing) * 8);
+  width: 100%;
+  padding: calc(var(--spacing) * 5) calc(var(--spacing) * 8);
+  border-radius: var(--radius-row);
+  text-align: left;
+  color: var(--color-tx);
+  font: 500 13px/1.3 var(--font-sans);
+}
+.r27kid.k > .r27kt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.r27kid.k > .r27ks {
+  font-size: 12px;
+  color: var(--color-m1);
+  white-space: nowrap;
+}
+.r27kfold.k {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  width: calc(100% - var(--spacing) * 25);
+  margin: calc(var(--spacing) * -2) 0 calc(var(--spacing) * 4) calc(var(--spacing) * 25);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 12);
+  border-radius: var(--radius-6);
+  text-align: left;
+  color: var(--color-m1);
+  font: 500 12.5px/1.3 var(--font-sans);
+}
+.r27kfold.k > .ic {
+  flex: none;
+  color: var(--color-m2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .r27kid.k:hover,
+  .r27kfold.k:hover {
+    background: var(--color-hov);
+  }
+}
+.r27kid.k:focus-visible,
+.r27kfold.k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+.ph .r27kid.k {
+  font-size: 14.5px;
+  padding-top: calc(var(--spacing) * 8);
+  padding-bottom: calc(var(--spacing) * 8);
+}
+.ph .r27kfold.k {
+  font-size: 13.5px;
+  padding-top: calc(var(--spacing) * 6);
+  padding-bottom: calc(var(--spacing) * 6);
+}
+
+/* Round 27 (Sam's 96): a row dragged into her order (inbox/drag.ts). The lifted card is 65 B's raised card, a little
+   higher; the rows between make room by transform; the slot shows where it lands. */
+.vl.r27drag > .vi > * {
+  transform: translateY(var(--r27y, 0px));
+  transition: transform 130ms var(--ease-out);
+}
+.vl.r27drag.r27still > .vi > *,
+.vl.r27still > .vi > * {
+  transition: none;
+}
+.vl > .vi.r27held {
+  visibility: hidden;
+}
+.r27ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  pointer-events: none;
+  transition: scale 150ms var(--ease-out);
+}
+.r27ghost .qa { display:none; }
+.r27ghost.up {
+  scale: 1.005;
+}
+.r27ghost[data-action]::after {
+  content: attr(data-action);
+  position: absolute;
+  top: -16px;
+  right: 8px;
+  padding: 4px 9px;
+  background: var(--color-raise);
+  color: var(--color-acc-tx);
+  border: 1px solid var(--color-acc);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+.r27ghost.touch[data-action]::after { right:auto; left:6px; }
+.r27ghost .ir,
+.r27ghost .pr,
+.lst .vl > .r27ghost .ir.r10,
+.lst .vl > .r27ghost .ir.r10.r14,
+.vl > .r27ghost .pr.r14,
+:root .fd .flist .vl > .r27ghost .pr.r14 {
+  background: var(--color-raise);
+  border-radius: var(--radius-row);
+  outline: 1px solid color-mix(in srgb, var(--color-acc) 45%, transparent);
+  box-shadow: var(--sel-card), 0 8px 20px color-mix(in srgb, var(--color-shade) 16%, transparent);
+}
+.r27slot {
+  position: absolute;
+  top: 0;
+  left: calc(var(--spacing) * 2);
+  right: calc(var(--spacing) * 2);
+  z-index: 0;
+  border: 1px solid color-mix(in srgb, var(--color-acc) 55%, transparent);
+  background: color-mix(in srgb, var(--color-acc) 8%, transparent);
+  border-radius: var(--radius-row);
+  pointer-events: none;
+  transition: transform 105ms var(--ease-out), opacity 100ms var(--ease-out);
+}
+.r27slot.out {
+  opacity: 0;
+}
+:root.r27dragging,
+:root.r27dragging * {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl.r27drag > .vi > *,
+  .r27ghost,
+  .r27slot {
+    transition: none;
+  }
+}
+:root[data-effects='off'] .vl.r27drag > .vi > *,
+:root[data-effects='off'] .r27ghost,
+:root[data-effects='off'] .r27slot,
+:root[data-look-motion='dissolve'] .vl.r27drag > .vi > *,
+:root[data-look-motion='dissolve'] .r27ghost,
+:root[data-look-motion='dissolve'] .r27slot {
+  transition: none;
+}
+
+.r27kid.k.helper-summary {
+  grid-template-columns: minmax(0, 1fr) auto;
+  color: var(--color-m1);
+  font-size: 12px;
+  min-height: calc(var(--spacing) * 30);
+}
+.helper-summary .totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+}
+.helper-summary .totals b {
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+.ph .r27kid.k.helper-summary {
+  min-height: 44px;
+  font-size: 13px;
+}

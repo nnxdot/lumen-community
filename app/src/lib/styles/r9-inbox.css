@@ -1,0 +1,492 @@
+/* Round 9, lane inbox (Next/docs/reports/R9-INBOX.md): the Threads list's folding headings (a project's folders, the
+   Archived group), tags on a row, a row picked among several and their keys, inbox zero said once (ZeroPage), the
+   update as one key at the sidebar's foot, the sidebar floating over the list, and a held row's head. Every value is
+   from UI-RULES.md; every colour a token. */
+
+/* A heading that folds: a project's folder or the Archived group. The group head's 12 px, its chevron turning. */
+.gh.fold {
+  width: 100%;
+  text-align: left;
+  color: var(--color-m1);
+  border-radius: 7px;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Its aria-expanded says open or closed, not a menu open: no menu's fill. */
+.gh.fold.k[aria-expanded] {
+  background: none;
+}
+.gh.fold > .ic {
+  flex: none;
+  color: var(--color-m2);
+}
+.gh.fold .fch {
+  transition: transform 0.15s var(--ease-out);
+}
+.gh.fold.shut .fch {
+  transform: rotate(-90deg);
+}
+.gh.fold:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gh.fold.k:hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+}
+/* "Done today" with its count at the right, as a project's group says how many it holds (19). */
+.gh.zgh .gn {
+  margin-left: auto;
+}
+
+/* Tags on a row: after the rest of its last line, in the third grey. */
+.tg9 {
+  color: var(--color-m2);
+  margin-left: 6px;
+  min-width: 0;
+}
+/* On a computer's last line the tags give way first, so a change's counts stay whole. */
+.ir .m .tg9 {
+  flex: 0 6 auto;
+}
+.ph .pr .tg9 {
+  margin-left: 2px;
+}
+
+/* A row picked among several: the accent's pale fill and a tick after its title. */
+.ir.pk9,
+.ir.pk9.sel {
+  background: var(--color-acc-pale);
+}
+.ph .pr.pk9 {
+  background: var(--color-acc-pale);
+}
+.pk9i {
+  flex: none;
+  color: var(--color-acc-tx);
+  margin-left: 4px;
+}
+
+/* Several picked, beside the list (computer) or on the Fold's right page. */
+.bk9 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 72px 28px 28px;
+}
+.bk9.fold {
+  padding-top: 96px;
+}
+.bk9i {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bk9t {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--color-tx);
+  margin: 0;
+}
+.bk9k {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bk9k .kbd {
+  margin-left: 2px;
+}
+.bk9n {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.bk9c {
+  margin-top: 4px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Several picked on a phone: a floating bar above the tab bar, its round keys 44 px to a finger. */
+.ph .pbk9 {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(max(24px, var(--sab)) + 68px);
+  z-index: 7;
+  height: 58px;
+  border-radius: 29px;
+  background: var(--color-head);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-toast);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px 0 20px;
+  font-size: 15px;
+  color: var(--color-tx);
+  animation: pbk9-in 0.2s var(--ease-out) backwards;
+}
+.ph .pbk9 b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ph .pbk9 .sp {
+  flex: 1;
+}
+.ph .pbk9 .rk {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-pfill);
+  color: var(--color-tx);
+  flex: none;
+}
+.ph .pbk9 .rk.on {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.ph .pbk9 .rk[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.ph .padl.pk9 {
+  height: 178px;
+}
+@keyframes pbk9-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Inbox zero said once (ZeroPage): the computer's detail, left at its 28 px edge; the Fold's right page, centred. */
+.z9 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 580px;
+}
+.z9 .z9m {
+  margin-bottom: 14px;
+}
+.z9t {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+  color: var(--color-tx);
+}
+.z9s {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--color-m1);
+}
+.z9f {
+  display: flex;
+  gap: 34px;
+  margin: 18px 0 0;
+}
+.z9f > span {
+  display: flex;
+  flex-direction: column;
+  font-size: 11.5px;
+  color: var(--color-m1);
+}
+.z9f b {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--color-tx);
+}
+.z9f .g b {
+  color: var(--color-green);
+}
+.z9f .r b {
+  color: var(--color-red);
+}
+.z9h {
+  margin: 26px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-m2);
+}
+.z9c {
+  align-self: stretch;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-g);
+  overflow: hidden;
+}
+.z9r {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--color-tx);
+  cursor: default;
+}
+.z9r + .z9r {
+  border-top: 1px solid var(--color-rule);
+}
+.z9r > .ic {
+  flex: none;
+  color: var(--color-m2);
+}
+.z9rt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.z9rt b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.z9rt > span {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.z9a {
+  flex: none;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.z9r:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .z9r:hover {
+    background: var(--color-hov);
+  }
+}
+.z9k {
+  margin-top: 22px;
+}
+.z9.fold {
+  align-items: center;
+  text-align: center;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 72px 4px 28px;
+}
+.z9.fold .z9m {
+  margin-bottom: 12px;
+}
+.z9.fold .z9t {
+  font-size: 22px;
+  line-height: 28px;
+}
+.z9.fold .z9f {
+  gap: 24px;
+  margin-top: 14px;
+}
+.z9.fold .z9f > span {
+  align-items: center;
+  font-size: 13px;
+}
+.z9.fold .z9s {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.z9.fold .z9h {
+  align-self: flex-start;
+  font-size: 13px;
+  margin-top: 28px;
+}
+.z9.fold .z9rt b {
+  font-size: 15.5px;
+}
+.z9.fold .z9rt > span {
+  font-size: 14px;
+}
+.z9.fold .z9a {
+  font-size: 13px;
+}
+.z9.fold .z9k {
+  height: 50px;
+  border-radius: 25px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+/* 57, as the list's day did: the mark scales in, then each part rises 6 px, 60 ms apart. */
+.z9.in .z9m {
+  animation: z-mark 0.3s var(--ease-out) backwards;
+}
+.z9.in .z9t,
+.z9.in .z9s,
+.z9.in .z9f > span,
+.z9.in .z9h,
+.z9.in .z9c,
+.z9.in .z9k {
+  animation: z-in 0.22s var(--ease-out) backwards;
+}
+/* A computer: the title, the sentence, each figure, what still works, the key. */
+.z9.in .z9t {
+  animation-delay: 0.08s;
+}
+.z9.in .z9s {
+  animation-delay: 0.14s;
+}
+.z9.in .z9f > span:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.z9.in .z9f > span:nth-child(2) {
+  animation-delay: 0.26s;
+}
+.z9.in .z9f > span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+.z9.in .z9h,
+.z9.in .z9c {
+  animation-delay: 0.38s;
+}
+.z9.in .z9k {
+  animation-delay: 0.44s;
+}
+/* The Fold: the title, each figure, the sentence, what still works, the key. */
+.z9.fold.in .z9f > span:nth-child(1) {
+  animation-delay: 0.14s;
+}
+.z9.fold.in .z9f > span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.z9.fold.in .z9f > span:nth-child(3) {
+  animation-delay: 0.26s;
+}
+.z9.fold.in .z9s {
+  animation-delay: 0.32s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .z9.in *,
+  .z9.in .z9m,
+  .ph .pbk9 {
+    animation: none !important;
+  }
+}
+[data-effects='off'] .z9.in *,
+[data-effects='off'] .z9.in .z9m {
+  animation: none !important;
+}
+
+/* The update at the sidebar's foot (drawing p2): one small key after Settings and Devices, at the right. */
+.sfoot .upk9w {
+  margin-left: auto;
+  display: inline-flex;
+  min-width: 0;
+}
+.sfoot .upk9 {
+  max-width: 150px;
+  min-width: 0;
+}
+.sfoot .upk9 .ell {
+  min-width: 0;
+}
+.sfoot .upk9.warn .ic {
+  color: var(--color-amber);
+}
+.sfoot .upk9.go .ic {
+  color: var(--color-green);
+}
+
+/* The folded sidebar opened over the list (drawing p13): it floats, with a 1 px line and the floating shadow. */
+.win.noside > .side.overlay {
+  border-right: 1px solid var(--color-line);
+  box-shadow: var(--shadow-pop);
+}
+
+/* A held row says which thread it is (drawing p9): its picture, title, who and how long; a request's two big keys. */
+.cxs .hh9 {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  padding: 4px 10px 10px;
+}
+.cxs .hh9t {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.cxs .hh9t b {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.cxs .hh9t b.unt {
+  color: var(--color-m2);
+}
+.cxs .hh9w {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--color-tx);
+}
+.cxs .hh9w > .ell {
+  flex: none;
+  max-width: 50%;
+}
+.cxs .hh9a {
+  align-self: start;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-m2);
+}
+.cxs .hh9a.wt {
+  color: var(--color-amber);
+  font-weight: 600;
+}
+.cxs .hh9k {
+  display: flex;
+  gap: 10px;
+  padding: 0 10px 12px;
+}
+.cxs .hh9k .btn {
+  height: 50px;
+  border-radius: 25px;
+  font-size: 16px;
+  justify-content: center;
+}
+.cxs .hh9k .deny {
+  flex: 1;
+}
+.cxs .hh9k .allow {
+  flex: 1.6;
+}
+
+/* On a Fold's right page the bar's keys stand one under another at one width, a finger's 50 px. */
+.bk9.fold .bk9k {
+  flex-direction: column;
+  align-items: stretch;
+  width: min(100%, 320px);
+}
+.bk9.fold .bk9k .btn {
+  height: 50px;
+  border-radius: 25px;
+  justify-content: center;
+  font-size: 15px;
+}

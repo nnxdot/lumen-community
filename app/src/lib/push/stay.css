@@ -1,0 +1,37 @@
+/* Stay connected (docs/NOTIFY.md, round 9): its switch is Notifications' own (notify.css .sw) in the push card's style
+   (push.css .pu); only the battery line is new. It sits under the switch, in the card, at the switch's own 12 px side
+   padding, and its words start where the switch's words start (12 + 14 + 10 px). */
+.nt .stc {
+  margin-top: 8px;
+}
+.nt .stc .stbat {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  column-gap: 10px;
+  row-gap: 8px;
+  align-items: start;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+  color: var(--m1);
+  font-size: 12.5px;
+}
+.nt .stc .stbat > .ic {
+  margin-top: 2px;
+  color: var(--m1);
+}
+.nt .stc .stbat .btn {
+  grid-column: 2;
+  justify-self: start;
+}
+.nt .stc .stbat.done > .ic {
+  color: var(--color-acc);
+}
+/* Round 15: no switch, so no box: the words start at the row's own 12 px, as the push row's do. With notifications off
+   the row's words say why and the line under it holds only the key that opens Android's page. */
+.nt .stc .stv {
+  cursor: default;
+}
+.nt .stc .stbat > .ic + .btn {
+  grid-column: 2;
+}

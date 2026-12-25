@@ -1,0 +1,1522 @@
+/* The phone and the open Fold, ported from docs/prototype/src (inbox.css "phone" and "fold", added.css, polish.css
+   passes 4 to 7; polish wins). Every value is from UI-RULES.md sections 3 to 10 or the prototype. Loaded with the
+   phone's code, so a computer never downloads it. The system draws the status and navigation bars; the page keeps
+   clear of them with the safe areas. */
+.ph {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --kb: 0px;
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-g);
+  -webkit-tap-highlight-color: transparent;
+}
+.ph.half {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: auto;
+}
+.ph .k {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+/* every text field 16 px: a phone zooms into anything smaller */
+.ph textarea,
+.ph input {
+  font-size: 16px;
+}
+
+/* the nav row and the large title */
+.ph .pnav {
+  position: absolute;
+  top: var(--sat);
+  left: 0;
+  right: 0;
+  padding: 6px 16px 0;
+  z-index: 5;
+  background: var(--color-g);
+}
+.ph .pnav .rowx {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  min-width: 0;
+}
+.ph .pnav .mid {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  /* Not round 2's .mid (a branch cut in the middle, in mono), which work.css also names .mid. */
+  display: block;
+  font-family: var(--font-sans);
+}
+.ph .pnav .ttl {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+  padding: 0 6px;
+}
+.ph .pnav .ttl h1 {
+  font-size: 15px;
+  font-weight: 700;
+  max-width: 100%;
+  margin: 0;
+  unicode-bidi: plaintext;
+}
+.ph .pnav .ttl small {
+  font-size: 12px;
+  color: var(--m2);
+  max-width: 100%;
+}
+.ph .rb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-pfill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx);
+  flex: none;
+}
+.ph .rb .ic {
+  width: 19px;
+  height: 19px;
+}
+.ph .cap2 {
+  display: inline-flex;
+  background: var(--color-pfill);
+  border-radius: 20px;
+  height: 40px;
+  align-items: center;
+  padding: 0 4px;
+  flex: none;
+}
+.ph .cap2 > * {
+  width: 38px;
+  height: 34px;
+  /* Round inside the round capsule (the owner's fault 3): a key whose menu is open takes the chosen fill
+     (inbox.css .k[aria-expanded='true']), and with no radius of its own that fill was a square whose corners stood
+     out past the capsule's round end, the hard-edged box on her phone. A computer's keys have their own radius. */
+  border-radius: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph .cap2 .ic {
+  width: 19px;
+  height: 19px;
+}
+.ph .cap2 > [aria-disabled='true'] {
+  opacity: 0.45;
+}
+.ph .lt {
+  font: 700 30px/1.1 var(--font-sans);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.ph .sp {
+  flex: 1;
+}
+
+/* the list's tabs: one row that scrolls sideways, pills never wrap */
+.ph .ptabs {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 -2px;
+  padding: 6px 0;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  overscroll-behavior: contain;
+}
+.ph .ptabs > * {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--m1);
+  background: var(--color-pfill);
+  white-space: nowrap;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.ph .ptabs > .on {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.ph .ptabs > .k:active {
+  transform: none;
+}
+
+/* the list */
+.ph .plist {
+  position: absolute;
+  top: calc(var(--sat) + 146px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+  padding: 0 12px;
+  overscroll-behavior: contain;
+}
+.ph .plist.nt {
+  top: calc(var(--sat) + 98px);
+}
+.ph .prw {
+  position: relative;
+}
+.ph .pr {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--rule);
+  width: 100%;
+  text-align: left;
+  cursor: default;
+  background: var(--color-g);
+  position: relative;
+  touch-action: pan-y;
+}
+.ph .pr.k:active {
+  transform: none;
+  background: var(--hov);
+}
+.ph .pr.k:focus-visible {
+  outline-offset: -2px;
+}
+.ph .pr .av {
+  width: 40px;
+  height: 40px;
+  grid-row: span 2;
+}
+.ph .pr .av canvas {
+  width: 40px;
+  height: 40px;
+}
+.ph .pr .av .f {
+  font-size: 13px;
+}
+.ph .pr .t {
+  font-size: 15.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  unicode-bidi: plaintext;
+}
+.ph .pr .t .u {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex: none;
+}
+.ph .pr .a {
+  font-size: 13px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+.ph .pr .s {
+  grid-column: 2 / 4;
+  font-size: 14px;
+  color: var(--m1);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.ph .pr .a .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  display: inline-block;
+  margin-top: 6px;
+}
+.ph .pr .a .dot.off {
+  background: var(--color-dot-off);
+}
+.ph .pr .mi {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--s1);
+  color: var(--m1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph .gh {
+  padding: 14px 4px 2px;
+  font-size: 13px;
+  color: var(--m2);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ph .clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px;
+  font-size: 14px;
+  color: var(--m1);
+}
+.ph .clear .ic {
+  color: var(--green);
+}
+.ph .fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: var(--tx);
+  color: var(--color-g);
+  font-size: 13px;
+  margin: 10px 4px 0;
+  max-width: calc(100% - 8px);
+  position: relative;
+}
+.ph .fchip::after {
+  content: '';
+  position: absolute;
+  inset: -7px -4px;
+}
+.ph .empty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 28px 4px;
+  font-size: 14px;
+  color: var(--m1);
+}
+.ph .empty b {
+  font-size: 15.5px;
+  color: var(--tx);
+  font-weight: 600;
+}
+.ph .empty .btn {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+.ph .zero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 40px 24px 28px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.ph .zero .zi {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--s1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m1);
+  margin-bottom: 6px;
+}
+.ph .zero b {
+  font-size: 15px;
+  color: var(--tx);
+  font-weight: 600;
+}
+.ph .zero .btn {
+  margin-top: 10px;
+}
+.ph .padl {
+  height: 110px;
+}
+
+/* the swipe: the row follows the finger; behind it, Done or Snooze */
+.ph .pr.dragging {
+  z-index: 2;
+  border-bottom-color: transparent;
+}
+.ph .swbg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  color: var(--color-on-fill);
+  font-weight: 600;
+  font-size: 15px;
+  background: var(--color-fill-grey);
+}
+.ph .swbg.right {
+  background: var(--color-fill-green);
+}
+.ph .swbg.left {
+  background: var(--color-fill-amber);
+}
+.ph .swbg span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+}
+.ph .swbg.right .sd,
+.ph .swbg.left .ss {
+  opacity: 1;
+}
+.ph .swbg .ic {
+  transition: transform 0.12s var(--ease-out);
+}
+.ph .swbg.armed .ic {
+  transform: scale(1.18);
+}
+
+/* the tab bar and the New key */
+.ph .tabbar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: max(24px, var(--sab));
+  display: flex;
+  gap: 10px;
+  z-index: 6;
+}
+.ph .tcap {
+  flex: 1;
+  height: 58px;
+  border-radius: 29px;
+  background: var(--color-head);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-toast);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 6px;
+  min-width: 0;
+}
+.ph .tcap > * {
+  flex: 1;
+  height: 48px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--m1);
+  min-width: 0;
+  position: relative;
+}
+.ph .tcap > * .ic {
+  width: 21px;
+  height: 21px;
+}
+.ph .tcap > .on {
+  background: var(--sel);
+  color: var(--tx);
+}
+.ph .tcap > .k:active {
+  transform: none;
+}
+.ph .tabbar .new {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--color-head);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-toast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ph .tabbar .new .ic {
+  width: 22px;
+  height: 22px;
+}
+
+/* a detail page */
+.ph .pdet {
+  position: absolute;
+  top: calc(var(--sat) + 54px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+  padding: 4px 20px 0;
+  overscroll-behavior: contain;
+}
+.ph .pdet .who {
+  font-size: 12.5px;
+}
+.ph .pdet .tt {
+  font-size: 22px;
+  margin: 8px 0 14px;
+}
+.ph .pdet .kv {
+  grid-template-columns: 100px minmax(0, 1fr);
+  font-size: 14px;
+}
+.ph .pdet .cmd {
+  font-size: 13px;
+}
+.ph .pdet .qq {
+  font-size: 15px;
+  max-width: none;
+}
+.ph .pdet .quote {
+  font-size: 14px;
+}
+.ph .pdet .tl .e {
+  font-size: 14px;
+}
+.ph .padb {
+  height: 170px;
+}
+.ph .padc {
+  height: 130px;
+}
+.ph .popts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ph .popts .opt,
+.ph .sheet .opt {
+  font-size: 13.5px;
+  padding: 11px 12px;
+  width: 100%;
+}
+.ph .popts .opt.on,
+.ph .sheet .opt.on {
+  padding: 10px 11px;
+}
+.ph .popts .opt b,
+.ph .sheet .opt b {
+  font-size: 14.5px;
+}
+
+/* the keys at the bottom: the scope row, Allow and Deny */
+.ph .pkeys {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: max(30px, var(--sab));
+  z-index: 6;
+}
+.ph .scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--color-pfill2);
+  font-size: 14.5px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+.ph .scope small {
+  color: var(--m2);
+  font-size: 14px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ph .scope.k:active {
+  transform: none;
+  background: var(--hov);
+}
+.ph .two {
+  display: flex;
+  gap: 10px;
+}
+.ph .two > * {
+  gap: 8px;
+  flex: 1;
+  height: 52px;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 0;
+  padding: 0 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+.ph .two .no {
+  background: var(--color-pfill2);
+  color: var(--red);
+}
+.ph .two .no.plain {
+  color: var(--tx);
+}
+.ph .two .yes {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  flex: 1.6;
+}
+/* A request's Allow is green and Deny red (polish 30; lane D, R4-REQUESTS.md). */
+.ph .two .yes.allow {
+  background: var(--color-fill-green);
+  color: var(--color-on-fill);
+}
+.ph .two .no.deny {
+  box-shadow: inset 0 0 0 1px var(--color-denyline);
+}
+.ph .two .yes[aria-disabled='true'] {
+  opacity: 1;
+  background: var(--s2);
+  color: var(--m1);
+}
+.ph .pkeys .after {
+  background: var(--color-g);
+  margin-bottom: 0;
+  font-size: 14px;
+  animation: fade 0.2s ease;
+}
+
+/* the review: its bar, Comment and Finish review */
+.ph .pbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(104px + max(0px, var(--sab) - 30px));
+  background: var(--color-g);
+  border-top: 1px solid var(--rule);
+  z-index: 5;
+}
+.ph .pfinish,
+.ph .pcomment {
+  position: absolute;
+  bottom: max(30px, var(--sab));
+  height: 50px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  z-index: 6;
+}
+.ph .pfinish {
+  right: 16px;
+  background: var(--color-fill-green);
+  color: var(--color-on-fill);
+  padding: 0 18px;
+}
+.ph .pcomment {
+  left: 16px;
+  background: var(--color-pfill2);
+  padding: 0 16px;
+}
+.ph .pdet.rv {
+  padding: 6px 0 0;
+}
+.ph .rv .sumrow {
+  padding: 0 16px;
+  margin: 6px 0 10px;
+  font-size: 14px;
+}
+.ph .rv .after {
+  margin: 10px 16px;
+}
+.ph .df {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  margin: 0;
+}
+.ph .df .h {
+  min-height: 45px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.ph .df .h .fhd {
+  align-self: stretch;
+  position: relative;
+}
+.ph .df .h .fhd::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+.ph .df .h { gap: 5px; padding-inline: 10px; }
+.ph .df .h :is(.vw, .fmore) {
+  flex: 0 0 44px;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.ph .df .h .vw {
+  border: 0;
+  background: transparent;
+}
+.ph .df .h .vw .bx { width: 17px; height: 17px; }
+.ph .df .h .fmore::after { inset: 0; }
+.ph .vw .vl {
+  display: none;
+}
+.ph .ln {
+  grid-template-columns: 0 58px 14px minmax(0, 1fr);
+}
+.ph .ln.del {
+  grid-template-columns: 58px 0 14px minmax(0, 1fr);
+}
+/* one gutter, 12 px in from the edge: the new line's number, or the old one's on a removed line */
+.ph .ln > :nth-child(1),
+.ph .ln > :nth-child(2) {
+  padding: 0 0 0 12px;
+  text-align: left;
+}
+.ph .ln:not(.del) > :nth-child(1),
+.ph .ln.del > :nth-child(2) {
+  padding: 0;
+  visibility: hidden;
+}
+.ph .nolines {
+  padding: 10px 16px;
+  font-size: 13px;
+}
+.ph .df .cmt {
+  margin: 6px 16px 8px;
+}
+
+/* a thread as a conversation, and its composer; the conversation scrolls itself (it is windowed) */
+.ph .pconv {
+  padding: 0;
+  overflow: hidden;
+}
+.ph .pconv > .db.conv {
+  height: 100%;
+  padding: 8px 16px 0;
+}
+.ph .pconv .conv .in {
+  max-width: none;
+  padding-bottom: 130px;
+}
+.ph .pconv .msg .bub {
+  font-size: 15px;
+  max-width: 86%;
+}
+.ph .pconv .md {
+  font-size: 15px;
+}
+.ph .pconv .card {
+  font-size: 13px;
+}
+.ph .pconv .askc .keys .btn {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14.5px;
+  border-radius: 20px;
+}
+.ph .pconv .wd > .k {
+  padding-block: 13px;
+  margin-block: -9px -7px;
+}
+/* The live command sits in the summary's negative margin. Its background
+   must not take the bottom edge of the summary's tap area. */
+.ph .pconv .wd:has(> .lv) > .k {
+  position: relative;
+  z-index: 1;
+}
+.ph .pcomp {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: max(30px, var(--sab));
+  z-index: 6;
+  transform: translateY(calc(-1 * var(--kb)));
+}
+/* The keyboard open: the composer sits on it, 12 px above (its own inset at the sides), and the strip under it is the
+   page's ground, so no line of the thread shows between the composer and the keyboard. */
+.ph[data-kb='open'] .pcomp {
+  bottom: 12px;
+}
+.ph[data-kb='open'] .pcomp::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: 50%;
+  bottom: -12px;
+  background: var(--color-g);
+  z-index: -1;
+}
+.ph .comp {
+  max-width: none;
+  padding: 10px 8px 8px 14px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-raise);
+}
+.ph .comp textarea {
+  font-size: 16px;
+  max-height: calc(16px * 1.45 * 8);
+}
+.ph .comp .agm {
+  display: none;
+}
+.ph .comp .send,
+.ph .comp .stop {
+  width: 36px;
+  height: 36px;
+  position: relative;
+  flex: none;
+}
+/* The model's key gives way when the row is full (Stop and Send both showing on a narrow phone): its words end in an
+   ellipsis inside it, and its hit box stays whole. */
+.ph .comp .cr .mdl {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.ph .comp .mdl .mdlt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ph .comp .send::after,
+.ph .comp .stop::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.ph .comp .ib,
+.ph .comp .chip,
+.ph .comp .mdl {
+  position: relative;
+}
+.ph .comp .ib::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.ph .comp .chip::after,
+.ph .comp .mdl::after {
+  content: '';
+  position: absolute;
+  inset: -9px -2px;
+}
+
+/* Round 13 (7): the row fitted to its width (phone/fit-row.ts): the access key folds to its icon first, then the
+   model's words go and its key is its mark and chevron, whole. */
+.ph .comp .cr[data-fit~='acc'] .accm .acc-chip {
+  font-size: 0;
+  gap: 0;
+  padding-left: 8px;
+}
+.ph .comp .cr[data-fit~='words'] .mdl .mdlt {
+  display: none;
+}
+.ph .comp .cr[data-fit~='words'] .mdl {
+  flex: none;
+}
+
+/* sheets: they rise from the bottom edge; 40 px of sheet runs below it so a spring shows no gap */
+.ph .pscrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim-phone);
+  z-index: 30;
+  border: 0;
+  padding: 0;
+}
+.ph .sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -40px;
+  background: var(--color-pop);
+  border-radius: 24px 24px 0 0;
+  padding: 8px 16px calc(56px + max(22px, var(--sab)));
+  z-index: 31;
+  box-shadow: 0 -8px 28px color-mix(in srgb, var(--color-shade) 12%, transparent);
+  touch-action: none;
+  max-height: calc(100% - var(--sat) - 24px + 40px);
+  display: flex;
+  flex-direction: column;
+}
+/* Round 13 (10): tabletop, the fold across the screen: a sheet rises only as far as the fold, on the lower half. */
+:root[data-posture='table'] .ph .sheet {
+  max-height: calc(100% - var(--fold-y, 0px) - 12px + 40px);
+}
+.ph .sheet .grab {
+  display: block;
+  width: 38px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ctl);
+  margin: 0 auto 12px;
+  flex: none;
+}
+.ph .sheet h5 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 4px 12px;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+  flex: none;
+}
+.ph .sheet .sb {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ph .sheet .sb.scrolls {
+  touch-action: pan-y;
+}
+.ph .sheet .opt {
+  margin-bottom: 8px;
+}
+.ph .sheet .two {
+  margin-top: 10px;
+}
+.ph .sheet .two > * {
+  height: 50px;
+  border-radius: 25px;
+}
+.ph .sheet .two .no {
+  color: var(--tx);
+}
+.ph .mrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 50px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15.5px;
+  min-width: 0;
+}
+.ph .mrow:last-child {
+  border-bottom: 0;
+}
+.ph .mrow .ic {
+  color: var(--m1);
+}
+.ph .mrow.red,
+.ph .mrow.red .ic {
+  color: var(--red);
+}
+.ph .mrow.k:active {
+  transform: none;
+  background: var(--hov);
+}
+/* A heading inside a sheet's rows (the filter sheet's "On"): the menu's heading at a phone's size. */
+.ph .sheet .sgh {
+  margin: 0;
+  padding: 14px 6px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--m2);
+}
+.ph .sheet .sb > .sgh:first-child {
+  padding-top: 0;
+}
+.ph .mrow .sq {
+  width: 10px;
+  height: 10px;
+}
+.ph .sta {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 16px;
+  line-height: 1.45;
+  min-height: 70px;
+  max-height: calc(16px * 1.45 * 8 + 20px);
+  overflow-y: auto;
+}
+.ph .sta:focus {
+  border-color: var(--color-typing);
+}
+.ph .sheet .chips {
+  margin-bottom: 10px;
+}
+.ph .sheet .chip {
+  height: 44px;
+  border-radius: 22px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.ph .sheet .comp {
+  box-shadow: none;
+}
+
+/* toasts: on touch they rise 8 px with a fade */
+.ph .toast {
+  position: absolute;
+  bottom: calc(104px + max(0px, var(--sab) - 24px));
+  font-size: 14px;
+  animation: ptoast 0.2s var(--ease-out);
+}
+@keyframes ptoast {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+.ph .toast .lk {
+  font-size: 14px;
+  position: relative;
+}
+.ph .toast .lk::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}
+
+/* the command menu on a phone, under the nav row */
+.ph .menu {
+  top: calc(var(--sat) + 60px);
+  left: 12px;
+  right: 12px;
+  width: auto;
+  margin-left: 0;
+}
+.ph .menu .mq input {
+  font-size: 16px;
+}
+.ph .menu .mi {
+  height: 44px;
+}
+
+/* the hit area of every small control: at least 44 px to a finger, drawn as before */
+.ph .ptabs > *,
+.ph .cap2 > *,
+.ph .rb,
+.ph .lk,
+.ph .pnav .btn,
+.ph .pr .lk {
+  position: relative;
+}
+.ph .ptabs > *::after {
+  content: '';
+  position: absolute;
+  inset: -6px -3px;
+}
+.ph .cap2 > *::after {
+  content: '';
+  position: absolute;
+  inset: -5px -3px;
+}
+.ph .rb::after,
+.ph .pnav .btn::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.ph .lk::after {
+  content: '';
+  position: absolute;
+  inset: -14px -4px;
+}
+.ph .btn {
+  position: relative;
+}
+.ph .btn::after {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
+}
+
+/* opening an item and going back: a 28 px slide with a fade */
+.ph .page {
+  position: absolute;
+  inset: 0;
+}
+
+/* the machines page */
+.ph .mrowd {
+  display: block;
+  font-size: 14px;
+  color: var(--m1);
+  padding: 0 4px;
+}
+
+/* Connect, and a computer this phone cannot reach */
+.ph .reach {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--sat) + 22px) 20px max(30px, var(--sab));
+  overflow: auto;
+}
+.ph .reach .mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+}
+.ph .reach .wm {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tx);
+}
+.ph .reach .tt {
+  font-size: 22px;
+  margin: 18px 0 10px;
+}
+.ph .reach p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--m1);
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.ph .reach ul {
+  list-style: disc;
+  margin: 0 0 12px;
+  padding: 0 0 0 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--m1);
+}
+.ph .reach .grow {
+  flex: 1;
+  min-height: 24px;
+}
+.ph .reach .big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  border-radius: 26px;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+  margin-top: 10px;
+}
+.ph .reach .big.yes {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.ph .reach .big.yes[aria-disabled='true'] {
+  opacity: 1;
+  background: var(--s2);
+  color: var(--m1);
+}
+.ph .reach .big.no {
+  background: var(--color-pfill2);
+}
+.ph .reach .big.red {
+  background: var(--color-pfill2);
+  color: var(--red);
+}
+.ph .reach .err {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--tx);
+  margin: 0 0 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.ph .reach .err .ic {
+  color: var(--red);
+  margin-top: 2px;
+}
+.ph .reach .err.note .ic {
+  color: var(--m1);
+}
+.ph .reach .field {
+  display: block;
+  width: 100%;
+  height: 46px;
+  border: 1px solid var(--ctl);
+  border-radius: 12px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  background: var(--color-g);
+}
+.ph .reach .field:focus {
+  border-color: var(--color-typing);
+}
+.ph .reach label {
+  font-size: 14px;
+  color: var(--m1);
+  display: block;
+  margin: 4px 0 6px;
+}
+.ph .reach small {
+  display: block;
+  font-size: 14px;
+  color: var(--m2);
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* ---------- the open Fold: the rail and the list on the left page, the detail on the right ---------- */
+.fd {
+  /* Round 13 (10): split on the fold where the shell or the browser says where it is (phone/posture.svelte.ts: the
+     seam centred on it, in book mode and flat alike); otherwise in the middle. */
+  --seam: var(--fold-s, 20px);
+  --left: var(--pane-left, var(--fold-l, calc((100vw - var(--seam)) / 2)));
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--left) var(--seam) minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--color-g);
+}
+.fd > .half {
+  position: relative;
+  inset: auto;
+  height: 100%;
+  min-width: 0;
+}
+.fd .seam {
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Round 11 (R11-BAR.md): never sized by its own bitmap. The oil paints it from its ResizeObserver at its size times
+     the screen's scale; without this the bitmap grew the grid row it sits in, in the same frame, and the browser
+     reported "ResizeObserver loop completed with undelivered notifications". */
+  contain: size;
+}
+.fd .rail {
+  position: absolute;
+  top: var(--sat);
+  left: 0;
+  bottom: 0;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-right: 1px solid var(--rule);
+  background: var(--color-g);
+}
+.fd .rail > .rmark {
+  padding: 2px 0 8px;
+}
+.fd .rail > * {
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--m1);
+  padding: 4px 0;
+}
+.fd .rail > .k:active {
+  transform: none;
+}
+.fd .rail > .k:active .pi {
+  background: var(--s2);
+}
+.fd .rail .pi {
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.fd .rail > .on .pi {
+  background: var(--sel);
+}
+.fd .rail > .on {
+  color: var(--tx);
+}
+.fd .rail .bdg {
+  position: absolute;
+  top: 1px;
+  left: calc(50% + 3px);
+  min-width: 18px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--color-fill-amber);
+  color: var(--color-on-fill);
+  font-size: 10.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.fd .rail .fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.fd .flcol {
+  position: absolute;
+  top: var(--sat);
+  left: 80px;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fd .fhead {
+  padding: 14px 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.fd .fhead .lt {
+  font-size: 24px;
+  flex: 1;
+  min-width: 0;
+}
+.fd .flcol .ptabs {
+  padding: 6px 16px;
+  margin-top: 2px;
+  flex: none;
+}
+.fd .flist {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 8px 24px;
+  overscroll-behavior: contain;
+}
+.fd .flist .pr {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.fd .flist .pr.sel {
+  background: var(--sel);
+  border-radius: 12px;
+  border-bottom-color: transparent;
+}
+.fd .flist .swbg {
+  border-radius: 12px;
+}
+/* the right page: no Back, its keys a little higher */
+.fd .r .pnav {
+  padding-top: 8px;
+}
+.fd .r .pdet {
+  top: calc(var(--sat) + 60px);
+}
+.fd .r .pkeys,
+.fd .r .pcomp,
+.fd .r .pfinish,
+.fd .r .pcomment {
+  bottom: max(36px, var(--sab));
+}
+.fd .r .pbar {
+  height: calc(110px + max(0px, var(--sab) - 36px));
+}
+.fd .r .none {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--m2);
+  font-size: 14px;
+}
+.fd .pnav .who {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+.fd .pnav .btn {
+  height: 34px;
+  font-size: 14px;
+}
+.fd .r .toast {
+  bottom: max(110px, calc(var(--sab) + 86px));
+}
+.fd .l .sheet,
+.fd .l .pscrim {
+  display: none;
+}
+
+/* reduced motion: nothing slides or scales; sheets, scrims and toasts fade */
+@media (prefers-reduced-motion: reduce) {
+  .ph .toast {
+    animation: fade 0.15s ease !important;
+  }
+  .ph .swbg .ic {
+    transition: none;
+  }
+}
+
+/* what Bits UI portals to the page's body: the command menu, on a phone under the nav row, on a Fold on its right page */
+[data-layout='phone'] .menu {
+  top: calc(env(safe-area-inset-top, 0px) + 60px);
+  left: 12px;
+  right: 12px;
+  width: auto;
+  margin-left: 0;
+}
+[data-layout='fold'] .menu {
+  top: calc(env(safe-area-inset-top, 0px) + 60px);
+  left: calc(var(--pane-left, var(--fold-l, calc(50vw - 10px))) + var(--fold-s, 20px) + 12px);
+  right: 12px;
+  width: auto;
+  margin-left: 0;
+}
+[data-layout='phone'] .menu .mq input,
+[data-layout='fold'] .menu .mq input {
+  font-size: 16px;
+}
+[data-layout='phone'] .menu .mi,
+[data-layout='fold'] .menu .mi {
+  height: 44px;
+}
+[data-layout='phone'] .pop .pi,
+[data-layout='fold'] .pop .pi {
+  height: 44px;
+}
+.ph .comp .sendw {
+  flex: none;
+}
+
+/* First open: the agent guide on a phone or the right page of a Fold. */
+.ph .firsta {
+  padding: 4px 4px 0;
+}
+.ph .pdet.firsta {
+  padding: 4px 20px 0;
+}
+.ph .firsta .fl,
+.ph .firsta .vs {
+  font-size: 14px;
+}
+.ph .firsta .ag b {
+  font-size: 15px;
+}
+.ph .demo {
+  flex-wrap: wrap;
+}
+.ph .demo .dw {
+  flex: 1 1 calc(100% - 32px);
+  font-size: 14px;
+}
+.ph .demo .btn {
+  margin-left: 32px;
+}
+.ph .firsta .hdr .lk {
+  position: relative;
+  font-size: 14px;
+}
+.ph .firsta .hdr .lk::after {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
+.ph .firsta .ib {
+  position: relative;
+}
+.ph .firsta .ib::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+/* ---------- requests, failures, reviews (polish lane D, R4-REQUESTS.md); the shared rules are in requests.css ---------- */
+.ph .pdet .says-t {
+  font-size: 14px;
+}
+.ph .pdet .qq.qbox {
+  padding: 12px 14px;
+}
+.ph .sheet .opt.reachy,
+.ph .popts .opt.reachy {
+  padding-right: 32px;
+}
+.ph .sheet .opt.reachy.on {
+  padding-right: 31px;
+}
+.ph .sheet .sreach {
+  top: 15px;
+}
+.ph .sheet .opt.on .sreach {
+  top: 14px;
+}
+.ph .pkeys .after.ok {
+  background: var(--color-greenbg);
+}
+.ph .pnav small .vbar {
+  width: 48px;
+  margin: 0 6px 0 2px;
+  vertical-align: 2px;
+}
+.ph .rv .prstats {
+  padding: 4px 16px 0;
+}
+.ph .rv .prstats .rstats {
+  gap: 10px 24px;
+  margin-bottom: 6px;
+  padding-bottom: 14px;
+}
+/* A phone's file header keeps its room for the path: the badge and counts stay, the five squares do not (14). */
+.ph .df .h .dsq {
+  display: none;
+}
+/* ---------- end of lane D ---------- */
+
+.ph button.gh.fold[aria-expanded] { min-height: 44px; box-sizing: border-box; }
+.ph .tabbar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -14px -16px calc(-1 * max(24px, var(--sab)));
+  background: linear-gradient(transparent, var(--color-ground-list) 14px);
+  pointer-events: none;
+}
+.ph .rv .prstats .rstats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 6px;
+}
+.ph .rv .prstats .rstats dd { font-size: clamp(16px, 4vw, 21px); white-space: normal; overflow-wrap: anywhere; }
+.ph .rv .prstats .rstats dt { overflow-wrap: anywhere; }
+.ph .rv .prstats .rstats > div:nth-child(5) { grid-column: span 2; }

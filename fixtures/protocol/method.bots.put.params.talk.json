@@ -1,0 +1,9 @@
+{
+  "id": "b-Lm1",
+  "talk": {
+    "quick": true,
+    "pickModel": false,
+    "sayWorking": true,
+    "stuckAfter": 5
+  }
+}

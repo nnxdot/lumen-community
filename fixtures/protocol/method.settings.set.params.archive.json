@@ -1,0 +1,6 @@
+{
+  "autoArchive": {
+    "when": "afterDays",
+    "days": 7
+  }
+}

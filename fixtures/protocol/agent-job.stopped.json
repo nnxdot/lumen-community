@@ -1,0 +1,29 @@
+{
+  "id": "aj_S1",
+  "agentId": "claude",
+  "kind": "install",
+  "state": "stopped",
+  "startedAt": 1764068400000,
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Download and run Claude Code's installer",
+      "command": "curl -fsSL https://claude.ai/install.sh | bash",
+      "state": "failed",
+      "output": [
+        "Setting up Claude Code...",
+        "Downloading 2.1.40 for linux-x64"
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Look for Claude Code",
+      "state": "skipped"
+    }
+  ],
+  "endedAt": 1764068410000,
+  "words": "Stopped. Some of what it put in could not be taken out.",
+  "left": [
+    "~/.local/share/claude"
+  ]
+}

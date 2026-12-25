@@ -1,0 +1,12 @@
+{
+  "id": "toolu_dev",
+  "kind": "run",
+  "state": "stopped",
+  "startedAt": 1795000008000,
+  "ms": 7200000,
+  "command": "gh pr checks 12 --watch",
+  "detail": "gh pr checks 12",
+  "background": true,
+  "watch": true,
+  "why": "Stopped with the turn, when you stopped it."
+}

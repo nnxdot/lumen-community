@@ -1,0 +1,24 @@
+{
+  "project": {
+    "id": "p_8Lumen01",
+    "name": "lumen",
+    "path": "/Users/dev/Developer/lumen",
+    "machineId": "m_mac01",
+    "color": "#2f9e8f",
+    "order": 0,
+    "isGit": true,
+    "branch": "main",
+    "working": 0,
+    "scripts": [
+      {
+        "name": "Setup",
+        "command": "npm ci",
+        "setup": true
+      },
+      {
+        "name": "Dev server",
+        "command": "npm run dev -- --port $PORT"
+      }
+    ]
+  }
+}

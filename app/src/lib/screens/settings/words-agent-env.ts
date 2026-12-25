@@ -1,0 +1,37 @@
+// r13-agents: the words of an agent's own environment values and of a sign-in by API key (Settings → Agents, Add an
+// agent). Loaded with Settings.
+export const WAE = {
+  head: 'Environment values',
+  short: 'Environment',
+  lead: (agent: string) => `Only ${agent} receives these values at launch. Saved secrets stay hidden.`,
+  none: 'None',
+  count: (n: number) => (n === 1 ? '1 value' : `${n} values`),
+  change: 'Change',
+  add: 'Add a value',
+  key: 'Name',
+  value: 'Value',
+  keyPh: 'ANTHROPIC_API_KEY',
+  secret: 'Secret',
+  secretOn: 'Secret: masked and kept safely',
+  secretOff: 'Shown as typed: not a secret',
+  secretKept: 'Kept safely',
+  secretKeptTip: 'Kept safely; type a new one to replace it',
+  hidden: 'Hidden',
+  remove: (k: string) => `Remove ${k || 'this value'}`,
+  save: 'Save',
+  saved: (agent: string) => `Saved ${agent}'s environment values.`,
+  title: (agent: string) => `${agent}'s environment values`,
+  keystore: "Secrets are kept in this computer's keychain or credential store.",
+  file: "This computer has no keystore Lumen can use. Secrets are kept in a file of Lumen's own that only you can read.",
+  keyBad: "A name is letters, digits and _, not starting with a digit, and not one of Lumen's own (LUMEN_…).",
+  twice: 'Each name once.',
+  keyHint: (names: string[]) => `Its API key: ${names.join(', ')}.`,
+  // r17-terms: what a key here is, and what Lumen never holds.
+  keyTerms: "An API key here is one you made with the agent's company yourself, under that company's own terms. Lumen never keeps a sign-in's token or files. Sign in inside the agent.",
+  keyTermsAgy: 'Antigravity signs in inside agy. Lumen never holds its sign-in. A Gemini API key you made yourself comes under its own terms.',
+  oauth: (k: string) => `${k}: Lumen never keeps a sign-in\u2019s token. Sign in inside the agent, or give an API key you made yourself.`,
+  // A sign-in by API key.
+  withKey: 'Signed in with an API key',
+  keyOwn: (name: string) => `${name}, in its environment values`,
+  keyComputer: (name: string) => `${name}, in this computer\u2019s environment`,
+};

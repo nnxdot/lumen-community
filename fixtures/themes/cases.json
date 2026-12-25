@@ -1,0 +1,546 @@
+{
+ "about": "THEMES.md: each case is Next's file with id \"case\", name \"Case\", by \"person\", no tokens of its own, and the patch's fields put on it (modes token by token, fonts, shape and background field by field, the rest replaced). ok: whether check() takes it; has: words its refusal holds. Read by crates/lumen-engine/tests/themes_cases.rs and app/tests/themes.test.ts.",
+ "cases": [
+  {
+   "name": "Next's own look, as a new theme",
+   "patch": {},
+   "ok": true
+  },
+  {
+   "name": "an accent that reads",
+   "patch": {
+    "modes": {
+     "light": {
+      "acc": "#2459b8"
+     },
+     "dark": {
+      "acc": "#3167c8"
+     }
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "square corners, hairlines, pixels, oil, dissolve",
+   "patch": {
+    "shape": {
+     "radius": 0
+    },
+    "rules": "hairline",
+    "icons": "pixel",
+    "material": "oil",
+    "motion": "dissolve",
+    "density": "compact"
+   },
+   "ok": true
+  },
+  {
+   "name": "Phosphor's fonts",
+   "patch": {
+    "fonts": {
+     "body": "JetBrains Mono",
+     "mono": "JetBrains Mono",
+     "title": "Silkscreen",
+     "titleCase": "upper"
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "a background",
+   "patch": {
+    "background": {
+     "scene": "dunes",
+     "strength": "quiet",
+     "ink": "acc"
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "a reference to another token",
+   "patch": {
+    "modes": {
+     "light": {
+      "send": "var(--color-tx)"
+     }
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "rgba and color-mix",
+   "patch": {
+    "modes": {
+     "light": {
+      "scrim": "rgba(0, 0, 0, 0.2)",
+      "dot-off": "color-mix(in srgb, #c0bcb4 90%, #000000)"
+     }
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "text too faint on the ground",
+   "patch": {
+    "modes": {
+     "light": {
+      "tx": "#c9c4bb"
+     }
+    }
+   },
+   "ok": false,
+   "has": "In light, tx on g is"
+  },
+  {
+   "name": "muted words too faint in dark",
+   "patch": {
+    "modes": {
+     "dark": {
+      "m2": "#3a3836"
+     }
+    }
+   },
+   "ok": false,
+   "has": "In dark, m2 on"
+  },
+  {
+   "name": "a key's words on the accent",
+   "patch": {
+    "modes": {
+     "light": {
+      "acc": "#9fd8cf"
+     }
+    }
+   },
+   "ok": false,
+   "has": "acc-on on acc"
+  },
+  {
+   "name": "white on the key colour",
+   "patch": {
+    "modes": {
+     "light": {
+      "key": "#cccccc"
+     }
+    }
+   },
+   "ok": false,
+   "has": "on-fill on key"
+  },
+  {
+   "name": "words on a deep fill (round 23: Allow's green, a red key)",
+   "patch": {
+    "modes": {
+     "dark": {
+      "fill-green": "#7fe0a8"
+     }
+    }
+   },
+   "ok": false,
+   "has": "on-fill on fill-green"
+  },
+  {
+   "name": "on-fill dark on light fills reads",
+   "patch": {
+    "modes": {
+     "light": {
+      "on-fill": "#1c1c1b",
+      "fill-green": "#9fe0b8",
+      "fill-red": "#f4a9a3",
+      "fill-amber": "#f2c98a",
+      "fill-grey": "#d6d0c4",
+      "key": "#e8e3d8"
+     }
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "a token Lumen does not have",
+   "patch": {
+    "modes": {
+     "light": {
+      "nosuch": "#000000"
+     }
+    }
+   },
+   "ok": false,
+   "has": "nosuch is not a token"
+  },
+  {
+   "name": "a colour by name",
+   "patch": {
+    "modes": {
+     "light": {
+      "acc": "teal"
+     }
+    }
+   },
+   "ok": false,
+   "has": "is not a colour"
+  },
+  {
+   "name": "a reference to nothing",
+   "patch": {
+    "modes": {
+     "light": {
+      "acc": "var(--color-nosuch)"
+     }
+    }
+   },
+   "ok": false,
+   "has": "is not a colour"
+  },
+  {
+   "name": "a font Lumen does not ship and no Google Fonts name could be",
+   "patch": {
+    "fonts": {
+     "body": "Comic_Sans; MS"
+    }
+   },
+   "ok": false,
+   "has": "is not a font Lumen ships"
+  },
+  {
+   "name": "an approved icon set with a map (round 17: the engine fetches it and holds it to every icon)",
+   "patch": { "icons": "set", "iconSet": { "set": "tabler", "map": { "archive": "archive-box" } } },
+   "ok": true
+  },
+  {
+   "name": "an icon set that is not approved",
+   "patch": { "icons": "set", "iconSet": { "set": "somebodys-icons" } },
+   "ok": false,
+   "has": "is not an approved icon set"
+  },
+  {
+   "name": "icons set without its iconSet",
+   "patch": { "icons": "set" },
+   "ok": false,
+   "has": "needs iconSet"
+  },
+  {
+   "name": "an icon map from a name Lumen does not have, to a name no set has",
+   "patch": { "icons": "set", "iconSet": { "set": "lucide", "map": { "no-such-icon": "box", "archive": "Box!" } } },
+   "ok": false,
+   "has": "names icons Lumen does not have: no-such-icon"
+  },
+  {
+   "name": "a Google Fonts family by its name (round 17: the engine fetches it and keeps it)",
+   "patch": {
+    "fonts": {
+     "body": "Nunito",
+     "title": "IBM Plex Sans"
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "corners past round",
+   "patch": {
+    "shape": {
+     "radius": 2
+    }
+   },
+   "ok": false,
+   "has": "shape.radius"
+  },
+  {
+   "name": "an id with capitals",
+   "patch": {
+    "id": "My-Theme"
+   },
+   "ok": false,
+   "has": "lowercase letters"
+  },
+  {
+   "name": "no name",
+   "patch": {
+    "name": "  "
+   },
+   "ok": false,
+   "has": "name must be"
+  },
+  {
+   "name": "another format",
+   "patch": {
+    "format": "lumen-theme/9"
+   },
+   "ok": false,
+   "has": "format must be"
+  },
+  {
+   "name": "an unknown density",
+   "patch": {
+    "density": "huge"
+   },
+   "ok": false,
+   "has": "density has a value"
+  },
+  {
+   "name": "a background ink that is no token",
+   "patch": {
+    "background": {
+     "scene": "glow",
+     "strength": "clear",
+     "ink": "nosuch"
+    }
+   },
+   "ok": false,
+   "has": "background.ink"
+  },
+  {
+   "name": "css: look only",
+   "patch": {
+    "css": ".k { border-radius: 0; box-shadow: none; border: 1px solid var(--color-rule) } :root[data-mode=\"dark\"] .msg > .bub:hover { color: #ffffff; letter-spacing: 0.05em; font-family: 'JetBrains Mono', monospace }"
+   },
+   "ok": true
+  },
+  {
+   "name": "css: a comment and !important",
+   "patch": {
+    "css": "/* squarer */ .card { border-radius: 2px !important; padding: 8px 12px }"
+   },
+   "ok": true
+  },
+  {
+   "name": "css: position",
+   "patch": {
+    "css": ".k { position: absolute }"
+   },
+   "ok": false,
+   "has": "never where they are"
+  },
+  {
+   "name": "css: display",
+   "patch": {
+    "css": ".k { display: none }"
+   },
+   "ok": false,
+   "has": "never hides"
+  },
+  {
+   "name": "css: opacity",
+   "patch": {
+    "css": ".k { opacity: 0.4 }"
+   },
+   "ok": false,
+   "has": "never hides"
+  },
+  {
+   "name": "css: pointer-events",
+   "patch": {
+    "css": ".k { pointer-events: none }"
+   },
+   "ok": false,
+   "has": "what can be pressed"
+  },
+  {
+   "name": "css: transform",
+   "patch": {
+    "css": ".k { transform: scale(0) }"
+   },
+   "ok": false,
+   "has": "never where they are"
+  },
+  {
+   "name": "css: content",
+   "patch": {
+    "css": ".k { content: 'x' }"
+   },
+   "ok": false,
+   "has": "never hides"
+  },
+  {
+   "name": "css: url",
+   "patch": {
+    "css": ".k { background: url(https://example.com/x.png) }"
+   },
+   "ok": false,
+   "has": "url("
+  },
+  {
+   "name": "css: @import",
+   "patch": {
+    "css": "@import 'x.css';"
+   },
+   "ok": false,
+   "has": "@-rules"
+  },
+  {
+   "name": "css: @font-face",
+   "patch": {
+    "css": "@font-face { font-family: X; src: local(X) }"
+   },
+   "ok": false,
+   "has": "@-rules"
+  },
+  {
+   "name": "css: a width",
+   "patch": {
+    "css": ".k { width: 0 }"
+   },
+   "ok": false,
+   "has": "sizes"
+  },
+  {
+   "name": "css: font-size that hides",
+   "patch": {
+    "css": ".k { font-size: 1px }"
+   },
+   "ok": false,
+   "has": "outside what a theme may set"
+  },
+  {
+   "name": "css: a shadow",
+   "patch": {
+    "css": ".k { box-shadow: 0 0 4px #000 }"
+   },
+   "ok": false,
+   "has": "outside what a theme may set"
+  },
+  {
+   "name": "css: any element",
+   "patch": {
+    "css": "div { color: #000000 }"
+   },
+   "ok": false,
+   "has": "is not a theme hook"
+  },
+  {
+   "name": "css: an attribute selector",
+   "patch": {
+    "css": ".k[aria-label] { color: #000000 }"
+   },
+   "ok": false,
+   "has": "is not a theme hook"
+  },
+  {
+   "name": "css: a font from elsewhere",
+   "patch": {
+    "css": ".k { font-family: Papyrus }"
+   },
+   "ok": false,
+   "has": "outside what a theme may set"
+  },
+  {
+   "name": "css: an escape",
+   "patch": {
+    "css": ".k { color: \\23 fff }"
+   },
+   "ok": false,
+   "has": "backslash"
+  },
+  {
+   "name": "css: a gradient",
+   "patch": {
+    "css": ".k { background: linear-gradient(#fff, #000) }"
+   },
+   "ok": false,
+   "has": "gradients"
+  },
+  {
+   "name": "css: not closed",
+   "patch": {
+    "css": ".k { color: #fff"
+   },
+   "ok": false,
+   "has": "not closed"
+  },
+  {
+   "name": "work: every part of the line and the glow",
+   "patch": {
+    "work": {
+     "line": {
+      "colour": "acc",
+      "thickness": 4,
+      "speed": "slow",
+      "shape": "square"
+     },
+     "glow": {
+      "colour": "agent",
+      "thickness": 2,
+      "speed": "still",
+      "shape": "ring"
+     }
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "work: a colour that is no token",
+   "patch": {
+    "work": {
+     "line": {
+      "colour": "teal"
+     }
+    }
+   },
+   "ok": false,
+   "has": "must be \"agent\""
+  },
+  {
+   "name": "work: too thick",
+   "patch": {
+    "work": {
+     "glow": {
+      "thickness": 6
+     }
+    }
+   },
+   "ok": false,
+   "has": "whole number of pixels from 1 to 4"
+  },
+  {
+   "name": "css: the working line's hook",
+   "patch": {
+    "css": ".wkl { color: var(--color-acc) } .wkg { border-radius: 0 }"
+   },
+   "ok": true
+  },
+  {
+   "name": "fillMotion: Phosphor's pixels on any theme",
+   "patch": {
+    "fillMotion": "pixels"
+   },
+   "ok": true
+  },
+  {
+   "name": "fillMotion: a word Lumen doesn't know",
+   "patch": {
+    "fillMotion": "confetti"
+   },
+   "ok": false,
+   "has": "fillMotion"
+  },
+  {
+   "name": "effort: the theme's own colours, the name reading on each",
+   "patch": {
+    "modes": {
+     "light": {
+      "effort-1": "#0b3d91",
+      "effort-2": "#0b3d91",
+      "effort-3": "#3a1f6e",
+      "effort-word": "#ffffff",
+      "effort-track": "#e6e2da",
+      "effort-knob": "#ffffff"
+     }
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "effort: the name too faint on the fill's end",
+   "patch": {
+    "modes": {
+     "dark": {
+      "effort-3": "#f0f0f0",
+      "effort-word": "#ffffff"
+     }
+    }
+   },
+   "ok": false,
+   "has": "effort-word on effort-3"
+  }
+ ]
+}

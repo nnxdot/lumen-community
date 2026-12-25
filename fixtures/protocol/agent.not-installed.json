@@ -1,0 +1,14 @@
+{
+  "id": "codex",
+  "name": "Codex",
+  "mark": "CX",
+  "installed": false,
+  "models": [],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "reviewed",
+    "fullAccess": "unasked"
+  },
+  "can": []
+}

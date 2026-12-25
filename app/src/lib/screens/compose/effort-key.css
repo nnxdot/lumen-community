@@ -1,0 +1,147 @@
+/* Round 15 (lane keys): the message box's effort key and its menu (r15-swap/5-effort-menu-plain.png). The key is drawn
+   as its neighbours in the box's toolbar are (r14-thread.css, r10-thread.css, r14-solar.css): quiet, 30 px (32 on a
+   phone and the Fold), round, no fill until a mouse is over it or its menu is open. */
+.effk {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  white-space: nowrap;
+}
+.effk .ebars {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--color-m1);
+}
+.effk .ebars rect {
+  fill: currentColor;
+  opacity: 0.3;
+}
+.effk .ebars rect.on {
+  opacity: 1;
+}
+/* No level chosen (the agent's own default): the three bars evenly, a step quieter than a lit one, never all faint. */
+.effk .ebars.dflt rect {
+  opacity: 0.65;
+}
+.effk .effw {
+  color: var(--color-tx);
+  font-weight: 500;
+}
+.effk .chev {
+  color: var(--color-m2);
+  flex: none;
+}
+
+/* In the message box's floating toolbar, a computer's and a phone's. */
+.comp.ftb .ctb .effk,
+.det .cwrap .comp.pc .cr .effk {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 6px 0 8px;
+  border-radius: 999px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--color-m1);
+  font: 500 13px var(--font-sans);
+}
+.ph .comp.ftb .ctb .effk {
+  height: 32px;
+  min-height: 32px;
+  font-size: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .comp.ftb .ctb .effk:hover,
+  .det .cwrap .comp.pc .cr .effk:hover {
+    background: var(--color-hov);
+  }
+}
+.comp.ftb .ctb .effk[data-state='open'],
+.det .cwrap .comp.pc .cr .effk[data-state='open'] {
+  background: var(--color-sel);
+}
+
+/* What folds first where the row is short. A computer (the band's container, turn.css p6): the access key folds to its
+   icon first (470 px, as before; its icon and colour still name the level), then the effort's word goes (its bars
+   stay), then the model's words (360), then the chevrons (300). A phone and the Fold: phone/fit-row.ts in the same
+   order (data-fit "acc", then "eff", then "words"). */
+@container cbox (max-width: 420px) {
+  .comp .effk .effw {
+    display: none;
+  }
+}
+@container cbox (max-width: 300px) {
+  .comp .effk .chev {
+    display: none;
+  }
+  .comp.ftb .ctb .effk,
+  .det .cwrap .comp.pc .cr .effk {
+    padding: 0 8px;
+  }
+}
+.ph .comp .cr[data-fit~='eff'] .effk .effw {
+  display: none;
+}
+.ph .comp .cr[data-fit~='eff'] .effk {
+  padding: 0 4px 0 7px;
+}
+
+/* New thread's and a schedule's keys (.ntk) carry the same icon and word. */
+.ntk.effk .effw {
+  font-weight: 400;
+}
+
+/* The menu: as narrow as its words allow; the heading, then the levels by name only. */
+.pop.emenu {
+  min-width: 0;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: min(460px, calc(100vh - 32px), var(--bits-popover-content-available-height, 100vh));
+  overflow-y: auto;
+}
+.pop.emenu .pgh {
+  padding-right: 18px;
+  white-space: nowrap;
+}
+.pop.emenu .pi {
+  min-width: 140px;
+  font-weight: 500;
+}
+.pop.emenu .pi .etick {
+  width: 14px;
+  flex: none;
+}
+body[data-layout='phone'] .pop.emenu .pi,
+body[data-layout='fold'] .pop.emenu .pi {
+  height: 44px;
+  font-size: 15px;
+}
+
+/* A schedule's agent and model key with the effort key beside it. */
+.sched-ed .schkeys {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.sched-ed .schkeys .schag {
+  min-width: 0;
+}
+.ph .sched-ed .schkeys .scheff {
+  height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+/* A phone's and the Fold's hit box: 44 px tall, as its neighbours' (phone.css). */
+.ph .comp .effk {
+  position: relative;
+}
+.ph .comp .effk::after {
+  content: '';
+  position: absolute;
+  inset: -9px -2px;
+}

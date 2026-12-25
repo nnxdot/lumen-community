@@ -1,0 +1,10 @@
+{
+  "event": "review.board",
+  "seq": 903,
+  "data": {
+    "error": {
+      "code": "unavailable",
+      "message": "gh is not signed in"
+    }
+  }
+}

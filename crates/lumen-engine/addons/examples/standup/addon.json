@@ -1,0 +1,30 @@
+{
+  "format": "lumen-addon/1",
+  "id": "standup",
+  "name": "Standup",
+  "version": "1.0.0",
+  "description": "/standup writes today's standup from your threads: what moved since yesterday, what is next, what is stuck.",
+  "author": "Lumen",
+  "licence": "MIT",
+  "credits": [],
+  "icon": "icon:calendar-clock",
+  "logic": "logic.js",
+  "parts": [
+    {
+      "kind": "command",
+      "id": "standup",
+      "on": ["all"],
+      "name": "standup",
+      "description": "Draft today's standup from the threads that moved (add a number of days to look further back)",
+      "handler": "standup"
+    },
+    {
+      "kind": "template",
+      "id": "plan-day",
+      "on": ["all"],
+      "title": "Plan my day",
+      "text": "It is {{date}}. Look at my open threads in {{project.name}} and tell me the three things to do first today, each with one line on why."
+    }
+  ],
+  "permissions": { "threads": "read" }
+}

@@ -1,0 +1,129 @@
+/* The prompt shares its surface with the limit notice. Tint just this row,
+   leaving the underlying theme and window material visible. */
+.endc .frow {
+  container: fresh / inline-size;
+  border-radius: inherit;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--color-acc) 10%, transparent), transparent 68%);
+}
+.endc .frow .eri {
+  gap: 10px;
+  padding: 10px 8px 10px 12px;
+}
+.endc .frow .emk {
+  width: 40px;
+  height: auto;
+}
+.frow .emk svg { width: 100%; }
+.frow .etx {
+  gap: 1px;
+  line-height: 17px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.frow .etx .etl {
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--color-tx);
+  white-space: normal;
+  line-height: 19px;
+}
+.frow .etx > * > :last-child { display: none; }
+.endc .frow .esplit {
+  background: color-mix(in srgb, var(--color-acc) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-acc) 18%, transparent);
+}
+.endc .frow .esplit .ekb {
+  background: transparent;
+  color: var(--color-acc-tx);
+  font-size: 12.5px;
+  height: 32px;
+  padding-inline: 13px 10px;
+}
+.endc .frow .esplit .ekb.fr27ar {
+  width: 32px;
+  padding: 0;
+  box-shadow: none;
+  position: relative;
+}
+.frow .fr27ar::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  height: 50%;
+  width: 1px;
+  background: currentColor;
+  opacity: .24;
+}
+.endc .frow .esplit .ekb:is(:hover, :active, [aria-expanded=true]) {
+  background: color-mix(in srgb, var(--color-acc) 12%, transparent);
+}
+.ph .endc .frow .esplit .ekb { height: 40px; font-size: 13px; }
+.ph .endc .frow .esplit .fr27ar,
+.ph .endc .frow .eend,
+.ph .endc .frow .eend .ib { width: 40px; height: 40px; }
+
+/* Respond to the space beside side chats and Fold panes, too. */
+@container fresh (max-width: 485px) {
+  .endc .frow .eri { gap: 6px; padding: 7px 4px 7px 9px; }
+  .endc .frow .emk { width: 32px; }
+  .frow .etx > * > :first-child { display: none; }
+  .frow .etx > * > :last-child { display: block; }
+  .endc .frow .esplit .fr27go { padding-inline: 11px 8px; }
+}
+@container fresh (max-width: 328px) {
+  .endc .frow .emk { display: none; }
+  .endc .frow .eri { padding-inline-start: 12px; }
+}
+@container fresh (max-width: 270px) {
+  .endc .frow .eri { display: grid; grid-template-columns: 1fr auto; }
+  .frow .eend { grid-area: 1 / 2; }
+  .frow .ekey { grid-column: 1 / -1; }
+}
+/* Its menu: With a recap on two lines, then the project's choice under the project's name. */
+.pop.fr27pop {
+  min-width: 240px;
+  max-width: 300px;
+}
+.pop.fr27pop .pi.fr27two {
+  height: auto;
+  padding-block: 6px;
+}
+.fr27w {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.3;
+}
+.fr27w b {
+  font-weight: 500;
+}
+.fr27w small {
+  font-size: 11.5px;
+  color: var(--color-m2);
+  overflow-wrap: anywhere;
+}
+.ph .mrow.fr27two {
+  height: auto;
+  min-height: 58px;
+  padding-block: 8px;
+}
+.ph .mrow.fr27two .fr27w small {
+  font-size: 13px;
+}
+.ph .sheet .sgh.ell {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* A long project name in the menu's heading ends in an ellipsis. */
+.pop.fr27pop .pgh {
+  min-width: 0;
+}
+.pop.fr27pop .pgh > .ell {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

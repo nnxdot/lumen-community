@@ -1,0 +1,9 @@
+{
+  "id": "deploys",
+  "version": "1.0.0",
+  "grant": {
+    "net": [
+      "api.vercel.com"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "event": "alert",
+  "seq": 601,
+  "data": {
+    "alert": {
+      "id": "al-3hQ9",
+      "threadId": "t-Zp4mQ1",
+      "kind": "request",
+      "at": 1795000009000,
+      "title": "Fix the flaky upload test",
+      "agentId": "claude",
+      "projectId": "p-Rk3vX9",
+      "pendingId": "q-8sKw2",
+      "tool": "run",
+      "command": "rm -rf build && npm run build",
+      "cwd": "C:\\Users\\dev\\code\\lumen"
+    }
+  }
+}

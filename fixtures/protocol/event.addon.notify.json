@@ -1,0 +1,17 @@
+{
+  "event": "addon.notify",
+  "seq": 904,
+  "data": {
+    "addonId": "deploys",
+    "partId": "retry",
+    "title": "Deploy failed",
+    "body": "shop: build step",
+    "threadId": "t_1",
+    "actions": [
+      {
+        "partId": "retry",
+        "title": "Retry"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "skills": [
+    {
+      "id": "skill_1",
+      "name": "Review",
+      "description": "Check a diff",
+      "source": "Codex",
+      "path": ".codex/skills/review/SKILL.md"
+    }
+  ],
+  "candidates": [
+    {
+      "source": "Claude",
+      "omitted": false,
+      "server": {
+        "name": "docs",
+        "transport": "stdio",
+        "command": "docs",
+        "on": false,
+        "gateway": true
+      }
+    }
+  ]
+}

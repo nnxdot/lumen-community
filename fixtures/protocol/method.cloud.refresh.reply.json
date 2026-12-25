@@ -1,0 +1,133 @@
+{
+  "ready": "yes",
+  "relay": true,
+  "providers": [
+    {
+      "provider": "hetzner",
+      "token": true
+    },
+    {
+      "provider": "digitalocean",
+      "token": true
+    }
+  ],
+  "servers": [
+    {
+      "id": "c_5t1n8e",
+      "provider": "hetzner",
+      "name": "web-1",
+      "size": {
+        "id": "cx22",
+        "cpus": 2,
+        "memoryGb": 4.0,
+        "diskGb": 0,
+        "monthly": {
+          "amount": 4.59,
+          "currency": "EUR"
+        }
+      },
+      "place": {
+        "id": "Falkenstein, DE",
+        "name": "Falkenstein, DE"
+      },
+      "askedAt": 1795000000000,
+      "runningAt": 1795000000000,
+      "stage": "setting-up",
+      "power": "on",
+      "setup": {
+        "steps": [
+          {
+            "id": "downloaded",
+            "state": "done",
+            "startedAt": 1795000000000,
+            "endedAt": 1795000004000,
+            "limitSecs": 480
+          },
+          {
+            "id": "checked",
+            "state": "working",
+            "startedAt": 1795000004000,
+            "limitSecs": 120
+          },
+          {
+            "id": "installed",
+            "state": "waiting",
+            "limitSecs": 360
+          },
+          {
+            "id": "started",
+            "state": "waiting",
+            "limitSecs": 120
+          },
+          {
+            "id": "joined",
+            "state": "waiting",
+            "limitSecs": 600
+          },
+          {
+            "id": "ready",
+            "state": "waiting",
+            "limitSecs": 180
+          }
+        ],
+        "log": [
+          "lumen-step: downloaded done"
+        ],
+        "heardAt": 1795000004000,
+        "script": 4,
+        "engineBuild": 3
+      },
+      "existing": true,
+      "way": "ssh"
+    }
+  ],
+  "machines": [
+    {
+      "provider": "digitalocean",
+      "providerId": "412339901",
+      "name": "blog",
+      "place": "Amsterdam 3",
+      "size": "s-1vcpu-2gb",
+      "cpus": 1,
+      "memoryGb": 2.0,
+      "monthly": {
+        "amount": 12.0,
+        "currency": "USD"
+      },
+      "power": "on",
+      "os": "linux",
+      "system": "Ubuntu 24.04 (LTS) x64",
+      "address": "203.0.113.20",
+      "createdAt": 1790000000000,
+      "ways": [
+        "ssh",
+        "command"
+      ],
+      "console": "https://cloud.digitalocean.com/droplets/412339901/terminal/ui/"
+    },
+    {
+      "provider": "hetzner",
+      "providerId": "60311",
+      "name": "build-box",
+      "place": "Helsinki, FI",
+      "size": "cx32",
+      "cpus": 4,
+      "memoryGb": 8.0,
+      "power": "on",
+      "os": "linux",
+      "system": "Debian 12",
+      "address": "203.0.113.31",
+      "member": "s_2k8d",
+      "console": "https://console.hetzner.cloud/projects"
+    },
+    {
+      "provider": "hetzner",
+      "providerId": "60312",
+      "name": "win-ci",
+      "size": "cpx31",
+      "power": "on",
+      "os": "windows",
+      "why": "Lumen sets up Linux machines only, and this one runs Windows."
+    }
+  ]
+}

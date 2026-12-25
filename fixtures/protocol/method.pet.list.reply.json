@@ -1,0 +1,114 @@
+{
+  "pets": [
+    {
+      "pet": {
+        "format": "lumen-pet/1",
+        "id": "fox",
+        "name": "Fox",
+        "by": "agent",
+        "palette": {
+          "a": "#e8894a",
+          "s": "#c96d32",
+          "c": "#f7d9c4"
+        },
+        "moods": {
+          "ask": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "done": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "fail": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "sleep": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "watch": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "work": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ]
+        }
+      },
+      "savedAt": 1796500000000
+    },
+    {
+      "pet": {
+        "format": "lumen-pet/1",
+        "id": "my-cat",
+        "name": "My cat",
+        "by": "person",
+        "sheet": {
+          "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          "frameW": 74,
+          "frameH": 80,
+          "frames": [
+            2,
+            4,
+            6,
+            3,
+            8,
+            1
+          ]
+        }
+      },
+      "savedAt": 1796500100000
+    }
+  ]
+}

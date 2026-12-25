@@ -1,0 +1,621 @@
+/* Round 26 (Sam's 40, drawing 11-cloud.html, approved): Settings → Cloud. Your servers as rows in one card (the
+   provider's tile, the name and its state with a dot, one line of size, place, what runs and its price, the keys),
+   or one card when there are none; the three providers as cards side by side; the shield's foot note. Colours from
+   the theme's tokens, corners from the radius tokens, keys the kit's. Narrow (a phone, the Fold, a short window): the
+   keys go under a row's words, and the providers stack. */
+.cl26 {
+  container: cl26 / inline-size;
+}
+.cl26 .cllead {
+  margin-bottom: 18px;
+}
+.cl26sec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  min-height: 32px;
+}
+.cl26sec .hd {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.cl26sec .sp {
+  flex: 1;
+}
+.cl26sec .clrefresh {
+  margin-left: 0;
+}
+.cl26n {
+  font-weight: 500;
+  color: var(--color-m2);
+}
+.cl26h {
+  margin-top: 22px;
+}
+
+/* A row per server. */
+.cl26list {
+  padding: 0;
+  overflow: hidden;
+}
+.cldp .cl26row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-areas: 'tile main keys';
+  align-items: center;
+  column-gap: 14px;
+  padding: 14px 14px 14px 16px;
+  min-width: 0;
+}
+.cl26row + .cl26row {
+  border-top: 1px solid var(--color-rule);
+}
+/* Round 27 (Sam's 62): the provider's own mark (CloudMark.svelte), 40 px on its corner. */
+.cl26row > .cl26tile {
+  grid-area: tile;
+  --clmk-r: var(--radius-10);
+  align-self: start;
+}
+.cl26main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl26nm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.cldp .cl26nm .clname {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cl26nm > .pchip {
+  flex: none;
+}
+.cl26meta {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.cl26row.off .cl26nm .clname {
+  color: var(--color-m1);
+}
+.cl26keys {
+  grid-area: keys;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cl26keys:empty {
+  display: none;
+}
+.cl26keys .clmenu {
+  margin-right: -4px;
+}
+
+/* A state: its word after a dot in the state's colour. */
+.cldp .cl26st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.cldp .cl26st.ok {
+  color: var(--color-green);
+}
+.cldp .cl26st.bad {
+  color: var(--color-red);
+}
+.cldp .cl26st.warn {
+  color: var(--color-amber);
+}
+.cldp .cl26st.busy,
+.cldp .cl26st.off,
+.cldp .cl26st.clnot {
+  color: var(--color-m2);
+}
+.cl26dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.cldp .cl26st.clstk {
+  height: 24px;
+  padding: 0 8px;
+  margin: -2px 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+}
+
+/* No servers yet: one card. */
+.cldp .cl26none {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+.cl26ic {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-14);
+  display: grid;
+  place-items: center;
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.cl26nw {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cl26nw b {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.cl26nw span {
+  font-size: 13px;
+  color: var(--color-m1);
+  max-width: 62ch;
+}
+
+/* The providers, three cards side by side. */
+.cldp .cl26pv.cltokens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+}
+.cldp .cl26pv .cl26pc.cltrow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 16px;
+  margin: 0;
+  border-bottom: 0;
+  min-width: 0;
+}
+.cl26pt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.cl26pt > b {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+  min-width: 0;
+}
+.cl26pt .sp {
+  flex: 1;
+}
+.cl26pt .cl26ptile {
+  --clmk-r: var(--radius-8);
+}
+.cldp .cl26pl {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-m1);
+  min-height: 36px;
+  overflow-wrap: anywhere;
+}
+.cldp .cl26pl.clbad {
+  color: var(--color-red);
+}
+.cl26pk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+/* The foot note with its shield. */
+.sett .cldp .cl26foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0 2px;
+}
+.cldp .cl26foot .ic {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-acc-tx);
+}
+
+/* Narrow. */
+@container cl26 (max-width: 620px) {
+  .cldp .cl26pv.cltokens {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cldp .cl26pl {
+    min-height: 0;
+  }
+  .cldp .cl26row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas: 'tile main' '. keys';
+    row-gap: 10px;
+  }
+  .cl26keys {
+    justify-content: flex-start;
+  }
+  .cldp .cl26none {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .cl26none > .btn {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* ---------- New cloud server (Sam's 41) ---------- */
+/* The choices at the left, the summary at the right that stays in view; under 700 px the summary is the foot's bar. */
+.spage.cld26 .spbody > .in,
+.dialog.cld26 {
+  container: cl26f / inline-size;
+}
+.spage.cld26 .cldf.cl26f {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 26px;
+  max-width: 940px;
+}
+.spage.cld26 .cl26f .cldb {
+  grid-column: 1;
+  grid-row: 1;
+}
+.cl26f .cl26sum {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  max-height: 100%;
+  overflow-y: auto;
+  margin: 2px 0 0;
+  padding: 16px;
+}
+.cl26f .cl26bar {
+  display: none;
+}
+.cl26f .lab {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-m2);
+  margin: 16px 0 7px;
+}
+.cl26f .cldb > .lab:first-child {
+  margin-top: 0;
+}
+
+/* A choice as a card: the chosen one ringed in the accent, on its pale ground, with a check. */
+.cl26g3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.cl26g4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+}
+.cl26oc.k {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-14);
+  background: transparent;
+  text-align: left;
+  color: var(--color-tx);
+  font: inherit;
+}
+.cl26oc.k.on {
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 1px var(--color-acc);
+  background: var(--color-acc-pale);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cl26oc.k:not(.on):hover,
+  .cl26pc0.k:not(.on):hover {
+    border-color: var(--color-ctl);
+  }
+}
+.cl26ck {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: var(--color-acc-tx);
+  display: grid;
+}
+.cl26a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100% - 22px);
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.cl26mt {
+  --clmk-r: var(--radius-8);
+}
+.cl26b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.cl26lk {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+}
+.cl26tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+  border-radius: var(--radius-pill);
+  padding: 0 7px;
+  box-shadow: inset 0 0 0 1px var(--color-acc);
+  line-height: 18px;
+}
+.cl26pr {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-tx);
+}
+.cl26pr span {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-m1);
+}
+.cl26pc0.k {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--color-tx);
+}
+.cl26pc0.k.on {
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 1px var(--color-acc);
+  background: var(--color-acc-pale);
+  font-weight: 600;
+}
+.cl26pc0 small {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+}
+.cl26fix {
+  margin-top: 4px;
+}
+.cl26f .cl26name {
+  width: 100%;
+  max-width: 360px;
+  height: 36px;
+}
+.cl26f .cl26what {
+  margin-top: 16px;
+}
+/* Wide, the summary says the three facts: the note under the choices is for the narrow sheet, where the summary is
+   a bar. */
+.spage.cld26 .cl26f .cl26what {
+  display: none;
+}
+/* A provider's card: its name whole ("DigitalOcean"), the check at the foot of the card, beside its state. */
+.cl26oc.clprov .cl26a {
+  max-width: 100%;
+}
+.cl26oc.clprov .cl26ck {
+  top: auto;
+  bottom: 11px;
+}
+
+/* The summary. */
+.cl26sum h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-m2);
+  margin: 0 0 8px;
+}
+.cl26sr {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 13px;
+  min-width: 0;
+}
+.cl26sr span {
+  flex: none;
+  color: var(--color-m1);
+}
+.cl26sr b {
+  min-width: 0;
+  font-weight: 600;
+  text-align: right;
+  color: var(--color-tx);
+}
+.cl26tot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-rule);
+}
+.cl26tot > span {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.cl26tot b {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-tx);
+  white-space: nowrap;
+}
+.cl26tot b span {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-m1);
+}
+.cl26sum .clcost {
+  margin-top: 10px;
+}
+.cl26sum .cl26go {
+  width: 100%;
+  justify-content: center;
+  height: 38px;
+  margin-top: 12px;
+}
+.cl26facts {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.cl26facts li {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+.cl26facts .ic {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-acc-tx);
+}
+.cldp .cl26cost,
+.cl26cost {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 12px;
+  color: var(--color-m2);
+}
+
+/* The foot's bar: the price and the key. */
+.cl26barrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.cl26barp {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.cl26barp b {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-tx);
+  white-space: nowrap;
+}
+.cl26barp b span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-m1);
+}
+.cl26barp > span {
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.cl26barp .cl26why {
+  white-space: normal;
+}
+.cl26bar .clcost + .cl26barrow {
+  margin-top: 10px;
+}
+
+@container cl26f (max-width: 700px) {
+  .spage.cld26 .cldf.cl26f {
+    display: flex;
+    flex-direction: column;
+    max-width: 580px;
+  }
+  .cl26f .cl26sum {
+    display: none;
+  }
+  .spage.cld26 .cl26f .cl26what {
+    display: flex;
+  }
+  .cl26f .cl26bar {
+    display: block;
+  }
+}
+@container cl26f (max-width: 460px) {
+  .cl26g3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .cl26g3 .cl26oc.k {
+    padding: 11px 12px;
+  }
+  .cl26g4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cl26pr {
+    margin-top: 2px;
+    font-size: 16px;
+  }
+}
+[data-layout='phone'] .dialog.cld26 .cl26bar .btn,
+[data-layout='fold'] .dialog.cld26 .cl26bar .btn {
+  height: 44px;
+}

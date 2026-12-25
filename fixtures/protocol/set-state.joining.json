@@ -1,0 +1,47 @@
+{
+  "setId": "o0ZK4bZr9qkzJ6pYQm7d8a2cX1t5uVwq2v1nB8wU3m3",
+  "me": "s-Al9q2",
+  "members": [
+    {
+      "id": "s-Al9q2",
+      "kind": "computer",
+      "name": "Sams-Mac-Mini",
+      "os": "mac",
+      "addedAt": 1794913500000,
+      "addedBy": "s-Al9q2",
+      "machine": "m-Mac1",
+      "online": true,
+      "link": "this",
+      "reach": {
+        "addresses": [
+          "192.168.1.20:47611",
+          "Sams-Mac-Mini.local:47611"
+        ],
+        "relay": {
+          "address": "relay.example",
+          "hostId": "7k2pqz4fmx3wq4b6tn5rdc5vye2jhs4a"
+        },
+        "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "at": 1795000000000
+      },
+      "self": true
+    }
+  ],
+  "guests": [],
+  "asks": [
+    {
+      "id": "a-Kq2",
+      "kind": "device",
+      "name": "Pixel 9",
+      "os": "android",
+      "words": "amber river pocket seven",
+      "at": 1795000200000
+    }
+  ],
+  "guestCode": true,
+  "joining": {
+    "state": "failed",
+    "message": "The computer that showed the code can't be reached: nothing answers at 192.168.1.20:47611.",
+    "at": 1795000300000
+  }
+}

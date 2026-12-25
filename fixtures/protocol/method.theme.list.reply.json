@@ -1,0 +1,76 @@
+{
+  "themes": [
+    {
+      "theme": {
+        "format": "lumen-theme/1",
+        "id": "plain",
+        "name": "Plain",
+        "by": "person",
+        "modes": {
+          "light": {},
+          "dark": {}
+        },
+        "fonts": {
+          "body": "Figtree",
+          "mono": "JetBrains Mono",
+          "title": "Figtree",
+          "titleCase": "none"
+        },
+        "shape": {
+          "radius": 0.5
+        },
+        "density": "compact",
+        "rules": "hairline",
+        "icons": "solar",
+        "material": "none",
+        "motion": "normal"
+      },
+      "version": 1,
+      "savedAt": 0,
+      "savedBy": "lumen",
+      "builtin": true
+    },
+    {
+      "theme": {
+        "format": "lumen-theme/1",
+        "id": "paper",
+        "name": "Paper",
+        "by": "agent",
+        "modes": {
+          "light": {
+            "acc": "#2459b8",
+            "g": "#fbfaf7"
+          },
+          "dark": {
+            "acc": "#3167c8"
+          }
+        },
+        "fonts": {
+          "body": "Figtree",
+          "mono": "JetBrains Mono",
+          "title": "Figtree",
+          "titleCase": "none"
+        },
+        "shape": {
+          "radius": 0.5
+        },
+        "density": "compact",
+        "rules": "hairline",
+        "icons": "solar",
+        "material": "none",
+        "motion": "normal",
+        "background": {
+          "scene": "dunes",
+          "strength": "quiet",
+          "ink": "acc"
+        },
+        "css": ".k { box-shadow: none; }"
+      },
+      "version": 3,
+      "savedAt": 1764547200000,
+      "savedBy": "agent",
+      "note": "Made by Claude Code in “Tidy the docs”"
+    }
+  ],
+  "defaultTheme": "paper"
+}

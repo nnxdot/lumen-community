@@ -1,0 +1,309 @@
+/* Round 26 (lane inbox, docs/reports/R26-INBOX.md): Sam's 31, the Inbox as one list grouped by state (drawing
+   lumen-next-drawings/r26-notes/2-inbox.html, B), and Sam's 8, which computer a project and a thread are on. On a
+   computer, a phone and the Fold. Colours are theme tokens only, radii radius tokens, spacing multiples of --spacing
+   (1 px, scaled by a theme's density); keys keep the app's own key classes (.k, .ib) and their looks. */
+
+/* ---------- a group's head: its word, its count, the hairline, and Changed's Mark read ---------- */
+.gh.r26g {
+  min-width: 0;
+}
+.gh.r26g > .ell {
+  flex: 0 1 auto;
+  color: var(--m1);
+  font-weight: 600;
+}
+.gh.r26g > .gn {
+  flex: none;
+  font-weight: 500;
+  margin-left: 0;
+}
+.lst .rows .gh.r26g::after {
+  order: 2;
+}
+.gh.r26g > .r26act {
+  order: 3;
+  flex: none;
+  font: 500 12px/1.3 var(--font-sans);
+  color: var(--m1);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * -2) calc(var(--spacing) * -6) calc(var(--spacing) * -2) 0;
+  border-radius: var(--radius-6);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gh.r26g > .r26act:hover {
+    color: var(--color-tx);
+    background: var(--color-hov);
+  }
+}
+.gh.r26g > .r26act:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+/* Done, folded at the end: no hairline (the drawing's B). Round 28 (Sam's 122): drawn as a group head of the Group
+   key is (grouping.css, r27g), so every fold in the lists is one thing: its word and count at the left, the chevron
+   at its right end, pointing down when open and right when folded. Done's chevron was at its left, and its head
+   hugged its words (Sam's 69); it is the group heads' full width now, as its neighbours are. */
+.lst .rows .gh.fold.r26g::after {
+  display: none;
+}
+.gh.fold.r26g {
+  gap: calc(var(--spacing) * 7);
+  padding-top: calc(var(--spacing) * 10);
+}
+.gh.fold.r26g > .fch {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-m2);
+}
+.gh.fold.r26g.shut > .ell {
+  color: var(--color-m2);
+}
+.ph .gh.r26g > .r26act {
+  margin-left: auto;
+  font-size: 13px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+/* Mark read to a finger (UI-RULES rule 11): 32 px drawn, answering 6 px above and below, 44 px. */
+.ph .gh.r26g > .r26act {
+  position: relative;
+}
+.ph .gh.r26g > .r26act::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.ph .gh.fold.r26g {
+  /* A finger's key (UI-RULES rule 11): the whole head, 44 px. */
+  min-height: 44px;
+  padding-top: calc(var(--spacing) * 10);
+}
+
+/* ---------- the computer's filter row in the Inbox: the named project chip at the left, the filter key ---------- */
+.pl-filt.r26f {
+  padding-left: calc(var(--spacing) * 10);
+}
+.pl-pick.k.named {
+  height: 28px;
+  padding: 0 calc(var(--spacing) * 8) 0 calc(var(--spacing) * 10);
+  gap: calc(var(--spacing) * 6);
+  color: var(--color-tx);
+  font: 500 13px/1 var(--font-sans);
+  max-width: 70%;
+}
+.pl-pick.k.named.one {
+  padding-left: calc(var(--spacing) * 5);
+}
+.pl-pick.k.named .pl-pn {
+  max-width: none;
+  min-width: 0;
+}
+.pl-pick.k.named > .ic {
+  color: var(--m2);
+}
+/* The filter key's dot while any filter is set. */
+.pl-fkey.r26on,
+.ph .cap2 > .r26on {
+  position: relative;
+}
+.pl-fkey.r26on::after,
+.ph .cap2 > .r26on::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-acc);
+  box-shadow: 0 0 0 2px var(--color-ground-list);
+  pointer-events: none;
+}
+.ph .cap2 > .r26on::after {
+  right: 7px;
+  top: 6px;
+  box-shadow: 0 0 0 2px var(--color-pfill);
+}
+
+/* ---------- a chosen filter's chip, under the row only while it is set ---------- */
+.r26chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 6);
+  padding: 0 calc(var(--spacing) * 10) calc(var(--spacing) * 6) calc(var(--spacing) * 10);
+  flex: none;
+  min-width: 0;
+}
+.r26chip.k {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 5);
+  height: 26px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 calc(var(--spacing) * 8) 0 calc(var(--spacing) * 9);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  background: var(--color-chosen);
+  color: var(--color-tx);
+  font: 500 13px/1 var(--font-sans);
+}
+.r26chip.k > .ic {
+  flex: none;
+  color: var(--m2);
+}
+.r26chip.k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .r26chip.k:hover {
+    background: var(--color-hov);
+  }
+}
+/* On a phone and the Fold: the row under the title, at a finger's size. */
+.r26prow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 8) 0 calc(var(--spacing) * 4);
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.fd .r26prow {
+  /* 4 under the chips, not 2, so a chip's 44 px hit box (below) is not cut by the row's scroll. */
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 16) calc(var(--spacing) * 4);
+  flex: none;
+}
+.r26prow > .r26chip.k {
+  height: 34px;
+  padding: 0 calc(var(--spacing) * 10) 0 calc(var(--spacing) * 12);
+  gap: calc(var(--spacing) * 6);
+  font-size: 14px;
+  flex: 0 1 auto;
+}
+/* …answering a finger over 44 px (UI-RULES rule 11), drawn at 34: 6 px above and 4 below, inside the row's own
+   padding (8 and 4), so the row's scroll does not cut it. */
+.r26prow > .r26chip.k {
+  position: relative;
+}
+.r26prow > .r26chip.k::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0 -4px;
+}
+.r26prow > .r26chip.k.pick:has(.pji) {
+  padding-left: calc(var(--spacing) * 7);
+}
+
+/* ---------- Sam's 8: a computer's online dot, its group in a project picker ---------- */
+.r26dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+}
+.r26dot.on {
+  background: var(--color-dot-on);
+}
+.r26mh {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  min-width: 0;
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 3);
+  font: 600 11.5px/1.3 var(--font-sans);
+  color: var(--m2);
+}
+.r26mh > .ic {
+  flex: none;
+}
+.r26mh > .ell {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.r26grp + .r26grp > .r26mh {
+  margin-top: calc(var(--spacing) * 4);
+  border-top: 1px solid var(--color-rule);
+  padding-top: calc(var(--spacing) * 10);
+}
+.ph .sheet .r26mh {
+  font-size: 13px;
+  padding: calc(var(--spacing) * 12) calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+  margin: 0;
+}
+.ph .sheet .r26grp:first-child > .r26mh {
+  padding-top: calc(var(--spacing) * 4);
+}
+
+/* ---------- Sam's 8: a row's computer mark, on the corner of its icon ---------- */
+.rc > .r26dev {
+  position: absolute;
+  grid-area: unset;
+  right: -6px;
+  bottom: -6px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-ground-list);
+  color: var(--m1);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+.ph .rc > .r26dev {
+  width: 19px;
+  height: 19px;
+  right: -5px;
+  bottom: -5px;
+}
+.fd .rc > .r26dev {
+  background: var(--color-ground-list);
+}
+/* On the chosen row the mark sits on the row's own ground (the drawing's .r.sel .pt .dev). */
+.ir.sel .rc > .r26dev,
+.fd .flist .pr.sel .rc > .r26dev {
+  background: var(--color-raise);
+}
+/* A point (a state that needs her) keeps the lower corner; the computer's mark takes the upper one. */
+.rc:has(> .rpt) > .r26dev {
+  bottom: auto;
+  top: -6px;
+}
+.ph .rc:has(> .rpt) > .r26dev {
+  top: -5px;
+}
+.rc > .r26dev .ic {
+  width: 11px;
+  height: 11px;
+}
+.ph .rc > .r26dev .ic {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- a pinned thread's pin beside its title ---------- */
+.ir.r10 .t .r26pin,
+.ph .pr .t .r26pin {
+  flex: none;
+  color: var(--m2);
+}
+
+/* ---------- a row leads with its state in colour: Finished quietly in green, Working in the work colour ---------- */
+.ir.r10.r23 .stl.fin,
+.ph .pr.r14.r23 .stl.fin {
+  color: var(--color-green);
+  background: none;
+  font-weight: 500;
+  padding: 0;
+}
+.ir.r10.r23 .stl.wk,
+.ph .pr.r14.r23 .stl.wk {
+  color: var(--thread-working, var(--color-work));
+}

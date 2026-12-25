@@ -1,0 +1,16 @@
+/* Round 26 (lane head, item 32): the open Fold's and a tablet's list hidden by the key in the thread's head, so the
+   thread's page is the whole screen. No seam while it is hidden; Back or the key brings the list back. */
+.fd.lsout {
+  grid-template-columns: 0 0 minmax(0, 1fr);
+}
+.fd.lsout > .half.l,
+.fd.lsout > .seam {
+  visibility: hidden;
+  overflow: hidden;
+}
+/* The key's two states, as the computer's (screens/bar/r26-head.css): the left pane empty while the list is hidden. */
+.ph .pnav .lsk26.out .ic.sol > g > path:nth-child(2) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+}

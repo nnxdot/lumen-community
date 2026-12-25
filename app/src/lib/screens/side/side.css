@@ -1,0 +1,980 @@
+/* Side chats, second opinions, a thread's own window and Side by Side (round 9, lane windows). Loaded with them, never
+   on the first page. Every value is from UI-RULES.md: bars 46 px with a 1 px --rule, icon buttons 28 px, the composer
+   radius 12 with padding 10 10 8 12 (20 and 16 px words on a phone), cards radius 12 with a 1 px --line, a pane at
+   the detail's right 400 px wide (the Preview pane's 480 left a computer's thread too little at 1,200), Side by
+   Side's gap 8 px. Colours are tokens only. */
+
+/* ---------- the side chat's pane beside the thread, on a computer ---------- */
+/* Round 12 (lane r12-shell): the thread list stays beside it (list-side.svelte.ts). */
+.det:has(> .sdw) {
+  position: relative;
+  padding-right: var(--sdw,400px);
+}
+.sdw {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--sdw,400px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-left: 1px solid var(--color-rule);
+  background: var(--color-g);
+  z-index: 2;
+}
+.sdw.whole {
+  position: static;
+  width: auto;
+  height: 100%;
+  border-left: 0;
+}
+.sdh {
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 16px;
+  border-bottom: 1px solid var(--color-rule);
+  min-width: 0;
+}
+.sdi {
+  color: var(--color-m1);
+  display: inline-flex;
+  margin-right: 6px;
+}
+.sdtt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.sdtt b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.sdtt small {
+  font-size: 12px;
+  color: var(--color-m2);
+}
+
+/* ---------- the conversation and its box ---------- */
+.sdb {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 16px 4px;
+}
+.sdb .sdag {
+  padding-bottom: 14px;
+}
+.sdb .sdme .bub {
+  max-width: 88%;
+}
+.sdkeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: -6px;
+  font-size: 12.5px;
+}
+.sdkeys .lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-m1);
+}
+.sdload {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.sdload .lk {
+  min-height: 44px;
+  color: var(--color-acc-tx);
+}
+.sdzero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 40px 12px 28px;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.sdzi {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-s1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.sdzero b {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.sdzero p {
+  margin: 0;
+  max-width: 340px;
+  line-height: 1.45;
+}
+.sdsug {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.sdsug .chip {
+  border: 1px solid var(--color-line);
+  background: var(--color-g);
+  color: var(--color-tx);
+}
+.sdask .sdaskt {
+  margin: -4px 0 10px 23px;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.sdask .keys {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sdbox {
+  flex: none;
+  padding: 6px 16px 14px;
+}
+
+/* ---------- a second opinion under the reply it read ---------- */
+.soc {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 10px 12px 10px 14px;
+  margin: 0 0 18px;
+  background: var(--color-g);
+}
+.soc.on {
+  border-color: var(--color-ctl);
+}
+.soh {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12.5px;
+}
+.soh b {
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.sow {
+  color: var(--color-m2);
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.soh .sp {
+  flex: 1;
+}
+.sot {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.sot.dim {
+  color: var(--color-m1);
+}
+.sot.bad {
+  color: var(--color-red);
+}
+.sov .md {
+  font-weight: 600;
+}
+.sov .md p,
+.sor .md p {
+  margin: 0;
+}
+.sor {
+  color: var(--color-m1);
+}
+.sok {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+.sok .lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-m1);
+}
+
+/* To a finger every key is 44 px, by a hit box round the drawing (UI-RULES.md rule 11). */
+.ph .soc .ib,
+.ph .soc .sok .lk,
+.ph .sdkeys .lk {
+  position: relative;
+}
+.ph .soc .ib::after,
+.ph .soc .sok .lk::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  min-height: 44px;
+}
+
+/* ---------- a phone's and a Fold's page ---------- */
+/* On an open Fold the side chat takes the left page, so the thread stays beside it on the right. */
+.fd .sdpg {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: calc(50% - 10px);
+  border-right: 1px solid var(--color-rule);
+}
+.sdpg {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-g);
+  padding-top: var(--sat, 0px);
+}
+.ph .sdpg .pnav {
+  position: relative;
+  top: 0;
+  flex: none;
+}
+.sdpg .ttl {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.sdpg .ttl h1 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+.sdpg .ttl small {
+  font-size: 13px;
+  color: var(--color-m2);
+}
+.sdb.touch {
+  padding: 12px 16px 4px;
+}
+.sdb.touch .bub,
+.sdb.touch .md {
+  font-size: 15px;
+}
+.sdb.touch .sdkeys {
+  font-size: 14px;
+  gap: 4px 16px;
+}
+.sdb.touch .sdkeys .lk {
+  min-height: 44px;
+}
+.sdb.touch .sdsug {
+  gap: 12px 8px;
+}
+.sdb.touch .sdsug .chip {
+  position: relative;
+  font-size: 14px;
+  height: 32px;
+}
+.sdb.touch .sdsug .chip::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.sdpg .sdbox {
+  padding: 6px 16px max(30px, env(safe-area-inset-bottom));
+}
+
+/* ---------- Side by Side ---------- */
+/* Round 12 (lane r12-shell): the thread list stays beside it (list-side.svelte.ts). */
+.sbs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-s1);
+}
+.sbh {
+  background: var(--color-g);
+  gap: 8px;
+  padding-left: 16px;
+}
+.sbh b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.sbn {
+  font-size: 12px;
+  color: var(--color-m2);
+  font-variant-numeric: tabular-nums;
+}
+.sbh .sp {
+  flex: 1;
+}
+/* Round 28 (item 108): the columns are a row whose shares grow and shrink as one comes and goes (side-motion.ts), or
+   two by two; either way each sits where its tab is (`order`). */
+.sbg {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+}
+.sbg > .sbc {
+  flex: 1 1 0;
+}
+.sbg.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+}
+.sbc {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-g);
+  --inset-right: 64px;
+}
+.sbc.det {
+  display: flex;
+  flex-direction: column;
+}
+.sbc .dh {
+  padding-left: 16px;
+}
+.sbc .cwrap {
+  padding: 0 14px 12px;
+}
+.sbc .conv {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+/* In a column, what acts on the window's own selection is left out: the Back to keys, the keycaps (a key acts on the
+   window's thread, not the column's) and the line of keys under the box; a narrow column leaves out the bar's chips. */
+.sbc .dh > .btn.out,
+.sbc .kbd,
+.sbc .chint {
+  display: none;
+}
+.sbc.det {
+  container-type: inline-size;
+}
+@container (max-width: 560px) {
+  .sbc .dh .chipst {
+    display: none;
+  }
+}
+.sbc .sdw {
+  display: none;
+}
+.sbc.det:has(> .sdw) {
+  padding-right: 0;
+}
+.sbgone {
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-m1);
+  font-size: 13px;
+}
+/* Round 13: a pane that could not be drawn, or whose thread never came. */
+.sbfail {
+  margin: auto;
+  max-width: 280px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--color-m1);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sbfail b {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.sbfk {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sbadd {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 8px;
+}
+.sbah {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.sbah b {
+  font-weight: 600;
+}
+.sbap {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.sbaf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--color-ctl);
+  border-radius: 10px;
+  color: var(--color-m2);
+}
+.sbaf input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-tx);
+  font: inherit;
+  font-size: 13.5px;
+}
+.sbal {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  min-height: 0;
+  margin: 0 -6px;
+}
+.sbar {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) minmax(0, max-content);
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 7px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.sbar .unt {
+  color: var(--color-m2);
+}
+.sbaw {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--color-m2);
+  white-space: nowrap;
+  /* R29 (129): a long agent name shrinks with an ellipsis, never past the row. */
+  min-width: 0;
+  max-width: 140px;
+}
+.sbaw > :first-child {
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sbar:hover {
+    background: var(--color-hov);
+  }
+}
+
+/* ---------- a thread or a side chat in a window of its own ---------- */
+.ownw {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-g);
+  min-width: 0;
+}
+.ownw > .det {
+  flex: 1;
+  min-height: 0;
+}
+/* A Mac's traffic lights sit over the bar's start; Windows' and Linux's window keys at its end (as the main window). */
+.ownw > .det > .dh {
+  padding-left: calc(28px + var(--inset-left));
+}
+.ownside {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  --inset-right: 0px;
+}
+.ownside.wkeys-on {
+  --inset-right: 140px;
+}
+.ownside .sdh {
+  padding-left: calc(16px + var(--inset-left));
+  padding-right: calc(10px + var(--inset-right));
+}
+.ownwgone {
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-m1);
+}
+
+/* A long menu (a thread's More, with this lane's items, in a window 600 px tall) scrolls inside the room the window
+   has below its key, rather than running off the window. */
+.pop[role='menu'] {
+  max-height: var(--bits-floating-available-height, none);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Side by Side on an open Fold: a thread on each page ---------- */
+.fsc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+/* Round 13 (Sam's 11): the left page's thread on the ground a thread's page has, as the right page's, not the list's. */
+:root .fd .flcol .fsc {
+  background: var(--color-g);
+}
+.flcol .fsc .pnav {
+  padding-left: 16px;
+}
+.fsadd {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding-top: var(--sat, 0px);
+}
+.fsadd .sbadd {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-top: 4px;
+}
+.ph .fsadd .sbar {
+  height: 44px;
+  font-size: 15px;
+}
+.ph .fsadd .sbaf {
+  height: 44px;
+}
+.ph .fsadd .sbaf input {
+  font-size: 16px;
+}
+
+/* Side by Side's Columns and Grid: an icon before each word, 6 px apart. */
+.sbseg > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Round 28 (item 108, way B): tabs in the window's bar ---------- */
+/* Drawing r28-notes/28-side-by-side-bar.html, B. The window's one bar: the list's key, a tab per column, + for one
+   more, then Columns or Grid once there are three and the lit key that closes Side by Side. A tab is a 30 px pill
+   (the seg control's ground; the chosen one raised on --color-chosen as a seg's chosen part is) with the agent's mark,
+   the title and its state's dot; the chosen tab and a tab pointed at show the key that takes it out. The columns have
+   no head: the conversation starts at the card's top. Hooks a theme reaches: .dh the bar, .k and .k.on the tabs, .pop
+   the menus. */
+.sb28 > .sbh {
+  gap: 6px;
+  padding-left: 12px;
+}
+.sbts {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  padding: 2px;
+  margin: -2px;
+}
+.sbtw {
+  position: relative;
+  flex: 0 1 200px;
+  min-width: 72px;
+  display: flex;
+  align-items: center;
+}
+.sbtw.drag {
+  z-index: 2;
+}
+.sbtw > .sbtab {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-key-soft);
+  color: var(--color-m1);
+  font-size: 12.5px;
+  font-weight: 600;
+  touch-action: pan-y;
+}
+.sbtw > .sbtab.on,
+.sbtw > .sbtab[aria-expanded='true'] {
+  background: var(--color-chosen);
+  color: var(--color-tx);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shade) 14%, transparent), 0 0 0 1px var(--color-line);
+}
+.sbtw.drag .sbtab {
+  cursor: grabbing;
+  box-shadow: var(--shadow-pop);
+}
+.sbtt {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.sbtt.unt {
+  color: var(--color-m2);
+}
+/* The state's dot, in the colour its label has in the lists. */
+.sbtd {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-left: auto;
+}
+.sbtd.amber {
+  background: var(--color-amber);
+}
+.sbtd.blue {
+  background: var(--color-ask);
+}
+.sbtd.green {
+  background: var(--color-green);
+}
+.sbtd.red {
+  background: var(--color-red);
+}
+.sbtd.grey {
+  background: var(--color-m2);
+  opacity: 0.6;
+}
+/* Take it out: on the chosen tab and the tab pointed at, over the dot's place at the tab's end. */
+.sbtx.ib {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.sbtw.on .sbtx,
+.sbtw:focus-within .sbtx {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sbtw.on .sbtab,
+.sbtw:focus-within .sbtab {
+  padding-right: 28px;
+}
+.sbtw.on .sbtd:not(.wdot),
+.sbtw:focus-within .sbtd:not(.wdot) {
+  margin-right: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sbtw:hover .sbtx {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sbtw:hover .sbtab {
+    padding-right: 28px;
+  }
+  .sbtw > .sbtab:not(.on):not([aria-expanded='true']):hover {
+    color: var(--color-tx);
+    background: var(--color-hov);
+  }
+  .sbtx.ib:hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+}
+.sbs.dragging .sbtx {
+  opacity: 0 !important;
+}
+.sbplus.ib {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex: none;
+}
+.sbseg28 > button {
+  padding: 0 8px;
+}
+/* The short list under the +: Add a thread's search and rows, in a pop-up. */
+.sbpop {
+  width: 360px;
+  max-width: min(360px, calc(100vw - 16px));
+  padding: 8px;
+}
+.sbadd.sbpk {
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+/* R29 (129): in the pop-up the rows keep inside its padding (the list reached 6 px past each side, so the agent's name
+   at the right was cut by the pop-up's edge). */
+.sbadd.sbpk .sbal {
+  margin: 0;
+}
+/* A tab's menu: what the head said at the top, then its tools. */
+.pop.sbtm {
+  width: 280px;
+  max-width: min(280px, calc(100vw - 16px));
+}
+.sbmh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 4px;
+  min-width: 0;
+}
+.sbmt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sbmt > b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.sbmt > b.unt {
+  color: var(--color-m2);
+}
+.sbms {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.sbtm .r10where {
+  padding: 0 8px 4px 46px;
+}
+.sbmc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 4px 46px;
+}
+.sbmc:empty {
+  display: none;
+}
+.pop .pi.sbmon {
+  background: var(--color-sel);
+}
+.sbmn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-m2);
+}
+/* The column a tab's menu acts on is ringed while the menu is open. */
+.sdw:focus-within { border-inline-start-color:var(--color-acc); }
+.sbc.active,
+.sbc.ring {
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 1px var(--color-acc);
+}
+/* No head: the conversation starts at the card's top, with the room a head's edge gave it. */
+.sb28 .sbc.det > .db.conv {
+  padding-top: 8px;
+}
+
+/* ---------- Round 28 (item 108): a pane opened in a column ---------- */
+/* Files, Preview, a GitHub page and an add-on's pane open inside the column they were opened from. Under 640 px
+   (`.narrow`, SplitCell.svelte) the pane covers the column, its own key closing it back to the thread; wider, it sits
+   at the column's right and the thread keeps 280 px beside it. */
+.win .sbc.det.narrow:has(> :is(.pvw, .fsw, .ghv.pane, .adv.pane)) {
+  padding-right: 0;
+}
+.win .sbc.det.narrow > :is(.pvw, .fsw, .ghv.pane, .adv.pane) {
+  width: 100%;
+  border-left: 0;
+}
+.win .sbc.det:not(.narrow):has(> .pvw) {
+  padding-right: min(var(--pvw, 480px), var(--sbcw, 640px) - 280px);
+}
+.win .sbc.det:not(.narrow) > .pvw {
+  width: min(var(--pvw, 480px), var(--sbcw, 640px) - 280px);
+}
+.win .sbc.det:not(.narrow):has(> .fsw) {
+  padding-right: min(var(--fsw, 480px), var(--sbcw, 640px) - 280px);
+}
+.win .sbc.det:not(.narrow) > .fsw {
+  width: min(var(--fsw, 480px), var(--sbcw, 640px) - 280px);
+}
+.win .sbc.det:not(.narrow):has(> .ghv.pane) {
+  padding-right: min(var(--ghw, 520px), var(--sbcw, 640px) - 280px);
+}
+.win .sbc.det:not(.narrow) > .ghv.pane {
+  width: min(var(--ghw, 520px), var(--sbcw, 640px) - 280px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sbtx.ib {
+    transition: none;
+  }
+}
+:root[data-effects='off'] .sbtx.ib {
+  transition: none;
+}
+
+/* R29 (138): the side chats the thread keeps, from the clock in a side chat's head (SideRecent.svelte): its agent's
+   mark, the first words asked in it and when, the one showing marked. A Lumen pop-up as any other (Menu). */
+.pop.sdrec {
+  width: 272px;
+  max-width: calc(100vw - 16px);
+}
+.pop.sdrec .sdri {
+  height: 34px;
+  gap: 8px;
+}
+.pop.sdrec .sdri.on {
+  background: var(--color-hov);
+}
+.pop.sdrec .sdri.on .sdrt {
+  font-weight: 600;
+}
+.pop.sdrec .sdrt {
+  flex: 1;
+  min-width: 0;
+}
+.pop.sdrec .sdrt.sdrnew {
+  color: var(--color-m1);
+}
+.pop.sdrec .sdrw {
+  flex: none;
+  font-size: 12px;
+  color: var(--color-m2);
+  font-variant-numeric: tabular-nums;
+}
+.pop.sdrec .sdrn {
+  padding: 4px 10px 8px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+
+/* R29 (136): Side by Side's tabs on the open Fold, across the top of the left page (FoldTabs.svelte), the pills of the
+   computer's window bar (above) at touch size, sharing the row: the two on the pages lit; + and the lit Side by Side
+   key that closes it at the end. */
+.fsl {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.fsl > .fsc {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.fstabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 52px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--color-rule);
+  min-width: 0;
+}
+.fsts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fstw {
+  flex: 1 1 0;
+  max-width: 200px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.fstab {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--color-key-soft);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-m1);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.fstab > .ell {
+  min-width: 0;
+}
+.fstab > .unt {
+  color: var(--color-m2);
+}
+.fstw.on > .fstab {
+  background: var(--color-chosen);
+  color: var(--color-tx);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shade) 14%, transparent), 0 0 0 1px var(--color-line);
+}
+.fsadd .sbadd {
+  padding-top: 16px;
+}
+
+.sdgrip {position:absolute; inset:0 auto 0 -6px; width:12px; z-index:5; cursor:col-resize;touch-action:none;user-select:none; -webkit-app-region:no-drag;}
+.sdgrip::before {content:"";position:absolute;left:4px;top:calc(50% - 20px);width:3px;height:40px;border-radius:4px;background:var(--color-line)}
+.sdgrip:is(:hover,:focus-visible,:active)::before {background:var(--color-acc);height:100%;top:0}
+@media(pointer:coarse){.sdgrip{width:20px;left:-10px}.sdgrip::before{left:8px}}

@@ -1,0 +1,35 @@
+{
+  "threadId": "t-Zp4mQ1",
+  "base": "HEAD",
+  "files": [
+    {
+      "path": "src/upload.ts",
+      "status": "modified",
+      "add": 4,
+      "del": 1,
+      "binary": false,
+      "viewed": true,
+      "lines": 14
+    },
+    {
+      "path": "src/uploader.ts",
+      "status": "renamed",
+      "from": "src/upload-old.ts",
+      "add": 0,
+      "del": 0,
+      "binary": false,
+      "viewed": false,
+      "lines": 0
+    },
+    {
+      "path": "assets/logo.png",
+      "status": "added",
+      "add": 0,
+      "del": 0,
+      "binary": true,
+      "viewed": false,
+      "lines": 0
+    }
+  ],
+  "truncated": false
+}

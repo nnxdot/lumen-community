@@ -1,0 +1,337 @@
+/* REMOTE.md (round 9, lane offline): the line that says a phone shows what it had, and the line under each message,
+   queue change or answer that waits in the outbox. Loaded with the phone's list and a thread. */
+
+/* ---------- the list's line: at the top as the list scrolls ---------- */
+.offl {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -12px 6px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--s1);
+  color: var(--m1);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.fd .offl {
+  margin: 0 -8px 6px;
+}
+/* The Fold's list column is narrow: Try again as its drawing alone (its words in its label and tip). */
+.fd .offl .btn {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+.fd .offl .btn .otx {
+  display: none;
+}
+.offl .fic {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-8);
+  border: 1px solid var(--line);
+  background: var(--g);
+  color: var(--m1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.offl .fic i,
+.far-note.offt .fic i {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+  box-shadow: 0 0 0 2px var(--s1);
+}
+.offl .ow2 {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.offl .ow2 b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.offl .osub {
+  overflow-wrap: anywhere;
+}
+.offl .btn {
+  flex: none;
+}
+.far-note.offt .osn {
+  font-weight: 400;
+  color: var(--m1);
+}
+.far-note.offt .btn .ic {
+  margin-right: 2px;
+}
+
+/* ---------- one that waits in the outbox ---------- */
+.msg.q.ow .bub {
+  opacity: 1;
+}
+.msg.q.ow .owhat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: var(--tx);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.msg.q.ow .owhat .ic {
+  flex: none;
+  color: var(--m1);
+}
+.msg.q.ow .owhy {
+  margin-top: 6px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--radius-8);
+  background: var(--redbg);
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.msg.q.ow.bad .qw {
+  color: var(--red);
+}
+.msg.q.ow .qw.owrap {
+  white-space: normal;
+  text-align: right;
+}
+.msg.q.ow .qnow.oq {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--tx);
+}
+@media (hover: hover) and (pointer: fine) {
+  .msg.q.ow .qnow.oq:hover {
+    background: var(--s2);
+  }
+}
+.ph .msg.q.ow .qline {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+/* ---------- a thread's and a request's line on a phone and the Fold: under the bar, as Far's notice ---------- */
+.ph .far-note.offt {
+  position: absolute;
+  top: calc(var(--sat) + 54px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  border-top: 1px solid var(--rule);
+}
+.ph .far-note.offt ~ .pdet {
+  top: calc(var(--sat) + 54px + var(--far-h, 0px));
+}
+.fd .r .far-note.offt {
+  top: calc(var(--sat) + 60px);
+}
+.fd .r .far-note.offt ~ .pdet {
+  top: calc(var(--sat) + 60px + var(--far-h, 0px));
+}
+
+/* ---------- Round 26 (lane composer, Sam's 33, drawing r26-notes/3-phone-offline.html) ---------- */
+/* The one line under a thread's head: "Showing what you had at 12:16" and Retry (Devices for another computer of the
+   set), where the notice had four lines. Under the bar on a phone and the Fold, as before; in the flow elsewhere. */
+.far-note.offt.off1 {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px 4px 14px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.ph .far-note.offt.off1 {
+  padding: 4px 8px 4px 14px;
+  row-gap: 0;
+}
+.far-note.offt.off1 .o1i {
+  flex: none;
+  display: inline-flex;
+  color: var(--color-m1);
+}
+.far-note.offt.off1 .o1t {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-m1);
+}
+.far-note.offt.off1 .o1k {
+  flex: none;
+  margin: 0;
+}
+.ph .far-note.offt.off1 .o1k {
+  margin-left: 0;
+}
+/* The head's line while away: "Offline" in amber, then the project and the agent (OfflineHead). */
+.bst.ofh .stl {
+  margin-right: 0;
+}
+
+/* The one waiting line above the message box: "2 wait for DESKTOP-G9DMN3G", in amber, the list a press away. It
+   comes after the box in the page's order (the beam goes round its wrapper's first child) and is drawn above it, as
+   a long thread's strip is (compose/turn.css). */
+.bmh:has(> .owl) {
+  display: flex;
+  flex-direction: column;
+}
+.bmh > .owl {
+  order: -1;
+}
+.bmh:has(> .owl) > .comp,
+.bmh:has(> .owl) > .chint {
+  width: 100%;
+}
+.owl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  min-height: 36px;
+  margin: 0 auto 8px;
+  padding: 0 12px;
+  border-radius: var(--radius-12);
+  background: var(--color-amberbg);
+  color: var(--color-amber);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.owl.bad {
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+/* Open, it stays the line it was (a key's open fill would grey it). */
+.owl.k[data-state='open'],
+.owl.k[aria-expanded='true'] {
+  background: var(--color-amberbg);
+  color: var(--color-amber);
+  box-shadow: inset 0 0 0 1px var(--color-amberline);
+}
+.owl.k.bad[data-state='open'],
+.owl.k.bad[aria-expanded='true'] {
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+.owl .owlt {
+  flex: 1;
+  min-width: 0;
+}
+.owl .ic {
+  flex: none;
+}
+.ph .owl {
+  max-width: none;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+/* Its list: in the phone's sheet (compose/PSheet.svelte) and a computer's pop-up. */
+.owpop {
+  width: min(420px, calc(100vw - 24px));
+  padding: 12px 14px;
+}
+.owpop .owph {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-tx);
+  margin: 0;
+}
+.owsh .owd {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.owsh .owrs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: min(50vh, 360px);
+  overflow-y: auto;
+}
+.owsh .owr {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-rule);
+  font-size: 13.5px;
+  color: var(--color-tx);
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.owsh .owr .own {
+  color: var(--color-m2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.owsh .owr .owa {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.owsh .owr .owaw b {
+  font-weight: 600;
+}
+.owsh .owr .mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.owsh .owr .ows {
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.owsh .owr .ows.owrap {
+  overflow-wrap: anywhere;
+}
+.owsh .owr.bad .ows {
+  color: var(--color-red);
+}
+.owsh .owf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.owsh .owf .sp {
+  flex: 1;
+}
+.ph .owsh .owr {
+  font-size: 15px;
+  min-height: 52px;
+}
+.ph .owsh .owr .btn.sm,
+.ph .owsh .owf .btn.sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.ph .owsh .owrs {
+  max-height: 46vh;
+}

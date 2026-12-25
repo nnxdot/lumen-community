@@ -1,0 +1,56 @@
+/* r18-stream: a calm caret at the end of a reply while its words come (Markdown.svelte sets .md-writing, and takes it
+   away a moment after the last words). It sits after the last words of the last paragraph, heading, list item or
+   quote; after a table, a code block or a picture there is none. It breathes slowly (opacity only); Phosphor's is a
+   square block that blinks in two steps; under reduced motion or Effects: Off it is still. */
+.md.md-writing > p:last-child::after,
+.md.md-writing > h3:last-child::after,
+.md.md-writing > :is(ul, ol):last-child > li:last-child > .md-li::after,
+.md.md-writing > blockquote:last-child > p:last-child::after,
+.md.md-writing > .md-call:last-child .md-callb > p:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.16em;
+  background: var(--color-acc-tx);
+  border-radius: 1px;
+  animation: md-caret 1.1s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+/* An empty last item (its words not come yet) keeps the caret where its words will be. */
+.md.md-writing > :is(ul, ol):last-child > li:last-child:has(> :is(ul, ol)) > .md-li::after {
+  content: none;
+}
+@keyframes md-caret {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+:root[data-look-motion='dissolve'] .md.md-writing > p:last-child::after,
+:root[data-look-motion='dissolve'] .md.md-writing > h3:last-child::after,
+:root[data-look-motion='dissolve'] .md.md-writing > :is(ul, ol):last-child > li:last-child > .md-li::after,
+:root[data-look-motion='dissolve'] .md.md-writing > blockquote:last-child > p:last-child::after,
+:root[data-look-motion='dissolve'] .md.md-writing > .md-call:last-child .md-callb > p:last-child::after {
+  width: 0.55em;
+  border-radius: 0;
+  animation: md-caret-step 1s steps(1, end) infinite;
+}
+@keyframes md-caret-step {
+  50% {
+    opacity: 0;
+  }
+}
+:root[data-effects='off'] .md.md-writing *::after,
+:root[data-effects='off'] .md.md-writing > p:last-child::after {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md.md-writing *::after,
+  .md.md-writing > p:last-child::after {
+    animation: none !important;
+  }
+}

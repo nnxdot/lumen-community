@@ -1,0 +1,5 @@
+{
+  "threadId": "t-Zp4mQ1",
+  "path": "src/upload.ts",
+  "hunk": { "index": 1, "header": "@@ -9,6 +9,7 @@ export async function upload(file: File) {" }
+}

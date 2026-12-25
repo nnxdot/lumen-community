@@ -1,0 +1,24 @@
+{
+  "id": "t-Br8nX2",
+  "projectId": "p-Rk3vX9",
+  "machineId": "m-7Hq2LkP0aZ",
+  "title": "Fix the flaky upload test (undone)",
+  "agentId": "claude",
+  "access": "acceptEdits",
+  "createdAt": 1795000040000,
+  "updatedAt": 1795000040000,
+  "run": "idle",
+  "attention": {
+    "kind": "none",
+    "at": 1795000040000
+  },
+  "unread": false,
+  "done": false,
+  "queued": 0,
+  "pinned": false,
+  "forkedFrom": {
+    "threadId": "t-Zp4mQ1",
+    "entryId": "e-u2"
+  },
+  "undoneAt": 1795000040000
+}

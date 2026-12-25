@@ -1,0 +1,15 @@
+{
+  "id": "s-3",
+  "kind": "run",
+  "state": "ok",
+  "startedAt": 1795000002000,
+  "ms": 4180,
+  "command": "npm test -- upload",
+  "cwd": "C:\\Users\\dev\\code\\lumen",
+  "exitCode": 0,
+  "output": [
+    "> lumen@1.0.0 test",
+    "PASS src/upload.test.ts",
+    "Tests: 12 passed"
+  ]
+}

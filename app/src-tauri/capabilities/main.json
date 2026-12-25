@@ -1,0 +1,31 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "On a computer: the one window, moving it by its top bars, the app's own commands, the file and folder picker (paths only; saving is the app's own command, which opens the save dialog itself), the window's own drop event (dropped files' paths), links opened in the browser. The window's size and place are kept by the window-state plugin in Rust, with no command. The shell's lumen://open event (a tapped notice, NOTIFY.md) comes through the same listen permission.",
+  "platforms": [
+    "macOS",
+    "windows",
+    "linux"
+  ],
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "dialog:allow-open",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://*"
+        },
+        {
+          "url": "http://*"
+        }
+      ]
+    }
+  ]
+}

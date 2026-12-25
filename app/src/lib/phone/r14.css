@@ -1,0 +1,834 @@
+/* Round 14, lane r14-phone (docs/reports/R14-PHONE.md): Sam's 13, 14, 18, 19, 23, 24 and 27 on a phone and the open
+   Fold, from the drawings in lumen-next-drawings/r14-major/. Loaded with the phone's and the Fold's stylesheets, after
+   them. Colours are tokens only. */
+
+/* ---------- 13: a row in the computer's row language (m-pinbox.png) ---------- */
+.ph .pr.r14 {
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: center;
+  padding: 11px 8px 12px 4px;
+}
+.ph .pr.r14 > .u {
+  position: absolute;
+  left: -7px;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-blue);
+}
+.ph .pr.r14 > .rc {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  color: var(--m2);
+}
+.ph .pr.r14 > .rc > * {
+  grid-area: 1 / 1;
+}
+.ph .pr.r14 > .rc.rt-amber {
+  color: var(--color-amber);
+}
+.ph .pr.r14 > .rc.rt-ask {
+  color: var(--color-ask);
+}
+.ph .pr.r14 > .rc.rt-green {
+  color: var(--color-green);
+}
+.ph .pr.r14 > .rc.rt-red {
+  color: var(--color-red);
+}
+.ph .pr.r14 > .rc.rt-work {
+  color: var(--color-work);
+}
+.ph .pr.r14 > .rc .roil {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.ph .pr.r14 > .rc .ridle {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.ph .pr.r14.sw > .rc > .roil.roil-out {
+  animation: rl-ring 0.3s ease forwards;
+}
+.ph .pr.r14.sw > .rc > svg {
+  animation: rl-bd 0.2s var(--ease-out) 0.1s backwards;
+}
+.ph .pr.r14 > .t {
+  grid-row: 1;
+  grid-column: 2;
+  font: 500 15.5px/1.3 var(--font-sans);
+  color: var(--m1);
+}
+.ph .pr.r14.un > .t,
+.ph .pr.r14.sel > .t {
+  color: var(--color-tx);
+}
+.ph .pr.r14.un > .t {
+  font-weight: 650;
+}
+.ph .pr.r14 > .a {
+  grid-row: 1;
+  grid-column: 3;
+  justify-self: end;
+  font: 400 13px/1.3 var(--font-sans);
+  white-space: nowrap;
+}
+.ph .pr.r14 > .a.wt {
+  font-weight: 400;
+}
+.ph .pr.r14 > .s {
+  grid-row: 2;
+  grid-column: 2;
+  display: block;
+  -webkit-line-clamp: none;
+  font: 400 14px/1.35 var(--font-sans);
+  color: var(--m2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+}
+.ph .pr.r14 .rl-old {
+  white-space: nowrap;
+}
+.ph .pr.r14 .stl {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  margin-right: 6px;
+  font: 600 14px/1.35 var(--font-sans);
+  vertical-align: baseline;
+}
+.ph .pr.r14 .stl.grey {
+  color: var(--m1);
+}
+.ph .pr.r14 .stl.blue {
+  color: var(--color-ask);
+}
+.ph .pr.r14 .s .mono {
+  font-size: 13px;
+}
+.ph .pr.r14 > .ragt {
+  grid-row: 2;
+  grid-column: 3;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+}
+/* An agent's mark stays plain: Codex's white tile gets a hairline on the light ground, as on a computer. */
+:root:not([data-theme='dark']) .ph .pr.r14 img.agi[src$='/codex.svg'] {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+/* The Fold's chosen row keeps its fill; its unread dot stays in the margin. */
+.fd .flist .pr.r14 > .u {
+  left: -1px;
+}
+
+/* ---------- 13: the list's filters without the solid block: a soft fill on the chosen one, counts in colour ---------- */
+.ph .ptabs.lf > * {
+  background: none;
+  color: var(--m1);
+}
+.ph .ptabs.lf > .on {
+  /* The app's chosen fill (lane warm's --color-chosen; today's --color-raise until the join). */
+  background: var(--color-chosen, var(--color-raise));
+  color: var(--color-tx);
+}
+.ph .ptabs.lf .cpill {
+  background: none;
+  padding: 0 0 0 2px;
+  margin-right: 0;
+  min-width: 0;
+}
+.ph .ptabs.lf .cpill.need {
+  color: var(--color-amber);
+}
+.ph .ptabs.lf .cpill.chg {
+  color: var(--color-blue);
+}
+.ph .ptabs.lf.st .c {
+  color: var(--m2);
+}
+/* A phone's list stands on the same ground as the app's chosen fill in light (white on white): there the chosen filter
+   takes a touch of ink over it, so it shows in both themes. The Fold's list is on its own ground and keeps it plain. */
+[data-dev='phone'] .ptabs.lf > .on {
+  background: color-mix(in srgb, var(--color-tx) 8%, var(--color-chosen, var(--color-raise)));
+}
+/* On the chosen fill the counts take the text colour: amber and blue there fall under 4.5:1. */
+.ph .ptabs.lf > .on .cpill {
+  color: var(--color-tx);
+}
+.ph .ptabs.lf.st > .on .c {
+  color: var(--color-tx);
+}
+
+/* ---------- 18 and 24: a thread's title and state in the bar (n-phead.png, o-fold.png) ---------- */
+.ph .pnav.r14t {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-tx) 8%, transparent);
+}
+.ph .pnav.r14t .rb {
+  background: none;
+}
+.ph .pnav.r14t .ttl h1 {
+  font-weight: 650;
+}
+.ph .pnav .bst {
+  display: block;
+  max-width: 100%;
+  margin-top: 1px;
+  font: 400 12px/18px var(--font-sans);
+  color: var(--m2);
+}
+.ph .pnav .bst .stl {
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  font: 600 12px/18px var(--font-sans);
+  vertical-align: baseline;
+}
+.ph .pnav .bst .stl.grey {
+  color: var(--m1);
+}
+.ph .pnav .bst .stl.blue {
+  color: var(--color-ask);
+}
+.ph .pnav .fwt .bst {
+  text-align: left;
+}
+
+/* ---------- 14: a request in the computer's minimal look, at a finger's sizes (m-preq.png) ---------- */
+.ph .r10ask .r10lab {
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+.ph .r10ask .r10cmd {
+  padding: 12px 12px 4px 14px;
+}
+.ph .r10ask .r10cmd:last-child {
+  padding-bottom: 12px;
+}
+.ph .r10ask .r10in {
+  padding-bottom: 0;
+}
+.ph .r10ask .r10in:last-child {
+  padding-bottom: 12px;
+}
+.ph .r10ask .r10cp {
+  position: relative;
+}
+/* Drawn 24 by 24 on a phone; pressed 44 by 44 (rule 11). The box reaches left and down, inside the block's clipped
+   edge (9 px of room above the key, 8 at its right): a hit box past that edge would read as the command cut, and the
+   whole-request rule (offline/whole.ts) would refuse an Allow given while away. */
+.ph .r10ask .r10cp::after {
+  content: '';
+  position: absolute;
+  inset: -8px -6px -12px -14px;
+}
+.ph .r10ask .r10keys {
+  margin-top: 12px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.ph .r10ask .r10split {
+  flex: 1;
+  height: 44px;
+  gap: 10px;
+}
+.ph .r10ask .r10allow,
+.ph .r10ask .r10arrow,
+.ph .r10ask .r10deny {
+  height: 44px;
+  font-size: 15px;
+  gap: 8px;
+}
+/* Round 14, lane solar's pick E, joined: round keys, the reach arrow its own disc, 44 px to a finger. */
+.ph .r10ask .r10allow {
+  flex: 1;
+  justify-content: flex-start;
+  padding: 0 18px 0 12px;
+  border-radius: 999px;
+}
+.ph .r10ask .r10split:not(.solo) .r10allow {
+  border-radius: 999px;
+}
+.ph .r10ask .r10arrow {
+  width: 44px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+}
+.ph .r10ask .r10deny {
+  flex: none;
+  padding: 0 18px 0 12px;
+  border-radius: 999px;
+}
+/* The keys' hints as soft caps, as the drawing has them: white over the accent, the ink's soft fill on Deny. */
+.ph .r10ask .r10allow .kbd,
+.ph .r10ask .r10deny .kbd {
+  font: 600 11.5px/1 var(--font-sans);
+  border: 0;
+  border-radius: 5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  display: inline-grid;
+  place-items: center;
+}
+.ph .r10ask .r10allow .kbd {
+  color: var(--color-acc-on);
+  background: color-mix(in srgb, var(--color-acc-on) 16%, transparent);
+}
+.ph .r10ask .r10deny .kbd {
+  color: var(--m1);
+  background: color-mix(in srgb, var(--color-tx) 9%, transparent);
+}
+
+/* ---------- 23: Machines that scale to 20 (o-mach.png) ---------- */
+.ph .mcards.m14 {
+  gap: 0;
+  padding-top: 2px;
+}
+.ph .m14 .mfind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0 0 14px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-tx) 7%, transparent);
+  color: var(--m2);
+  flex: none;
+}
+.ph .m14 .mfind:focus-within {
+  box-shadow: 0 0 0 2px var(--color-blue);
+}
+.ph .m14 .mfind input {
+  flex: 1;
+  min-width: 0;
+  /* 44 px to a finger whatever the page around it does (rule 11). */
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-tx);
+  font: 400 16px var(--font-sans);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ph .m14 .mfind input::placeholder {
+  color: var(--m2);
+}
+.ph .m14 .mfind input::-webkit-search-cancel-button {
+  display: none;
+}
+.ph .m14 .mfn {
+  flex: none;
+  font: 400 15px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.ph .m14 .mgh {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 14px 8px;
+  font: 500 13px var(--font-sans);
+  color: var(--m2);
+}
+.ph .m14 .mgh .mgn {
+  font-variant-numeric: tabular-nums;
+}
+.ph .m14 .mgrp {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-tx) 5%, transparent);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.ph .m14 .mrw {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 14px;
+  text-align: left;
+  position: relative;
+}
+.ph .m14 .mgrp > * + * {
+  border-top: 1px solid color-mix(in srgb, var(--color-tx) 8%, transparent);
+}
+.ph .m14 .mrw.k:active {
+  transform: none;
+  background: color-mix(in srgb, var(--color-tx) 6%, transparent);
+}
+.ph .m14 .mrw.k:focus-visible {
+  outline-offset: -2px;
+}
+.ph .m14 .mic {
+  flex: none;
+  display: grid;
+  color: var(--m1);
+}
+.ph .m14 .mt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ph .m14 .mt b {
+  font: 600 15.5px/1.3 var(--font-sans);
+  color: var(--color-tx);
+}
+.ph .m14 .mrw.off .mt b {
+  color: var(--m1);
+}
+.ph .m14 .mt small {
+  font: 400 13px/1.35 var(--font-sans);
+  color: var(--m2);
+}
+.ph .m14 .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+}
+.ph .m14 .dot.off {
+  background: var(--color-dot-off);
+}
+.ph .m14 .dot.hold {
+  background: var(--color-amber);
+}
+.ph .m14 .chev {
+  flex: none;
+  color: var(--m2);
+}
+.ph .m14 .mheld {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 14px 12px 45px;
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--m1);
+}
+.ph .m14 .mgrp > .mheld {
+  border-top: 0;
+}
+.ph .m14 .mheld .mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--m2);
+  overflow-wrap: anywhere;
+}
+.ph .m14 .mmore {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 45px;
+  font: 500 14px var(--font-sans);
+  color: var(--m1);
+}
+.ph .m14 .mmore.k:active {
+  transform: none;
+  background: color-mix(in srgb, var(--color-tx) 6%, transparent);
+}
+.ph .m14 .empty {
+  padding: 12px 14px 22px;
+}
+.ph .m14 > .ucard,
+.ph .m14 > .mblock {
+  margin-bottom: 12px;
+}
+
+/* ---------- 19: Settings as an index (n-pset.png) ---------- */
+.ph .pnav.s14n .mid {
+  margin: 0;
+}
+.ph .pnav.s14n .sp14 {
+  background: none;
+  visibility: hidden;
+}
+.ph .pdet.s14 {
+  /* Round 18 (lane shell, a tester's note: "no extra space at the end of the screen"): room under the last row, clear
+     of the gesture line, on every Settings page of a phone and a Fold. */
+  padding: 14px 16px calc(var(--sab) + 40px);
+}
+.ph .s14 .sfind {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin: 0 0 18px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-tx) 7%, transparent);
+  color: var(--m2);
+}
+.ph .s14 .sfind:focus-within {
+  box-shadow: 0 0 0 2px var(--color-blue);
+}
+.ph .s14 .sfind input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-tx);
+  font: 400 16px var(--font-sans);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ph .s14 .sfind input::placeholder {
+  color: var(--m2);
+}
+.ph .s14 .sfind input::-webkit-search-cancel-button {
+  display: none;
+}
+.ph .s14 .sgrp {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-tx) 5%, transparent);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.ph .s14 .sgrp > * + * .srw,
+.ph .s14 .sgrp .srw + .srw {
+  border-top: 1px solid color-mix(in srgb, var(--color-tx) 8%, transparent);
+}
+.ph .s14 .srw {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  text-align: left;
+  color: var(--m1);
+}
+.ph .s14 .srw.k:active {
+  transform: none;
+  background: color-mix(in srgb, var(--color-tx) 6%, transparent);
+}
+.ph .s14 .srw.k:focus-visible {
+  outline-offset: -2px;
+}
+.ph .s14 .srw > .ic {
+  flex: none;
+}
+.ph .s14 .srw .sn {
+  flex: 1;
+  min-width: 0;
+  font: 500 16px var(--font-sans);
+  color: var(--color-tx);
+}
+.ph .s14 .srw.sub {
+  height: 46px;
+  padding-left: 49px;
+}
+.ph .s14 .srw.sub .sn {
+  font-size: 15px;
+  color: var(--m1);
+}
+.ph .s14 .srw .sv {
+  flex: 0 1 auto;
+  max-width: 45%;
+  font: 400 14px var(--font-sans);
+  color: var(--m2);
+}
+.ph .s14 .srw .sv.warn {
+  color: var(--color-amber);
+  font-weight: 600;
+}
+.ph .s14 .srw .chev {
+  flex: none;
+  color: var(--m2);
+}
+.ph .s14 .snone {
+  margin: 0;
+  padding: 4px 4px 20px;
+  font-size: 14px;
+  color: var(--m1);
+}
+
+/* ---------- 27: New thread's three pickers (p-pnew.png) ---------- */
+.ph .sheet .ntl.np14w {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 14px;
+  overflow: visible;
+}
+.ph .np14 {
+  height: 40px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 12px 0 10px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--color-tx) 7%, transparent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 15px var(--font-sans);
+  color: var(--color-tx);
+  white-space: nowrap;
+  position: relative;
+}
+.ph .np14::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+.ph .np14 > .ell {
+  min-width: 0;
+}
+.ph .np14 .npi {
+  color: var(--m1);
+  flex: none;
+}
+.ph .np14 .npc {
+  color: var(--m2);
+  flex: none;
+}
+.ph .np14 .nleft,
+.pop.np14 .pi .nleft {
+  flex: none;
+  font: 500 12.5px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.ph .np14[data-state='open'] {
+  background: color-mix(in srgb, var(--color-tx) 12%, transparent);
+}
+.ph .np14.k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.pop.np14 {
+  min-width: 220px;
+  max-width: min(340px, calc(100vw - 24px));
+  max-height: min(420px, calc(100dvh - 120px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pop.np14 .pi {
+  height: 44px;
+  gap: 10px;
+  font-size: 15px;
+}
+.pop.np14 .pi .ic {
+  width: auto;
+  height: auto;
+}
+.pop.np14 .pi .tick {
+  color: var(--color-tx);
+}
+.pop.np14 .pi.npoff {
+  color: var(--m1);
+}
+
+/* ---------- 24: the open Fold's places in a strip across the list's head (o-fold.png) ---------- */
+.fd .flcol.f14 {
+  left: 0;
+  top: calc(var(--sat) + 56px);
+}
+.fd .z14 {
+  position: absolute;
+  top: var(--sat);
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  background: var(--color-ground-list);
+  z-index: 5;
+}
+.fd .z14 .zk {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+  /* On a page too narrow for every place (a Fold of 824, book mode) the strip slides sideways, as the tab pills do:
+     nothing is cut. The place shown is kept in view (FoldStrip). */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.fd .z14 .zk::-webkit-scrollbar {
+  display: none;
+}
+.fd .z14 .zk > .k {
+  flex: none;
+  height: 36px;
+  min-width: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--m1);
+  position: relative;
+  font-size: 0;
+}
+/* Drawn 40 by 36, pressed 44 by 44 (rule 11). */
+.fd .z14 .zk > .k::after {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
+.fd .z14 .zk > .k.on {
+  padding: 0 12px 0 10px;
+  background: var(--color-chosen, var(--color-raise));
+  color: var(--color-tx);
+  font: 650 15px var(--font-sans);
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.fd .z14 .zk > .k:active {
+  transform: none;
+}
+.fd .z14 .zk > .k:not(.on):active {
+  background: color-mix(in srgb, var(--color-tx) 7%, transparent);
+}
+.fd .z14 .zk > .k:focus-visible,
+.fd .z14 > .k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+.fd .z14 .pi {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.fd .z14 .pi .ic {
+  width: 19px;
+  height: 19px;
+}
+.fd .z14 .zl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+/* The count beside the place shown sits on the chosen fill: in the text colour there, as the filters' (amber and green
+   on it fall under 4.5:1); the places not shown keep their coloured badges. */
+.fd .z14 .zc {
+  font: 650 12px var(--font-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-tx);
+}
+.fd .z14 .bdg {
+  position: absolute;
+  top: -7px;
+  left: calc(100% - 6px);
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font: 600 10px/15px var(--font-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-needtx);
+  background: var(--color-needbg);
+}
+.fd .z14 .bdg.chg {
+  color: var(--color-chgtx);
+  background: var(--color-chgbg);
+}
+.fd .z14 .bdg.bot {
+  color: var(--color-g);
+  background: var(--color-bot);
+}
+.fd .z14 > .zb {
+  flex: none;
+  width: 40px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--m1);
+  position: relative;
+}
+.fd .z14 > .znew {
+  flex: none;
+  width: 40px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  margin-left: 4px;
+  position: relative;
+}
+.fd .z14 > .zb::after,
+.fd .z14 > .znew::after {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
+
+/* 14: once a request opened from the Inbox is answered in its thread, the way on stands over the message box. */
+.ph .pcomp > .pnext14 {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-pop);
+  color: var(--color-tx);
+  font: 600 14px var(--font-sans);
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-pop);
+}
+.ph .pcomp > .pnext14::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.ph .pcomp > .pnext14 .ell {
+  min-width: 0;
+}
+
+/* 14: a question's Skip, 44 px wide to a finger (rule 11): the phone's link box, wider. */
+.ph .pskip .lk {
+  position: relative;
+}
+.ph .pskip .lk::after {
+  inset: -14px -10px;
+}

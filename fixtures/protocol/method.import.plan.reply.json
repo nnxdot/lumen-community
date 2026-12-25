@@ -1,0 +1,25 @@
+{
+  "app": "claude",
+  "places": [
+    {
+      "folder": "/Users/sam/code/lumen",
+      "threads": 120,
+      "projectId": "p-9xY2",
+      "name": "lumen"
+    },
+    {
+      "folder": "/Users/sam/code/site",
+      "threads": 60,
+      "name": "site"
+    },
+    {
+      "folder": "/Users/sam/old/tool",
+      "threads": 20,
+      "name": "tool",
+      "gone": true
+    }
+  ],
+  "noProject": 15,
+  "threads": 215,
+  "already": 0
+}

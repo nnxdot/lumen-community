@@ -1,0 +1,578 @@
+/* Round 28, lane spending (Sam's 110, way A of r28-notes/25-spending.html): the calm Spending page in one column: the
+   range, one headline, one chart and its tokens line, the "Where it went" card, the limits one row per agent, and a
+   quiet line to Settings → Spending. After spend.css, spend-r13.css and spend-r26.css. Colours from the theme's tokens
+   only, corners from the radius tokens; nothing moves (a press swaps what is shown, with no transition). */
+
+/* ---------- the column ---------- */
+.s26page .spg {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.smo.s28 {
+  gap: 0;
+}
+.s28range {
+  margin: 0 0 14px;
+  min-width: 0;
+}
+.s28range .sprange {
+  max-width: 100%;
+}
+.s28range .sprange > .k {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.s28hero {
+  margin: 0 0 18px;
+  min-width: 0;
+}
+.s28big {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s28big span {
+  margin-left: 6px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-m1);
+}
+.s28big.z0 {
+  color: var(--color-m1);
+}
+.s28sub {
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: var(--color-m1);
+}
+
+/* ---------- the chart ---------- */
+.s28chart .dchart {
+  margin-top: 6px;
+}
+.s28leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.s28leg span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.s28leg i {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  flex: none;
+}
+/* The month's days still to come: a low empty slot each. */
+.dcb.dcfut {
+  height: 3px;
+  align-self: end;
+  border-radius: calc(2px * var(--radius-scale, 1));
+  background: var(--color-s2);
+}
+.dcx .dcx0 {
+  left: 0;
+  transform: none;
+}
+.dcx .dcx1 {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.dcx .dcxt {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.dcx .dcxt.st {
+  left: 0 !important;
+  transform: none;
+}
+.dcx .dcxt.en {
+  left: auto !important;
+  right: 0;
+  transform: none;
+}
+
+/* ---------- the tokens line ---------- */
+.s28tl {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0 2px;
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.s28tl > span {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.s28tl b {
+  margin-left: 4px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.s28tl .s28tlb {
+  display: flex;
+  width: 90px;
+  height: 6px;
+  gap: 1px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--color-s2);
+}
+.s28tl i {
+  display: block;
+  height: 100%;
+}
+.s28tl .s28tlb i {
+  min-width: 2px;
+}
+.s28tl i.k {
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: calc(2px * var(--radius-scale, 1));
+}
+.s28tl .ti {
+  background: var(--color-m1);
+}
+.s28tl .to {
+  background: var(--color-acc);
+}
+.s28tl .tc {
+  background: var(--color-ctl);
+}
+
+/* ---------- the cards ---------- */
+.s28card {
+  container: s28 / inline-size;
+  min-width: 0;
+  margin-top: 18px;
+  padding: 10px 14px 6px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-14);
+  background: var(--color-raise);
+}
+.s28h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  margin-bottom: 4px;
+  min-width: 0;
+}
+.s28h h3 {
+  margin: 0;
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-tx);
+}
+.s28note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.s28h .s28by {
+  margin-left: auto;
+}
+.s28note + .s28by {
+  margin-left: 4px;
+}
+.s28empty {
+  margin: 4px 0 8px;
+  font-size: 12.5px;
+  color: var(--color-m2);
+}
+
+/* Where it went: the top five as ranked rows. */
+.s28br {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) minmax(60px, 170px) minmax(64px, max-content) 40px;
+  gap: 10px;
+  align-items: center;
+  min-height: 38px;
+  border-top: 1px solid var(--color-rule);
+}
+.s28h + .s28br {
+  border-top: 0;
+}
+.s28bi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  color: var(--color-m2);
+}
+.s28bn {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.s28bm {
+  grid-area: auto;
+  display: block;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.s28bm b {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transform-origin: left center;
+}
+.s28bm b.ink {
+  background: var(--color-m1);
+}
+.s28bv {
+  text-align: right;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+  white-space: nowrap;
+}
+.s28bp {
+  text-align: right;
+  font-size: 12px;
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.s28bm.q {
+  height: auto;
+  overflow: visible;
+  background: none;
+  text-align: right;
+  font-size: 12px;
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.s28br.quiet .s28bv,
+.s28tr.quiet .s28bv {
+  font-weight: 500;
+  color: var(--color-m1);
+}
+.s28dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-m2);
+}
+/* The rest, opened: plain short lines. */
+.s28tr {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 30px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.s28tr .s28bn {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-m1);
+}
+.s28tr .s28bv {
+  font-size: 13px;
+  font-weight: 500;
+}
+.s28tr .s28bp {
+  font-size: 12px;
+}
+.s28mr.k {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px 0 26px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+  text-align: left;
+}
+.s28mr.k[aria-expanded='true'] {
+  color: var(--color-tx);
+}
+.s28mr .s28m2 {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.s28mr > svg {
+  margin-left: auto;
+  color: var(--color-m2);
+}
+.s28mr.s28tk {
+  color: var(--color-m1);
+}
+.s28trend {
+  padding: 4px 0 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s28mr.k:hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+}
+
+/* Narrow (a phone, the Fold, a short window's column): each row's bar under its name. */
+@container s28 (max-width: 520px) {
+  .s28br {
+    grid-template-columns: 16px minmax(0, 1fr) auto 40px;
+    grid-template-areas:
+      'i n v p'
+      '. m m m';
+    row-gap: 6px;
+    padding: 9px 0 10px;
+  }
+  .s28br > .s28bi {
+    grid-area: i;
+  }
+  .s28br > .s28bn {
+    grid-area: n;
+  }
+  .s28br > .s28bm {
+    grid-area: m;
+  }
+  .s28br > .s28bv {
+    grid-area: v;
+  }
+  .s28br > .s28bp {
+    grid-area: p;
+  }
+  .s28h {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+}
+
+/* ---------- the limits: one row per agent ---------- */
+.s28lr {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 120px) 64px minmax(0, 1fr) 76px minmax(0, 150px) 14px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 13px;
+  text-align: left;
+  color: var(--color-tx);
+}
+.s28h + .s28lr {
+  border-top: 0;
+}
+.s28li {
+  display: inline-flex;
+}
+.s28ln {
+  font-weight: 600;
+}
+.s28ll {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.s28lb {
+  display: block;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.s28lb b {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transform-origin: left center;
+}
+.s28lp {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.s28lp.t-ok {
+  color: var(--color-tx);
+}
+.s28lp.t-mid {
+  color: var(--color-amber);
+}
+.s28lp.t-low {
+  color: var(--color-red);
+}
+.s28lt {
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.s28lc {
+  display: inline-flex;
+  color: var(--color-m2);
+}
+@media (hover: hover) and (pointer: fine) {
+  button.s28lr.k:hover {
+    background: var(--color-key-soft);
+  }
+}
+.s28ld {
+  padding: 0 0 10px 25px;
+}
+.s28lno {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 0 7px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--color-m2);
+}
+.s28lno.solo {
+  border-top: 0;
+  padding-top: 2px;
+}
+.s28lmk {
+  display: inline-flex;
+  flex: none;
+}
+.s28lmk > span {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 2px var(--color-raise);
+  background: var(--color-raise);
+}
+.s28lmk > span + span {
+  margin-left: -3px;
+}
+@container s28 (max-width: 520px) {
+  .s28lr {
+    grid-template-columns: 15px auto minmax(0, 1fr) auto 14px;
+    grid-template-areas:
+      'i n n p c'
+      '. m m m .'
+      '. l t t .';
+    row-gap: 5px;
+    padding-block: 9px;
+  }
+  .s28lr > .s28li {
+    grid-area: i;
+  }
+  .s28lr > .s28ln {
+    grid-area: n;
+  }
+  .s28lr > .s28lp {
+    grid-area: p;
+  }
+  .s28lr > .s28lc {
+    grid-area: c;
+  }
+  .s28lr > .s28lb {
+    grid-area: m;
+  }
+  .s28lr > .s28ll {
+    grid-area: l;
+  }
+  .s28lr > .s28lt {
+    grid-area: t;
+  }
+  .s28ld {
+    padding-left: 25px;
+  }
+}
+
+/* ---------- the line to Settings ---------- */
+.s28ql.k {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  margin-top: 14px;
+  padding: 0 8px;
+  border-radius: var(--radius-10);
+  font-size: 12.5px;
+  color: var(--color-m2);
+  text-align: center;
+}
+.s28ql b {
+  font-weight: 600;
+  color: var(--color-m1);
+}
+.s28ql b.t-warn {
+  color: var(--color-amber);
+}
+.s28ql b.t-over {
+  color: var(--color-red);
+}
+@media (hover: hover) and (pointer: fine) {
+  .s28ql.k:hover {
+    color: var(--color-tx);
+  }
+}
+.s28none {
+  margin-top: 4px;
+}
+
+/* ---------- a phone and the Fold ---------- */
+.smo.s28.touch .s28range .sprange {
+  display: flex;
+  width: 100%;
+}
+.smo.s28.touch .s28range .sprange > .k {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 6px;
+  font-size: 13.5px;
+}
+.smo.s28.touch .s28big {
+  font-size: 32px;
+}
+.smo.s28.touch .s28sub,
+.smo.s28.touch .s28bn,
+.smo.s28.touch .s28bv,
+.smo.s28.touch .s28lr {
+  font-size: 14px;
+}
+.smo.s28.touch .s28tr,
+.smo.s28.touch .s28tr .s28bn,
+.smo.s28.touch .s28tr .s28bv,
+.smo.s28.touch .s28lno,
+.smo.s28.touch .s28ql.k {
+  font-size: 13.5px;
+}
+.smo.s28.touch .s28mr.k {
+  height: 44px;
+  font-size: 14px;
+}
+.smo.s28.touch .s28ql.k {
+  min-height: 44px;
+}
+.smo.s28.touch .s28by > .k {
+  min-width: 0;
+  padding: 0 10px;
+}
+.psp.fold[data-side='right'] .smo.s28 > .s28card:first-child {
+  margin-top: 0;
+}

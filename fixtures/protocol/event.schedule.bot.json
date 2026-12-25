@@ -1,0 +1,51 @@
+{
+  "event": "schedule",
+  "seq": 613,
+  "data": {
+    "schedule": {
+      "id": "sc-b1",
+      "name": "Morning digest",
+      "agentId": "fake",
+      "model": "opus",
+      "effort": "high",
+      "access": "auto",
+      "worktree": false,
+      "text": "Check the nightly build and fix what failed. Start with @ci/nightly.yml",
+      "when": {
+        "kind": "daily",
+        "time": "09:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "thread": "new",
+      "overlap": "skip",
+      "catchUp": 60,
+      "dayMost": 24,
+      "on": true,
+      "by": "bot",
+      "createdAt": 1795392000000,
+      "updatedAt": 1795392000000,
+      "nextAt": 1795683600000,
+      "failures": 1,
+      "last": {
+        "id": "sr-a2",
+        "scheduleId": "sc-n1",
+        "dueAt": 1795510800000,
+        "at": 1795510800000,
+        "state": "failed",
+        "threadId": "t-Q2",
+        "detail": "npm test exited with 1",
+        "endedAt": 1795510860000
+      },
+      "look": "failed",
+      "botId": "b-Sc2",
+      "byId": "b-Sc2",
+      "byName": "Lumi"
+    }
+  }
+}

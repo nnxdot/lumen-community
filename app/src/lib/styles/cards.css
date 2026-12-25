@@ -1,0 +1,650 @@
+/* ---------- round 9, lane cards: the cards that wait on the person, and failures that name the fix ----------
+   Every value is from UI-RULES.md's scales and every colour a kit token, so the dark theme colours it as it does the
+   rest (rule 14). Next/docs/reports/R9-CARDS.md says what each piece is. */
+
+/* THREAD-07: an edit's change inside its card: 12 px mono on 20, gutters 46, 46 and 14 (UI-RULES.md 6, Diff line),
+   one gutter on a phone; a long line wraps. At most about fourteen lines in view, the rest scroll inside. */
+.adiff {
+  max-height: 290px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-g);
+  font: 12px/20px var(--font-mono);
+  color: var(--color-code);
+}
+.card.t-amber .adiff {
+  border-color: var(--color-amberline);
+}
+/* Code keeps its indentation: a long line runs on and the change scrolls sideways inside its box, each line's ground
+   as wide as the widest line. */
+.adiff .al {
+  display: grid;
+  grid-template-columns: 46px 46px 14px auto;
+  min-width: 100%;
+  width: max-content;
+}
+.adiff.one .al {
+  grid-template-columns: 40px 14px auto;
+}
+.adiff .no {
+  color: var(--color-m2);
+  text-align: right;
+  padding-right: 8px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.adiff .sg {
+  color: var(--color-m2);
+  user-select: none;
+}
+.adiff .tx {
+  white-space: pre;
+  padding-right: 12px;
+}
+.adiff .al.add {
+  background: var(--color-dadd);
+}
+.adiff .al.del {
+  background: var(--color-ddel);
+}
+.adiff .al.add .sg {
+  color: var(--color-green);
+}
+.adiff .al.del .sg {
+  color: var(--color-red);
+}
+.adiff .ahk {
+  background: var(--color-dhunk);
+  color: var(--color-dhunktx);
+  padding: 0 12px;
+  white-space: nowrap;
+  min-width: 100%;
+  width: max-content;
+}
+.adiff .anew,
+.adiff .amore {
+  position: sticky;
+  left: 0;
+  font: 12px/20px var(--font-sans);
+  color: var(--color-m2);
+  padding: 4px 12px;
+}
+.adiff .anew {
+  background: var(--color-head);
+  border-bottom: 1px solid var(--color-rule);
+}
+.askc .askd {
+  border: 1px solid var(--color-amberline);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.askc .askd .adiff {
+  border-bottom: 0;
+}
+
+/* THREAD-07: Deny's words. One line that grows, a field the size of the composer's text. */
+.denyrow {
+  margin: -12px 0 22px;
+}
+.askc .denyrow {
+  margin: 0 0 10px;
+}
+.dnote {
+  display: block;
+  width: 100%;
+  resize: none;
+  min-height: 38px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-ctl);
+  border-radius: 10px;
+  background: var(--color-g);
+  color: var(--color-tx);
+  font: 13.5px/20px var(--font-sans);
+  overflow-y: auto;
+}
+.dnote::placeholder {
+  color: var(--color-m2);
+}
+/* The keyboard's one ring (UI-RULES.md 7), as every control has it. */
+.dnote:focus {
+  outline: none;
+  border-color: var(--color-acc);
+}
+.dnote:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* THREAD-07: the Full access offer, and a key that is held. */
+.keys .fullo {
+  display: contents;
+}
+.fullo .more {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  text-decoration: none;
+}
+.fullo .more .ic {
+  transition: transform 150ms var(--ease-out);
+}
+.fullo .more .ic.up {
+  transform: rotate(180deg);
+}
+.fullbox {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-redline);
+  border-radius: 10px;
+  background: var(--color-g);
+}
+.fullbox p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.btn.hold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.btn.hold .hfill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-acc-ring);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.btn.hold.danger .hfill {
+  background: var(--color-redline);
+}
+.btn.hold.holding .hfill {
+  transform: scaleX(1);
+  transition: transform 600ms linear;
+}
+.btn.hold .kbd {
+  margin-left: 2px;
+}
+
+/* THREAD-05: the plan's card. Amber, as every request is while it waits (4); its plan on white. */
+.plancard {
+  border: 1px solid var(--color-amberline);
+  border-radius: 12px;
+  background: var(--color-g);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.plancard .plh {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--color-amberbg);
+  border-bottom: 1px solid var(--color-amberline);
+}
+.plancard .plh .ic {
+  margin-top: 1px;
+  color: var(--color-amber);
+  flex: none;
+}
+.plancard .pht {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.plancard .pht b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.plancard .pht small {
+  font-size: 12.5px;
+  color: var(--color-amberlab);
+}
+/* "Approved, it builds at Auto-edit." is never broken at the level's hyphen. */
+.plancard .pht .plvl {
+  display: inline-block;
+}
+.plancard .planbody {
+  max-height: 320px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px 4px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+/* The page's reset takes a list's marks; a plan's steps keep their numbers. */
+.plancard .planbody ol {
+  list-style: decimal;
+}
+.plancard .planbody ul {
+  list-style: disc;
+}
+.plancard .planbody li::marker {
+  color: var(--color-m2);
+}
+.plancard .planbody:focus {
+  outline: none;
+}
+.plancard .plannote {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--color-rule);
+}
+.plancard .plankeys {
+  padding: 0 14px;
+  margin-bottom: 12px;
+}
+.plancard .plnote {
+  margin: -4px 14px 12px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.plancard .planfull {
+  padding: 0 14px 14px;
+}
+.plancard.compact .planbody {
+  max-height: 240px;
+}
+.planwait {
+  height: 220px;
+  border: 1px solid var(--color-amberline);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+/* THREAD-06: questions asked at once: a chip for each, any that apply as tick boxes, words beside them. */
+.qchips {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.qchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  max-width: 220px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  border: 1px solid var(--color-line);
+  background: var(--color-g);
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.qchip.on {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+  color: var(--color-acc-on);
+  font-weight: 600;
+}
+.qchip.done .ic {
+  color: var(--color-green);
+}
+.qcard .qq.qbox {
+  margin-bottom: 8px;
+  max-width: none;
+}
+/* In a thread the card is blue already: the question sits on white in it. */
+.askc .qcard .qq.qbox {
+  background: var(--color-g);
+}
+.sname {
+  overflow-wrap: anywhere;
+}
+/* A field a phone scrolls into view above its keyboard keeps the page's head clear of it. */
+.dnote,
+.qwords,
+.secret .sfield input {
+  scroll-margin: 96px 0 120px;
+}
+.qcard .qhow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.opt .cb {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid var(--color-ctl);
+  flex: none;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+}
+.opt.on .cb {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.opt.on .cb .ic {
+  stroke-width: 3;
+}
+.qwords {
+  display: block;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  margin: -6px 0 14px;
+  border: 1px solid var(--color-ctl);
+  border-radius: 10px;
+  background: var(--color-g);
+  color: var(--color-tx);
+  font: 13.5px var(--font-sans);
+}
+.qwords.solo {
+  margin-top: 0;
+}
+.qwords::placeholder {
+  color: var(--color-m2);
+}
+.qwords:focus {
+  outline: none;
+  border-color: var(--color-acc);
+}
+.qwords:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.keys > .sp {
+  flex: 1;
+}
+.qcard.compact .qkeys {
+  margin-bottom: 0;
+}
+.askc .qcard .opts {
+  margin-bottom: 10px;
+}
+.askc .qcard .qwords {
+  margin-bottom: 10px;
+}
+
+/* THREAD-52: a secret. The field is mono, a password; where it goes is said under it with a lock. */
+.secret .sch {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  margin-bottom: 6px;
+}
+.secret .sch .ic {
+  margin-top: 2px;
+  flex: none;
+  color: var(--color-amber);
+}
+.secret .sch b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.secret .spurp {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.secret.compact .spurp {
+  font-size: 13px;
+  color: var(--color-m1);
+  margin-bottom: 10px;
+}
+.secret .sfield {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--color-ctl);
+  border-radius: 10px;
+  background: var(--color-g);
+  margin-bottom: 8px;
+}
+.secret .sfield:focus-within {
+  border-color: var(--color-acc);
+}
+.secret .sfield:has(input:focus-visible) {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.secret .sfield input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--color-tx);
+  font-size: 13px;
+}
+.secret .sfield input::placeholder {
+  color: var(--color-m2);
+  font-family: var(--font-sans);
+}
+.secret .swhere {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.secret .swhere .ic {
+  margin-top: 2px;
+  flex: none;
+}
+.secret.compact .skeys {
+  margin-bottom: 0;
+}
+
+/* THREAD-08: what kind of failure it is. Red for what needs the agent set up again, amber for what passes. */
+.fixc {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--color-redline);
+  border-radius: 12px;
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+.fixc.warm {
+  border-color: var(--color-amberline);
+  background: var(--color-amberbg);
+  color: var(--color-amber);
+}
+.fixc > .ic {
+  flex: none;
+  margin-top: 1px;
+}
+.fixc .fxt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.fixc .fxt b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.fixc .fxt small {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.fixc .fxt small.solo {
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.fixc.compact {
+  padding: 0;
+  border: 0;
+  background: none;
+  margin-bottom: 10px;
+}
+.askc.fixa .keys {
+  margin: 0;
+}
+
+/* p11: after an answer on a phone, the way on is a big key in the bottom third. */
+.pkeys .pnext {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  margin-top: 10px;
+  padding: 0 18px;
+  border-radius: 26px;
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 0;
+}
+.pkeys .pnext .ell {
+  min-width: 0;
+}
+.pkeys .pnext .ic {
+  flex: none;
+}
+.pkeys .pnext.k:active {
+  transform: scale(0.97);
+}
+.pskip {
+  margin: -4px 0 18px;
+}
+.pskip .lk {
+  font-size: 14px;
+}
+
+/* A phone's and a Fold's cards: the type of a phone (UI-RULES.md 3), 16 px in every field. */
+.ph1 .dnote,
+.ph .dnote,
+.ph .qwords,
+.ph .secret .sfield input {
+  font-size: 16px;
+}
+.ph .qwords,
+.ph .secret .sfield {
+  height: 46px;
+}
+.ph .dnote {
+  min-height: 46px;
+  padding: 12px 14px;
+  line-height: 22px;
+}
+.ph .denyrow {
+  margin: 0 0 14px;
+}
+.ph .fullo {
+  margin-bottom: 18px;
+}
+.ph .fullo .more {
+  font-size: 14px;
+  margin-left: 0;
+}
+.ph .fullo .fullbox {
+  margin-top: 10px;
+}
+.ph .qchip {
+  height: 32px;
+  border-radius: 16px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.ph .qcard .qhow {
+  font-size: 13px;
+}
+.ph .qcard .opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ph .qcard .opt {
+  font-size: 13.5px;
+  padding: 11px 12px;
+}
+.ph .qcard .opt.on {
+  padding: 10px 11px;
+}
+.ph .qcard .opt b {
+  font-size: 14.5px;
+}
+.ph .plancard .pht b {
+  font-size: 15px;
+}
+.ph .plancard .pht small {
+  font-size: 14px;
+}
+.ph .plancard .planbody {
+  max-height: none;
+  font-size: 15px;
+}
+.ph .plancard .plnote {
+  margin: 0 14px 10px;
+  font-size: 13px;
+}
+.ph .secret .spurp {
+  font-size: 15px;
+}
+.ph .secret .swhere {
+  font-size: 13px;
+}
+.ph .secret .two.sinl {
+  margin-bottom: 18px;
+}
+.ph .fixc .fxt b {
+  font-size: 15px;
+}
+.ph .fixc .fxt small,
+.ph .fixc .fxt small.solo {
+  font-size: 14px;
+}
+.ph .pkeys .after.ok + .pnext,
+.ph .pkeys .after.no + .pnext {
+  margin-top: 10px;
+}
+.ph .two .yes .ell {
+  min-width: 0;
+}
+
+/* Hover only for a mouse (UI-RULES.md 1.8). */
+@media (hover: hover) and (pointer: fine) {
+  .qchip:not(.on):hover {
+    background: var(--color-hov);
+  }
+  .fullo .more:hover {
+    color: var(--color-tx);
+  }
+}
+
+/* Under reduced motion the hold still takes 600 ms, its ground does not sweep: it fills when chosen. */
+@media (prefers-reduced-motion: reduce) {
+  .btn.hold.holding .hfill {
+    transition: none;
+    transform: scaleX(0);
+  }
+  .fullo .more .ic {
+    transition: none;
+  }
+}

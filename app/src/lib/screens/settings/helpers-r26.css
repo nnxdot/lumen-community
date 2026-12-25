@@ -1,0 +1,41 @@
+/* Lane helpers (round 26): "Helpers start at" in Settings → Threads, the access ladder's own look with one choice
+   more: As the agent asks across the top, the four levels under it side by side (two by two in a narrow pane; one a
+   row on a phone and the Fold, as the ladder above). Only the app's tokens. */
+.sett .thr .hlprow {
+  border-top: 1px solid var(--color-rule);
+  grid-template-columns: minmax(0, 1fr);
+}
+.sett .thr .thladder.hlpladder:not(.touch) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.sett .thr .thladder.hlpladder:not(.touch) > .thl:first-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+.sett .thr .thladder.hlpladder:not(.touch) > .thl:nth-child(2) {
+  border-left: 0;
+}
+.sett .thr .thladder.hlpladder:not(.touch) > .thl:nth-child(n + 2) {
+  border-top: 1px solid var(--color-rule);
+}
+.sett .thr .hlpladder .hlpn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.sett .thr .hlpladder .thl.on.hlpask {
+  background: var(--color-acc-pale);
+}
+@container setpane (max-width: 619.5px) {
+  .sett .thr .thladder.hlpladder:not(.touch) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sett .thr .thladder.hlpladder:not(.touch) > .thl:nth-child(3) {
+    border-left: 1px solid var(--color-rule);
+  }
+  .sett .thr .thladder.hlpladder:not(.touch) > .thl:nth-child(4) {
+    border-left: 0;
+  }
+}

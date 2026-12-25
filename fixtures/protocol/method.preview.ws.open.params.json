@@ -1,0 +1,13 @@
+{
+  "forwardId": "pf_1",
+  "path": "/?token=abc",
+  "protocols": [
+    "vite-hmr"
+  ],
+  "headers": [
+    [
+      "Origin",
+      "http://localhost:5173"
+    ]
+  ]
+}

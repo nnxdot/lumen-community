@@ -1,0 +1,13 @@
+{
+  "branchId": "t-Br8nX2",
+  "turns": 2,
+  "files": "restored",
+  "restore": {
+    "id": "r-Kd9",
+    "at": 1795000040000,
+    "checkpoint": "9f1c2b7e4d3a5f60718293a4b5c6d7e8f9012345",
+    "entryId": "e-u2",
+    "undone": false
+  },
+  "draft": "Make the upload test wait for the server"
+}

@@ -1,0 +1,41 @@
+{
+  "event": "bots",
+  "seq": 602,
+  "data": {
+    "bots": {
+      "bots": [
+        {
+          "id": "b-Lm1",
+          "name": "Lumi",
+          "face": {
+            "color": "#7c3aed",
+            "initials": "L"
+          },
+          "agentId": "claude",
+          "brief": "You are Lumi, my helper in Lumen. Keep it short.",
+          "access": "plan",
+          "caps": {
+            "hour": 10,
+            "day": 60
+          },
+          "on": true,
+          "watch": {
+            "scope": "all",
+            "needs": true,
+            "fails": true,
+            "finishes": false,
+            "limitPct": 80
+          },
+          "threadId": "t-Lb1",
+          "lumi": true,
+          "createdAt": 1795000000000,
+          "order": 0,
+          "run": "idle",
+          "runsHour": 1,
+          "runsDay": 4
+        }
+      ],
+      "paused": false
+    }
+  }
+}

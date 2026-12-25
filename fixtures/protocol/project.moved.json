@@ -1,0 +1,18 @@
+{
+  "id": "p_lumen",
+  "name": "lumen",
+  "path": "/Users/dev/Developer/lumen",
+  "machineId": "m_mac01",
+  "color": "#2f9e8f",
+  "order": 3,
+  "isGit": true,
+  "working": 0,
+  "branch": "main",
+  "moved": {
+    "machineId": "m_pc01",
+    "machineName": "DELTA",
+    "projectId": "p_there",
+    "path": "C:\\Users\\dev\\Developer\\lumen",
+    "at": 1764068460000
+  }
+}

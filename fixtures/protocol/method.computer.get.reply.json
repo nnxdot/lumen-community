@@ -1,0 +1,78 @@
+{
+  "use": {
+    "on": true,
+    "level": "auto",
+    "never": [
+      {
+        "name": "Passwords",
+        "bundleId": "com.apple.Passwords"
+      },
+      {
+        "name": "Keychain Access",
+        "bundleId": "com.apple.keychainaccess"
+      },
+      {
+        "name": "1Password",
+        "bundleId": "com.1password.1password"
+      }
+    ],
+    "alwaysApps": [
+      "Safari"
+    ]
+  },
+  "perms": {
+    "accessibility": "allowed",
+    "screen": "notYet",
+    "asksAs": "Lumen"
+  },
+  "driver": {
+    "present": true,
+    "version": "0.73.4",
+    "running": true
+  },
+  "overrides": [
+    {
+      "threadId": "t_1",
+      "level": "acceptEdits"
+    },
+    {
+      "botId": "b_1",
+      "alwaysAsk": true
+    }
+  ],
+  "live": [
+    {
+      "threadId": "t_1",
+      "entryId": "e_9",
+      "agentId": "claude",
+      "who": "Claude Code",
+      "app": "Safari",
+      "bounds": {
+        "x": 100.0,
+        "y": 80.0,
+        "width": 900.0,
+        "height": 600.0
+      },
+      "level": "auto",
+      "startedAt": 1795000000000,
+      "steps": [
+        {
+          "text": "Looked at Safari",
+          "state": "done",
+          "at": 1795000001000
+        },
+        {
+          "text": "Typed into “Email”",
+          "state": "done",
+          "at": 1795000002000
+        },
+        {
+          "text": "Clicked “Sign in”",
+          "state": "now",
+          "at": 1795000003000
+        }
+      ],
+      "picture": "data:image/png;base64,iVBORw0KGgo="
+    }
+  ]
+}

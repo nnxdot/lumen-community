@@ -1,0 +1,27 @@
+{
+  "name": "Nightly build",
+  "projectId": "p-Rk3vX9",
+  "agentId": "claude",
+  "model": "opus",
+  "effort": "high",
+  "access": "auto",
+  "worktree": true,
+  "text": "Check the nightly build and fix what failed.",
+  "when": {
+    "kind": "daily",
+    "time": "09:00",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "thread": "new",
+  "overlap": "skip",
+  "catchUp": 60,
+  "dayMost": 24,
+  "on": true,
+  "by": "person"
+}

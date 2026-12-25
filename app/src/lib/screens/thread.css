@@ -1,0 +1,331 @@
+/* A thread's polish (POLISH.md 2, 7, 9, 15, 16, 25, 41, 44, 45, 53, 55; Next/docs/reports/R4-THREAD.md), loaded with
+   the thread, the review and a phone's or a Fold's layout, never on a computer's first page. Colours are the kit's
+   tokens; the values are the drawings' (polish/more2.mjs, faces2.mjs, feel.mjs). Hover rules sit inside the mouse's
+   media query; every animation here shows its end state at once under reduced motion. */
+
+/* ---------- 7: your message in the accent ---------- */
+.msg.me:not(.q) .bub:not(.discord-message) {
+  background: var(--color-mine);
+  color: var(--color-mine-tx);
+}
+.msg.me.found:not(.q) .bub {
+  background: var(--color-mine);
+  box-shadow: 0 0 0 3px var(--color-acc-ring);
+}
+.msg.me {
+  position: relative;
+}
+/* "working" beside the agent's name: plain text in the muted ink (61). */
+.msg.ag .who .wk {
+  font-weight: 400;
+  color: var(--color-m1);
+}
+
+/* ---------- 25: inline code on a chip ---------- */
+.md :not(pre) > code {
+  background: var(--color-s1);
+  border: 1px solid var(--color-rule);
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: var(--color-syn-kw);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 16: the turn's summary as counted icons ---------- */
+.wd .ts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.wd > .k .ts .ic,
+.wd .wds .ts .ic {
+  width: 14px;
+  height: 14px;
+  transform: none;
+  transition: none;
+}
+.wd .ts.k-read {
+  color: var(--color-ask);
+}
+.wd .ts.k-edit {
+  color: var(--color-edited);
+}
+.wd .ts.k-run {
+  color: var(--color-tx);
+}
+.wd .wds {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--color-m2);
+}
+
+/* ---------- 9, 53: the plan's progress and the running step ---------- */
+.plan .ph2 .pseg {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 3px;
+  min-width: 0;
+  max-width: 50%;
+}
+.plan .ph2 .pseg i {
+  position: relative;
+  display: block;
+  width: 20px;
+  flex: 0 1 auto;
+  min-width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.plan .ph2 .pseg i.d {
+  background: var(--color-meter-ok);
+}
+.plan .ph2 .pseg i.n {
+  background: var(--color-ctl);
+}
+.plan .ph2 .pseg i.d.tk {
+  background: var(--color-s2);
+}
+.plan .ph2 .pseg i.n.on {
+  background: var(--color-acc);
+}
+.plan .ph2 .pseg .segin {
+  position: absolute;
+  inset: 0;
+  background: var(--color-meter-ok);
+  animation: oilfade 300ms ease both;
+}
+.plan .ph2 .pof {
+  margin-left: 8px;
+}
+.plan .pr2 {
+  position: relative;
+}
+.plan .pr2 .plbar {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-acc);
+}
+.plan .pr2 .plbar.slid {
+  animation: planslide 280ms cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+@keyframes planslide {
+  from {
+    transform: translateY(calc(-100% - 12px));
+  }
+}
+.plan .pr2 .tkw {
+  position: relative;
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+.plan .pr2 .tkw .ic {
+  position: absolute;
+  inset: 0;
+}
+.plan .pr2 .ic.spinout {
+  animation: planfadeout 150ms ease both;
+}
+.plan .pr2 .ic.tickin {
+  animation: plantick 250ms var(--ease-out) 100ms both;
+}
+.plan .pr2 .ic.spinin {
+  animation: oilfade 150ms ease 200ms both;
+}
+@keyframes plantick {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes planfadeout {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- 15: the thread's head ---------- */
+.thd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-rule);
+  min-width: 0;
+}
+.thd .thx {
+  flex: 1;
+  min-width: 0;
+}
+.thd h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+}
+.thd h2.unt {
+  color: var(--color-m2);
+}
+.thd .ths {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--color-m1);
+  white-space: nowrap;
+}
+.thd .thw {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 45%;
+  flex: none;
+}
+.thd .thr {
+  min-width: 0;
+  white-space: pre;
+}
+.thd .thl {
+  margin: 0 0 0 8px;
+  flex: none;
+}
+.thd .thdot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: 0;
+}
+
+/* ---------- 41: a message's actions as one small raised bar (a computer) ---------- */
+.mbar {
+  position: absolute;
+  right: 10px;
+  top: -15px;
+  z-index: 2;
+  display: flex;
+  gap: 1px;
+  padding: 2px;
+  background: var(--color-g);
+  border-radius: 9px;
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 2px 8px color-mix(in srgb, var(--color-shade) 12%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.agw > .mbar {
+  right: 0;
+}
+/* Leave the completed reply's Review button reachable when hover reveals the toolbar. */
+.agw:has(> .ag .review-changes) > .mbar {
+  top: auto;
+  bottom: 100%;
+}
+/* The keyboard in the message shows its bar; a click's focus does not hold it once the pointer leaves. */
+.msg:focus-visible > .mbar,
+.agw:focus-visible > .mbar,
+.msg:has(> .mbar :focus-visible) > .mbar,
+.agw:has(> .mbar :focus-visible) > .mbar,
+.mbar:has([aria-expanded='true']) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mbk {
+  width: 28px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-m1);
+}
+.mbk[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.mbk[aria-expanded='true'] {
+  background: var(--color-sel);
+}
+
+/* A message as a stop for Tab (a computer): the one focus ring. */
+.msg[role='article']:focus-visible,
+.agw[role='article']:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* ---------- 44: the composer lights up when there is something to send ---------- */
+.comp.lit,
+.comp.lit:focus-within {
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 3px var(--color-acc-ring);
+}
+/* The access key is the level's own chip (8, 48). */
+.comp .chip.acck {
+  padding: 0;
+  border: 0;
+  background: none;
+  height: auto;
+}
+
+/* ---------- a phone and a Fold ---------- */
+.ph .pnav .ttl.hid {
+  visibility: hidden;
+}
+.ph .thd h2 {
+  font-size: 22px;
+  line-height: 28px;
+}
+.ph .thd .ths {
+  font-size: 14px;
+}
+.ph .comp.lit,
+.ph .comp.lit:focus-within {
+  box-shadow:
+    0 0 0 3px var(--color-acc-ring),
+    0 4px 16px color-mix(in srgb, var(--color-shade) 8%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .msg:hover > .mbar,
+  .agw:hover > .mbar {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mbk:not([aria-disabled='true']):hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan .ph2 .pseg .segin,
+  .plan .pr2 .plbar.slid,
+  .plan .pr2 .ic.spinout,
+  .plan .pr2 .ic.tickin,
+  .plan .pr2 .ic.spinin {
+    animation: none;
+  }
+  .plan .pr2 .ic.spinout {
+    opacity: 0;
+  }
+}

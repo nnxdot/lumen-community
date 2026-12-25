@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "aj_C1",
+    "agentId": "codex",
+    "kind": "signIn",
+    "state": "working",
+    "startedAt": 1764068400000,
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Sign in to Codex with your ChatGPT plan",
+        "command": "codex login --device-auth",
+        "state": "working",
+        "output": [
+          "Follow these steps to sign in with ChatGPT using device code authorization:",
+          "1. Open this link in your browser and sign in to your account",
+          "   https://auth.openai.com/codex/device",
+          "2. Enter this one-time code (expires in 15 minutes)",
+          "   WDJB-MJHT"
+        ]
+      },
+      {
+        "id": "look",
+        "title": "See that Codex is signed in",
+        "state": "waiting"
+      }
+    ],
+    "way": "plan",
+    "link": "https://auth.openai.com/codex/device",
+    "code": "WDJB-MJHT"
+  }
+}

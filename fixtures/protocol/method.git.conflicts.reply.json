@@ -1,0 +1,37 @@
+{
+  "op": "merge",
+  "theirs": "feature/x",
+  "ours": "main",
+  "files": [
+    {
+      "path": "src/upload.ts",
+      "seen": "f00dfeed",
+      "conflicts": 1,
+      "parts": [
+        {
+          "same": [
+            "import x from 'y';"
+          ]
+        },
+        {
+          "ours": [
+            "retry(3);"
+          ],
+          "theirs": [
+            "retry(5);"
+          ],
+          "base": [
+            "retry(1);"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "logo.png",
+      "seen": "deleted",
+      "parts": [],
+      "conflicts": 0,
+      "why": "binary"
+    }
+  ]
+}

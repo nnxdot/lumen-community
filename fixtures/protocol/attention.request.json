@@ -1,0 +1,7 @@
+{
+  "kind": "request",
+  "at": 1795000009000,
+  "pendingId": "q-8sKw2",
+  "detail": "rm -rf build && npm run build",
+  "tool": "run"
+}

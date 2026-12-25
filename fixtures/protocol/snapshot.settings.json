@@ -1,0 +1,197 @@
+{
+  "seq": 412,
+  "engine": {
+    "version": "0.1.0",
+    "protocol": 1,
+    "machineId": "m-7Hq2LkP0aZ",
+    "features": []
+  },
+  "machines": [
+    {
+      "id": "m-7Hq2LkP0aZ",
+      "name": "workpc",
+      "os": "windows",
+      "online": true,
+      "self": true
+    }
+  ],
+  "agents": [
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "mark": "CC",
+      "installed": true,
+      "version": "2.1.40",
+      "models": [
+        {
+          "id": "opus",
+          "name": "Opus"
+        },
+        {
+          "id": "sonnet",
+          "name": "Sonnet"
+        }
+      ],
+      "defaultModel": "opus",
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "access": {
+        "plan": "asks",
+        "acceptEdits": "asks",
+        "auto": "reviewed",
+        "fullAccess": "unasked"
+      },
+      "can": [
+        "steer",
+        "images",
+        "files",
+        "fork",
+        "effort",
+        "plan",
+        "commands"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "mark": "CX",
+      "installed": false,
+      "models": [],
+      "access": {
+        "plan": "asks",
+        "acceptEdits": "asks",
+        "auto": "reviewed",
+        "fullAccess": "unasked"
+      },
+      "can": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "p-Rk3vX9",
+      "name": "lumen",
+      "path": "C:\\Users\\dev\\code\\lumen",
+      "machineId": "m-7Hq2LkP0aZ",
+      "color": "#2f9e8f",
+      "order": 0,
+      "isGit": true,
+      "branch": "main",
+      "working": 1
+    }
+  ],
+  "threads": [
+    {
+      "id": "t-Zp4mQ1",
+      "projectId": "p-Rk3vX9",
+      "machineId": "m-7Hq2LkP0aZ",
+      "title": "Fix the flaky upload test",
+      "agentId": "claude",
+      "model": "opus",
+      "effort": "high",
+      "access": "acceptEdits",
+      "branch": "main",
+      "createdAt": 1795000000000,
+      "updatedAt": 1795000009000,
+      "run": "waiting",
+      "attention": {
+        "kind": "request",
+        "at": 1795000009000,
+        "pendingId": "q-8sKw2",
+        "detail": "rm -rf build && npm run build",
+        "tool": "run"
+      },
+      "unread": true,
+      "done": false,
+      "change": {
+        "files": 3,
+        "add": 41,
+        "del": 7
+      },
+      "queued": 1,
+      "pinned": true
+    },
+    {
+      "id": "t-Bb2",
+      "machineId": "m-7Hq2LkP0aZ",
+      "title": "",
+      "agentId": "fake",
+      "access": "plan",
+      "createdAt": 1795000000000,
+      "updatedAt": 1795000000000,
+      "run": "idle",
+      "attention": {
+        "kind": "none",
+        "at": 1795000000000
+      },
+      "unread": false,
+      "done": false,
+      "queued": 0,
+      "pinned": false
+    },
+    {
+      "id": "t-Cc3",
+      "machineId": "m-7Hq2LkP0aZ",
+      "title": "Later",
+      "agentId": "fake",
+      "access": "plan",
+      "createdAt": 1795000000000,
+      "updatedAt": 1795000000000,
+      "run": "idle",
+      "attention": {
+        "kind": "finished",
+        "at": 1795000000000,
+        "detail": "All 212 tests pass."
+      },
+      "unread": false,
+      "done": true,
+      "queued": 0,
+      "pinned": false,
+      "snoozedUntil": 1795003600000
+    }
+  ],
+  "usage": [
+    {
+      "agentId": "claude",
+      "readable": true,
+      "windows": [
+        {
+          "name": "5h",
+          "usedPct": 41.5,
+          "resetsAt": 1795007200000
+        },
+        {
+          "name": "week",
+          "usedPct": 12.25
+        },
+        {
+          "name": "week",
+          "usedPct": 66.5,
+          "resetsAt": 1795259200000,
+          "model": "opus"
+        }
+      ],
+      "readAt": 1794999880000
+    },
+    {
+      "agentId": "codex",
+      "readable": false,
+      "windows": []
+    }
+  ],
+  "settings": {
+    "defaultAgent": "claude",
+    "defaultModels": {
+      "claude": "opus",
+      "codex": "gpt-5.5"
+    },
+    "defaultEfforts": {
+      "claude": "high"
+    },
+    "defaultAccess": "acceptEdits",
+    "defaultWorktree": true,
+    "machineName": "Sam's PC"
+  }
+}

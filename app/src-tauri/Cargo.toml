@@ -1,0 +1,118 @@
+[package]
+name = "lumen-next"
+description = "Lumen Next: the Tauri shell that starts or finds lumen-engine and carries the UI's frames to it"
+version.workspace = true
+edition.workspace = true
+# Tauri 2.12 needs Rust 1.90.
+rust-version = "1.90"
+publish.workspace = true
+
+# A library for the phone's app (Tauri's mobile entry point; cdylib for Android, staticlib for iOS), and the
+# program on a computer.
+[lib]
+name = "lumen_next_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "lumen-next"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+lumen-client.workspace = true
+# JOIN.md: a phone's own sign-in to the account.
+lumen-relay-link.workspace = true
+lumen-proto.workspace = true
+lumen-update.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+gethostname.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "sync", "time", "macros", "process", "signal"] }
+# tray-icon: the tray (the menu bar on a Mac). macos-private-api: a Mac's window can be transparent, for the material
+# behind the thread list (round 12, src/material.rs; tauri.conf.json's macOSPrivateApi must agree).
+tauri = { version = "=2.12.5", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-opener = "=2.7.2"
+# The system's notifications: the official plugin, except on a Mac, where the shell speaks to the system's own User
+# Notifications framework through the objc2 crates Tauri already brings (src/sys_notify.rs says why). It is a
+# dependency everywhere so its permissions exist for capabilities/notify.json on every build; on a Mac it is not
+# registered, so none of it runs there.
+tauri-plugin-notification = "=2.8.1"
+
+rustls.workspace = true
+lumen-tls.workspace = true
+webpki-roots = "1"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "rustls-no-provider"] }
+
+# On a computer: the folder picker, one instance, the window's size and place.
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "=2.5.5"
+tauri-plugin-window-state = "=2.5.0"
+# Start at login (off until the person turns it on).
+tauri-plugin-autostart = "=2.7.0"
+# UPDATES.md: the app updates itself (registered only in a build with the owner's key and an address).
+tauri-plugin-updater = "=2.14.1"
+
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+tauri-plugin-dialog = "=2.8.4"
+# On-device dictation. CPU SIMD everywhere, Metal on Apple silicon.
+whisper-rs = "=0.16.0"
+ring.workspace = true
+
+[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+whisper-rs = { version = "=0.16.0", features = ["metal"] }
+
+[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+tauri-plugin-global-shortcut = "=2.4.1"
+
+
+# On Linux: asking the session's bus what the desktop has (src/linux.rs), on the GLib that GTK already brings.
+[target.'cfg(target_os = "linux")'.dependencies]
+secret-service = { version = "6", features = ["crypto-rust"] }
+gio = "0.18"
+webkit2gtk = { version = "=2.0.2", features = ["v2_40"] }
+glib = "0.18"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSBundle", "NSError", "NSSet", "NSString", "NSObject"] }
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "bitflags", "UNNotification", "UNNotificationAction", "UNNotificationCategory", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationSettings", "UNNotificationSound", "UNNotificationTrigger", "UNUserNotificationCenter"] }
+
+# On a phone: the camera for the pairing code.
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-barcode-scanner = "=2.5.3"
+
+# Round 9, lane voice (src/speech_win.rs): SAPI's own recogniser, on the device.
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security_Credentials", "Win32_System_ProcessStatus", "Win32_System_Threading"] }
+webview2-com = "=0.39.1"
+# Win32_System_Power: battery saver, for the window's material (round 12, src/material.rs).
+windows = { version = "0.62", features = ["Win32_Media_Speech", "Win32_System_Com", "Win32_Foundation", "Win32_System_Power", "Win32_UI_Input_KeyboardAndMouse"] }
+# src/links.rs: the lumen-next:// scheme under the user's own classes. src/material.rs: Transparency effects.
+windows-registry = "0.6"
+# src/material.rs: Windows 11's build, read as window-vibrancy reads it for Mica.
+windows-version = "0.1.7"
+
+# Round 9, lane voice (src/speech_mac.rs): the Speech framework on the device, behind `mac-speech` until it has been
+# built and heard on a Mac once (it was written without a macOS target).
+[target.'cfg(target_os = "macos")'.dependencies.objc2-speech]
+version = "0.3"
+optional = true
+default-features = false
+features = ["std", "block2", "objc2-avf-audio", "SFSpeechRecognizer", "SFSpeechRecognitionRequest", "SFSpeechRecognitionResult", "SFSpeechRecognitionTask", "SFTranscription"]
+[target.'cfg(target_os = "macos")'.dependencies.objc2-avf-audio]
+version = "0.3"
+optional = true
+default-features = false
+features = ["std", "block2", "AVAudioEngine", "AVAudioNode", "AVAudioIONode", "AVAudioFormat", "AVAudioBuffer", "AVAudioTypes", "AVAudioTime"]
+
+[features]
+mac-speech = ["dep:objc2-speech", "dep:objc2-avf-audio", "objc2-foundation/NSLocale"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21.1"
+# Open only the document returned by the native dictation model picker.
+tauri-plugin-fs = "=2.7.1"

@@ -1,0 +1,80 @@
+/* Round 26 (lane newthread, Sam's 22: "New thread doesn't properly handle resizes, it keeps changing sizes randomly";
+   her-22-new-thread-size-a and -b). What made it jump: the box's width had two rules of the same weight, 760 px
+   (draft.css) and none at all while the box was focused (newthread.css, from when New thread was a pop-up), and which
+   won depended on which of the two files the build put last; the keys under it were 816 px less 56 at most, on a
+   width of their own; the chips wrapped to a second row in a short window; and the field kept the height its words had
+   at the old width. Now one width rule (760 px, or the pane less 48 px, whichever is smaller) for the box and for the
+   keys under it, edge on edge, and one height rule (its words', to its limit: fit-box.ts), never the window's. */
+:root .ntd.ntp .cwrap.ntb {
+  padding: 0 24px;
+}
+:root .ntd.ntp .cwrap.ntb .comp.big,
+:root .ntd.ntp .cwrap.ntb .comp.big:focus-within {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  /* The thread box's own padding and corners (r10-thread.css `.det .cwrap .comp.pc`) weighed as much as New thread's
+     and won only while the box was not focused, so taking focus made it 3 px taller and rounder: one rule for both. */
+  padding: 12px 10px 10px 14px;
+  border-radius: var(--radius-12);
+}
+:root .ntd.ntp .ntf,
+:root .ntd.ntp .ntn {
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 48px));
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+:root .ntd.ntp .ntf {
+  padding: 10px 0 16px;
+}
+:root .ntd.ntp .ntn {
+  padding: 0;
+}
+/* The chips stay on one row: with less room their words give way (newthread.css), the box never grows a row. */
+:root .ntd.ntp .ntr .ntc {
+  flex-wrap: nowrap;
+}
+
+/* The agent, its model and its effort as one key, framed (the rest of the row is quiet keys). */
+:root .ntd .ntr .ntc > .ntk.ntam1 {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 320px;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  background: var(--color-g);
+}
+:root .ntd .ntr .ntc > .ntk.ntam1 .ntag1 {
+  flex: 0 1 auto;
+  min-width: 28px;
+}
+:root .ntd .ntr .ntc > .ntk.ntam1 .ntmo1 {
+  flex: 0 3 auto;
+  min-width: 0;
+  color: var(--color-m1);
+}
+:root .ntd .ntr .ntc > .ntk.ntam1 .dsep {
+  color: var(--color-m2);
+}
+:root .ntd .ntr .ntc > .ntk.ntam1[data-state='open'] {
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 3px var(--color-acc-ring);
+  background: var(--color-g);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .ntd .ntr .ntc > .ntk.k.ntam1:hover {
+    border-color: var(--color-ctl);
+    background: var(--color-g);
+  }
+}
+/* Round 26 (Sam's 44): the chosen model's provider, a quiet word that gives way first. */
+:root .ntd .ntr .ntc > .ntk.ntam1 .ntpv1 {
+  flex: 0 6 auto;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-m2);
+}

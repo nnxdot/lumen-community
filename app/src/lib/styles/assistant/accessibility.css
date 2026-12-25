@@ -1,0 +1,120 @@
+@media (pointer: coarse) {
+  :root
+    :is(
+      .checks,
+      .compare,
+      .bo-panel.assistant-today,
+      .memory-edit,
+      .delivery-check
+    ) {
+    --b47-hit: 44px;
+  }
+  :root [data-channel="discord"] .discord-style .options button:not(.chn-sw),
+  :root
+    :is(
+      .checks,
+      .compare,
+      .memory-edit,
+      .delivery-check,
+      .bo-panel.assistant-today
+    )
+    :is(button.k, summary) {
+    min-height: 44px;
+  }
+  :root
+    :is(
+      .checks,
+      .compare,
+      .memory-edit,
+      .bo-panel.assistant-today,
+      [data-channel="discord"] .discord-style
+    )
+    :is(.field, textarea) {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .bcwrap .delivery-check:has(button)::before {
+    display: none;
+  }
+  .bcwrap .delivery-check button:first-of-type {
+    margin: 0;
+  }
+  .bcwrap .delivery-check:has(button) {
+    display: flex;
+  }
+  .bcwrap .delivery-check button {
+    flex: auto;
+  }
+}
+@container (max-width:315px) {
+  .bo-panel.assistant-today > details > summary::before,
+  .memory-edit > details > summary::before {
+    display: none;
+  }
+}
+
+/* Let short landscape screens and an open keyboard scroll to the last action. */
+:root .dialog.compare-dialog > .compare {
+  min-block-size: 0;
+  max-height: min(77dvh, calc(100dvh - 132px));
+  scroll-padding-block: 10px;
+}
+:root .dialog.compare-dialog .buttons > button,
+:root .tu-agent .buttons > button,
+:root .bo-panel.assistant-today button,
+:root .memory-edit button {
+  white-space: normal;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  block-size: auto;
+}
+:root
+  :is(.checks, .compare, .memory-edit, .bo-panel.assistant-today)
+  summary:focus-visible {
+  outline: 2px solid var(--color-acc-tx);
+  outline-offset: -3px;
+}
+:root
+  :is(.checks, .compare, .bo-panel.assistant-today, .memory-edit)
+  :is(input[type="checkbox"], input[type="range"]) {
+  accent-color: var(--color-acc);
+}
+:root .tu-agent .checks select:dir(rtl),
+:root .bo :is(.memory-edit, .bo-panel.assistant-today) select:dir(rtl) {
+  background-position:
+    11px 51%,
+    16px 51%;
+}
+@media (pointer: coarse) {
+  :root .dialog.compare-dialog .compare :is(.btn, button.lk),
+  :root .bcwrap .delivery-check button.lk,
+  :root .vcall > .btn.out {
+    min-height: 44px;
+  }
+}
+@media (forced-colors: active) {
+  :root
+    :is(.tu-agent, .memory-edit, .bo-panel.assistant-today)
+    select.field {
+    background-image: none;
+  }
+  :root .dialog.compare-dialog .picture i {
+    border-color: Highlight;
+  }
+  :root [data-channel="discord"] .discord-style button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+/* An open Fold can use the desktop header without the phone's expanded hit area. */
+@media (pointer: coarse) {
+  :root .dialog.compare-dialog > .dlh > .btn.cls {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+  :root .dialog.compare-dialog > .dlh > .btn.cls::after {
+    inset: 0;
+  }
+}

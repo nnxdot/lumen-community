@@ -1,0 +1,206 @@
+/* Settings → Tools and its form (docs/TOOLS.md). Every value is a kit token or a size from UI-RULES.md; the cards are
+   Projects' (`.proj`, `.pn`, `.pk`, `.pchip`), with a square for how the server runs in place of a project's icon. */
+.tlp .tlcards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tlp .tlic {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-7);
+  background: var(--color-s1);
+  color: var(--color-m1);
+}
+.tlp .tlcard.off .pn b,
+.tlp .tlcard.off .pn .mono {
+  color: var(--color-m2);
+}
+.tlp .pchip.tloff {
+  color: var(--color-m1);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.tlp .tlsw {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+/* A finger's 44 px round the small switch (UI-RULES.md 1.11). */
+.tlp .tlsw::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+.tlp .tlnone .tlline {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  white-space: normal;
+}
+.tlp .tlwarn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tlp .tlh {
+  margin-top: 18px;
+}
+.tlp > .hdr:first-child {
+  margin-top: 0;
+}
+
+/* The form */
+.tlf .tlhow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tlf .tlhow .opt {
+  align-items: center;
+}
+.tlf .tlhow .opt > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.tlf .tlhow .opt .r {
+  margin-top: 0;
+}
+.tlf .tlvals {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.tlf .tlval {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) auto 30px;
+  gap: 6px;
+  align-items: center;
+}
+.tlf .tlval .field {
+  margin-bottom: 0;
+  min-width: 0;
+}
+.tlf .tlsec {
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.tlf .tladd {
+  margin-top: 2px;
+}
+.tlf .hint.bad {
+  color: var(--color-red);
+}
+.tlf .tlprojects {
+  display: flex;
+  flex-direction: column;
+  max-height: 160px;
+  overflow-y: auto;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-10);
+  background: var(--color-s1);
+}
+/* A phone's form (a dialog drawn as a sheet, outside the window): a value's name and its tick on one line, the value
+   under them across the row. The Fold's dialog sits on one page, as narrow. */
+[data-layout='phone'] .tlf .tlval,
+[data-layout='fold'] .tlf .tlval {
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  row-gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+[data-layout='phone'] .tlf .tlval .field:nth-child(2),
+[data-layout='fold'] .tlf .tlval .field:nth-child(2) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+/* A phone keeps a server's switch and its menu on the card's own line, as a computer does. */
+.ph .sett .tlp .proj {
+  flex-wrap: nowrap;
+}
+.ph .sett .tlp .proj .pk {
+  width: auto;
+  justify-content: flex-end;
+}
+.ph .sett .tlp .tlnone {
+  flex-wrap: wrap;
+}
+/* Round 26 (Sam's 53, the page's other rows): under about 360 px the key goes under the words, at the card's right. */
+.ph .sett .tlp .tlnone > .pn {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.ph .sett .tlp .tlnone > .btn {
+  margin-left: auto;
+}
+
+/* A thread's switch: the menu's tick at the row's right, the sheet's row with its one line under it. */
+.tlmi .tlck {
+  margin-left: auto;
+  display: inline-flex;
+  width: 14px;
+  color: var(--color-acc);
+}
+.ph .mrow.tlrow {
+  height: auto;
+  min-height: 50px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  align-items: center;
+}
+/* The sheet's switch, drawn as Settings' (settings.css "Switches"). */
+.tlrow .bx {
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ctl);
+  position: relative;
+}
+.tlrow .bx .ic {
+  display: none;
+}
+.tlrow .bx::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-knob);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shade) 25%, transparent);
+}
+.tlrow .bx.on {
+  background: var(--color-acc);
+}
+.tlrow .bx.on::after {
+  left: 16px;
+  background: var(--color-knob-on);
+}
+.tlrow .tlrt {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  gap: 2px;
+}
+.tlrow .tlrt small {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  white-space: normal;
+  line-height: 1.35;
+}
+/* A bot's switch sits under its level, as part of what it may do. */
+.botset .tlbot {
+  margin-top: 12px;
+}

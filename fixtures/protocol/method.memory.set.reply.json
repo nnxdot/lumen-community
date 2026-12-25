@@ -1,0 +1,43 @@
+{
+  "memory": {
+    "projectId": "p-Rk3vX9",
+    "on": true,
+    "notes": [
+      {
+        "id": "mn-a1",
+        "text": "Use pnpm, never npm.",
+        "on": true,
+        "by": "person",
+        "at": 1795000000000
+      },
+      {
+        "id": "mn-a2",
+        "text": "The release branch is `stable`.\nNever push to `main` by hand.",
+        "on": true,
+        "by": "person",
+        "threadId": "t-Zp4mQ1",
+        "at": 1795000100000,
+        "changedAt": 1795000200000
+      },
+      {
+        "id": "mn-a3",
+        "text": "Run the tests with `npm test -- --run`.",
+        "on": false,
+        "by": "agent",
+        "agentId": "claude",
+        "threadId": "t-Zp4mQ1",
+        "at": 1795000300000
+      }
+    ],
+    "given": {
+      "notes": 2,
+      "bytes": 742,
+      "left": 0
+    },
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md"
+    ],
+    "origin": "github.com/Sam/Lumen"
+  }
+}

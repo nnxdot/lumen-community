@@ -1,0 +1,10 @@
+{
+  "id": "opencode-go/spark",
+  "name": "Spark",
+  "provider": "OpenCode Go",
+  "efforts": [
+    "low",
+    "medium",
+    "high"
+  ]
+}

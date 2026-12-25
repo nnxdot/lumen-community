@@ -1,0 +1,74 @@
+/* Round 23 settings, lane devices: Account as drawn (r23-settings/index.html "Account"): the Lumen account in one card
+   (who, this computer in the list, Lumen's relay), your computers, then GitHub for agents moved from Devices. Colours
+   from the theme's tokens, spacing from the rows'. Loaded with Account. */
+.sett .acct.ac23 {
+  max-width: 640px;
+}
+.sett .ac23 .ac23card .ac23row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-top: 1px solid var(--color-rule);
+  text-align: left;
+  font-size: 13px;
+  min-width: 0;
+}
+.sett .ac23 .ac23card .ac23row:first-child {
+  border-top: 0;
+}
+.sett .ac23 .ac23card .ac23row > .ic {
+  flex: none;
+  color: var(--color-m2);
+}
+.sett .ac23 .ac23card .ac23row > .ic.on {
+  color: var(--color-acc-tx);
+}
+.sett .ac23 .ac23card .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.sett .ac23 .ac23card .swt b {
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.sett .ac23 .ac23card .swt > span {
+  color: var(--color-m1);
+  font-size: 12.5px;
+}
+.sett .ac23 .ac23who .aat small {
+  line-height: 1.4;
+}
+.sett .ac23 .ac23relay .cpill {
+  flex: none;
+}
+/* GitHub's own row brings its own heading ("GitHub on …"): this pane's heading, GitHub for agents, stands for it. */
+.sett .ac23 .ac23ghrow > .hd {
+  display: none;
+}
+.sett .ac23 .ac23gh {
+  margin-top: 22px;
+}
+.ph .sett .ac23 .ac23card .ac23row,
+.fd .sett .ac23 .ac23card .ac23row {
+  padding-left: 14px;
+}
+.sett .ac23 .ac23who .aat {
+  flex-basis: 154px;
+  overflow-wrap: anywhere;
+}
+.ph .sett .ac23 .ac23who,
+.fd .sett .ac23 .ac23who {
+  flex-wrap: wrap;
+}
+.ph .sett .ac23 .ac23who > .btn,
+.fd .sett .ac23 .ac23who > .btn {
+  margin-left: 52px;
+}
+
+/* A shared project can use the full settings pane for its inbox and conversation. */
+.sett .acct.ac23:has(.biz-shell) { max-width: none; }

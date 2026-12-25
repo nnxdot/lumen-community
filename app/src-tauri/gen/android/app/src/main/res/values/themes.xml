@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The system is light: a light window before the page draws. Under a dark system, values-night has the dark
+         one; either way MainActivity.paintBars puts the person's own theme on the window and the bars before the page
+         runs (polish 26). -->
+    <style name="Theme.lumen_next" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/lumen_light_ground</item>
+    </style>
+    <!-- Round 23 (lane nightstart): the splash of the next start by the ground the app will open on (MainActivity
+         .keepSplash, Android 13 and newer): a dark custom look in Light starts dark, not white. -->
+    <style name="Theme.lumen_next.Night" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/lumen_dark_ground</item>
+    </style>
+    <style name="Theme.lumen_next.Day" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/lumen_light_ground</item>
+    </style>
+</resources>

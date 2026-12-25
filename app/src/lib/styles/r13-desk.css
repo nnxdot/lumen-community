@@ -1,0 +1,15 @@
+/* Round 13, lane desk (docs/reports/R13-DESK.md). */
+
+/* 19: a pop-up's own frame never draws a focus ring. A click that lands on nothing that takes the keyboard (a gap in
+   the New thread pop-up, the command menu's foot, Settings' pane) gives the keyboard to the nearest frame that can
+   hold it: Bits UI's dialog, menu and popover contents, the command menu's root and Settings' pane and sections are
+   tabindex -1 for that. After Alt+Tab, or any key, a key was the last thing done, so the browser counted that focus as
+   a keyboard's and drew its own ring round the frame: square and dark on Windows, clipped to the panel's corners. The
+   frames that name `outline: none` themselves were safe; the command menu's root (inside .menu) had no class to name,
+   and Settings' pane none either. No weight at all, so a ring a rule draws on purpose on anything (a key, a row, an
+   item, a message) still wins; only the browser's own ring on a frame is gone. */
+:where(
+  :is([role='dialog'], [role='alertdialog'], [role='menu'], [role='application'], [role='listbox'], [role='tabpanel'], [role='tablist'], [role='region'], [role='document'], [role='log'], :is(div, section, aside, main, ul, ol):not([role]))[tabindex='-1']:focus
+) {
+  outline: none;
+}

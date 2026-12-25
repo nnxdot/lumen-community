@@ -1,0 +1,17 @@
+{
+  "id": "q-12",
+  "answers": [
+    {
+      "choiceIds": [
+        "c0",
+        "c1"
+      ]
+    },
+    {
+      "choiceIds": [
+        "c0"
+      ],
+      "text": "and keep build too"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+.bo-panel.assistant-today {
+  background: none;
+  border: none;
+  gap: 10px;
+  padding: 0;
+}
+.bo-panel.assistant-today > details,
+.memory-edit > details {
+  --b47-art: url("./art/today.svg");
+  border-radius: var(--b47-round);
+  border: var(--b47-hair);
+  background: var(--b47-paper);
+  padding: 0 14px;
+}
+.bo-panel.assistant-today > details:last-child {
+  --b47-art: url("./art/route.svg");
+}
+.bo-panel.assistant-today > details > summary,
+.memory-edit > details > summary {
+  border-radius: var(--b47-round);
+  background: var(--b47-wash);
+  padding: 8px 14px;
+  margin-inline: -14px;
+  min-height: 52px;
+}
+.bo-panel.assistant-today > details[open],
+.memory-edit > details[open] {
+  padding-bottom: 13px;
+}
+.bo-panel.assistant-today > details[open] > summary,
+.memory-edit > details[open] > summary {
+  border-radius: var(--b47-round) var(--b47-round) 0 0;
+  border-bottom: 1px solid var(--b47-rim);
+  margin-bottom: 11px;
+}
+.bo-panel.assistant-today details label,
+.memory-edit details label {
+  font-weight: 600;
+  font-size: 13px;
+}
+.bo-panel.assistant-today details p,
+.memory-edit details p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--b47-muted);
+  margin: 6px 0;
+}
+.bo-panel.assistant-today > details + details > label {
+  display: block;
+  min-width: 0;
+}
+.bo-panel.assistant-today > details + details > p:first-of-type {
+  background: var(--b47-soft);
+  border-radius: var(--radius-12);
+  padding: 9px 11px;
+  color: var(--b47-ink);
+  font-weight: 550;
+}
+.bo-panel.assistant-today details details summary {
+  border-block: var(--b47-hair);
+  color: var(--b47-brand);
+  font-size: 13px;
+  font-weight: 600;
+}
+.bo-panel.assistant-today details details p {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.bo-panel.assistant-today details details + button {
+  margin-top: 12px;
+}
+@container (min-width:560px) {
+  .bo-panel.assistant-today > details + details > label {
+    display: inline-block;
+    width: calc(50% - 9px);
+    vertical-align: top;
+    margin-top: 0;
+  }
+  .bo-panel.assistant-today > details + details > label + label {
+    margin-inline-start: 12px;
+  }
+}
+.bo .memory-edit > details {
+  --b47-art: url("./art/note.svg");
+  margin-block: 12px;
+}
+.bo .memory-edit > details select {
+  margin-top: 6px;
+}
+.bo .memory-edit > details button.lk {
+  margin-block-start: 8px;
+}
+.bo .memory-edit .bo-title {
+  margin-block: 12px 5px;
+}
+.bo .memory-edit .mem-count {
+  color: var(--b47-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bo .memory-edit > .field {
+  background: var(--b47-soft);
+}
+.bo .memory-edit .bo-actions {
+  margin-top: 10px;
+}
+
+:root .bo .memory-edit .bo-title .lk {
+  border-radius: var(--radius-pill);
+}

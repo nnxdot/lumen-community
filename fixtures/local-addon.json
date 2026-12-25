@@ -1,0 +1,31 @@
+{
+  "file": {
+    "format": "lumen-addon-file/1",
+    "manifest": {
+      "format": "lumen-addon/1",
+      "id": "disk-watch",
+      "name": "Disk Watch",
+      "version": "1.0.0",
+      "description": "Check free space before a build.",
+      "author": "Lumen",
+      "licence": "MIT",
+      "icon": "icon:archive",
+      "permissions": {},
+      "parts": [
+        {
+          "kind": "command",
+          "id": "disk-watch",
+          "on": [
+            "all"
+          ],
+          "name": "disk-watch",
+          "description": "Check free space before a build.",
+          "template": "Read available disk space and estimate the working space needed for this build. Flag insufficient space and suggest safe cleanup options. Do not delete anything. {{args}}"
+        }
+      ]
+    },
+    "files": {}
+  },
+  "part": "disk-watch",
+  "args": "sample"
+}

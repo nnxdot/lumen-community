@@ -1,0 +1,863 @@
+/* Round 2's screens (PROTOCOL-2.md), loaded with them. Every value is from UI-RULES.md or the prototype; the ones the
+   rules lack are listed in docs/reports/APP-2.md. Hover rules sit inside the mouse's media query, as everywhere. */
+
+/* ---------- the conversation ---------- */
+.agw {
+  position: relative;
+}
+/* A message's keys: shown while the pointer is over it or the keyboard is in it (a computer), or once tapped (touch). */
+.mk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+  opacity: 0;
+  pointer-events: none;
+}
+.msg.me .mk {
+  justify-content: flex-end;
+}
+.agw .mk {
+  margin: -12px 0 18px;
+}
+.msg:focus-within .mk,
+.agw:focus-within .mk,
+.msg.sel .mk,
+.agw.sel .mk {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mk .lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--m1);
+  height: 22px;
+}
+.mk .lk[aria-disabled='true'] {
+  opacity: 0.45;
+}
+/* Round 18 (lane thread): a message a finger holds while its menu opens (context/press.ts): its words aren't picked
+   by the system's own long press as well. */
+.cx-held,
+.cx-held * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* What a search found: the selected fill, until the person moves on. */
+.msg.found .bub {
+  background: var(--sel);
+}
+.agw.found {
+  background: var(--s1);
+  border-radius: 12px;
+  margin: 0 -12px;
+  padding: 10px 12px 1px;
+}
+.note .lk {
+  font-size: 12px;
+}
+
+/* attachments in a message */
+.atl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+  max-width: 82%;
+}
+/* Round 27 (Sam's 94): the box is the picture's own width. It was at least 96 px, so a tall picture (a phone's
+   screenshot, 46 px wide at 96 px tall) filled its left half and the box's ground showed on the right. Only a picture
+   narrower than 1 to 3 or wider than 5 to 2 is cropped, to its middle. */
+.atp {
+  display: block;
+  height: 96px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--s1);
+}
+.atp img {
+  display: block;
+  height: 96px;
+  width: auto;
+  min-width: 32px;
+  max-width: 240px;
+  object-fit: cover;
+}
+.atp img:not([src]),
+.atp img.gone {
+  width: 96px;
+}
+.chip.atf {
+  max-width: 260px;
+  min-width: 0;
+}
+.chip.atf .num,
+.chip.atd .num {
+  color: var(--m2);
+  font-size: 12px;
+  flex: none;
+}
+
+/* a picture opened large */
+.picv {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 41;
+  background: var(--color-pop);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-menu);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 64px);
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  overflow: hidden;
+}
+.pvh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 14px;
+  height: 46px;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.pvh [role='heading'] {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.pvh .num {
+  color: var(--m2);
+  font-size: 12px;
+}
+.pvb {
+  overflow: auto;
+  min-height: 96px;
+  min-width: 210px;
+  background: var(--s1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pvb img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 112px);
+}
+
+.msg .ql {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ---------- the composer ---------- */
+.comp {
+  position: relative;
+}
+.comp.drop {
+  border-color: var(--color-typing);
+  border-style: dashed;
+}
+.atr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.chip.atd {
+  height: 26px;
+  padding: 0 4px 0 8px;
+  max-width: 240px;
+  min-width: 0;
+}
+/* Round 27 (Sam's 94): before sending too, the picture at its own shape (cropped only past 1 to 2 and 2 to 1). */
+.chip.atd img {
+  width: auto;
+  min-width: 9px;
+  max-width: 36px;
+  height: 18px;
+  border-radius: 3px;
+  object-fit: cover;
+  flex: none;
+}
+.chip.atd.bad {
+  color: var(--red);
+  border-color: var(--red);
+}
+.chip.atd .x {
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m1);
+  flex: none;
+}
+/* the list for "@" and "/": a popover above the composer */
+.cpop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 4px);
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--color-pop);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop);
+  padding: 4px;
+  z-index: 30;
+  cursor: default;
+}
+.cpop .mh,
+.pop .mh {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+}
+.cpop .pi {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--tx);
+  min-width: 0;
+  user-select: none;
+}
+.cpop .pi .ic {
+  color: var(--m1);
+  flex: none;
+}
+.cpop .pi.on {
+  background: var(--sel);
+}
+.cpop .cl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.cpop .cd {
+  color: var(--m2);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cpop .mnone {
+  padding: 10px;
+  color: var(--m2);
+  font-size: 13px;
+}
+.sendw {
+  display: inline-flex;
+  flex: none;
+  -webkit-touch-callout: none;
+}
+.pop .pd {
+  font-size: 12px;
+  color: var(--m2);
+}
+
+/* ---------- dialogs: saying what happens first ---------- */
+.dialog.ask {
+  max-height: calc(100dvh - 160px);
+  overflow-y: auto;
+}
+.dialog.wide {
+  width: 560px;
+  margin-left: -280px;
+}
+.dialog .lab,
+.dialog label.lab {
+  display: block;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+  margin: 10px 0 4px;
+}
+.dialog .labrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dialog .labrow .lab {
+  margin-bottom: 4px;
+}
+.dialog .field {
+  margin-bottom: 4px;
+}
+.field.area {
+  height: auto;
+  min-height: 44px;
+  max-height: calc(13px * 1.45 * 8 + 16px);
+  padding: 8px 10px;
+  line-height: 1.45;
+  overflow-y: auto;
+  resize: none;
+}
+.field.area.mono {
+  font: 12px/20px var(--font-mono);
+}
+select.field {
+  appearance: auto;
+}
+.dialog .tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  min-height: 30px;
+  min-width: 0;
+}
+.dialog .tick input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--color-acc);
+}
+.dialog .hint {
+  font-size: 12.5px;
+  color: var(--m1);
+  margin: 8px 0 0;
+}
+.dialog .row {
+  margin-top: 14px;
+}
+/* A long dialog scrolls; its keys stay in view at its foot. */
+.dialog.ask .row {
+  position: sticky;
+  bottom: -16px;
+  background: var(--color-g);
+  margin: 14px -16px -16px;
+  padding: 10px 16px 16px;
+}
+.dialog .cfl {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2px 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.dialog .cfl .tick {
+  font-size: 12.5px;
+}
+.dialog .opts1 {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.dialog .opts1 .opt b {
+  display: block;
+  color: var(--tx);
+  font-weight: 600;
+  font-size: 13px;
+}
+.said {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.said b {
+  display: block;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+  background: var(--color-head);
+  border-bottom: 1px solid var(--line);
+}
+.said pre {
+  margin: 0;
+  padding: 10px 12px;
+  font: 12px/19px var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow-y: auto;
+  color: var(--color-code);
+}
+.cmd.said {
+  margin: 8px 0 0;
+  border-radius: 8px;
+}
+.cmd.said pre {
+  padding: 0;
+}
+
+.ib.sm[aria-disabled='true'] {
+  opacity: 0.45;
+}
+/* an agent that is not signed in */
+.signin {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: -6px 0 16px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.signin p {
+  margin: 0 0 8px;
+}
+.signin .cmd {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.signin .cmd .cm {
+  flex: 1;
+}
+
+/* ---------- the top bar: where it works, its pull request ---------- */
+.chipst.wt,
+.chipst.pr {
+  font-weight: 500;
+  max-width: 220px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.chipst.pr {
+  flex: none;
+}
+.chipst.pr.ok {
+  background: var(--greenbg);
+  color: var(--color-revtx);
+}
+.chipst.pr.bad {
+  background: var(--redbg);
+  color: var(--red);
+}
+.chipst .pcs {
+  font-weight: 500;
+}
+.mid {
+  display: inline-flex;
+  min-width: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.mid .ma {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.mid .mb {
+  flex: none;
+}
+
+/* ---------- the review: Merge with its second half, the Commits and Checks tabs ---------- */
+.split {
+  display: inline-flex;
+  flex: none;
+}
+.split > .btn:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.split > .btn + .btn {
+  border-radius: 0 8px 8px 0;
+  padding: 0 7px;
+  border-left: 1px solid var(--color-acc-hov);
+}
+.split > .btn[aria-expanded='true'] {
+  background: var(--color-acc-hov);
+  color: var(--color-acc-on);
+}
+.seg2 .cnt {
+  color: var(--m2);
+}
+.kv2 .kvr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.kv2 .kvr:first-child {
+  border-top: 0;
+}
+.kv2 .kvr > .ic {
+  color: var(--m1);
+  flex: none;
+}
+.kv2 .kvr > .ell {
+  flex: 1;
+}
+.cmr {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 12px;
+  font-size: 13px;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.cmr:first-child {
+  border-top: 0;
+}
+.cmr .sh {
+  color: var(--m1);
+}
+.cmr .tm {
+  font-size: 12px;
+  color: var(--m2);
+}
+.chk {
+  display: grid;
+  grid-template-columns: 22px 160px 1fr;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+.chk span {
+  color: var(--m1);
+}
+.chk b {
+  font-weight: 600;
+}
+.chk .ic.ok {
+  color: var(--green);
+}
+.chk .ic.bad {
+  color: var(--red);
+}
+
+/* ---------- the command menu's search hits ---------- */
+.menu .mi.hit {
+  height: auto;
+  min-height: 34px;
+  padding: 6px 10px;
+}
+.menu .mi .hl {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.menu .mi .hl small {
+  font-size: 12px;
+  color: var(--m1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .msg:hover .mk,
+  .agw:hover .mk {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mk .lk:not([aria-disabled='true']):hover {
+    color: var(--tx);
+  }
+  .chip.atd .x:hover,
+  .chipst.pr:hover {
+    background: var(--hov);
+  }
+  .atp:hover {
+    border-color: var(--ctl);
+  }
+  .split > .btn:not([aria-disabled='true']):hover {
+    background: var(--color-acc-hov);
+  }
+}
+
+/* ---------- a phone and a Fold: what Bits UI portals to the body, and every control 44 px to a finger ---------- */
+[data-layout='phone'] .dialog,
+[data-layout='phone'] .dialog.wide {
+  top: calc(env(safe-area-inset-top, 0px) + 60px);
+  left: 12px;
+  right: 12px;
+  width: auto;
+  margin-left: 0;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 84px);
+}
+[data-layout='fold'] .dialog,
+[data-layout='fold'] .dialog.wide {
+  top: calc(env(safe-area-inset-top, 0px) + 60px);
+  left: calc(var(--pane-left, var(--fold-l, calc(50vw - 10px))) + var(--fold-s, 20px) + 12px);
+  right: 12px;
+  width: auto;
+  margin-left: 0;
+}
+[data-layout='phone'] .dialog .field,
+[data-layout='fold'] .dialog .field {
+  font-size: 16px;
+  height: 44px;
+}
+[data-layout='phone'] .dialog .field.area,
+[data-layout='fold'] .dialog .field.area {
+  height: auto;
+  max-height: calc(16px * 1.45 * 8 + 16px);
+}
+[data-layout='phone'] .dialog .field.area.mono,
+[data-layout='fold'] .dialog .field.area.mono {
+  font-size: 16px;
+  line-height: 1.45;
+}
+[data-layout='phone'] .dialog .tick,
+[data-layout='fold'] .dialog .tick {
+  min-height: 44px;
+  font-size: 15px;
+}
+[data-layout='phone'] .dialog .btn,
+[data-layout='fold'] .dialog .btn,
+[data-layout='phone'] .dialog .lk,
+[data-layout='fold'] .dialog .lk,
+[data-layout='phone'] .dialog .ib,
+[data-layout='fold'] .dialog .ib,
+[data-layout='phone'] .picv .ib,
+[data-layout='fold'] .picv .ib {
+  position: relative;
+}
+[data-layout='phone'] .dialog .btn::after,
+[data-layout='fold'] .dialog .btn::after {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
+}
+[data-layout='phone'] .dialog .lk::after,
+[data-layout='fold'] .dialog .lk::after {
+  content: '';
+  position: absolute;
+  inset: -14px -4px;
+}
+[data-layout='phone'] .dialog .ib::after,
+[data-layout='fold'] .dialog .ib::after,
+[data-layout='phone'] .picv .ib::after,
+[data-layout='fold'] .picv .ib::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+[data-layout='phone'] .picv,
+[data-layout='fold'] .picv {
+  max-width: calc(100vw - 24px);
+}
+.ph .cpop .pi {
+  height: 44px;
+  font-size: 15px;
+}
+.ph .cpop .cd {
+  font-size: 13px;
+}
+.ph .chip.atd .x {
+  position: relative;
+}
+.ph .chip.atd .x::after {
+  content: '';
+  position: absolute;
+  inset: -13px;
+}
+.ph .atp {
+  position: relative;
+}
+.ph .mk {
+  gap: 8px 22px;
+  margin-top: 8px;
+}
+.ph .agw .mk {
+  margin: -10px 0 18px;
+}
+/* Hidden, a touch message's keys take no room (they wrap to two lines on a phone, which left a tall empty gap under
+   every message); a tap that selects the message opens the row under it. */
+.ph .msg:not(.sel):not(:focus-within) .mk,
+.ph .agw:not(.sel):not(:focus-within) .mk {
+  height: 0;
+  overflow: hidden;
+  margin-top: 0;
+}
+.ph .mk .lk {
+  font-size: 14px;
+}
+.ph .chipst.pr {
+  position: relative;
+}
+.ph .chipst.pr::after {
+  content: '';
+  position: absolute;
+  inset: -11px 0;
+}
+.ph .msg .ql {
+  font-size: 13px;
+  gap: 8px 22px;
+}
+.ph .msg .ql .lk::after,
+.ph .mk .lk::after {
+  inset: -13px -11px;
+}
+.ph .signin .ib {
+  position: relative;
+}
+.ph .signin .ib::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+/* Keep each decision next to its own note. */
+.offers {
+  display: grid;
+  gap: 8px;
+  margin-block: 10px 14px;
+}
+.offers .ost {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  font-weight: 500;
+}
+.offers .ost.ok { color: var(--green); }
+.offers .memory-result .lk::before { content: none; }
+.offers .ot {
+  margin: 0 18px 14px 62px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 8lh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.offers .dismissed .ot { color: var(--m1); }
+@container note (max-width: 485px) {
+  .offers .ot { margin: 3px 14px 13px; }
+}
+.dialog.tmem .tmg {
+  margin: 0 0 10px;
+}
+.tmsw {
+  margin: 0 0 14px;
+}
+.tmsw .sw {
+  width: 100%;
+  text-align: left;
+  align-items: flex-start;
+  padding: 10px 12px;
+  gap: 10px;
+}
+.tmsw .bx {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border: 1.5px solid var(--ctl);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-acc-on);
+  flex: none;
+}
+.tmsw .bx.on {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+.tmsw .bx .ic {
+  stroke-width: 3.2;
+}
+.tmsw .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tmsw .swt b {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--tx);
+}
+.tmsw .swt span {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.dialog .mcount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.dialog .mcount.over,
+.dialog .mover {
+  color: var(--red);
+}
+.dialog .mover {
+  font-size: 12.5px;
+  margin: 4px 0 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tmsw .sw:hover {
+    background: var(--hov);
+  }
+}
+.ph .offers .ot { font-size: 15px; }
+.ph .tmsw .swt b { font-size: 14px; }
+.ph .tmsw .swt span { font-size: 13px; }
+.ph .tmsw .sw {
+  min-height: 44px;
+}
+.ph .sheet .tmem .tmg {
+  font-size: 14px;
+  color: var(--m1);
+  margin: 4px 4px 12px;
+}
+
+/* New thread (lane E, R4-SETTINGS.md): "62% left" after an agent's name (33), 11 px weight 600 in the meter's colours,
+   white on the chosen chip; an access level's chip is the kit's AccessChip inside a bare key (8, 48). */
+.chip .nleft {
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.chip.on .nleft {
+  color: var(--color-acc-on);
+}
+.chip.achip {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-pill);
+}
+.chip.achip .acc-chip {
+  height: 28px;
+}
+.signin > .lk {
+  margin-left: 14px;
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.cpop .pi.model-choice { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:9px; row-gap:2px; height:auto; min-height:44px; padding-block:6px; }
+.cpop .model-choice > .ic { grid-row:1/3; }
+.cpop .model-choice .cl, .cpop .model-choice .cd { grid-column:2; }
+.cpop .model-choice .cd { color:var(--color-m1); white-space:normal; overflow-wrap:anywhere; line-height:1.3; }

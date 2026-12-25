@@ -1,0 +1,14 @@
+{
+  "event": "prompts",
+  "seq": 522,
+  "data": {
+    "prompts": [
+      {
+        "id": "sp-Rt2",
+        "name": "Review",
+        "text": "Review the changes in this branch and list anything risky.",
+        "order": 0
+      }
+    ]
+  }
+}

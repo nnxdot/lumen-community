@@ -1,0 +1,160 @@
+/* Round 19, lane addons-screens: the frames Lumen draws round an add-on's screens (Amendment 1: the add-on draws only
+   its page). A computer's pane has Files' and GitHub's frame (a 46 px bar, the quiet ground, the 1 px rule); a phone's
+   and a Fold's page the place's nav row; a card sits in the visual card every reply's visual has. Values from
+   UI-RULES.md; colours from the tokens. */
+
+/* ---------- the frame itself ---------- */
+iframe.adf {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--color-ground-detail);
+  color-scheme: normal;
+}
+iframe.adf.fill {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+}
+.adf-wait {
+  width: 100%;
+  min-height: 60px;
+}
+.adf-why {
+  margin: 0;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--m1);
+}
+
+/* ---------- a computer's pane beside the thread ---------- */
+.det:has(> .adv.pane) {
+  position: relative;
+  padding-right: var(--adw, 420px);
+}
+.adv {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--g);
+}
+.adv.pane {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--adw, 420px);
+  border-left: 1px solid var(--rule);
+  z-index: 2;
+}
+.adbar {
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid var(--rule);
+  user-select: none;
+  min-width: 0;
+  color: var(--m1);
+}
+.adbar > .ic {
+  flex: none;
+}
+.adbar .sp {
+  flex: 1;
+}
+.adbar .ib {
+  flex: none;
+}
+.adtitle {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--tx);
+  font-weight: 600;
+}
+.adby {
+  min-width: 0;
+  font-size: 12px;
+  color: var(--m2);
+}
+.adbody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* The window's own keys (Windows, Linux) sit over the pane's bar, as GitHub's (ghview.css, round 17). */
+.det.wkeys-on:has(> .adv.pane) > .dh {
+  --inset-right: 0px;
+}
+.det.wkeys-on > .adv.pane > .adbar {
+  padding-right: calc(var(--inset-right) + 14px);
+}
+
+/* ---------- a phone and the Fold's right page ---------- */
+.adpage {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  background: var(--g);
+}
+.adv.page {
+  flex: 1;
+}
+.adv.page .adbody {
+  padding-bottom: var(--sab, 0px);
+}
+.adnav .ttl {
+  min-width: 0;
+}
+/* The place's nav row floats over a page's own scroll elsewhere (phone.css); a frame doesn't scroll under it, so here
+   it takes its own room at the top. */
+.adv.page > .pnav.adnav {
+  position: relative;
+  top: auto;
+  flex: none;
+  padding-top: calc(6px + var(--sat, 0px));
+}
+.adnav .adsp {
+  width: 44px;
+  flex: none;
+}
+
+/* ---------- a card in a reply ---------- */
+.adcard {
+  margin: 8px 0;
+}
+.adcard .vc-b iframe.adf {
+  background: transparent;
+}
+.adc-wait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m2);
+  font-size: 12.5px;
+}
+.adc-off {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--m1);
+  font-size: 12.5px;
+  line-height: 18px;
+  margin-bottom: 4px;
+}
+.adc-raw {
+  margin: 0;
+}
+
+/* ---------- a meter beside the agents' usage ---------- */
+.adm-ic {
+  display: inline-flex;
+  flex: none;
+}

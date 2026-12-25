@@ -1,0 +1,36 @@
+{
+  "event": "shell",
+  "seq": 501,
+  "data": {
+    "thread": {
+      "id": "t-Zp4mQ1",
+      "projectId": "p-Rk3vX9",
+      "machineId": "m-7Hq2LkP0aZ",
+      "title": "Fix the flaky upload test",
+      "agentId": "claude",
+      "model": "opus",
+      "effort": "high",
+      "access": "acceptEdits",
+      "branch": "main",
+      "createdAt": 1795000000000,
+      "updatedAt": 1795000009000,
+      "run": "waiting",
+      "attention": {
+        "kind": "request",
+        "at": 1795000009000,
+        "pendingId": "q-8sKw2",
+        "detail": "rm -rf build && npm run build",
+        "tool": "run"
+      },
+      "unread": true,
+      "done": false,
+      "change": {
+        "files": 3,
+        "add": 41,
+        "del": 7
+      },
+      "queued": 1,
+      "pinned": true
+    }
+  }
+}

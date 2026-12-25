@@ -1,0 +1,605 @@
+/* Round 9, lane review (docs/reports/R9-REVIEW.md): the files column, the pane's footer, Unified and Split, a
+   comment under its line, a hunk's keys, staging marks, and the phone's files sheet. Values from UI-RULES.md only. */
+
+/* ---------- the files column (polish10-mine/pB) ---------- */
+.rvf .lh .ib {
+  margin-left: -6px;
+}
+.rvf-n {
+  flex: none;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.rvf-prog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 10px;
+  font-size: 12px;
+  color: var(--color-m2);
+  flex: none;
+}
+.rvf-prog .vbar {
+  flex: 1;
+  width: auto;
+}
+.rvf-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 6px 10px;
+  overscroll-behavior: contain;
+}
+.rvf-gh {
+  padding: 10px 10px 4px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.rvf-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-9);
+}
+.rvf-row.on {
+  background: var(--color-ground-detail);
+  box-shadow: var(--shadow-row);
+}
+.rvf-pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 4px 0 8px;
+  font-size: 13px;
+  color: var(--color-tx);
+  text-align: left;
+  border-radius: var(--radius-9);
+}
+.rvf-name {
+  flex: 1;
+  min-width: 0;
+}
+.rvf-row.on .rvf-name {
+  font-weight: 600;
+}
+.rvf-c {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  font-size: 11.5px;
+  color: var(--color-ask);
+}
+.rvf-ct {
+  display: inline-flex;
+  gap: 5px;
+  flex: none;
+  font-size: 12px;
+}
+.rvf-v {
+  flex: none;
+  width: 28px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 2px;
+  color: var(--color-acc-on);
+}
+.rvf-v::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-ctl);
+  box-sizing: border-box;
+}
+.rvf-v.on::before {
+  background: var(--color-meter-ok);
+  border-color: var(--color-meter-ok);
+}
+.rvf-v .ic {
+  position: relative;
+  stroke-width: 3.2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rvf-row:not(.on):hover {
+    background: var(--color-hov);
+  }
+  .rvf-v:not(.on):hover::before {
+    border-color: var(--color-m2);
+  }
+}
+
+/* ---------- the pane: Unified and Split at the end of the tabs, and the footer ---------- */
+.seg2 > .rv-mode {
+  /* Not a tab: none of the tabs' height, underline or colour (.seg2 > *). */
+  margin: 0 0 0 auto;
+  align-self: center;
+  flex: none;
+  height: auto;
+  padding: 2px;
+  gap: 2px;
+  border-bottom: 0;
+  border-radius: var(--radius-8);
+  font-size: 12px;
+}
+.seg2 > .rv-mode > button {
+  height: 22px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: var(--radius-6);
+}
+/* An open file's head is not a pressed key (it was drawn as one: .k[aria-expanded]). */
+.df .h .fhd[aria-expanded='true'] {
+  background: transparent;
+}
+.ln2 code mark.wd {
+  color: inherit;
+  border-radius: 3px;
+  padding: 1px 0;
+}
+.ln2 code.o.del mark.wd {
+  background: var(--color-wdel);
+}
+.ln2 code.r.add mark.wd {
+  background: var(--color-wadd);
+}
+.ln2 code mark.wd .sy-kw {
+  color: var(--color-syn-kw-mk);
+}
+.ln2 code mark.wd .sy-str {
+  color: var(--color-syn-str-mk);
+}
+.ln2 code mark.wd .sy-num {
+  color: var(--color-syn-num-mk);
+}
+.ln2 code mark.wd .sy-call {
+  color: var(--color-syn-call-mk);
+}
+.ln2 code mark.wd .sy-type {
+  color: var(--color-syn-type-mk);
+}
+.rvfoot {
+  gap: 10px;
+}
+.rvfoot .rvfoot-at {
+  flex: none;
+}
+.rvfoot .lk {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  font-size: 12.5px;
+  gap: 5px;
+  margin-left: 4px;
+}
+.rvfoot .btn {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  border-radius: var(--radius-8);
+}
+.rvfoot .btn .kbd {
+  margin-left: 2px;
+}
+
+/* ---------- a file's head: staged, and its menu ---------- */
+.df .h .stg {
+  flex: none;
+  font: 600 11px/17px var(--font-sans);
+  padding: 0 6px;
+  border-radius: 5px;
+  color: var(--color-revtx);
+  background: var(--color-greenbg);
+}
+.df .h .stg.part {
+  color: var(--color-m1);
+  background: var(--color-s1);
+}
+.df .h .fmore {
+  width: 24px;
+  height: 24px;
+  margin: -3px -4px -3px 0;
+  flex: none;
+}
+
+/* ---------- a hunk's keys: a column of their own at the row's end, so the header's text never runs under them ---------- */
+.ln.hunk.hk {
+  grid-template-columns: 46px 46px 14px minmax(0, 1fr) auto;
+}
+.ln.hunk .hks {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px 0 8px;
+  font-family: var(--font-sans);
+}
+.ln.hunk .hks > button {
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-dhunktx);
+}
+.ln.hunk .hks > button.red {
+  color: var(--color-red);
+}
+.ln.hunk .hks .hst {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 6px;
+  color: var(--color-revtx);
+}
+.ln.hunk .hks .hst.part {
+  color: var(--color-m1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ln.hunk .hks > button:hover {
+    background: var(--color-g);
+    color: var(--color-tx);
+  }
+  .ln.hunk .hks > button.red:hover {
+    background: var(--color-redbg);
+    color: var(--color-red);
+  }
+}
+
+/* ---------- Split (SHELL-30): old on the left, new on the right ---------- */
+.ln2 {
+  display: grid;
+  grid-template-columns: 46px 14px minmax(0, 1fr) 46px 14px minmax(0, 1fr);
+  font: 12px/20px var(--font-mono);
+  color: var(--color-code);
+  height: 20px;
+}
+.ln2 > button.n {
+  color: var(--color-m2);
+  text-align: right;
+  padding-right: 8px;
+  overflow: hidden;
+  font: inherit;
+  height: 20px;
+}
+.ln2 > button.n.k:active {
+  transform: none;
+}
+.ln2 .sg {
+  text-align: center;
+}
+.ln2 code {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.ln2 .o.del {
+  background: var(--color-ddel);
+}
+.ln2 .o.del.sg {
+  color: var(--color-red);
+}
+.ln2 .r.add {
+  background: var(--color-dadd);
+}
+.ln2 .r.add.sg {
+  color: var(--color-green);
+}
+.ln2 .gap {
+  background: var(--color-head);
+}
+.ln2 > .r.n,
+.ln2 > .mid {
+  border-left: 1px solid var(--color-rule);
+}
+
+/* ---------- a comment under its line (pB): who, the words, what happens to it, Edit and Remove ---------- */
+.cmt.sent.cmt2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--color-g);
+  border-color: var(--color-line);
+}
+.cmt2 .who {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ask);
+  background: var(--color-askbg);
+}
+.cmt2 .say {
+  flex: 1;
+  min-width: 0;
+}
+.cmt2 .say .t {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.cmt2 .say .m {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.cmt2 .acts {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  margin: -3px -4px 0 0;
+}
+.cmt2 .acts .lk {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+
+/* ---------- a phone and the Fold ---------- */
+.rvf.fold .rvf-pick {
+  height: 44px;
+  font-size: 15px;
+  gap: 10px;
+}
+.rvf.fold .rvf-v {
+  width: 44px;
+  height: 44px;
+}
+.rvf.fold .rvf-v::before {
+  width: 20px;
+  height: 20px;
+}
+.rvf.fold .rvf-gh {
+  font-size: 12.5px;
+  padding: 14px 10px 4px;
+}
+.rvf.fold .rvf-ct,
+.rvf.fold .rvf-c {
+  font-size: 13px;
+}
+.rvf.fold .lh {
+  height: 56px;
+}
+/* Back on the Fold: a finger's 44 px (UI-RULES 1.11), drawn as the page's round key. */
+.rvf.fold .lh .ib {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+.rvf.fold .lh .ib::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+.rvf.fold .lhh {
+  font-size: 22px;
+}
+.ph .ln.hunk .hks > .hmore {
+  position: relative;
+  width: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph .ln.hunk .hks > .hmore::after {
+  content: '';
+  position: absolute;
+  inset: -13px -8px;
+}
+.ph .df .h .fmore {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+.ph .df .h .fmore::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.ph .cmt2 .acts .lk {
+  height: 36px;
+  font-size: 14px;
+}
+/* The phone's files sheet: the column's rows, a finger's size. */
+.sheet .rvs .rvf-row {
+  min-height: 50px;
+}
+.sheet .rvs .rvf-pick {
+  height: 50px;
+  font-size: 15px;
+}
+.sheet .rvs .rvf-v {
+  width: 44px;
+  height: 50px;
+}
+.sheet .rvs .rvf-v::before {
+  width: 20px;
+  height: 20px;
+}
+.sheet .rvs .rvf-gh {
+  font-size: 12.5px;
+}
+.sheet .rvs-prog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 6px;
+  font-size: 13px;
+  color: var(--color-m2);
+}
+.sheet .rvs-prog .vbar {
+  flex: 1;
+  width: auto;
+}
+
+/* ---------- the dialogs ---------- */
+.dialog pre.rva {
+  margin: 0 0 4px;
+  padding: 8px 10px;
+  border-radius: var(--radius-8);
+  background: var(--color-s1);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-m1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dialog .cfl .tick .hint {
+  margin-left: 8px;
+  color: var(--color-m2);
+  font-size: 12px;
+  flex: none;
+}
+
+/* The phone's review bar: an empty place the width of a round key, so the title keeps the middle. */
+.ph .pnav .rbgap {
+  visibility: hidden;
+}
+.sheet .rvs .rvf-ct,
+.sheet .rvs .rvf-c {
+  font-size: 13px;
+}
+/* A phone's comment: Edit and Remove under the words, so the line under them never wraps by accident. */
+.ph .cmt.sent.cmt2 {
+  flex-wrap: wrap;
+}
+.ph .cmt2 .acts {
+  order: 3;
+  flex-basis: 100%;
+  margin: 2px 0 -4px 26px;
+}
+
+/* A file's head reads its name first: the folders in the third grey, the name in ink at 600 (a long path's folders
+   still give way first, ui/Path.svelte). */
+.df .h .fhd .path .dir {
+  color: var(--color-m2);
+}
+.df .h .fhd .path .base {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+
+/* ---------- Round 26 (Sam's 57): a file's long lines scroll sideways ----------
+   One column of lines (DiffFile.svelte's .dx) scrolls sideways as one, as wide as its longest line loaded (.dxw:
+   advances of the mono font, `ch`, so the width holds still as the windowed rows mount). The line numbers and the
+   sign stay at the left on their line's own ground; a hunk's head and its keys, a comment and Show more (.dxs) stay
+   the width of the view. A file with no long line has nothing to scroll. Split keeps its two cut columns (a computer's
+   wide pane only). */
+.dx {
+  --dxbg: var(--color-ground-detail);
+  --dxgut: 106px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  container-type: inline-size;
+  scrollbar-width: thin;
+}
+.ph .dx {
+  --dxbg: var(--color-g);
+  --dxgut: 72px;
+}
+.dxi {
+  width: max-content;
+  min-width: 100%;
+}
+.dxw {
+  height: 0;
+  font: 12px/0 var(--font-mono);
+  width: calc(var(--dxgut) + var(--dcols, 0) * 1ch + 12px);
+}
+.dx .dxs {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  width: 100cqw;
+}
+.dx .ln:not(.hunk) code {
+  overflow: visible;
+  text-overflow: clip;
+}
+/* The gutter: the first number, the second, the sign, each held at the left where its column starts. */
+.dx .ln {
+  --c1: 46px;
+  --c2: 46px;
+}
+.ph .dx .ln {
+  --c1: 0px;
+  --c2: 58px;
+}
+.ph .dx .ln.del {
+  --c1: 58px;
+  --c2: 0px;
+}
+.dx .ln:not(.hunk) > :nth-child(-n + 3) {
+  position: sticky;
+  z-index: 1;
+  background: var(--dxbg);
+}
+.dx .ln:not(.hunk) > :nth-child(1) {
+  left: 0;
+}
+.dx .ln:not(.hunk) > :nth-child(2) {
+  left: var(--c1);
+}
+.dx .ln:not(.hunk) > :nth-child(3) {
+  left: calc(var(--c1) + var(--c2));
+}
+.dx .ln.add > :nth-child(-n + 3) {
+  background: linear-gradient(var(--color-dadd), var(--color-dadd)), var(--dxbg);
+}
+.dx .ln.del > :nth-child(-n + 3) {
+  background: linear-gradient(var(--color-ddel), var(--color-ddel)), var(--dxbg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dx .ln:not(.hunk) > button.n:hover {
+    background: linear-gradient(var(--color-hov), var(--color-hov)), var(--dxbg);
+  }
+}
+
+/* The file column stays open while reviewing, even below the thread list's fold point.
+   Leave room for the diff and keep the native caption buttons clear of review actions. */
+@media (max-width: 873px) {
+  .win.noside:has(> .rvf) {
+    grid-template-columns: 0 clamp(200px, calc(100% - 492px), 382px) minmax(0, 1fr);
+  }
+  .win > .rvf ~ .lsedge,
+  .win > .rvf .rvf-ct { display: none; }
+  .win > .rvf .lfoot { flex-wrap: wrap; height: auto; padding-block: 6px; gap: 6px 10px; }
+}
+.det:has(> .seg2) { container: review / inline-size; }
+@container review (max-width: 679px) {
+  .det > .dh.dh26 {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0 12px 8px;
+    gap: 0 8px;
+    row-gap: 4px;
+  }
+  .det > .dh.dh26 > .crumb.c26 {
+    flex: 0 0 calc(100% - var(--inset-right));
+    margin-right: var(--inset-right);
+    height: 55px;
+  }
+  .det > .seg2 {
+    padding-inline: 12px;
+    gap: 12px;
+    overflow-x: auto;
+  }
+  .det > .seg2 > button { flex: none; }
+}
+@container review (max-width: 569px) {
+  .det > .seg2 .ti, .det > .seg2 .rv-mode:has([aria-disabled='true']) { display: none; }
+  .det .rvfoot { padding-inline: 12px; }
+}

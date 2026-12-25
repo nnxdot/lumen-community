@@ -1,0 +1,11 @@
+{
+  "type": "request",
+  "id": "q-11",
+  "threadId": "t-Zp4mQ1",
+  "at": 1795000009000,
+  "tool": "plan",
+  "scopes": [
+    "once"
+  ],
+  "plan": "## Fix the flaky upload test\n\n1. Read `src/upload.ts`.\n2. Wait for the promise.\n3. Run the tests ten times."
+}

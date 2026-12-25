@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged by Tauri into the Mac app's own Info.plist.
+     Links: lumen-next:// links open Lumen Next (src/links.rs). The current Lumen's lumen:// is left to it: its
+     sign-ins come back through that scheme.
+     Voice (round 9, lane voice): what the system says when Lumen Next first asks to hear (dictation and calls with a
+     bot). Audio stays on this Mac.
+     Using this computer (round 28, lane computer, item 117): Cua Driver runs inside Lumen (as the engine's child, in
+     Lumen's own name), so when it asks an app to do something through its scripting (a Save it can't press in the
+     background), macOS asks the person once for that app, naming Lumen, with these words. -->
+<plist version="1.0">
+<dict>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key><string>Share with Lumen</string>
+      <key>CFBundleTypeRole</key><string>Viewer</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>public.png</string><string>public.jpeg</string><string>com.compuserve.gif</string>
+        <string>org.webmproject.webp</string><string>public.heic</string><string>public.heif</string>
+        <string>public.avif</string><string>com.adobe.pdf</string><string>public.plain-text</string>
+        <string>com.microsoft.internet-shortcut</string>
+      </array>
+    </dict>
+  </array>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key>
+      <string>fyi.nnx.lumen.next</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>lumen-next</string>
+      </array>
+    </dict>
+  </array>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Lumen uses the microphone for dictation and bot calls. Audio stays on this Mac. Calls send each spoken turn to the bot as text.</string>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Lumen lets agents use your apps when you allow it in Settings, Tools, Use this computer. Some steps, such as saving a document, go through the app itself.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>Lumen turns what you say into words on this Mac, never on a server, when you dictate or talk with a bot.</string>
+</dict>
+</plist>

@@ -1,0 +1,230 @@
+/* r12-settings (UI-RULES.md, "Dialogs and pages"): a page inside Settings' pop-up. It covers the right side only (the
+   sections stay at the left), on the pop-up's own ground, with no scrim and no edge of its own: it is the pane, not a
+   card over it. Its head is the section head's: 28 px in, the title 20 px, Close at the right; Back sits above the
+   title, its chevron on the same 28 px line as the title and the rows. */
+.spane {
+  position: relative;
+}
+.spages {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.spages:empty {
+  display: none;
+}
+.spage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-g);
+  pointer-events: auto;
+  animation: spage-in 0.16s var(--ease-out);
+}
+/* Only the page on top is drawn: one under it waits as it was. */
+.spage:not(:last-child) {
+  visibility: hidden;
+}
+@keyframes spage-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spage {
+    animation: none;
+  }
+}
+.sphead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'back close' 'title title';
+  align-items: center;
+  padding: 12px 24px 14px 28px;
+  flex: none;
+}
+.sphead .spback {
+  grid-area: back;
+  justify-self: start;
+  /* The round key's chevron on the 28 px line. */
+  margin-left: -9px;
+}
+.sphead .scls {
+  grid-area: close;
+  margin-right: -6px;
+}
+.sphead .spt {
+  grid-area: title;
+  min-width: 0;
+  margin-top: 2px;
+}
+.sphead h3 {
+  font-size: var(--text-20);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+  overflow-wrap: anywhere;
+}
+.sphead .spt p {
+  font-size: 13px;
+  color: var(--color-m1);
+  margin-top: 2px;
+  max-width: 62ch;
+}
+.spbody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+/* A flow whose own part scrolls (New Cloud Server): its keys stay at the page's foot. */
+.spbody.spfill {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.spbody.spfill > .in {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+/* A flow's parts as they were in its dialog (styles/inbox.css and screens/work.css, `.dialog …`): the same values and
+   the same weights on a page, whichever stylesheet has loaded. */
+.spage p {
+  font-size: 13px;
+  color: var(--m1);
+  margin: 0 0 14px;
+}
+.spage .lab,
+.spage label.lab {
+  display: block;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+  margin: 10px 0 4px;
+}
+.spage .labrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.spage .labrow .lab {
+  margin-bottom: 4px;
+}
+.spage .field {
+  margin-bottom: 4px;
+}
+.spage .tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  min-height: 30px;
+  min-width: 0;
+}
+.spage .tick input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--color-acc);
+}
+.spage .hint {
+  font-size: 12.5px;
+  color: var(--m1);
+  margin: 8px 0 0;
+}
+.spage .row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+.spage .cfl {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2px 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.spage .cfl .tick {
+  font-size: 12.5px;
+}
+.spage .opts1 {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.spage .opts1 .opt b {
+  display: block;
+  color: var(--tx);
+  font-weight: 600;
+  font-size: 13px;
+}
+.spage .mcount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.spage .mcount.over,
+.spage .mover {
+  color: var(--red);
+}
+.spage.spask form,
+.spage.spprompt form {
+  max-width: 560px;
+}
+
+/* A question: its words, then Cancel and the action at the left under them, at one height. */
+.spask .spaskt {
+  font-size: 13px;
+  color: var(--color-m1);
+  margin: 0 0 16px;
+  max-width: 62ch;
+}
+.spage .row.spkeys {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+}
+/* A budget changed from Settings (BudgetEdit): its field and keys at a form's width, as the other pages' forms. */
+.spage.bedlg .bedit,
+.spage.bedlg .bepick {
+  max-width: 480px;
+}
+
+/* Portalled standalone pages sit outside the Settings scroller. Constrain the
+   dialog itself, keeping the title and dismissal control out of the scroll area. */
+.dialog.sp-scroll-dialog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  overflow: hidden;
+}
+body:is([data-layout='phone'], [data-layout='fold']) .dialog.sp-scroll-dialog {
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  max-height: calc(var(--phone-height, 100dvh) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px);
+}
+.sp-scroll-dialog .sp-dialog-heading {
+  flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px 6px 16px; gap: 8px; border-bottom: 1px solid var(--color-line);
+}
+.sp-scroll-dialog .sp-dialog-heading h2 {
+  margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden; min-width: 0;
+}
+.sp-dialog-heading .ib.k { width: 44px; height: 44px; flex: none; }
+.sp-dialog-scroll {
+  flex: 1 1 auto; min-height: 0; min-width: 0; padding: 14px 16px 20px;
+  overflow-y: auto; overscroll-behavior-y: contain; overflow-wrap: anywhere;
+  scroll-padding-block: 14px; touch-action: pan-y pinch-zoom;
+}
+.sp-dialog-scroll:focus-visible { outline: 2px solid var(--color-acc); outline-offset: -2px; }

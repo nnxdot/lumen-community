@@ -1,0 +1,19 @@
+{
+  "name": "Scout",
+  "agentId": "codex",
+  "brief": "Short answers.",
+  "access": "acceptEdits",
+  "caps": {
+    "hour": 5,
+    "day": 20
+  },
+  "watch": {
+    "scope": "projects",
+    "projectIds": [
+      "p-Rk3vX9"
+    ],
+    "needs": true,
+    "fails": true,
+    "finishes": true
+  }
+}

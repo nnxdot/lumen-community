@@ -1,0 +1,9 @@
+{
+  "type": "notice",
+  "id": "e-n24",
+  "at": 1795000002400,
+  "notice": "effort-changed",
+  "agentId": "claude",
+  "fromEffort": "medium",
+  "effort": "high"
+}

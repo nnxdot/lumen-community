@@ -1,0 +1,63 @@
+/* One mounted editor and one set of toolbar buttons at both sizes. */
+:root .comp.ftb.inrow.new41 {
+  box-sizing: border-box; width:100%; max-width:760px; margin-inline:auto;
+  border-radius:var(--radius-16);
+}
+:root .comp.ftb.inrow .places41 {
+  order:-2; flex:1 0 100%; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between;
+  min-width:0; gap:8px; margin:0; padding:0; border:0; box-shadow:none; background:transparent; border-bottom:1px solid var(--color-line); padding-bottom:6px; margin-bottom:6px;
+}
+:root .comp.ftb.inrow.new41 .places41 .ntk {
+  min-width:0; flex:0 1 auto; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 11px; max-width:calc(60% - 4px);
+  border:0; box-shadow:none; background:var(--color-hov);
+  font-size:13px; font-weight:500; border-radius:var(--radius-pill); color:var(--color-tx);
+}
+:root .places41 .ntk:last-child { color:var(--color-m1); margin-left:auto; }
+:root .places41 .ntk svg { flex:none; }
+:root .comp.ftb.inrow.new41 .places41 .ntk > .ell { min-width:0; }
+:root .comp.ftb.inrow.new41 .places41 button.ntk:is(:hover,[data-state=open]) {
+  background:var(--color-acc-pale); color:var(--color-acc-tx);
+}
+:root .ph .comp.ftb.inrow.new41 .places41 .ntk { height:44px; padding-inline:9px; }
+:root .comp.ftb.inrow.rest41 {
+  box-sizing:border-box;
+}
+:root .comp.ftb.inrow.rest41:not(.new41) { padding:8px 10px; border-radius:var(--radius-pill); }
+:root .comp.ftb.inrow.rest41 > .cin { align-items:center; gap:0 6px; }
+:root .comp.ftb.inrow.rest41 > .cin > .draft-field { margin:0; flex:1 1 0; min-width:0; }
+:root .comp.ftb.inrow.rest41 textarea { min-height: 0; max-height:1.5em; overflow:hidden; padding-block:0; }
+:root .comp.ftb.inrow.rest41:not(.new41) > .cin > .ctbw,
+:root .comp.ftb.inrow.rest41:not(.new41) > .cin > .ctbw > .cr.ctb { display:contents; }
+:root .comp.ftb.inrow.rest41:not(.new41) .catt { order:-1; }
+:root .comp.ftb.inrow.rest41:not(.new41) .ctb .agm {
+  order:1; width:32px; min-width:32px; max-width:32px; flex:none; justify-content:center; padding:0;
+}
+:root .comp.ftb.inrow.rest41:not(.new41) .ctb :is(.mdlt,.chev,.accm,.fast-key,.db-mark) { display:none; }
+:root .comp.ftb.inrow.rest41:not(.new41) .cend { align-self:center; order:2; }
+:root .comp.ftb.inrow.rest41:not(.new41) .cend .sendr:has(.send[aria-disabled="true"]) { display:none; }
+:root .comp.ftb.inrow.rest41:not(.new41) .cend .vdk {
+  background:var(--color-acc); color:var(--color-acc-on); border-radius:var(--radius-pill);
+}
+
+/* New threads keep destination, draft with Send, and settings in that order at
+   both sizes. The same buttons stay mounted when typing or attaching files. */
+:root .comp.ftb.inrow.new41 .branch-name { max-width:48%; color:var(--color-m1); }
+/* On narrow phones give each destination a full touch row. Let the branch
+   truncate before the project name. Both full values stay in the menu. */
+@media (max-width: 374px) {
+  :root .ph .comp.ftb.inrow.new41 .places41 { flex-direction:column; gap:4px; }
+  :root .ph .comp.ftb.inrow.new41 .places41 .ntk { width:100%; max-width:none; flex:none; }
+  :root .ph .comp.ftb.inrow.new41 .places41 .ntk > .chev { margin-inline-start:auto; }
+  :root .ph .comp.ftb.inrow.new41 .places41 .ntpj > .bidi { flex-shrink:0; max-width:55%; }
+  :root .ph .comp.ftb.inrow.new41 .places41 .ntpj > .branch-name { max-width:none; flex:0 1 auto; }
+}
+:root .comp.ftb.inrow.new41 > .cin { align-items:center; gap:0 6px; }
+:root .comp.ftb.inrow.new41 > .cin > .draft-field { margin:0; flex:1 1 0; min-width:0; }
+:root .comp.ftb.inrow.new41 > .cin > .cend { order:1; align-self:center; }
+:root .comp.ftb.inrow.new41 > .cin > .ctbw { order:2; flex:1 0 100%; margin:4px 0 0; }
+:root .ph .comp.ftb.inrow.new41 .ctb .agm { flex:1 1 auto; min-width:0; }
+:root .ph .comp.ftb.inrow.new41 .ctb .agm .mdlt { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+:root .ph .comp.ftb.inrow.new41 .ctb .accm .acc-chip { font-size:13px; gap:4px; }
+:root .ph .comp.ftb.inrow.new41 .ctb[data-fit~="acc"] .agm .mdx { display:none; }
+:root .comp.ftb.inrow.new41.rest41 .fast-key { display:none; }
+.comp.ftb .answer-label { flex:1 0 100%; color:var(--color-acc-tx); font-size:13px; font-weight:600; }

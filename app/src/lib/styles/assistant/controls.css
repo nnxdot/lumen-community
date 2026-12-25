@@ -1,0 +1,217 @@
+:is(
+  .tu-agent,
+  .compare-dialog,
+  .bo-panel.assistant-today,
+  .memory-edit,
+  [data-channel="discord"] .discord-style,
+  .vcall,
+  .vcentry,
+  .cucard,
+  .delivery-check
+) {
+  --b47-paper: var(--color-raise);
+  --b47-soft: var(--color-g);
+  --b47-ink: var(--color-tx);
+  --b47-muted: var(--color-m1);
+  --b47-brand: var(--color-acc-tx);
+  --b47-tint: color-mix(in srgb, var(--color-acc) 8%, var(--b47-paper));
+  --b47-rim: color-mix(in srgb, var(--color-acc) 19%, var(--b47-paper));
+  --b47-hair: 1px solid var(--color-rule);
+  --b47-wash: linear-gradient(109deg, var(--b47-tint), var(--b47-paper) 94%);
+  --b47-round: var(--radius-14);
+}
+:is(
+    .checks,
+    .compare,
+    .memory-edit,
+    .bo-panel.assistant-today,
+    [data-channel="discord"] .discord-style
+  )
+  :is(.field, textarea) {
+  border: 1px solid var(--color-line);
+  background: var(--b47-paper);
+  font-weight: 400;
+  line-height: 1.4;
+  font-size: 14px;
+  color: var(--b47-ink);
+  border-radius: var(--radius-12);
+  padding: 9px 11px;
+  min-height: 38px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+:is(
+    .checks,
+    .compare,
+    .memory-edit,
+    .bo-panel.assistant-today,
+    [data-channel="discord"] .discord-style
+  )
+  select.field {
+  padding: 7px 24px 7px 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(
+    .checks,
+    .compare,
+    .memory-edit,
+    .bo-panel.assistant-today,
+    [data-channel="discord"] .discord-style
+  )
+  :is(.field, textarea):focus-visible {
+  outline: 2px solid var(--color-acc);
+  outline-offset: -2px;
+}
+:is(
+    .compare,
+    .checks,
+    .bo-panel.assistant-today,
+    .memory-edit,
+    .delivery-check
+  )
+  button.lk.k {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--b47-brand);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+  min-height: max(32px, var(--b47-hit, 0px));
+  padding: 5px 11px;
+  max-width: 100%;
+  border-radius: var(--radius-14);
+  background: var(--b47-tint);
+  border: 1px solid var(--b47-rim);
+  text-align: center;
+}
+:is(
+    .compare,
+    .checks,
+    .bo-panel.assistant-today,
+    .memory-edit,
+    .delivery-check
+  )
+  button.lk.k:enabled:hover {
+  background: var(--color-acc-pale);
+}
+:is(.checks, .compare, .bo-panel.assistant-today, .memory-edit) summary {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--b47-ink);
+  line-height: 1.35;
+  min-height: 40px;
+}
+:is(.checks, .bo-panel.assistant-today, .memory-edit)
+  summary::-webkit-details-marker {
+  display: none;
+}
+:is(.checks, .bo-panel.assistant-today, .memory-edit) summary::after {
+  content: "";
+  margin-inline-start: auto;
+  flex: none;
+  block-size: 7px;
+  inline-size: 7px;
+  transform: rotate(45deg);
+  border: solid var(--b47-muted);
+  border-width: 0 1.6px 1.6px 0;
+  margin-inline-end: 5px;
+}
+:is(.checks, .bo-panel.assistant-today, .memory-edit)
+  details[open]
+  > summary::after {
+  transform: rotate(225deg);
+}
+.tu-agent .checks > section > b::before,
+.compare-dialog > .dlh::before,
+.bo-panel.assistant-today > details > summary::before,
+.memory-edit > details > summary::before,
+.vcentry .recap > b:first-child::before,
+.delivery-check:has(button)::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 35px;
+  flex: none;
+  background: var(--b47-art) center/contain no-repeat;
+}
+:root
+  :is(
+    .compare,
+    .checks,
+    .bo-panel.assistant-today,
+    .memory-edit,
+    .delivery-check
+  )
+  .lk.k::before,
+:root
+  :is(
+    .compare,
+    .checks,
+    .bo-panel.assistant-today,
+    .memory-edit,
+    .delivery-check
+  )
+  .lk.k::after {
+  inset: 0;
+  border-radius: inherit;
+}
+:root
+  :is(
+    .compare,
+    .checks,
+    .bo-panel.assistant-today,
+    .memory-edit,
+    .delivery-check
+  )
+  .lk.k:focus-visible {
+  outline: 2px solid var(--b47-brand);
+  outline-offset: -3px;
+}
+:root .dialog.compare-dialog > .dlh {
+  border-radius: var(--radius-16) var(--radius-16) 0 0;
+}
+:root
+  :is(
+    .checks,
+    .compare,
+    .memory-edit,
+    .bo-panel.assistant-today,
+    [data-channel="discord"] .discord-style
+  )
+  button.k:disabled:not(.picture) {
+  background: var(--b47-soft);
+  border: var(--b47-hair);
+  color: var(--color-m2);
+  opacity: 1;
+  cursor: default;
+  box-shadow: none;
+}
+:root .tu-agent .checks select,
+:root .bo :is(.memory-edit, .bo-panel.assistant-today) select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--b47-muted) 50%),
+    linear-gradient(135deg, var(--b47-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 51%,
+    calc(100% - 11px) 51%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-inline-end: 32px;
+}
+@media (forced-colors: active) {
+  :root .tu-agent .checks select,
+  :root .bo :is(.memory-edit, .bo-panel.assistant-today) select {
+    appearance: auto;
+  }
+}

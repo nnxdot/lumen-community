@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words of the launcher's shortcuts and the Quick Settings tiles (round 9, lane push). -->
+<resources>
+    <string name="shortcut_new">New thread</string>
+    <string name="shortcut_new_long">Start a new thread</string>
+    <string name="shortcut_inbox">Inbox</string>
+    <string name="shortcut_inbox_long">Open the Inbox</string>
+    <string name="tile_new">New thread</string>
+    <string name="tile_inbox">Lumen Inbox</string>
+</resources>

@@ -1,0 +1,8 @@
+{
+  "id": "s-1",
+  "kind": "read",
+  "state": "ok",
+  "startedAt": 1795000001000,
+  "ms": 12,
+  "path": "src/upload.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "botId": "b-Sc2",
+  "kind": "telegram",
+  "token": "123:abc",
+  "on": true
+}

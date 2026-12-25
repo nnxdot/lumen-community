@@ -1,0 +1,35 @@
+{
+  "format": "lumen-theme/1",
+  "id": "paper",
+  "name": "Paper",
+  "by": "person",
+  "description": "Warm paper grounds, ink-blue keys, hairline rules and gentler corners.",
+  "author": "Lumen",
+  "version": "1.0",
+  "licence": "CC0-1.0",
+  "modes": {
+    "light": {
+      "g": "#f6f1e7", "ground-detail": "#f6f1e7", "ground-list": "#efe9dd", "ground-side": "#e9e2d4",
+      "side": "#efe9dd", "head": "#f1ebdf", "s1": "#ede6d8", "s2": "#e4dccb", "hov": "#ece5d7", "sel": "#e3dbca",
+      "side-hov": "#e6dfd1", "side-sel": "#e0d8c7", "chosen": "#fffcf5", "pop": "#fffcf5", "raise": "#fffcf5",
+      "rule": "#e2d9c6", "line": "#d6cbb5",
+      "tx": "#221d16", "m1": "#544b3d", "m2": "#5e5545",
+      "acc": "#2b4c8c", "acc-hov": "#213d75", "acc-on": "#ffffff", "acc-tx": "#2b4c8c", "acc-pale": "#e6e8ef"
+    },
+    "dark": {
+      "g": "#1d1a15", "ground-detail": "#1d1a15", "ground-list": "#181511", "ground-side": "#15120f",
+      "side": "#181511", "head": "#221e19", "s1": "#27231d", "s2": "#302b24", "hov": "#2a261f", "sel": "#322d25",
+      "side-hov": "#1d1a15", "side-sel": "#231f19", "chosen": "#3f3a32", "pop": "#27231d", "raise": "#25211b",
+      "rule": "#2f2a23", "line": "#3a342c",
+      "tx": "#efe8dc", "m1": "#c2b9aa", "m2": "#aaa192",
+      "acc": "#3a5c9b", "acc-hov": "#456aab", "acc-on": "#ffffff", "acc-tx": "#9db7e6", "acc-pale": "#1f2633"
+    }
+  },
+  "fonts": { "body": "Figtree", "mono": "JetBrains Mono", "title": "Figtree", "titleCase": "none" },
+  "shape": { "radius": 0.4 },
+  "density": "normal",
+  "rules": "hairline",
+  "icons": "solar",
+  "material": "none",
+  "motion": "normal"
+}

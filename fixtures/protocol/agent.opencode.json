@@ -1,0 +1,47 @@
+{
+  "id": "opencode",
+  "name": "OpenCode",
+  "mark": "OC",
+  "installed": true,
+  "version": "2.2.6",
+  "models": [
+    {
+      "id": "opencode-go/spark",
+      "name": "Spark",
+      "provider": "OpenCode Go",
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    {
+      "id": "anthropic/claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "efforts": [
+        "high",
+        "max"
+      ]
+    },
+    {
+      "id": "openai/gpt-6-sol",
+      "name": "GPT-6 Sol",
+      "provider": "OpenAI",
+      "efforts": []
+    }
+  ],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "unasked",
+    "fullAccess": "unasked"
+  },
+  "can": [
+    "files",
+    "fork",
+    "effort",
+    "plan",
+    "tools"
+  ]
+}

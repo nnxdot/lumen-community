@@ -1,0 +1,377 @@
+/* Round 9, lane turnui (docs/reports/R9-TURNUI.md): a working thread and its message box. Pulled in by compose.css,
+   so it loads with every screen that holds a composer. */
+
+/* ---------- p10: a queued message's line: what it waits for, Send now, more ---------- */
+.msg.q .qline {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.msg.q .qw {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin-right: 4px;
+}
+.msg.q .qw .ic {
+  flex: none;
+}
+.msg.q .qnow {
+  flex: none;
+  height: 28px;
+  padding: 0 11px 0 9px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  font-size: 12.5px;
+  font-weight: 600;
+  position: relative;
+}
+.msg.q .qmore {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-m1);
+  background: var(--color-s1);
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) {
+  .msg.q .qnow:hover {
+    background: var(--color-acc-ring);
+  }
+  .msg.q .qmore:hover {
+    background: var(--color-s2);
+    color: var(--color-tx);
+  }
+}
+/* A phone and the Fold: the drawing at 30 px in a 44 px hit box, the words at the phone's size. */
+.ph .msg.q .qline {
+  font-size: 13.5px;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ph .msg.q .qnow {
+  height: 30px;
+  border-radius: 15px;
+  font-size: 14px;
+  padding: 0 13px 0 11px;
+}
+.ph .msg.q .qmore {
+  width: 30px;
+  height: 30px;
+}
+.ph .msg.q .qnow::after,
+.ph .msg.q .qmore::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+.ph .msg.q .qmore::after {
+  inset: -7px;
+}
+
+/* ---------- p1: the line under a working thread's title (a phone, the Fold) ---------- */
+.ph .wline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  height: 18px;
+  margin-top: 1px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  position: relative;
+}
+.ph .wline.k[aria-expanded='true'] {
+  background: transparent;
+}
+.ph .wline::after {
+  content: '';
+  position: absolute;
+  /* Keep the 44px touch area above the first line of the transcript. */
+  inset: -19px -8px -7px;
+}
+.ph .wline .wldot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--color-dot-on);
+}
+.ph .wline .wlt {
+  flex: none;
+  white-space: pre;
+  color: var(--color-m2);
+}
+.ph .wline .ic {
+  flex: none;
+  color: var(--color-m2);
+}
+.ph .pnav .ttl.hid > .wline {
+  visibility: visible;
+}
+/* The Fold's right page: the title and its line in one block beside the picture. */
+.ph .pnav .fwho {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ph .pnav .fwt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1;
+}
+.ph .pnav .fwt .wl {
+  max-width: 100%;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+
+/* ---------- p1: the box on a phone and the Fold ---------- */
+/* The conversation's room under its last row follows the box (and a long thread's strip) as it grows. */
+.ph .pconv .db.conv .in {
+  padding-bottom: calc(var(--pcomp-h, 100px) + 30px);
+}
+
+/* ---------- p16: why the other agents are off ---------- */
+.mmenu .mlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 2px 4px 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--color-s1);
+  color: var(--color-m1);
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 260px;
+}
+.mmenu .mlock .ic {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-m2);
+}
+.ph .mmenu .mlock {
+  max-width: none;
+  font-size: 14px;
+}
+
+/* ---------- p6: beside Preview the access key folds to its icon first, then the model's words go ---------- */
+.comp.pc {
+  container-type: inline-size;
+  container-name: cbox;
+}
+@container cbox (max-width: 470px) {
+  .comp .accm .acc-chip {
+    font-size: 0;
+    gap: 0;
+    padding-left: 8px;
+  }
+}
+@container cbox (max-width: 360px) {
+  .comp .agm .mdx {
+    display: none;
+  }
+}
+/* Narrower still (a thread beside Preview while its agent works): the chevrons go, then the agent's mark, so the agent's
+   name stays whole. */
+@container cbox (max-width: 300px) {
+  .comp .cr {
+    gap: 4px;
+  }
+  .comp .accm .chev,
+  .comp .agm .chev,
+  .comp .agm > :first-child:not(.mdlt) {
+    display: none;
+  }
+  .comp .accm .acc-chip {
+    padding-right: 8px;
+  }
+  .comp .mdl.agm {
+    padding: 0 8px;
+  }
+}
+/* The agent's and the access menu fit the room above the box; the rest scrolls (a phone showed no Effort). */
+:root .pop.mmenu,
+:root .pop.amenu {
+  max-height: min(600px, calc(100vh - 32px), var(--bits-popover-content-available-height, 100vh));
+}
+/* On a phone and the Fold the room above the box is the screen's: the whole menu shows, Effort with it. */
+body[data-layout='phone'] .pop.mmenu,
+body[data-layout='fold'] .pop.mmenu {
+  max-height: min(720px, calc(100dvh - 150px));
+}
+/* p1 had a phone's key say only the model; round 17 (Sam's 05: "everywhere") shows its effort too, folded by
+   phone/fit-row.ts when there is no room (r17-compose.css). */
+
+/* ---------- THREAD-23: the context gauge, in the box's row ---------- */
+.comp .cgauge {
+  flex: none;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--color-m2);
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) {
+  .comp .cgauge:hover {
+    background: var(--color-hov);
+    color: var(--color-m1);
+  }
+}
+.cgauge svg circle {
+  fill: none;
+  stroke-width: 2.5;
+}
+.cgauge .cgt {
+  stroke: var(--color-ctl);
+}
+.cgauge .cgf {
+  stroke: var(--color-meter-ok);
+  stroke-linecap: round;
+}
+.cgauge.cg-mid .cgf {
+  stroke: var(--color-meter-mid);
+}
+.cgauge.cg-low .cgf {
+  stroke: var(--color-meter-low);
+}
+/* A phone and the Fold: the ring alone, 30 px wide, in a 44 px hit box. */
+.ph .comp .cgauge {
+  width: 30px;
+  padding: 0;
+  justify-content: center;
+}
+.ph .comp .cgauge .cgn {
+  display: none;
+}
+.ph .comp .cgauge::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+@container cbox (max-width: 470px) {
+  .comp .cgauge {
+    display: none;
+  }
+}
+
+/* ---------- THREAD-44: a long thread's fresh-start strip, above the box ---------- */
+/* It comes after the box in the page's order (the beam goes round its wrapper's first child) and is drawn above it. */
+.bmh:has(> .fresh) {
+  display: flex;
+  flex-direction: column;
+}
+.bmh > .fresh {
+  order: -1;
+}
+/* In a column, a box centred by its margins would shrink to its words: each keeps the whole width (to its 640 px). */
+.bmh:has(> .fresh) > .fresh,
+.bmh:has(> .fresh) > .comp,
+.bmh:has(> .fresh) > .chint {
+  width: 100%;
+}
+.fresh {
+  max-width: 640px;
+  margin: 0 auto 8px;
+  padding: 8px 6px 6px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  background: var(--color-s1);
+}
+.fresh .frw {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.fresh .frt {
+  flex: none;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+}
+.fresh .frx {
+  min-width: 0;
+}
+.fresh .frk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.fresh .frk .sp {
+  flex: 1;
+}
+.fresh .frp {
+  white-space: nowrap;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.fresh .frc {
+  width: 28px;
+  height: 28px;
+  color: var(--color-m2);
+}
+.ph .fresh {
+  max-width: none;
+  border-radius: 16px;
+  padding: 10px 8px 8px 14px;
+}
+.ph .fresh .frp {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+.ph .fresh .frw {
+  font-size: 13.5px;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.ph .fresh .frp,
+.ph .fresh .frc {
+  position: relative;
+}
+.ph .fresh .frp::after,
+.ph .fresh .frc::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+.ph .sheet .mrow .sp {
+  flex: 1;
+}

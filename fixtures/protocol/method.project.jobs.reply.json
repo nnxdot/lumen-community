@@ -1,0 +1,33 @@
+{
+  "jobs": [
+    {
+      "id": "pj_3Kd9",
+      "kind": "clone",
+      "machineId": "m_mac01",
+      "source": "sample-org/lumen",
+      "path": "/Users/dev/Developer/lumen",
+      "state": "done",
+      "startedAt": 1764068400000,
+      "output": [
+        "Cloning into '/Users/dev/Developer/lumen'...",
+        "Receiving objects: 100% (1000/1000), done."
+      ],
+      "endedAt": 1764068460000,
+      "projectId": "p_8Lumen01"
+    },
+    {
+      "id": "pj_9Xq1",
+      "kind": "clone",
+      "machineId": "m_mac01",
+      "source": "sample-org/lumen",
+      "path": "/Users/dev/Developer/lumen",
+      "state": "failed",
+      "startedAt": 1764068400000,
+      "output": [
+        "fatal: repository 'https://github.com/sample-org/nope.git/' not found"
+      ],
+      "endedAt": 1764068410000,
+      "words": "Git ended with code 128. What it said is above."
+    }
+  ]
+}

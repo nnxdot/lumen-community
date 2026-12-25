@@ -1,0 +1,9 @@
+{
+  "type": "notice",
+  "id": "e-n23",
+  "at": 1795000002300,
+  "notice": "model-changed",
+  "agentId": "claude",
+  "fromModel": "opus",
+  "model": "sonnet"
+}

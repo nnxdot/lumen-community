@@ -1,0 +1,69 @@
+/* Round 27 (lane motion, item 80): changing theme in one movement (theme-motion.ts). Colours only from the theme's
+   tokens; the motion itself is set by the script (its curves are the drawing's, 13-theme-switch.html). */
+
+/* While a change is made and played, no part runs a transition or animation of its own: every colour changes at once
+   inside the one movement. */
+:root[data-theme-vt] *,
+:root[data-theme-vt] *::before,
+:root[data-theme-vt] *::after {
+  transition: none !important;
+}
+/* The browser's own crossfade is replaced by the script's: the old page stays whole under the new one. */
+:root[data-theme-vt]::view-transition-group(*),
+:root[data-theme-vt]::view-transition-image-pair(*),
+:root[data-theme-vt]::view-transition-old(*),
+:root[data-theme-vt]::view-transition-new(*) {
+  animation: none;
+}
+:root[data-theme-vt]::view-transition-old(root),
+:root[data-theme-vt]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+:root[data-theme-vt='fade']::view-transition-old(root),
+:root[data-theme-vt='fade']::view-transition-new(root) {
+  mix-blend-mode: plus-lighter;
+}
+/* Drawn over everything, through the whole movement. */
+:root[data-theme-vt]::view-transition {
+  pointer-events: none;
+}
+
+/* The ripple's edge: a faint ring in the new theme's accent with a soft glow, over the page (its own part of the
+   transition, so the circle never clips it). */
+.theme-ring-box {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  pointer-events: none;
+  view-transition-name: theme-ring;
+}
+.theme-ring {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--color-acc) 45%, transparent),
+    0 0 18px 2px color-mix(in srgb, var(--color-acc) 22%, transparent);
+}
+:root[data-theme-vt]::view-transition-group(theme-ring) {
+  z-index: 1;
+}
+
+/* No View Transitions in this web view: the colours fade, every part on the same time. */
+:root[data-theme-fade],
+:root[data-theme-fade] *,
+:root[data-theme-fade] *::before,
+:root[data-theme-fade] *::after {
+  transition-property: background-color, color, border-color, outline-color, fill, stroke, box-shadow, text-decoration-color !important;
+  transition-duration: var(--theme-fade, 120ms) !important;
+  transition-timing-function: ease-out !important;
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-material='on'][data-material-return]:not([data-effects='off']):not([data-theme-vt]) .win:not(.lspeek) > :is(.lst,.det),
+  :root[data-material='on'][data-material-return]:not([data-effects='off']):not([data-theme-vt]) .win:not(.lspeek) > .det > .dh {
+    transition: background-color 220ms ease-out;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "event": "project.job",
+  "seq": 640,
+  "data": {
+    "job": {
+      "id": "pj_mv1",
+      "kind": "move",
+      "machineId": "m_mac01",
+      "source": "/Users/dev/Developer/lumen",
+      "path": "C:\\Users\\dev\\Developer\\lumen",
+      "state": "done",
+      "startedAt": 1764068400000,
+      "endedAt": 1764068460000,
+      "output": [
+        "Packing lumen: 46 MB.",
+        "Sent 46 MB of 46 MB to DELTA.",
+        "DELTA checked it: every branch, the same commit, the same changed files."
+      ],
+      "projectId": "p_there"
+    }
+  }
+}

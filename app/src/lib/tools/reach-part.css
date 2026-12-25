@@ -1,0 +1,133 @@
+/* r22-reach: Settings → Tools, "Reach your other computers" and "Which computers" (ReachPart.svelte), and a bot's
+   "Let <name> reach your other computers" (BotLumen.svelte). One card of rows, each with its menu at one width. */
+.rpart {
+  margin-top: calc(var(--spacing) * 10);
+  padding: 0;
+  overflow: hidden;
+}
+.rpart .rprow {
+  padding: calc(var(--spacing) * 14) calc(var(--spacing) * 16);
+}
+.rpart .rprow + .rprow {
+  border-top: 1px solid var(--color-line);
+}
+.rpart .rpk,
+.tlreach .rpk {
+  justify-content: space-between;
+}
+:root .rpart .rpk.rpw,
+:root .tlreach .rpk.rpw {
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
+  flex: none;
+}
+.rpalw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 6);
+  padding: 0 calc(var(--spacing) * 16) calc(var(--spacing) * 14);
+}
+.rpchip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  max-width: 100%;
+  min-width: 0;
+}
+.rpchip .rpx {
+  width: 20px;
+  height: 20px;
+  margin-right: calc(var(--spacing) * -4);
+}
+.rpdot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  flex: none;
+  background: var(--color-dot-off);
+}
+.rpdot.on {
+  background: var(--color-dot-on);
+}
+.tlreach {
+  margin-top: calc(var(--spacing) * 10);
+  padding: 0;
+}
+.tlreach .srow {
+  padding: calc(var(--spacing) * 14) calc(var(--spacing) * 16);
+}
+/* A bot's row sits outside Settings' own rows: its label and help take the room, the menu keeps its width. */
+.tlreach .srow.pkrow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 16);
+}
+.tlreach .srow.pkrow > .sl {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  font: 500 14.5px/20px var(--font-sans);
+  color: var(--color-tx);
+}
+.tlreach .srow.pkrow > .sl > small {
+  font: 400 13px/19px var(--font-sans);
+  color: var(--color-m1);
+}
+/* Round 23 settings (lane rest): the rows inside Tools' one card, under Use Lumen, each with the rule between rows. */
+.rpart.rpbare {
+  margin-top: 0;
+  overflow: visible;
+}
+.sett .rpart.rpbare .rprow,
+.sett .rpart.rpbare .rprow:first-child {
+  border-top: 1px solid var(--color-line);
+}
+.rpone .rpks {
+  display: flex;
+  flex: none;
+  gap: calc(var(--spacing) * 6);
+  align-items: center;
+}
+:root .rpone .rpk.rpm {
+  width: 132px;
+  min-width: 132px;
+  max-width: 132px;
+  flex: none;
+  justify-content: space-between;
+}
+:root .rpone .rpk.rpw {
+  width: 150px;
+  min-width: 150px;
+  max-width: 150px;
+}
+.rpone .rpalw {
+  align-items: center;
+}
+.rpalh {
+  font-size: 12px;
+  color: var(--color-m2);
+}
+/* Round 26 (Sam's 53, "the which computers button gets cut off"): on a phone and the Fold the row's grid is the
+   phone's (its words at their own width, `.ph .sett .pkrow`) and the key kept the computer's 200 px, so at 390 wide
+   and under it ran past the card's edge. There the words take what is left (never under 96 px) and the key is as wide
+   as its words, up to the rest of the row: a long value is cut inside the key, with an ellipsis, never the key. */
+.ph .sett .rpart .rprow:not(button) {
+  grid-template-columns: minmax(96px, 1fr) minmax(0, max-content);
+}
+.ph .sett .rpart .rprow:not(button) > .sl {
+  min-width: 0;
+}
+:root .ph .rpart .rpk.rpw {
+  justify-self: end;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  gap: calc(var(--spacing) * 6);
+}
+:root .ph .rpart .rpk.rpw > .ell {
+  min-width: 0;
+}

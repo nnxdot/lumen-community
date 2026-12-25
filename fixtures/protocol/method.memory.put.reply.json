@@ -1,0 +1,9 @@
+{
+  "note": {
+    "id": "mn-a1",
+    "text": "Use pnpm, never npm.",
+    "on": true,
+    "by": "person",
+    "at": 1795000000000
+  }
+}

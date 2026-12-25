@@ -1,0 +1,15 @@
+{
+  "format": "lumen-addon/1",
+  "id": "today",
+  "name": "Today",
+  "version": "1.0.0",
+  "description": "A pane of today's threads: what needs you first, then what is working, then what finished.",
+  "author": "Lumen",
+  "licence": "MIT",
+  "credits": [],
+  "icon": "icon:sun",
+  "parts": [
+    { "kind": "pane", "id": "today", "on": ["all"], "title": "Today", "entry": "today.html", "icon": "icon:sun", "scope": "global" }
+  ],
+  "permissions": { "threads": "read" }
+}

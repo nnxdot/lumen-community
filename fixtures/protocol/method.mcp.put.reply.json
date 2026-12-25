@@ -1,0 +1,25 @@
+{
+  "server": {
+    "id": "mcp_1",
+    "name": "github",
+    "on": true,
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-github"
+    ],
+    "env": [
+      {
+        "key": "GITHUB_TOKEN",
+        "secret": true,
+        "set": true
+      },
+      {
+        "key": "GITHUB_HOST",
+        "value": "github.com"
+      }
+    ],
+    "createdAt": 1764000000000
+  }
+}

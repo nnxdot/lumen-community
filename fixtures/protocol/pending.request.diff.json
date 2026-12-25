@@ -1,0 +1,35 @@
+{
+  "type": "request",
+  "id": "q-10",
+  "threadId": "t-Zp4mQ1",
+  "at": 1795000009000,
+  "tool": "edit",
+  "path": "src/upload.ts",
+  "scopes": [
+    "once",
+    "thread"
+  ],
+  "diff": [
+    {
+      "kind": "hunk",
+      "text": "@@ -12,2 +12,2 @@"
+    },
+    {
+      "kind": "context",
+      "old": 12,
+      "new": 12,
+      "text": "export async function upload(file: File) {"
+    },
+    {
+      "kind": "del",
+      "old": 13,
+      "text": "  await sleep(50);"
+    },
+    {
+      "kind": "add",
+      "new": 13,
+      "text": "  await done(file);"
+    }
+  ],
+  "diffMore": 12
+}

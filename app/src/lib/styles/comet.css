@@ -1,0 +1,285 @@
+/* The agent comet (ui/Comet.svelte; round 14, lane solar): a 3 px ring cut from its box by a mask (the beam's way,
+   effects.css), the turning square of conic gradient behind it. Still, it is a quarter arc of the agent's colour; while
+   the agent writes it is the comet: nothing for the first 45% of the turn, then the colour coming in to its head,
+   turning once every 1.2 s. Only `transform` moves, and only on the square inside the mask (round 23, lane motion):
+   turning the masked ring itself made Chromium resolve its mask again on every frame the page drew for any other
+   reason (a reply streaming, a scroll), about 40 times the style work of turning the square inside it; still, it
+   cost nothing either way. The ring is round, so the look is the same. */
+.comet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  padding: var(--wk-glow-w, 3px);
+  color: var(--wk-glow-c, var(--cm));
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.cmf {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(transparent 0 75%, currentColor 75% 100%);
+}
+/* The square inside the ring turns; the ring and its mask hold still. Turning, it is a disc reaching the box's corners
+   (half the diagonal: 21% past each side), so a ring a theme squares off (Phosphor's radius 0) is covered at every
+   angle, and the ring clips it to its own shape (its mask is a square frame; its radius is what makes it round), so a
+   round ring looks as it did: a conic gradient is the same at any size. Before, Phosphor's square ring spun whole. */
+.comet.run {
+  overflow: clip;
+}
+.comet.run .cmf {
+  inset: -21%;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0 45%, currentColor 100%);
+  animation: cm-turn 1.2s linear infinite;
+}
+@keyframes cm-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+/* Still where nothing should move: off screen (bm-idle, beam-budget's observer), the page hidden, a pop-up over the
+   app, Effects: Off and reduced motion. */
+.comet.run.bm-idle .cmf,
+:root[data-page-hidden] .comet.run .cmf,
+:root[data-beam-covered] .comet.run .cmf,
+:root[data-covered] .comet.run .cmf,
+:root[data-effects='off'] .comet.run .cmf {
+  animation: none;
+  background: conic-gradient(transparent 0 75%, currentColor 75% 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .comet.run .cmf {
+    animation: none;
+    background: conic-gradient(transparent 0 75%, currentColor 75% 100%);
+  }
+}
+.comet.out {
+  animation: cm-out 0.3s ease forwards;
+}
+@keyframes cm-out {
+  to {
+    opacity: 0;
+  }
+}
+/* ---------- round 26 (lane look, item 42): a theme's working marks (theme/work.ts) ----------
+   The glow (.comet, hook .wkg) and the line (Beam's line, hook .wkl) are drawn in currentColor, the agent's colour
+   unless a theme's work.glow / work.line gives a token (--wk-glow-c, --wk-line-c), so a theme's stylesheet layer may
+   set `color` on either hook too. Their thickness (--wk-glow-w, the ring's padding; --wk-line-h), speed
+   (data-look-work-glow / -work-line: still, slow, fast; normal is today's) and shape (data-look-work-glow-shape: ring;
+   data-look-work-line-shape: square) are the theme's. Nothing set, nothing here applies: today's look. Reduced motion,
+   Effects: Off and the places that hold a comet still win over any speed. */
+:root[data-look-work-glow='slow'] .comet.run .cmf {
+  animation-duration: 2.4s;
+}
+:root[data-look-work-glow='fast'] .comet.run .cmf {
+  animation-duration: 0.7s;
+}
+:root[data-look-work-glow='still'] .comet.run .cmf {
+  animation: none;
+  background: conic-gradient(transparent 0 75%, currentColor 75% 100%);
+}
+:root[data-look-work-glow-shape='ring'] .comet .cmf,
+:root[data-look-work-glow-shape='ring'] .comet.run .cmf {
+  inset: 0;
+  background: currentColor;
+}
+:root[data-look-work-glow-shape='ring'] .comet.run .cmf {
+  animation: cm-breathe 1.6s ease-in-out infinite alternate;
+}
+:root[data-look-work-glow-shape='ring'][data-look-work-glow='slow'] .comet.run .cmf {
+  animation-duration: 3.2s;
+}
+:root[data-look-work-glow-shape='ring'][data-look-work-glow='fast'] .comet.run .cmf {
+  animation-duration: 0.8s;
+}
+:root[data-look-work-glow-shape='ring'][data-look-work-glow='still'] .comet.run .cmf,
+:root[data-look-work-glow-shape='ring'] .comet.run.bm-idle .cmf,
+:root[data-look-work-glow-shape='ring'][data-page-hidden] .comet.run .cmf,
+:root[data-look-work-glow-shape='ring'][data-beam-covered] .comet.run .cmf,
+:root[data-look-work-glow-shape='ring'][data-covered] .comet.run .cmf,
+:root[data-look-work-glow-shape='ring'][data-effects='off'] .comet.run .cmf {
+  animation: none;
+  background: currentColor;
+}
+@keyframes cm-breathe {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-look-work-glow-shape='ring'] .comet.run .cmf {
+    animation: none;
+    background: currentColor;
+  }
+}
+:root .bmr.bm-line {
+  color: var(--wk-line-c, var(--beam-c, var(--color-acc-tx)));
+  height: var(--wk-line-h, 2px);
+  border-radius: calc(var(--wk-line-h, 2px) / 2);
+  background: color-mix(in srgb, currentColor 28%, transparent);
+}
+:root .bmr.bm-line .bmm {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, currentColor 60%, transparent) 55%, currentColor 92%, transparent);
+}
+:root[data-look-work-line-shape='square'] .bmr.bm-line {
+  border-radius: 0;
+}
+:root[data-look-work-line='slow'] .bmr.bm-line.run .bmm {
+  animation-duration: 6.4s;
+}
+:root[data-look-work-line='fast'] .bmr.bm-line.run .bmm {
+  animation-duration: 1.6s;
+}
+:root[data-look-work-line='still'] .bmr.bm-line {
+  background: color-mix(in srgb, currentColor 70%, transparent);
+}
+:root[data-look-work-line='still'] .bmr.bm-line .bmm {
+  animation: none;
+  opacity: 0;
+}
+
+/* A working thread's circle in the list: the agent's colour at 15% under its icon in that colour (code-2 while it
+   runs a command, the pen while it writes), the comet round it. */
+:root .ir.r10 > .rc,
+:root .pr.r14 > .rc {
+  position: relative;
+}
+:root .ir.r10 > .rc.rt-work,
+:root .pr.r14 > .rc.rt-work {
+  color: var(--rc-c, var(--color-acc-tx));
+  background: color-mix(in srgb, var(--rc-c, var(--color-acc-tx)) 15%, transparent);
+}
+:root .rc.rt-work > .ic.sol {
+  color: inherit;
+}
+/* The dot before Working (the thread's head, the state chips): a solid dot of the agent's colour with a soft 3 px halo,
+   still. */
+.wdot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cm, var(--color-acc-tx));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cm, var(--color-acc-tx)) 22%, transparent);
+}
+/* A list picture while its agent writes (ui/ListPicture.svelte): the same working circle in the picture's box. */
+.av.cw {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: var(--cm);
+  background: color-mix(in srgb, var(--cm) 15%, transparent);
+}
+.av.cw > .ic.sol {
+  color: inherit;
+}
+/* The open Fold's seam (ui/FoldSeam.svelte): a 1 px hairline, and while an agent works a comet falling down it. */
+.fseam {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-ground-list);
+}
+.fseam::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--color-line);
+}
+.fseam > i {
+  display: none;
+  position: absolute;
+  top: -110px;
+  left: calc(50% - 1px);
+  width: 3px;
+  height: 110px;
+  border-radius: 2px;
+  background: linear-gradient(transparent, var(--cm, var(--color-acc-tx)));
+  will-change: transform;
+}
+.fseam.run > i {
+  display: block;
+  animation: seam-fall 3s linear infinite;
+}
+@keyframes seam-fall {
+  0% {
+    transform: translateY(0);
+  }
+  45%,
+  100% {
+    transform: translateY(1500px);
+  }
+}
+.fseam.run.bm-idle > i,
+:root[data-page-hidden] .fseam.run > i,
+:root[data-beam-covered] .fseam.run > i,
+:root[data-covered] .fseam.run > i,
+:root[data-effects='off'] .fseam.run > i {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fseam.run > i {
+    display: none;
+  }
+}
+/* Round 22 (lane usage): a thread whose project has its own icon shows it in the row's circle in place of the state's
+   mark (screens/InboxRow.svelte, phone/PRow.svelte), clipped round, with no tint behind it; a working row keeps its
+   comet round it. A point on the lower right corner, ringed in the list's ground, keeps the states that need her in
+   their colour: asks to run (amber), asks you, ready for review (green), failed (red). */
+:root .ir.r10 > .rc.rpj,
+:root .pr.r14 > .rc.rpj {
+  background: none;
+}
+.rc.rpj > .rpi {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.rc.rpj > .rpt {
+  grid-area: unset;
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 2px var(--color-ground-list, var(--color-g, var(--bg)));
+}
+.pr.r14 > .rc.rpj > .rpt {
+  width: 12px;
+  height: 12px;
+  right: -1px;
+  bottom: -1px;
+}
+.rc.rpj > .rpt.rt-amber {
+  color: var(--color-amber);
+}
+.rc.rpj > .rpt.rt-ask {
+  color: var(--color-ask);
+}
+.rc.rpj > .rpt.rt-green {
+  color: var(--color-green);
+}
+.rc.rpj > .rpt.rt-red {
+  color: var(--color-red);
+}

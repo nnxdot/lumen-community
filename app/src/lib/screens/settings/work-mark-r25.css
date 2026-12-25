@@ -1,0 +1,20 @@
+/* Round 25, lane fix: Settings → Appearance → Working threads (WorkMarkRow.svelte). On a phone and the Fold as Motion's
+   row: the chosen one's short name at the row's right, the two keys across the card under them, each half its width. */
+.ph .sett .wmrow {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ph .sett .wmrow > .seg3 {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-self: stretch;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+.ph .sett .wmrow > .seg3 > button {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}

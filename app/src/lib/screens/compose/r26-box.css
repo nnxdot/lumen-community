@@ -1,0 +1,205 @@
+/* Round 26, lane composer (docs/reports/R26-COMPOSER.md). Loaded with the composer (Composer.svelte).
+
+   The toolbar band keeps its cbox size query and follows the draft in
+   keyboard order. On touch layouts it gets the whole bottom row. */
+.comp.ftb.inrow > .cin > .ctbw,
+.ph .comp.ftb.inrow > .cin > .ctbw {
+  position: static;
+  order: 10;
+  flex: 1 0 100%;
+  top: auto;
+  left: auto;
+  right: auto;
+  height: auto;
+  margin: 6px 0 0 -6px;
+  pointer-events: auto;
+}
+/* :root as the Solar look's pill (styles/r14-solar.css) and Mica's opaque ground (r14-thread.css) are written. */
+:root .comp.ftb.inrow .ctbw > .cr.ctb,
+:root .ph .comp.ftb.inrow .ctbw > .cr.ctb {
+  height: 32px;
+  padding: 0;
+  gap: 4px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+/* Phone and Fold keep the microphone and Send beside the draft. */
+.ph .comp.ftb.inrow {
+  padding: 10px 8px 8px 14px;
+}
+/* Leave room inside the native editing surface for the caret handle and
+   taps at the foot of a wrapped draft, even when it scrolls. */
+.ph .comp.ftb.inrow:not(.rest41) textarea {
+  box-sizing: border-box;
+  padding-block: 0 12px;
+  max-height: calc(8lh + 12px);
+  scroll-padding-block: 0 12px;
+  -webkit-touch-callout: default;
+}
+/* Avoid collapsing a focused WebView textarea to two rows on every key.
+   Its selection and scroll position belong to the native editor. */
+@supports (field-sizing: content) {
+  .ph .comp.ftb.inrow:not(.rest41) textarea {
+    field-sizing: content;
+    height: auto;
+    min-height: calc(2lh + 12px);
+  }
+}
+/* The beam goes round the whole box: the toolbar no longer stands over its edge. */
+.bmh:has(> .comp.ftb.inrow) > .bmr {
+  clip-path: none;
+}
+/* The text row: the words, then the microphone and Send at its end, at the foot of the words as they grow. */
+.comp .draft-field { position: relative; min-width: 0; }
+.comp.ftb.inrow > .cin > .draft-field {
+  align-self: center;
+  margin: 3px 0;
+}
+.comp.ftb.inrow .cend {
+  align-self: flex-end;
+}
+
+/* Desktop thread and side chat. Keep the input and all draft accessories
+   full width. The toolbar measures the space left by the end controls. */
+.comp.pc.ftb.inrow,
+.det .cwrap .comp.pc.ftb.inrow {
+  padding: 12px 13px 10px 16px;
+}
+/* Keep the focus and send-ready rings above the idle edge. */
+:root .win .comp.pc.ftb.inrow:not(.lit):not(:focus-within) {
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--color-tx) 4%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-tx) 8%, transparent);
+}
+.comp.pc.ftb.inrow > .cin {
+  align-items: center;
+  row-gap: 5px;
+}
+.comp.pc.ftb.inrow > .cin > .draft-field {
+  flex: 1 0 100%;
+  margin: 0;
+}
+.comp.pc.ftb.inrow textarea {
+  min-height: 32px;
+}
+.comp.pc.ftb.inrow > .cin > .ctbw {
+  flex: 1 1 0;
+  margin-block: 0;
+}
+.comp.pc.ftb.inrow .cend {
+  order: 10;
+  align-self: center;
+}
+
+/* Round 28 (lane small, Sam's 101 and 109): the dictation key's group (voice/DictateKey.svelte, `.vdg.pc`) shares its
+   class with a visual card's diagram (markdown/visual-card.css, `.vdg`: at least 120 px tall, its corners rounded, its
+   overflow cut). Once a thread had shown a diagram that sheet was on the page, the key grew to 120 px and the text row
+   with it: a tall empty band round the words, the microphone floating beside them. In a message box the key is its
+   own size again, whatever sheets are loaded. */
+.comp .vdg.pc {
+  min-height: 0;
+  overflow: visible;
+  border-radius: 0;
+  touch-action: manipulation;
+  cursor: auto;
+}
+
+/* While the computer is away, Send is a clock on the quiet key: what is typed waits and goes when it is back. */
+.comp.ftb .cend .send.later,
+.comp.ftb .cend .send.later[aria-disabled='true'] {
+  background: var(--color-key-soft);
+  color: var(--color-tx);
+}
+@media (hover: hover) and (pointer: fine) {
+  .comp.ftb .cend .send.later:not([aria-disabled='true']):hover {
+    background: var(--color-key-soft-hov);
+  }
+}
+
+/* ---------- 20: a side thread's box ----------
+   The same box in the side chat's pane, its phone page and its window of their own: as wide as its pane. Its level
+   is shown, not a key (a side thread stays at Plan): no chevron, no fill under the pointer. */
+.sdbox .comp {
+  max-width: none;
+}
+.comp.ftb .ctb .sdacc {
+  cursor: default;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+}
+.comp.ftb .ctb .sdacc .acc-chip {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.ph .comp .ctb .sdacc::after {
+  content: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .comp.ftb .ctb .sdacc:hover {
+    background: none;
+  }
+}
+
+/* ---------- 15, 16: the X on an attachment ----------
+   16: on a phone and the Fold, the chip keys' 44 px reach (phone.css: `.ph .comp .chip::after`) also fell on the
+   attachment's chip, which is no key: drawn over the chip after its X, it took every tap meant for the X, while the
+   agent worked and after. The attachment's chip has no reach of its own; its X keeps its own (work.css, 44 px).
+   15: the X reads as a key that removes: at rest the chip's quiet ink, under the pointer, a finger or the keyboard's
+   focus the red of a key that removes, on its soft red disc with its red edge. The icon set's ✕ is a disc with a
+   cross (Solar's duotone): in this key the disc is left out and the key's own round fill is the disc, as Close's
+   (styles/keys.css); Phosphor's pixel ✕ draws itself. */
+.ph .comp .chip.atd::after {
+  content: none;
+}
+.comp .chip.atd .x.k {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-m1);
+  box-shadow: none;
+  transition: background-color 120ms var(--ease-out, ease-out), color 120ms var(--ease-out, ease-out);
+}
+.comp .chip.atd .x.k .ic.sol[data-i='x'] > g > path:first-child {
+  display: none;
+}
+.comp .chip.atd .x.k .ic.sol[data-i='x'] {
+  transform: scale(1.35);
+}
+.comp .chip.atd .x.k:active,
+.comp .chip.atd .x.k:focus-visible {
+  background: var(--color-redbg);
+  color: var(--color-red);
+  box-shadow: inset 0 0 0 1px var(--color-redline);
+}
+@media (hover: hover) and (pointer: fine) {
+  .comp .chip.atd .x.k:hover {
+    background: var(--color-redbg);
+    color: var(--color-red);
+    box-shadow: inset 0 0 0 1px var(--color-redline);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comp .chip.atd .x.k {
+    transition: none;
+  }
+}
+
+/* Anchor the unseen preview to the menu that opens it, even when
+   the toolbar shares a row with Send. */
+.comp .catt { position: relative; }
+.comp .catt .pv-new {
+  pointer-events: none;
+  position:absolute;
+  top:1px;
+  right:1px;
+  width:6px;
+  height:6px;
+  background:var(--color-acc-tx);
+  border-radius:50%;
+  box-shadow:0 0 0 1.5px var(--color-pop);
+  pointer-events:none;
+}

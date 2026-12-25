@@ -1,0 +1,15 @@
+{
+  "type": "agent",
+  "id": "e-a5",
+  "at": 1795000000500,
+  "agentId": "codex",
+  "state": "failed",
+  "text": "",
+  "steps": [],
+  "workedMs": 300,
+  "failure": {
+    "message": "Not logged in. Run codex login.",
+    "exitCode": 1
+  },
+  "failureKind": "signed-out"
+}

@@ -1,0 +1,30 @@
+{
+  "theme": {
+    "format": "lumen-theme/1",
+    "id": "plain",
+    "name": "Plain",
+    "by": "person",
+    "modes": {
+      "light": {},
+      "dark": {}
+    },
+    "fonts": {
+      "body": "Figtree",
+      "mono": "JetBrains Mono",
+      "title": "Figtree",
+      "titleCase": "none"
+    },
+    "shape": {
+      "radius": 0.5
+    },
+    "density": "compact",
+    "rules": "hairline",
+    "icons": "solar",
+    "material": "none",
+    "motion": "normal"
+  },
+  "version": 1,
+  "savedAt": 0,
+  "savedBy": "lumen",
+  "builtin": true
+}

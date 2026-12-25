@@ -1,0 +1,79 @@
+/* One page for both Settings hosts. Keep the app's switch, menu and card tokens. */
+.sett .thread-prefs { min-width: 0; }
+.sett .thread-prefs .voice-prefs { margin-bottom: 10px; }
+
+.sett .thread-prefs h4.hd {
+  margin: 18px 3px 8px;
+  color: var(--color-m1);
+  font-size: 13px;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.sett .thread-prefs h4.hd:first-child { margin-top: 0; }
+.sett .thread-prefs .prefs-card { padding: 0 13px; }
+.sett .thread-prefs .prefs-card > :is(.srow, .fl, .pref-select) {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  min-height: 45px;
+  padding: 6px 0;
+  border: 0;
+  font-size: 14px;
+  color: var(--color-tx);
+  text-align: start;
+}
+.sett .thread-prefs .prefs-card > :is(.srow, .fl, .pref-select):not(:first-child) { border-top: 1px solid var(--color-rule); }
+.sett .thread-prefs .prefs-card :is(.sl, .swt b, .pref-select) {
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.sett .thread-prefs .prefs-card .swt { display: grid; gap: 2px; min-width: 0; }
+.sett .thread-prefs .prefs-card .swt > span, .sett .thread-prefs .prefs-card .sl small {
+  font-size: 12px; line-height: 1.35; color: var(--color-m1); font-weight: 400;
+}
+.ph .sett .thread-prefs .prefs-card .swt > span:not(.pref-note) {
+  position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+}
+.sett .thread-prefs .prefs-card .agent-pref .sl { display: flex; gap: 6px; align-items: center; }
+.sett .thread-prefs .level-acceptEdits { --pref-tone: var(--color-amber); }
+.sett .thread-prefs .level-fullAccess { --pref-tone: var(--color-red); }
+.sett .thread-prefs .prefs-card :is(.pkv, .btn.sel, .thagk, .pref-current) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 62%;
+  min-width: 0;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--pref-tone, var(--color-acc-tx));
+  font-size: inherit;
+  font-weight: 550;
+}
+.sett .thread-prefs .prefs-card :is(.pkv, .btn.sel, .thagk, .pref-current) > .ic { flex: none; }
+.sett .thread-prefs .prefs-card .pkv > .ic:last-child { transform: rotate(90deg); width: 14px; color: inherit; }
+.sett .thread-prefs .model-pref, .sett .thread-prefs .pref-select { position: relative; }
+.sett .thread-prefs .pref-select .pref-current::after,
+.sett .thread-prefs .model-pref .thagk::after { content: ''; position: absolute; inset: 0; }
+.sett .thread-prefs .pref-select:has(:focus-visible) { outline: 2px solid var(--color-acc); outline-offset: -2px; }
+.sett .thread-prefs .prefs-card :is(.thagk, .btn.sel):hover { text-decoration: underline; }
+.sett .thread-prefs .prefs-card .sw .bx { flex: none; }
+/* Roomy themes and wider typefaces can need a second line even for a short value. */
+.sett .thread-prefs .prefs-card :is(.pkv, .btn.sel, .thagk, .pref-current) > .ell {
+  white-space: normal;
+  text-align: end;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.sett .thread-prefs .prefs-card .btn.sel { height: auto; min-height: 34px; }
+.sett .thread-prefs .prefs-card .sl { flex-shrink: 0; max-width: 56%; }

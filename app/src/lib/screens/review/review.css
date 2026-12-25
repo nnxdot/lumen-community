@@ -1,0 +1,577 @@
+/* Round 28 (lane review, Sam's 111; drawing r28-notes/30b-review.html): the Review page in the GitHub pages' look.
+   The bar, the tabs, the list card and the checks list are the GitHub pages' own (ghview.css, ghlook.css, git.css);
+   this adds only what Review has of its own. Colours from the theme's tokens only. */
+
+.rvpage {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+}
+.rvhic {
+  display: inline-flex;
+  color: var(--m1);
+}
+.rvpage .ghbar .ghtitle {
+  margin-left: 4px;
+}
+
+/* The repositories' marks: health only (a ✓ or ✗ at each mark's corner). */
+.rvmarks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 4px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px 4px 4px 0;
+}
+.rvmark {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.rvbd {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-green);
+  color: var(--color-g);
+  box-shadow: 0 0 0 1.5px var(--g);
+}
+.rvbd.no {
+  background: var(--color-red);
+}
+.rvbd.wait {
+  background: var(--color-amber);
+}
+.rvbd svg {
+  stroke-width: 4;
+}
+
+/* The tabs' counts. */
+.rvtabs .rvc {
+  color: var(--m2);
+  font-size: 12px;
+  font-weight: 500;
+}
+.rvtabs .ghtab[aria-current='page'] .rvc {
+  color: var(--tx);
+  font-weight: 600;
+}
+.rvtabs.touch {
+  align-items: center;
+}
+.rvtabs.touch .rvmarks {
+  margin: 0 4px 0 8px;
+}
+.rvtabs .sp {
+  flex: 1;
+}
+
+/* The list: GitHub's list card, rows with hairlines. */
+.rvscroll {
+  display: flex;
+  flex-direction: column;
+}
+/* Round 29 (Sam's 133, "not scrollable"): nothing in the scroller shrinks to its height. The list card is GitHub's
+   (`.ghrows`, overflow hidden), and a flex item that hides its overflow may shrink below its rows: it was squeezed to
+   the window, its rows cut off, and the scroller had nothing to scroll. */
+.rvscroll > * {
+  flex-shrink: 0;
+}
+.rvrows {
+  max-width: 760px;
+  width: 100%;
+}
+.rvrows.quiet {
+  margin-top: 8px;
+}
+.rvi {
+  background: var(--g);
+}
+/* An open row and the fold's key are not keys held down: no fill of their own. */
+.rvt.k[aria-expanded='true'],
+.rvmore.k[aria-expanded='true'] {
+  background: none;
+}
+.rvt.k:active {
+  transform: none;
+}
+.rvrow {
+  cursor: pointer;
+  align-items: center;
+}
+.rvrow > .ghst {
+  align-self: flex-start;
+}
+.rvrow .rvface {
+  flex: none;
+  display: inline-flex;
+  width: 20px;
+  justify-content: center;
+}
+.rvt {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: calc(4px * var(--radius-scale, 1));
+}
+.rvt:focus-visible {
+  outline: 2px solid var(--color-acc);
+  outline-offset: 2px;
+}
+.rvrows.quiet .ghrtt {
+  font-weight: 500;
+  color: var(--m1);
+}
+.rvs {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  vertical-align: -1px;
+}
+.rvs.rv-red {
+  color: var(--color-red);
+}
+.rvs.rv-amber {
+  color: var(--color-amber);
+}
+.rvs.rv-blue {
+  color: var(--color-blue);
+}
+.rvs.rv-green {
+  color: var(--color-green);
+}
+.rvs.rv-tx {
+  color: var(--tx);
+}
+.rvs.rv-quiet {
+  color: var(--m1);
+  font-weight: 500;
+}
+.ghst.rv-open {
+  color: var(--color-green);
+}
+.ghst.rv-closed {
+  color: var(--color-red);
+}
+.ghst.rv-warn {
+  color: var(--color-amber);
+}
+.ghst.rv-q {
+  color: var(--m2);
+}
+
+/* The one action: on hover and on focus, always on the top row. */
+.rvact {
+  flex: none;
+  display: flex;
+  opacity: 0;
+  transform: translateX(4px);
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+.rvi.top .rvact,
+.rvrow:focus-within .rvact,
+.rvrow.touch .rvact {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rvrow:hover .rvact {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The top row's filled key gives way while another row is open. */
+.rvrows:has(.rvi.open) .rvi.top:not(.open) .rvact .btn.pri {
+  background: var(--g);
+  color: var(--tx);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+/* A phone has no hover: only the top row's key shows, on a line of its own under the words; the rest open in place. */
+.rvrow.touch {
+  flex-wrap: wrap;
+}
+.rvrow.touch .rvact {
+  display: none;
+}
+/* A finger's key (UI-RULES rule 11): the title's tap box grows to 44 px tall by padding, the same margin taken back,
+   so the row draws the same; a tap anywhere else on the row opens it too. */
+.rvrow.touch .rvt {
+  padding: 12px 0;
+  margin: -12px 0;
+}
+/* The fold and Read again likewise on a finger's screen: 44 px tall, drawn where they were. */
+.rvpage.touch .rvmore {
+  padding-bottom: 14px;
+  margin-bottom: -10px;
+}
+.rvpage.touch .rvagain {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  margin: -12px 0;
+}
+.rvi.top .rvrow.touch .rvact {
+  display: flex;
+  order: 5;
+  flex-basis: 100%;
+  padding-left: 25px;
+}
+
+/* Opening in place. */
+.rvx {
+  padding: 2px 12px 12px 37px;
+  animation: rvin 200ms var(--ease-out) both;
+}
+.rvx.touch {
+  padding-left: 12px;
+}
+@keyframes rvin {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rvx {
+    animation: none;
+  }
+  .rvact {
+    transition: none;
+  }
+}
+:root[data-effects='off'] .rvx {
+  animation: none;
+}
+:root[data-effects='off'] .rvact {
+  transition: none;
+}
+.rvlist {
+  margin: 0;
+}
+.rvlist .glr {
+  min-width: 0;
+}
+.rvlist .gcn {
+  flex: 1;
+  min-width: 0;
+}
+.rvpath {
+  flex: none;
+  max-width: 40%;
+}
+.rvkeys {
+  margin: 10px 0 0;
+}
+.rvq {
+  font-size: 12px;
+  color: var(--m2);
+}
+.rvstart {
+  display: flex;
+  flex-direction: column;
+}
+.rvmsg {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  background: var(--g);
+  color: var(--tx);
+  padding: 8px 10px;
+  font: 13.5px/1.45 var(--font-sans);
+}
+.rvmsg:focus-visible {
+  outline: 2px solid var(--color-acc);
+  outline-offset: -1px;
+}
+.rvkeys .rvpick {
+  max-width: 200px;
+  gap: 6px;
+  color: var(--m1);
+}
+
+/* "N more", folded. */
+.rvmo {
+  max-width: 760px;
+  width: 100%;
+}
+.rvmore {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 12px 4px;
+  font-size: 12.5px;
+  color: var(--m2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.rvmore b {
+  font-weight: 600;
+  color: var(--m1);
+}
+.rvmore svg {
+  transition: transform 200ms var(--ease-out);
+}
+.rvmo.open .rvmore svg {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rvmore svg {
+    transition: none;
+  }
+}
+
+/* Calm states and notes. */
+.rvempty {
+  padding: 4px 2px 0;
+}
+.rvline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m1);
+  font-size: 13px;
+}
+.rvline.rvok svg {
+  color: var(--color-green);
+}
+.rvprob {
+  max-width: 560px;
+}
+.rvprob + .ghrows {
+  margin-top: 16px;
+}
+.rvnote {
+  max-width: 760px;
+  margin: 12px 2px 0;
+  font-size: 12.5px;
+  color: var(--m2);
+}
+.rvread {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 760px;
+  margin: 18px 2px 0;
+  font-size: 12px;
+  color: var(--m2);
+}
+.rvagain {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  color: var(--m1);
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: calc(6px * var(--radius-scale, 1));
+}
+.rvagain[aria-busy='true'] svg {
+  animation: rvspin 900ms linear infinite;
+}
+@keyframes rvspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rvagain[aria-busy='true'] svg {
+    animation: none;
+  }
+}
+:root[data-effects='off'] .rvagain[aria-busy='true'] svg {
+  animation: none;
+}
+
+/* The sidebar: All repos, then each repository with its count. */
+.rvside {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 2px;
+}
+.rvsr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: none;
+  color: var(--tx);
+  font: 500 13.5px/1 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+.rvsr > .ell {
+  flex: 1;
+  min-width: 0;
+}
+.rvsr[aria-current='page'] {
+  background: var(--sel);
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rvsr:not([aria-current='page']):hover {
+    background: var(--hov);
+  }
+}
+.rvsi {
+  width: 20px;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--m1);
+}
+.rvsk {
+  flex: none;
+  color: var(--m2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Windows and Linux: the window's own keys sit at the bar's right; the repositories' marks keep clear of them. */
+.det.wkeys-on > .rvpage > .ghbar {
+  padding-right: calc(var(--inset-right) + 14px);
+}
+
+/* A phone's and the Fold's: under the list's own title, in the list's own scroll. */
+.rvpage.touch {
+  height: auto;
+  flex: none;
+  background: none;
+}
+.rvpage.touch .rvscroll {
+  overflow: visible;
+  flex: none;
+  padding: 12px 12px 24px;
+  /* Round 29 (Sam's 133): in the list's flow, not placed as a phone's detail page is (`.ph .pdet`, absolute): placed
+     so, the rows hung out of a box the list's scroll didn't know, nothing scrolled on the Fold, and on a phone the
+     list's end (its room for the tab bar) came before the rows, which ended under the tab bar. */
+  position: static;
+}
+.rvpage.touch .rvtabs {
+  padding: 0 4px;
+  gap: 0;
+}
+.rvpage.touch .rvtabs .ghtab {
+  padding: 0 8px;
+  font-size: 13.5px;
+}
+.rvpage.touch .ghrow {
+  padding: 12px;
+}
+.rvpage.touch .rvkeys .btn {
+  min-height: 40px;
+}
+
+/* Use the actual pane width so a narrow Fold column gets the same four targets as a phone. */
+.rvpage.touch { container: review-pane / inline-size; }
+.rvtabs .rv-short { display: none; }
+@container review-pane (max-width: 460px) {
+  .rvpage.touch .rvtabs { display: grid; grid-template-columns: 1.2fr .8fr .9fr 1.1fr; height: auto; }
+  .rvpage.touch .rvtabs .ghtab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: auto; min-height: 54px; gap: 3px; padding: 6px 1px;
+    font-size: 13px; line-height: 1.2; white-space: normal;
+  }
+  .rvtabs .rv-short { display: block; }
+  .rvtabs .rv-long { display: none; }
+  .rvtabs .rvc { margin: 0; }
+}
+
+.rvrow .alert-status { white-space:normal; overflow-wrap:anywhere; line-height:1.6; }
+.rvrow .alert-status .rvs { background:var(--color-hov); border-radius:var(--radius-6); padding:2px 5px; }
+.rvrow.touch .rvact .btn { min-height:44px; }
+
+.rv-section, .rv-kicker, .rv-digest strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  color: var(--color-tx);
+  font-size: 14px;
+}
+.rv-section { margin: 18px 0 8px; font-weight: 600; }
+.rv-section:first-child, .rv-filter + .rv-section { margin-top: 0; }
+.rv-section span, .rv-kicker, .rv-overview small { color: var(--color-m1); }
+.rv-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  align-self: start;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  background: var(--color-g);
+  color: var(--color-tx);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-10);
+}
+.rv-filter .ell { min-width: 0; }
+.rv-filter .ic { flex: none; color: var(--color-m1); }
+.rv-filter[data-state="open"] { border-color: var(--color-typing); }
+.pop.rv-repos {
+  width: min(300px, calc(100vw - 32px));
+  min-width: 0;
+  max-height: min(60dvh, var(--bits-dropdown-menu-content-available-height, 60dvh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pop.rv-repos .pi[role="menuitemradio"] {
+  min-height: 44px;
+  height: auto;
+  padding-block: 9px;
+}
+.pop.rv-repos .pi .bidi {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.pop.rv-repos .pi[aria-checked="true"] {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+.rv-overview {
+  height: 100%;
+  overflow: auto;
+  padding: calc(var(--sat) + 28px) 20px calc(var(--sab) + 24px);
+  overflow-wrap: anywhere;
+  color: var(--color-tx);
+}
+.rv-overview h2 { font-size: 20px; margin: 12px 0; }
+.rv-overview p { margin-block: 8px; }
+.rv-overview .btn { margin-top: 14px; min-height: 44px; }
+.rv-digest {
+  background: var(--color-g);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-12);
+  padding: 14px;
+  margin-block: 12px;
+}
+@container review-pane (max-width: 360px) {
+  .rvpage.touch .rvtabs .ghtab { min-width: 0; overflow-wrap: anywhere; }
+  .rvpage.touch .rvkeys { flex-wrap: wrap; }
+  .rvpage.touch .rvkeys .btn, .rvrow.touch .rvact .btn { white-space: normal; height: auto; max-width: 100%; }
+}

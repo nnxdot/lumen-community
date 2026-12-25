@@ -1,0 +1,31 @@
+{
+  "issue": {
+    "number": 3,
+    "title": "It is slow",
+    "open": true,
+    "author": "dee",
+    "at": 1795602030000,
+    "url": "https://github.com/acme/lumen/issues/3",
+    "comments": 1,
+    "labels": [
+      "bug"
+    ],
+    "repo": "acme/lumen",
+    "body": "Very.",
+    "createdAt": 1795602029999,
+    "events": [
+      {
+        "kind": "comment",
+        "at": 1795602030000,
+        "author": "ann",
+        "body": "On it."
+      }
+    ],
+    "tags": [
+      {
+        "name": "bug",
+        "color": "d73a4a"
+      }
+    ]
+  }
+}

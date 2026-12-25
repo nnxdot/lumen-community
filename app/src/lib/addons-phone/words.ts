@@ -1,0 +1,20 @@
+// Round 19 (addons-phone): the words of add-ons on a phone and a Fold (the pane's page, the share sheet).
+export const WA = {
+  shareTitle: 'Share to Lumen',
+  sendToThread: 'Send to a thread',
+  sendToThreadSub: "Put it in a thread's message box",
+  newThread: 'In a new thread',
+  pickThread: 'Pick a thread',
+  noThreads: 'No threads here yet.',
+  fromAddon: (name: string) => `${name} · add-on`,
+  nothingSent: 'Nothing is sent until you press Send.',
+  shared: 'Shared',
+  cut: (n: number) => `Cut to the first ${n.toLocaleString('en')} characters.`,
+  back: 'Back',
+  pane: (name: string) => `${name}, an add-on's page`,
+  panes: 'Add-ons',
+  notHere: "This add-on's page is not on this device any more.",
+  inactive: (why: string) => `This page isn't on: ${why}`,
+  loading: 'Opening…',
+  guestNoShare: "Add-ons aren't offered to guests.",
+} as const;

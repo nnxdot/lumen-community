@@ -1,0 +1,24 @@
+{
+  "thread": {
+    "id": "t_1",
+    "title": "Fix the build",
+    "projectId": "p_shop",
+    "projectName": "Shop",
+    "agentId": "claude",
+    "agentName": "Claude Code",
+    "run": "idle",
+    "createdAt": 1764633600000,
+    "updatedAt": 1764637200000,
+    "done": false,
+    "attention": { "kind": "review", "at": 1764637200000, "detail": "The build passes again." },
+    "change": { "files": 2, "add": 14, "del": 3 }
+  },
+  "entries": [
+    {
+      "type": "user",
+      "id": "e-u1",
+      "at": 1795000000000,
+      "text": "The upload test fails one run in five. Find out why."
+    }
+  ]
+}

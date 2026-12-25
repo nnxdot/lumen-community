@@ -1,0 +1,16 @@
+{
+  "agentId": "muse",
+  "machine": "Studio PC",
+  "installNote": "Muse isn't installed from Lumen on Windows: install it from its own page, then Check again.",
+  "signIn": [
+    {
+      "id": "plan",
+      "label": "Your Meta account",
+      "detail": "Your Muse plan, with a code.",
+      "commands": [
+        "muse login"
+      ]
+    }
+  ],
+  "site": "https://dev.meta.ai"
+}

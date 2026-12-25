@@ -1,0 +1,184 @@
+/* Round 17, lane markdown: what GitHub's Markdown draws beyond words, in a reply (Markdown.svelte). Loaded with the
+   reply reader, so small. Colours are the reply's own tokens. */
+
+/* A loose list (a blank line between its items): its items spaced as paragraphs. */
+.md .md-loose > li + li {
+  margin-top: 10px;
+}
+.md li > p {
+  margin: 6px 0 0;
+}
+/* A list with task boxes and plain items: the plain ones keep their marks, the boxes stand where the marks are. */
+.md ul.md-tasks:has(> li:not(.md-task)) {
+  padding-left: 20px;
+}
+.md ul.md-tasks > li:not(.md-task) {
+  list-style: disc;
+}
+.md ul.md-tasks:has(> li:not(.md-task)) > li.md-task {
+  margin-left: -20px;
+}
+
+/* <details>: folded, its summary the line that opens it; the mark turns when open. */
+.md .md-det {
+  margin: 4px 0 10px;
+}
+.md .md-det > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+  width: fit-content;
+  max-width: 100%;
+}
+.md .md-det > summary::-webkit-details-marker {
+  display: none;
+}
+.md .md-det > summary:focus {
+  outline: none;
+}
+.md .md-det > summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.md .md-detm {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: calc((1.55em - 12px) / 2);
+  fill: none;
+  stroke: var(--color-m1);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 120ms ease-out;
+}
+.md .md-det[open] > summary .md-detm {
+  transform: rotate(90deg);
+}
+.md .md-detb {
+  padding: 6px 0 0 18px;
+}
+.md .md-detb > :last-child {
+  margin-bottom: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md .md-detm {
+    transition: none;
+  }
+}
+:root[data-effects='off'] .md .md-detm {
+  transition: none;
+}
+
+/* Footnotes at the foot: a rule above, small, numbered; a mark goes to its note and back. */
+.md .md-fns {
+  margin: 14px 0 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9em;
+  color: var(--color-m1);
+}
+.md .md-fns ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.md .md-fns li {
+  margin: 2px 0;
+  border-radius: 6px;
+}
+.md .md-fns li > p,
+.md .md-fns li > :last-child {
+  display: inline;
+  margin: 0;
+}
+.md .md-fns li:focus {
+  outline: none;
+}
+.md .md-fns li:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.md .md-fnbacks {
+  margin-left: 4px;
+}
+.md .md-fns a.md-fnback,
+.md .md-fnref a {
+  /* A small mark of its own, not the reply's underlined link. */
+  text-decoration: none;
+  color: var(--color-m1);
+  border-radius: 4px;
+}
+.md .md-fns a.md-fnback {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.md .md-fnback svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.md .md-fnref a {
+  padding: 0 2px;
+  color: var(--color-acc-tx, var(--tx));
+}
+@media (hover: hover) and (pointer: fine) {
+  .md a.md-fnback:hover,
+  .md .md-fnref a:hover {
+    color: var(--tx);
+    text-decoration: underline;
+  }
+}
+.md a.md-fnback:focus-visible,
+.md .md-fnref a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* HTML that isn't one of GitHub's few drawn tags: its text, as written. */
+.md .md-raw {
+  white-space: pre-wrap;
+  font: 12px/19px var(--font-mono);
+  color: var(--color-m1);
+}
+
+/* A link whose words name another host than it goes to: the host it really goes to, beside it. */
+.md .md-goes {
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--color-line);
+  border-radius: 5px;
+  font-size: 0.8em;
+  color: var(--color-m1);
+  white-space: nowrap;
+}
+
+/* Headings by their level, as GitHub steps them (within the reply's own small scale). */
+.md h3[data-l='1'] {
+  font-size: 18px;
+  margin-top: 14px;
+}
+.md h3[data-l='2'] {
+  font-size: 16px;
+  margin-top: 12px;
+}
+.md h3[data-l='3'] {
+  font-size: 15px;
+}
+.md h3[data-l='6'] {
+  color: var(--color-m1);
+}
+.md h3[data-l='1'],
+.md h3[data-l='2'] {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}

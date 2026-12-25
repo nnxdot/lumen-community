@@ -1,0 +1,7 @@
+{
+  "repo": "acme/site",
+  "kind": "alert",
+  "number": 7,
+  "alert": "dependabot",
+  "threadId": "t-Zp4mQ1"
+}

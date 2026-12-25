@@ -1,0 +1,9 @@
+{
+  "id": "mn-a3",
+  "text": "Run the tests with `npm test -- --run`.",
+  "on": false,
+  "by": "agent",
+  "agentId": "claude",
+  "threadId": "t-Zp4mQ1",
+  "at": 1795000300000
+}

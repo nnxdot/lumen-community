@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged in only by a build made with -PlumenPush=fcm (docs/PUSH.md), as the debug and release builds' own manifest:
+     Firebase's push receiver. The default build has none (the notices' keys are in the main manifest). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Firebase holds the phone awake for the moment it hands a push over. The main manifest takes this permission
+         out (the notification plugin's, for notices scheduled ahead); a build with push puts it back. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <application>
+        <service
+            android:name=".LumenPushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

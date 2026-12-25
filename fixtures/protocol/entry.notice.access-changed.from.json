@@ -1,0 +1,8 @@
+{
+  "type": "notice",
+  "id": "e-n22",
+  "at": 1795000002200,
+  "notice": "access-changed",
+  "access": "fullAccess",
+  "fromAccess": "acceptEdits"
+}

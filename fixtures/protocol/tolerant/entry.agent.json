@@ -1,0 +1,34 @@
+{
+  "type": "agent",
+  "id": "e-a1",
+  "at": 1795000000500,
+  "agentId": "claude",
+  "model": "opus",
+  "state": "paused",
+  "text": "The test races the **upload timer**. I made it wait for the promise.",
+  "steps": [
+    {
+      "id": "s-3",
+      "kind": "teleport",
+      "state": "maybe",
+      "startedAt": 1795000002000,
+      "ms": 4180,
+      "command": "npm test -- upload",
+      "cwd": "C:\\Users\\dev\\code\\lumen",
+      "exitCode": 0,
+      "output": [
+        "> lumen@1.0.0 test",
+        "PASS src/upload.test.ts",
+        "Tests: 12 passed"
+      ],
+      "extra": 1
+    }
+  ],
+  "plan": [
+    {
+      "text": "x",
+      "state": "someday"
+    }
+  ],
+  "workedMs": 41000
+}

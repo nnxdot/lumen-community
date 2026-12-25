@@ -1,0 +1,21 @@
+# Round 16 (lane android, docs/reports/R16-ANDROID.md, crash 2): wry writes the Android app's RustWebViewClient.kt from
+# its own template whenever its build script runs, and puts this variable's text inside the class (wry's build.rs,
+# WRY_<CLASS>_CLASS_EXTENSION). Without onRenderProcessGone, a page renderer that ends (it crashed, or Android ended it
+# for memory or a WebView update) takes the whole app with it; MainActivity.rendererGone notes it and makes the page
+# again. It is set here, for every cargo run, because an Android build runs cargo twice (the Tauri CLI first, then
+# Gradle's BuildTask after Kotlin has compiled): set for one run only, the file flips at each and the class compiled
+# can be the one without the method. On a computer wry writes no Kotlin, so this does nothing there.
+[env]
+WRY_RUSTWEBVIEWCLIENT_CLASS_EXTENSION = '''
+    override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+        return MainActivity.rendererGone(view, detail)
+    }
+'''
+
+# whisper.cpp must not require instructions specific to the preview builder.
+# Leave bindgen on: bundled Linux layouts are not portable to Windows.
+GGML_NATIVE = "OFF"
+
+# whisper-rs-sys forwards CMAKE_* env values as definitions. Limit this
+# cross-compile adjustment to its whisper.cpp project.
+"CMAKE_PROJECT_whisper.cpp_INCLUDE_BEFORE" = { value = ".cargo/whisper-android.cmake", relative = true }

@@ -1,0 +1,7 @@
+{
+  "id": "deploys",
+  "handler": "status",
+  "args": {
+    "project": "shop"
+  }
+}

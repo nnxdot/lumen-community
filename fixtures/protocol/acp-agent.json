@@ -1,0 +1,11 @@
+{
+  "id": "goose",
+  "name": "Goose",
+  "command": "goose",
+  "arguments": [
+    "acp"
+  ],
+  "env": [
+    "GOOSE_PROVIDER"
+  ]
+}

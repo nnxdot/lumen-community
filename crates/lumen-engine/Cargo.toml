@@ -1,0 +1,225 @@
+[package]
+name = "lumen-engine"
+description = "The Lumen Next engine: runs coding agents and serves PROTOCOL.md on 127.0.0.1"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(lumen_standalone)'] }
+
+[[bin]]
+name = "lumen-engine"
+path = "src/main.rs"
+
+[dependencies]
+lumen-engine-util = { path = "../lumen-engine-util" }
+lumen-schedule = { path = "../lumen-schedule" }
+sysinfo = { version = "0.31.4", default-features = false, features = ["system","disk"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+lumen-agent-setup = { path = "../lumen-agent-setup" }
+lumen-proto.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml = { version = "1.2", default-features = false, features = ["std", "parse", "serde"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "sync", "time", "process", "io-util", "macros", "signal", "fs"] }
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+rusqlite = { workspace = true, features = ["hooks"] }
+getrandom.workspace = true
+gethostname.workspace = true
+rustls.workspace = true
+lumen-tls.workspace = true
+tokio-rustls.workspace = true
+rcgen.workspace = true
+ring.workspace = true
+if-addrs.workspace = true
+socket2.workspace = true
+lumen-relay-link.workspace = true
+portable-pty.workspace = true
+image.workspace = true
+lumen-update.workspace = true
+notify.workspace = true
+# CHANNELS.md: Telegram, Discord and Slack over https (the version lumen-relay-link and lumen-update bring).
+webpki-roots = "1.0.9"
+# CLOUD.md: the providers' APIs over https (the public authorities' roots, the version lumen-update already brings),
+# their answers read with the parser the relay already uses; `lumen-engine code` asks the running engine through
+# the client and draws its QR picture in the terminal. (webpki-roots is the line above, shared with the channels.)
+httparse = "1.10.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "json", "stream"] }
+lumen-client.workspace = true
+qrcodegen = "1.8.0"
+# ADDONS.md §1.3: add-ons' logic in a sealed QuickJS (MIT); their globs (regex).
+rquickjs = { version = "0.15.0", features = ["allocator"] }
+# Globs escape every literal and only use anchors, wildcards and [^/].
+# Harness also uses word boundaries, shorthand classes and case-insensitive search.
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-perl", "unicode-case"] }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# TOOLS.md: her MCP servers' secrets in the Keychain.
+security-framework = "3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# TOOLS.md: her MCP servers' secrets in the Secret Service (GNOME Keyring, KWallet, KeePassXC), where one answers.
+# zbus 6 with its own small executor (the app's notifications already bring it); the session's secret is sent
+# encrypted (Diffie-Hellman), as libsecret does.
+secret-service = { version = "6", features = ["crypto-rust"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Credentials", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_JobObjects", "Win32_System_ProcessStatus", "Win32_System_Power", "Win32_System_Threading", "Win32_System_Time", "Win32_System_Registry", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+lumen-relay.workspace = true
+tokio-tungstenite = { workspace = true, features = ["connect"] }
+
+# The local runner can link compatible suites together. Ordinary cargo test and
+# direct --test NAME invocations keep the original targets and process isolation.
+[features]
+test-batches = []
+
+[[test]]
+name = "batch_agents"
+path = "tests/batches/agents.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_agents2"
+path = "tests/batches/agents2.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_automation"
+path = "tests/batches/automation.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_inbox"
+path = "tests/batches/inbox.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_inbox2"
+path = "tests/batches/inbox2.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_network"
+path = "tests/batches/network.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_other"
+path = "tests/batches/other.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_other2"
+path = "tests/batches/other2.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_other3"
+path = "tests/batches/other3.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_state"
+path = "tests/batches/state.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_state2"
+path = "tests/batches/state2.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_tools"
+path = "tests/batches/tools.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_work"
+path = "tests/batches/work.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "batch_work2"
+path = "tests/batches/work2.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+# Link once per group. The native runner lists test names and starts a fresh
+# process for each module. Leave these out of Cargo-driven runs.
+
+[[test]]
+name = "isolated_agents"
+path = "tests/batches/isolated_agents.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "isolated_services"
+path = "tests/batches/isolated_services.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "isolated_tools"
+path = "tests/batches/isolated_tools.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "isolated_devices"
+path = "tests/batches/isolated_devices.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "isolated_threads"
+path = "tests/batches/isolated_threads.rs"
+test = false
+bench = false
+required-features = ["test-batches"]
+
+[[test]]
+name = "isolated_misc"
+path = "tests/batches/isolated_misc.rs"
+test = false
+bench = false
+required-features = ["test-batches"]

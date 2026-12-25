@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<style>
+  /* Lumen's kit draws body, headings, lists and keys in the theme that is on; this only lays them out. */
+  body { margin: 0; padding: calc(var(--spacing, 4px) * 3); }
+  header { display: flex; align-items: center; gap: 8px; }
+  header h1 { flex: 1; margin: 0; }
+  section { margin-top: 16px; }
+  h2 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--color-m1); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--color-rule); }
+  li .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  li .w { color: var(--color-m2); white-space: nowrap; }
+  .needs .w { color: var(--color-needtx); }
+  .empty { color: var(--color-m2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Today</h1>
+  <button type="button" class="secondary" id="again" aria-label="Refresh"><lumen-icon name="refresh-cw"></lumen-icon></button>
+</header>
+<p class="empty" id="state" role="status">Reading today's threads…</p>
+<section id="needs" class="needs" hidden><h2><lumen-icon name="inbox"></lumen-icon>Needs you</h2><ul></ul></section>
+<section id="working" hidden><h2><lumen-icon name="loader-circle"></lumen-icon>Working</h2><ul></ul></section>
+<section id="done" hidden><h2><lumen-icon name="circle-check"></lumen-icon>Finished today</h2><ul></ul></section>
+<script>
+  const NEEDS = { request: "Allow?", question: "Question", failure: "Failed", review: "Review" };
+  function midnight() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function when(ms) { return new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+  function fill(id, rows, word) {
+    const s = document.getElementById(id), ul = s.querySelector("ul");
+    ul.replaceChildren(...rows.map((t) => {
+      const li = document.createElement("li");
+      const a = document.createElement("span"); a.className = "t"; a.textContent = t.title || "Untitled thread";
+      const b = document.createElement("span"); b.className = "w"; b.textContent = word(t);
+      li.append(a, b); return li;
+    }));
+    s.hidden = rows.length === 0;
+  }
+  async function load() {
+    const state = document.getElementById("state");
+    try {
+      const all = (await lumen.threads.list({ limit: 200 })) || [];
+      const today = all.filter((t) => (t.updatedAt || 0) >= midnight());
+      const needs = all.filter((t) => t.attention && NEEDS[t.attention.kind]);
+      const working = today.filter((t) => !needs.includes(t) && (t.run === "working" || t.run === "waiting"));
+      const done = today.filter((t) => !needs.includes(t) && !working.includes(t));
+      fill("needs", needs, (t) => NEEDS[t.attention.kind]);
+      fill("working", working, () => "working");
+      fill("done", done, (t) => when(t.updatedAt));
+      state.textContent = needs.length + working.length + done.length ? "" : "Nothing yet today.";
+      state.hidden = !state.textContent;
+    } catch (e) {
+      state.hidden = false;
+      state.textContent = "Today can't read your threads: " + (e && e.message ? e.message : e);
+    }
+  }
+  document.getElementById("again").addEventListener("click", load);
+  // No timer: it reads again when the pane is shown again or the thread changes, and on Refresh.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  lumen.on("thread", load);
+  load();
+</script>
+</body>
+</html>

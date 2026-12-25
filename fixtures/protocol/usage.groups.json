@@ -1,0 +1,38 @@
+{
+  "agentId": "antigravity",
+  "readable": true,
+  "windows": [
+    {
+      "name": "5h",
+      "usedPct": 9.91,
+      "resetsAt": 1796263414000,
+      "model": "Gemini Models",
+      "group": "Gemini Models",
+      "groupModels": ["Gemini 4 Neon", "Gemini 4 Carbon", "Gemini 4 Hydrogen", "Orchestrator (Neon)", "Orchestrator (Carbon)", "Orchestrator (Argon)"]
+    },
+    {
+      "name": "week",
+      "usedPct": 10.74,
+      "resetsAt": 1796759912000,
+      "model": "Gemini Models",
+      "group": "Gemini Models",
+      "groupModels": ["Gemini 4 Neon", "Gemini 4 Carbon", "Gemini 4 Hydrogen", "Orchestrator (Neon)", "Orchestrator (Carbon)", "Orchestrator (Argon)"]
+    },
+    {
+      "name": "5h",
+      "usedPct": 0.0,
+      "model": "Claude and GPT models",
+      "group": "Claude and GPT models",
+      "groupModels": ["Claude Opus 5.5", "Claude Sonnet 5.5"]
+    },
+    {
+      "name": "week",
+      "usedPct": 50.0,
+      "resetsAt": 1796592127000,
+      "model": "Claude and GPT models",
+      "group": "Claude and GPT models",
+      "groupModels": ["Claude Opus 5.5", "Claude Sonnet 5.5"]
+    }
+  ],
+  "readAt": 1796249000000
+}

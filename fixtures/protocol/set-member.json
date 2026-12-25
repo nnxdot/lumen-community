@@ -1,0 +1,23 @@
+{
+  "id": "s-Pc7x",
+  "kind": "computer",
+  "name": "workpc",
+  "os": "windows",
+  "addedAt": 1794913700000,
+  "addedBy": "s-Al9q2",
+  "machine": "m-Pc2",
+  "online": true,
+  "link": "relay",
+  "reach": {
+    "addresses": [
+      "10.0.0.7:47611",
+      "workpc.local:47611"
+    ],
+    "relay": {
+      "address": "relay.example",
+      "hostId": "q4b6tn5rdc5vye2jhs4a7k2pqz4fmx3w"
+    },
+    "fingerprint": "Zr9qkzJ6pYQm7d8a2cX1t5uVwq2v1nB8wU3m3o0ZK4b",
+    "at": 1795000001000
+  }
+}

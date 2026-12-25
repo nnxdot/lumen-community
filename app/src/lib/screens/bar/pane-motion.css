@@ -1,0 +1,153 @@
+/* Round 27 (lane motion, item 83; drawing r27-notes/15-pane-motion.html, Sam's A, Slide): the thread's panes move in
+   and out (pane-motion.svelte.ts puts `data-pm` on the pane while it moves). The values are the drawing's: opening
+   300 ms on cubic-bezier(.2,.8,.2,1) with the contents 40 to 70 ms behind; closing 220 ms on the app's --ease-in with
+   the contents gone in 120 ms; Files and Preview crossfade in their shared place. Transform and opacity, and the
+   thread's room (its padding, or the terminal's margin) as the drawing has the thread make room. */
+
+/* ---------- beside the thread: Files and Preview ---------- */
+.det:has(> :is(.pvw, .fsw)[data-pm]) {
+  transition: padding-right 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.det:has(> :is(.pvw, .fsw)[data-pm='close']) {
+  padding-right: 0 !important;
+  transition: padding-right 220ms var(--ease-in);
+}
+:is(.pvw, .fsw)[data-pm='open'] {
+  animation: pm-in-x 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+:is(.pvw, .fsw)[data-pm='open'] > * {
+  animation:
+    pm-fade 220ms ease 70ms both,
+    pm-drift-x 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 40ms both;
+}
+:is(.pvw, .fsw)[data-pm='close'] {
+  animation: pm-out-x 220ms var(--ease-in) both;
+}
+:is(.pvw, .fsw)[data-pm='close'] > * {
+  animation:
+    pm-fade 120ms ease reverse both,
+    pm-drift-x 180ms var(--ease-in) reverse both;
+}
+/* The two share one place: changing between them only crossfades. */
+:is(.pvw, .fsw)[data-pm='swap-in'] {
+  animation: pm-fade 200ms ease both;
+}
+:is(.pvw, .fsw)[data-pm='swap-out'] {
+  animation: pm-fade 160ms ease reverse both;
+  pointer-events: none;
+}
+
+/* ---------- under the thread: the terminal ---------- */
+/* It keeps its own height the whole time (the terminal inside is never refitted mid-way): it rises from the window's
+   foot as its margin gives it room. */
+.det:has(> .term[data-pm]) {
+  overflow: hidden;
+}
+.term[data-pm='open'] {
+  animation: pm-rise 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.term[data-pm='open'] > :not(.tgrip) {
+  animation:
+    pm-fade 220ms ease 70ms both,
+    pm-drift-y 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 40ms both;
+}
+.term[data-pm='close'] {
+  animation: pm-rise 200ms var(--ease-in) reverse both;
+}
+.term[data-pm='close'] > :not(.tgrip) {
+  animation:
+    pm-fade 120ms ease reverse both,
+    pm-drift-y 180ms var(--ease-in) reverse both;
+}
+
+/* Leaving, nothing in it takes a press. */
+[data-pm='close'] {
+  pointer-events: none;
+}
+
+@keyframes pm-in-x {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes pm-out-x {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes pm-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pm-drift-x {
+  from {
+    transform: translateX(18px);
+  }
+}
+@keyframes pm-drift-y {
+  from {
+    transform: translateY(14px);
+  }
+}
+@keyframes pm-rise {
+  from {
+    margin-bottom: calc(-1 * var(--pm-h, 240px));
+  }
+}
+
+/* Reduce motion and Effects off: nothing slides; each pane fades in and out in 120 ms and the thread makes room at
+   once. */
+@media (prefers-reduced-motion: reduce) {
+  .det:has(> [data-pm]) {
+    transition: none !important;
+  }
+  [data-pm='open'],
+  [data-pm='swap-in'] {
+    animation: pm-fade 120ms ease both !important;
+  }
+  [data-pm='close'],
+  [data-pm='swap-out'] {
+    animation: pm-fade 120ms ease reverse both !important;
+  }
+  [data-pm] > * {
+    animation: none !important;
+  }
+}
+:root[data-effects='off'] .det:has(> [data-pm]) {
+  transition: none !important;
+}
+:root[data-effects='off'] [data-pm='open'],
+:root[data-effects='off'] [data-pm='swap-in'] {
+  animation: pm-fade 120ms ease both !important;
+}
+:root[data-effects='off'] [data-pm='close'],
+:root[data-effects='off'] [data-pm='swap-out'] {
+  animation: pm-fade 120ms ease reverse both !important;
+}
+:root[data-effects='off'] [data-pm] > * {
+  animation: none !important;
+}
+
+/* ---------- Side by Side (sideSwitch): the whole detail as one movement ---------- */
+:root[data-pm-vt]::view-transition-group(*),
+:root[data-pm-vt]::view-transition-image-pair(*),
+:root[data-pm-vt]::view-transition-old(*),
+:root[data-pm-vt]::view-transition-new(*) {
+  animation: none;
+}
+:root[data-pm-vt]::view-transition-old(root),
+:root[data-pm-vt]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+:root[data-pm-vt='fade']::view-transition-old(root),
+:root[data-pm-vt='fade']::view-transition-new(root) {
+  mix-blend-mode: plus-lighter;
+}
+/* Coming out, the columns leave over the thread coming back. */
+:root[data-pm-vt='out']::view-transition-old(root) {
+  z-index: 1;
+}
+:root[data-pm-vt]::view-transition {
+  pointer-events: none;
+}

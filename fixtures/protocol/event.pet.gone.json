@@ -1,0 +1,7 @@
+{
+  "event": "pet.gone",
+  "seq": 121,
+  "data": {
+    "id": "my-cat"
+  }
+}

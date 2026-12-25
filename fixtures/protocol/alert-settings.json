@@ -1,0 +1,13 @@
+{
+  "kinds": {
+    "request": true,
+    "question": true,
+    "failure": false,
+    "review": true
+  },
+  "quiet": {
+    "from": 1320,
+    "to": 420
+  },
+  "paused": false
+}

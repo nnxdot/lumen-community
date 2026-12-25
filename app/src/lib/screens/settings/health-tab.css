@@ -1,0 +1,4 @@
+/* Settings' Health section's tile (HEALTH.md): one of the tiles' own colours, as Tools took Account's. */
+.stile.t-health {
+  background: var(--color-tile-projects);
+}

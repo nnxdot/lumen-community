@@ -1,0 +1,23 @@
+:root .cucard > .cuhead {
+  background: var(--b47-wash);
+  border-bottom: 1px solid var(--b47-rim);
+}
+:root .cucard .cuic {
+  background: var(--b47-paper);
+  color: var(--b47-brand);
+  border: 1px solid var(--b47-rim);
+}
+:root .card.cucard {
+  padding: 0 14px 12px;
+  border: var(--b47-hair);
+  border-radius: var(--b47-round);
+}
+:root .card.cucard > .cuhead {
+  padding: 11px 14px;
+  margin-inline: -14px;
+  width: calc(100% + 28px);
+  border-radius: var(--b47-round) var(--b47-round) 0 0;
+}
+:root .card.cucard > .cuhead:hover {
+  background: var(--b47-tint);
+}

@@ -1,0 +1,22 @@
+{
+  "type": "agent",
+  "id": "e-a7",
+  "at": 1795000000500,
+  "agentId": "opencode",
+  "state": "done",
+  "text": "Three designs could go first.",
+  "steps": [
+    {
+      "id": "s-1",
+      "kind": "tool",
+      "state": "ok",
+      "startedAt": 1795000001000,
+      "ms": 42000,
+      "title": "Parts",
+      "detail": "Which parts should I do?",
+      "answer": "Timing & engine designs, Config design, DSP + test thresholds"
+    }
+  ],
+  "workedMs": 48000,
+  "goesOn": true
+}

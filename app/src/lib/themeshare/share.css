@@ -1,0 +1,470 @@
+/* Round 18, lane makeit (lane themeshare's block, redone): Make it yours' Fonts and Icons rows and the theme's details
+   at its end, rows of the card like its others; the font menu (a pop-up on a computer, a sheet on a phone and a Fold).
+   Every colour a token; corners follow the theme (--radius-*). */
+
+/* ---------- a row's words ---------- */
+.sett .tsh-row .sl small {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-m1);
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 400;
+  max-width: 320px;
+}
+
+/* ---------- Fonts: three compact keys ---------- */
+.sett .tsh-fks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+.tsh-fk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  min-width: 0;
+  max-width: 220px;
+  padding: 0 9px 0 11px;
+  border-radius: var(--radius-10);
+  background: var(--color-key-soft);
+  color: var(--color-tx);
+  text-align: start;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tsh-fk:hover {
+    background: var(--color-key-soft-hov);
+  }
+}
+.tsh-fk[data-state='open'] {
+  background: var(--color-sel);
+}
+.tsh-fk .tsh-slot {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-m1);
+}
+.tsh-fk .tsh-face {
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 18px;
+}
+.tsh-fk .tsh-face.upper {
+  text-transform: uppercase;
+}
+.tsh-fk .tsh-chev {
+  flex: none;
+  color: var(--color-m2);
+}
+/* A phone and a Fold: the words above, then one key a row, the slot at the start and the font at the end. */
+.sett .srow.tsh-row.tsh-fonts.touch {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sett .tsh-fonts.touch .tsh-fks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-self: stretch;
+}
+.sett .tsh-fonts.touch .tsh-fk {
+  max-width: none;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px 0 14px;
+  gap: 10px;
+}
+.sett .tsh-fonts.touch .tsh-slot {
+  font-size: 14px;
+  min-width: 52px;
+}
+.sett .tsh-fonts.touch .tsh-face {
+  margin-inline-start: auto;
+  font-size: 15.5px;
+  line-height: 20px;
+}
+
+/* ---------- the font menu ---------- */
+.pop.tsh-fpop {
+  width: 300px;
+  max-width: calc(100vw - 16px);
+  max-height: min(440px, var(--bits-popover-content-available-height, 440px));
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+.tsh-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 34px;
+  padding: 0 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-m2);
+}
+.tsh-find:focus-within {
+  color: var(--color-tx);
+}
+.tsh-find input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-tx);
+  background: none;
+  outline: none;
+}
+.tsh-find input::placeholder {
+  color: var(--color-m2);
+}
+.tsh-find input::-webkit-search-cancel-button {
+  display: none;
+}
+.tsh-fl {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.tsh-fl .pgh {
+  margin: 0;
+  padding: 8px 10px 3px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-m2);
+}
+.tsh-fl .tsh-kind:first-child .pgh {
+  padding-top: 4px;
+}
+.tsh-fl .pi.tsh-fam {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-7);
+  color: var(--color-tx);
+  text-align: start;
+  outline: none;
+}
+.tsh-fl .tsh-fname {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 20px;
+}
+.tsh-fl .pi .sp {
+  flex: 1;
+}
+.tsh-fl .pi .tick {
+  flex: none;
+  color: var(--color-acc-tx);
+}
+.tsh-fl .pi.on {
+  background: var(--color-sel);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tsh-fl .pi.tsh-fam:hover {
+    background: var(--color-hov);
+  }
+  .tsh-fl .pi.on:hover {
+    background: var(--color-sel);
+  }
+}
+.tsh-fl .pi.tsh-fam:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+.tsh-fl .tsh-any .ell {
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.tsh-fl .sepr {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--color-rule);
+}
+.tsh-fl .mnone {
+  margin: 0;
+  padding: 10px;
+  font-size: 12.5px;
+  color: var(--color-m2);
+}
+/* In the sheet: the find field stays, the list scrolls under it, each row a finger's height. */
+.tsh-find.touch {
+  height: 46px;
+  margin: 0 0 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-12);
+  background: var(--color-s1);
+}
+.tsh-find.touch input {
+  font-size: 16px;
+}
+.tsh-fl.touch {
+  max-height: min(60dvh, 560px);
+}
+.tsh-fl.touch .pgh {
+  padding: 12px 6px 4px;
+  font-size: 13px;
+}
+.tsh-fl.touch .pi.tsh-fam {
+  height: 48px;
+  padding: 0 10px 0 6px;
+  border-radius: var(--radius-10);
+}
+.tsh-fl.touch .tsh-fname {
+  font-size: 17px;
+  line-height: 22px;
+}
+.tsh-fl.touch .tsh-any .ell {
+  font-size: 15px;
+}
+
+/* ---------- Icons: a grid of tiles ---------- */
+.sett .srow.tsh-row.tsh-icons {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sett .tsh-sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 8px;
+  margin-top: 2px;
+}
+.sett .tsh-icons.touch .tsh-sets {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.tsh-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 11px 12px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  background: none;
+  color: var(--color-tx);
+  text-align: start;
+}
+@media (hover: hover) and (pointer: fine) {
+  button.tsh-tile:hover {
+    border-color: var(--color-ctl);
+  }
+}
+button.tsh-tile:active {
+  transform: scale(0.985);
+}
+@media (prefers-reduced-motion: reduce) {
+  button.tsh-tile:active {
+    transform: none;
+  }
+}
+.tsh-tile.on {
+  border: 2px solid var(--color-acc);
+  padding: 10px 11px 9px;
+}
+.tsh-tile:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.tsh-ics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  max-width: 164px;
+  height: 22px;
+  margin-bottom: 6px;
+  color: var(--color-m1);
+}
+.tsh-tile.on .tsh-ics {
+  color: var(--color-tx);
+}
+.tsh-ics .ic {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.tsh-tn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.tsh-tl {
+  max-width: 100%;
+  padding-inline-end: 22px;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--color-m2);
+}
+.tsh-ttick {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.tsh-tile.wait .tsh-tn {
+  color: var(--color-m1);
+}
+.tsh-getk {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+
+/* ---------- the theme's details ---------- */
+.sett .tsh-head {
+  padding: 16px 14px 6px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.sett .tsh-head small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-m1);
+}
+.sett .tsh-about .tsh-f {
+  cursor: default;
+}
+.sett .tsh-about .tsh-f:first-child {
+  border-top: 0;
+}
+.sett .tsh-f .field {
+  width: 320px;
+  max-width: 100%;
+  height: 32px;
+  border-radius: var(--radius-8);
+  color: var(--color-tx);
+  font: inherit;
+  font-size: 13px;
+}
+.sett .tsh-f.short .field {
+  width: 160px;
+}
+.sett .tsh-f .field.mono {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+}
+.sett .tsh-f .field::placeholder {
+  color: var(--color-m2);
+}
+.sett .srow.tsh-row.tsh-credits {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sett .tsh-credits ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sett .tsh-credits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  min-width: 0;
+}
+.sett .tsh-for {
+  flex: 0 0 76px;
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.sett .tsh-cn {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.sett .tsh-by,
+.sett .tsh-none {
+  color: var(--color-m1);
+}
+.sett .tsh-lic {
+  flex: none;
+  font-size: 11.5px;
+  font-family: var(--font-mono, monospace);
+  color: var(--color-m1);
+}
+.sett .tsh-keys {
+  display: inline-flex;
+  gap: 6px;
+  justify-self: end;
+}
+.sett .tsh-problems {
+  margin: 0 14px 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius-8);
+  background: var(--color-redbg);
+  color: var(--color-red);
+  font-size: 12.5px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.sett .tsh-problems p {
+  margin: 0 0 4px;
+}
+.sett .tsh-problems ul {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+/* A phone and a Fold: each field's word above it at the card's width; Export and Import side by side. */
+.sett .tsh-about.touch .srow.tsh-row.tsh-f,
+.sett .srow.tsh-row.tsh-share.touch {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sett .tsh-about.touch .field {
+  width: 100%;
+  height: 44px;
+  font-size: 16px;
+}
+.sett .tsh-share.touch .tsh-keys {
+  display: flex;
+  justify-self: stretch;
+}
+.sett .tsh-share.touch .tsh-keys .btn {
+  flex: 1;
+  justify-content: center;
+  height: 44px;
+}
+.sett .tsh-head.touch {
+  padding-inline: 16px;
+}
+/* A phone: a credit's name and who made it wrap rather than cut. */
+.sett .tsh-credits.touch .tsh-cn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 18px;
+  padding: 6px 0;
+}
+.sett .tsh-credits.touch .tsh-for {
+  flex-basis: 52px;
+}
+/* Round 18 (fixa): on a phone and a Fold (`.ph`, touch) every key and field of the theme's rows is at least 44 px tall
+   (UI-RULES.md rule 11, checks/hit.mjs), as the rest of Appearance is; the computer keeps its denser 32 px. */
+.ph .sett :is(.tsh-fam, .tsh-sets .k, .tsh-keys .k, .tsh-save, .tsh-fonts .seg3 .k) {
+  min-height: 44px;
+}
+.ph .sett :is(.tsh-find, .tsh-f) input.sfield {
+  min-height: 44px;
+}

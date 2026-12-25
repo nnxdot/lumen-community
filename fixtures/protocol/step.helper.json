@@ -1,0 +1,11 @@
+{
+  "id": "toolu_ag",
+  "kind": "agent",
+  "state": "ok",
+  "startedAt": 1795000008000,
+  "ms": 41000,
+  "title": "Explore",
+  "detail": "Find where the thread list loads its rows",
+  "background": true,
+  "answer": "ThreadList.kt asks ThreadStore for every row at once."
+}

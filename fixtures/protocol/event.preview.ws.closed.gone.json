@@ -1,0 +1,7 @@
+{
+  "event": "preview.ws.closed",
+  "seq": 44,
+  "data": {
+    "socketId": "pw_2"
+  }
+}

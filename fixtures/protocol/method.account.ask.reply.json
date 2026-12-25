@@ -1,0 +1,24 @@
+{
+  "service": "relay.example",
+  "signedIn": {
+    "login": "sam",
+    "provider": "github",
+    "since": 1763900000000
+  },
+  "listed": false,
+  "computers": [
+    {
+      "entryId": "t2rw4yx6zab7cd8ef9gh2jk3mn",
+      "at": 1763990000000,
+      "locked": true,
+      "self": false,
+      "joined": false
+    }
+  ],
+  "asks": [],
+  "asking": {
+    "entryId": "t2rw4yx6zab7cd8ef9gh2jk3mn",
+    "code": "ACDE",
+    "expiresAt": 1764000700000
+  }
+}

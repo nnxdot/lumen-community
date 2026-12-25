@@ -1,0 +1,92 @@
+/* PROJECTS.md: the Run key's menu (a thread on a computer) and Settings, Projects' row for where new projects go. Linked
+   when either first shows (keys-css.ts), so neither the first page nor Settings' stylesheet carries it. */
+/* The menu is in a portal, so its parts are named globally, under this key's own class names. */
+.pjrunh {
+  padding: 6px 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-m2);
+}
+.pop .pi.pjri {
+  height: auto;
+  min-height: 30px;
+  align-items: flex-start;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.pop .pi.pjri .ic {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-acc-tx);
+}
+.pjri .pjrt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pjri .pjrt b {
+  font-weight: 600;
+  line-height: 18px;
+}
+.pjri .pjrt code {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-m1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+.pjrunp {
+  padding: 4px 10px 6px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.pjhome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.pjhi {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--color-s1);
+  color: var(--color-m1);
+}
+.pjht {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pjht b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.pjht code {
+  font-size: 12.5px;
+  color: var(--color-tx);
+  direction: ltr;
+}
+.pjun {
+  font-size: 12.5px;
+  color: var(--color-amber);
+  font-weight: 600;
+}
+.pjht small {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-m2);
+}
+.pjhome .btn {
+  flex: none;
+}

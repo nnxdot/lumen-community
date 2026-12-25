@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- A Mac release build's entitlements (tauri.macos.release.conf.json), under the hardened runtime that notarizing
+     wants. The microphone: dictation and calls with a bot (Info.plist says why). The web view's JIT runs in
+     WebKit's own processes, and the engine beside the app needs nothing more.
+     Apple events (round 28, lane computer, item 117): Tauri signs every program beside the app with this one file, Cua
+     Driver among them, and under the hardened runtime the driver can't ask an app through its scripting without it
+     (its own release carries the same entitlement). Each app is still asked for once by macOS, naming Lumen. -->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.device.audio-input</key>
+  <true/>
+  <key>com.apple.security.automation.apple-events</key>
+  <true/>
+</dict>
+</plist>

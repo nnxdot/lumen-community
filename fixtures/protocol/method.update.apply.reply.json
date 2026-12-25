@@ -1,0 +1,15 @@
+{
+  "setUp": true,
+  "carrier": "engine",
+  "version": "0.1.0",
+  "build": 7,
+  "auto": true,
+  "first": false,
+  "phase": "failed",
+  "error": "Could not look for updates: the update server could not be reached (connection refused).",
+  "wentBack": {
+    "from": 8,
+    "to": 7,
+    "at": 1795000000000
+  }
+}

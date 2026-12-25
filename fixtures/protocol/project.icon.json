@@ -1,0 +1,16 @@
+{
+  "id": "p-Rk3vX9",
+  "name": "lumen",
+  "path": "C:\\Users\\dev\\code\\lumen",
+  "machineId": "m-7Hq2LkP0aZ",
+  "color": "#2f9e8f",
+  "order": 0,
+  "isGit": true,
+  "branch": "main",
+  "working": 1,
+  "icon": {
+    "v": "3f9a1c0b2d7e",
+    "from": "found",
+    "name": "public/favicon.svg"
+  }
+}

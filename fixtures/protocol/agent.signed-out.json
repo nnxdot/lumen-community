@@ -1,0 +1,24 @@
+{
+  "id": "codex",
+  "name": "Codex",
+  "mark": "CX",
+  "installed": true,
+  "version": "0.98.0",
+  "problem": "not-signed-in",
+  "models": [],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "reviewed",
+    "fullAccess": "unasked"
+  },
+  "can": [
+    "steer",
+    "images",
+    "files",
+    "effort",
+    "plan"
+  ],
+  "signIn": "codex login",
+  "signedOutAt": 1764068400000
+}

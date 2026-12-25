@@ -1,0 +1,258 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"></head>
+<body>
+<script>
+// Round 15, lane visuals (part 8): the page an HTML card runs in. Served by the app's shell at an origin of its own
+// (lumen-card://, src-tauri/src/card.rs) with the policy in card-csp.txt as its header, inside a frame sandboxed with
+// scripts alone (no same origin, no top navigation, no pop-ups, no forms), so a card reaches nothing: not the network,
+// not Lumen's window, its storage or its API, not the engine, not a file. It takes one message from the frame's
+// parent, the card's page, and writes it; then it tells the parent its height, and nothing else ever.
+// Round 23 (lane cardcpu; Sam: a starfield card kept Lumen busy while she only looked at it): the page is written
+// after a prelude of Lumen's, lumenPace below, which paces it. The card (HtmlCard.svelte, card-pace.ts) tells it when
+// it is seen and when not, { lumenCardRun: { go, share, full, over } }, and it tells the card only whether it slowed the
+// page, { lumenCardPace: { slowed } }, and that the pointer came over it, { lumenCardPace: { over: true } }.
+(function () {
+  'use strict';
+  // What the policy cannot close: a peer connection (WebRTC) reaches the network by STUN and TURN.
+  ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel', 'RTCIceCandidate', 'RTCSessionDescription'].forEach(function (k) {
+    try { Object.defineProperty(window, k, { value: undefined, writable: false, configurable: false }); } catch (e) {}
+  });
+  try { if (navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: false }); } catch (e) {}
+  var parent_ = window.parent, done = false;
+  // The page's height, told to the card: its content's own (what the body holds and its children's boxes with their
+  // margins), never the root's scrollHeight, which inside a frame is at least the frame's own height, nor the body's
+  // box, which fills the frame in quirks mode (a page with no doctype): so a short page sat in a box of empty room
+  // (round 15 join; Sam: "a big ass empty space").
+  var tail = '<script>(function(){var p=window.parent,h=-1;function s(){var d=document.documentElement,b=document.body;if(!b)return;var y=window.scrollY||0,g=document.createRange();g.selectNodeContents(b);var n=g.getBoundingClientRect().bottom+y,c=b.children;for(var i=0;i<c.length;i++){var r=c[i].getBoundingClientRect();if(r.height||r.width)n=Math.max(n,r.bottom+y+(parseFloat(getComputedStyle(c[i]).marginBottom)||0))}n=Math.ceil(n+(parseFloat(getComputedStyle(b).paddingBottom)||0));if(n!==h){h=n;p.postMessage({lumenCardHeight:n},"*")}}try{var o=new ResizeObserver(s);o.observe(document.documentElement);if(document.body)o.observe(document.body)}catch(e){}addEventListener("load",s);setTimeout(s,0)})()<\/script>';
+
+  /*pace>*/function lumenPace(w, init) {
+    // Round 23, lane cardcpu. Runs in the card's own window before the page's first script, and holds the page's
+    // clocks: requestAnimationFrame, setTimeout and setInterval go through it, and CSS animations and videos are
+    // paused with it. While the card is not seen (go false) nothing of the page runs, and it picks up where it was:
+    // a timer keeps what was left of its wait, and the page's clock (performance.now and a frame's time) stops too, so
+    // a loop that steps by elapsed time doesn't jump. While seen, frames are held to ACTIVE a second while the pointer
+    // is over the card or it was touched in the last RECENT ms, REST otherwise, and a loop's timers (an interval, or a
+    // timeout set by a timer or a frame) to the same rate. It measures the script time its callbacks take; over its
+    // share (ms a second, from the card) it slows the page further, down to LEAST, and says so. full lifts the
+    // rate and the budget, not the pause. Nothing here is the page's to call: the function's result is dropped.
+    'use strict';
+    var ACTIVE = 30, REST = 10, LEAST = 2, RECENT = 3000, WINDOW = 1000;
+    var perf = w.performance;
+    var nowN = perf.now.bind(perf);
+    var rafN = w.requestAnimationFrame.bind(w), cafN = w.cancelAnimationFrame.bind(w);
+    var stN = w.setTimeout.bind(w), ctN = w.clearTimeout.bind(w);
+    var parent = w.parent;
+    function post(m) { try { parent.postMessage(m, '*'); } catch (e) {} }
+    function fault(e) { stN(function () { throw e; }, 0); }
+    var go = !(init && init.go === false), full = !!(init && init.full === true);
+    var share = init && typeof init.share === 'number' && init.share > 0 && init.share < 1e6 ? init.share : 48;
+    var heldAt = -1, heldFor = 0;
+    function vnow() { return (heldAt >= 0 ? heldAt : nowN()) - heldFor; }
+    var lastInput = -1e9, over = false, cap = Infinity, slowed = false, inside = false;
+    function base() { return over || nowN() - lastInput < RECENT ? ACTIVE : REST; }
+    function rate() { return full ? Infinity : Math.min(base(), cap); }
+
+    // ---- what the page's callbacks cost, weighed each WINDOW ----
+    var spent = 0, frames = 0, fires = 0, winAt = nowN();
+    function counted(t0) { spent += nowN() - t0; var el = nowN() - winAt; if (el >= WINDOW) weigh(el); }
+    function weigh(el) {
+      var load = spent * 1000 / el, ran = (frames || fires) * 1000 / el;
+      spent = 0; frames = 0; fires = 0; winAt = nowN();
+      if (full) return;
+      var was = slowed;
+      if (load > share && ran > 0) cap = Math.max(LEAST, Math.min(cap, ran * share / load));
+      else if (cap !== Infinity && load < share / 2) cap = cap * 1.5 >= ACTIVE ? Infinity : cap * 1.5;
+      slowed = cap < base();
+      if (slowed !== was) post({ lumenCardPace: { slowed: slowed } });
+    }
+
+    // ---- animation frames ----
+    var queue = [], qn = 0, armed = null, lastAt = -1e9;
+    function disarm() { if (armed) { if (armed.t) ctN(armed.h); else cafN(armed.h); armed = null; } }
+    function arm() {
+      if (!go || armed || !queue.length) return;
+      var f = rate(), wait = f === Infinity ? 0 : lastAt + 1000 / f - nowN();
+      if (wait > 6) armed = { t: true, h: stN(function () { armed = null; arm(); }, wait - 4) };
+      else armed = { t: false, h: rafN(frame) };
+    }
+    function frame() {
+      armed = null;
+      if (!go) return;
+      var f = rate();
+      if (f !== Infinity && nowN() < lastAt + 1000 / f - 6) { arm(); return; }
+      lastAt = nowN(); frames++;
+      var list = queue, ts = vnow(), t0 = nowN(), was = inside;
+      queue = []; inside = true;
+      for (var i = 0; i < list.length; i++) { try { list[i].cb.call(w, ts); } catch (e) { fault(e); } }
+      inside = was;
+      counted(t0);
+      arm();
+    }
+    w.requestAnimationFrame = function requestAnimationFrame(cb) {
+      if (typeof cb !== 'function') throw new TypeError('requestAnimationFrame takes a function');
+      queue.push({ id: ++qn, cb: cb });
+      arm();
+      return qn;
+    };
+    w.cancelAnimationFrame = function cancelAnimationFrame(id) {
+      for (var i = 0; i < queue.length; i++) if (queue[i].id === id) { queue.splice(i, 1); break; }
+      if (!queue.length) disarm();
+    };
+
+    // ---- timers ----
+    var timers = {}, tn = 0;
+    function wait(t) { var d = t.d; if (t.loop && !full) { var f = rate(); if (d < 1000 / f) d = 1000 / f; } return d; }
+    function place(id, t) { t.h = stN(function () { fire(id); }, Math.max(0, t.due - vnow())); }
+    function fire(id) {
+      var t = timers[id];
+      if (!t) return;
+      t.h = null;
+      if (!go) return;
+      if (vnow() < t.due - 1) { place(id, t); return; }
+      if (t.rep) t.due = vnow() + wait(t); else delete timers[id];
+      fires++;
+      var t0 = nowN(), was = inside;
+      inside = true;
+      try { t.fn.apply(w, t.args); } catch (e) { fault(e); }
+      inside = was;
+      counted(t0);
+      if (t.rep && timers[id] === t && go && t.h === null) place(id, t);
+    }
+    function add(fn, d, args, rep) {
+      var id = ++tn;
+      // A string to run is code the policy refuses anyway (no 'unsafe-eval').
+      if (typeof fn !== 'function') return id;
+      var t = { fn: fn, args: args, d: Math.max(0, +d || 0), rep: rep, loop: rep || inside, h: null, due: 0 };
+      t.due = vnow() + wait(t);
+      timers[id] = t;
+      if (go) place(id, t);
+      return id;
+    }
+    w.setTimeout = function setTimeout(fn, d) { return add(fn, d, Array.prototype.slice.call(arguments, 2), false); };
+    w.setInterval = function setInterval(fn, d) { return add(fn, d, Array.prototype.slice.call(arguments, 2), true); };
+    w.clearTimeout = w.clearInterval = function clearTimeout(id) {
+      var t = timers[id];
+      if (t) { if (t.h !== null) ctN(t.h); delete timers[id]; }
+    };
+    // The page's clock stops while it is held.
+    try { perf.now = function now() { return vnow(); }; } catch (e) {}
+
+    // ---- held and going ----
+    var still = null, anims = [], vids = [];
+    function hold() {
+      if (!go) return;
+      go = false; heldAt = nowN();
+      disarm();
+      for (var k in timers) if (timers[k].h !== null) { ctN(timers[k].h); timers[k].h = null; }
+      var d = w.document;
+      try {
+        still = d.createElement('style');
+        still.textContent = '*,*::before,*::after{animation-play-state:paused!important}';
+        (d.head || d.documentElement).appendChild(still);
+      } catch (e) { still = null; }
+      // The page's own Web Animations (a CSS animation is held by the rule above, and stays the stylesheet's).
+      try {
+        anims = d.getAnimations().filter(function (a) { return a.playState === 'running' && a.animationName === undefined && a.transitionProperty === undefined; });
+        anims.forEach(function (a) { a.pause(); });
+      } catch (e) { anims = []; }
+      try {
+        vids = Array.prototype.filter.call(d.querySelectorAll('video'), function (v) { return !v.paused; });
+        vids.forEach(function (v) { v.pause(); });
+      } catch (e) { vids = []; }
+    }
+    function resume() {
+      if (go) return;
+      go = true; heldFor += nowN() - heldAt; heldAt = -1;
+      spent = 0; frames = 0; fires = 0; winAt = nowN();
+      if (still && still.parentNode) still.parentNode.removeChild(still);
+      still = null;
+      anims.forEach(function (a) { try { a.play(); } catch (e) {} });
+      vids.forEach(function (v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} });
+      anims = []; vids = [];
+      for (var k in timers) if (timers[k].h === null) place(k, timers[k]);
+      arm();
+    }
+    // A faster rate starts now, not after the slower wait already set.
+    function quicken(before) { if (rate() > before && armed && armed.t) { disarm(); arm(); } }
+    function touched() { var b = rate(); lastInput = nowN(); quicken(b); }
+    ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(function (k) { w.addEventListener(k, touched, { capture: true, passive: true }); });
+    // The pointer over the card: the frame hears it come; the card's window, which hears its own pointer moving
+    // again when it has left, says when it went ({ over: false }).
+    function came() { if (!over) { var b = rate(); over = true; post({ lumenCardPace: { over: true } }); quicken(b); } }
+    w.addEventListener('pointerover', came, true);
+    w.addEventListener('pointermove', came, true);
+    w.addEventListener('pointerout', function (e) { if (!e.relatedTarget) over = false; }, true);
+
+    // ---- the card's word ----
+    w.addEventListener('message', function (e) {
+      if (e.source !== parent) return;
+      var d = e.data && e.data.lumenCardRun;
+      if (!d || typeof d !== 'object') return;
+      if (typeof d.share === 'number' && d.share > 0 && d.share < 1e6) share = d.share;
+      // The card sees the pointer leave the frame, which the frame itself may not hear.
+      if (typeof d.over === 'boolean' && d.over !== over) { var b0 = rate(); over = d.over; quicken(b0); }
+      if (typeof d.full === 'boolean' && d.full !== full) {
+        var b = rate();
+        full = d.full;
+        if (full) { cap = Infinity; if (slowed) { slowed = false; post({ lumenCardPace: { slowed: false } }); } }
+        quicken(b);
+      }
+      if (d.go === false) hold();
+      else if (d.go === true) resume();
+    });
+
+    // ---- a canvas drawn finer than twice the screen's pixels is drawn at twice ----
+    try {
+      var o = w, desc;
+      while (o && !(desc = Object.getOwnPropertyDescriptor(o, 'devicePixelRatio'))) o = Object.getPrototypeOf(o);
+      if (desc && desc.get) {
+        var g = desc.get;
+        Object.defineProperty(w, 'devicePixelRatio', { get: function () { return Math.min(2, g.call(w)); }, configurable: true, enumerable: true });
+      }
+    } catch (e) {}
+
+    if (!go) { go = true; hold(); }
+    return { hold: hold, resume: resume, now: function () { return { go: go, full: full, share: share, cap: cap, slowed: slowed, rate: rate(), timers: Object.keys(timers).length, queued: queue.length }; } };
+  }/*<pace*/
+
+  addEventListener('message', function (e) {
+    if (done || e.source !== parent_) return;
+    var d = e.data;
+    if (!d || typeof d.lumenCard !== 'string') return;
+    done = true;
+    // How the card starts: seen or not, its share, at full speed or not (numbers and yes or no, nothing else).
+    var r = d.run && typeof d.run === 'object' ? d.run : {};
+    var init = { go: r.go !== false, full: r.full === true, share: typeof r.share === 'number' && r.share > 0 && r.share < 1e6 ? r.share : 48 };
+    var base = '<style>:root{color-scheme:' + (d.theme === 'dark' ? 'dark' : 'light') + '}html,body{margin:0}</style>';
+    var pace = '<script>(' + lumenPace + ')(window,' + JSON.stringify(init) + ')<\/script>';
+    document.open();
+    if (d.mcpStyles) {
+      // MCP Apps may use the host variables directly, even before initializing. The parent's
+      // presentation data only reaches CSSOM, never document.write or script source.
+      var paint = function (theme, variables) {
+        var root = document.documentElement;
+        if (!root || !variables) return;
+        root.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+        Object.keys(variables).forEach(function (key) {
+          if (/^--(color-[a-z-]+|border-radius-[a-z]+|font-sans|font-mono)$/.test(key))
+            root.style.setProperty(key, variables[key]);
+        });
+      };
+      base += '<style>:root{background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}code,pre{font-family:var(--font-mono)}</style>';
+      document.write(base);
+      base = '';
+      paint(d.theme, d.mcpStyles);
+      addEventListener('message', function (event) {
+        var msg = event.data;
+        if (event.source !== parent_ || !msg || msg.method !== 'ui/notifications/host-context-changed') return;
+        var ctx = msg.params;
+        if (ctx && ctx.styles) paint(ctx.theme, ctx.styles.variables);
+      });
+    }
+    document.write(base + pace + d.lumenCard + tail);
+    document.close();
+  });
+  parent_.postMessage({ lumenCardReady: true }, '*');
+})();
+</script>
+</body></html>

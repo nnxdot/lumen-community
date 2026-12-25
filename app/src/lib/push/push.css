@@ -1,0 +1,46 @@
+/* Push (docs/PUSH.md). The phone's switch is Notifications' own (notify.css .sw); the computer's list is Settings'
+   Devices rows (cards.css .dvrow, .swt), which bring their own rules. Only what those lack is here. */
+/* The state in a word, under the switch's name: in the switch's text colour, at the tag's weight. */
+.nt .pu .swt .pust {
+  font-weight: 600;
+  color: var(--tx);
+}
+/* A switch that cannot be turned (no push in this build, or the system refuses): its words say why, so they stay at
+   full strength (text never under 4.5:1); only the box dims, as Settings' own switches do. */
+.nt .pu .sw.k[aria-disabled='true'] {
+  opacity: 1;
+}
+.nt .pu .sw.k[aria-disabled='true'] .bx {
+  opacity: 0.55;
+}
+/* Round 23, live cards (LiveCards.svelte): the lock screen's choice under the switch, the card's width on a phone,
+   its line of help under it. Colours, sizes and spacing from the theme's tokens and Tailwind's scale only. */
+.nt .lc .lcrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border-top: 1px solid var(--color-line);
+  padding: calc(var(--spacing) * 3);
+}
+.nt .lc .lcrow .sl {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nt .lc .lcrow .seg3 {
+  flex: 1 1 100%;
+}
+.nt .lc .lcrow .seg3 .k {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nt .lc .lcdoes {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--color-m1);
+  font-size: var(--text-13);
+  line-height: 1.45;
+}

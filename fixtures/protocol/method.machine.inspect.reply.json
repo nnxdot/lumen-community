@@ -1,0 +1,37 @@
+{
+  "metrics": {
+    "cpu": 21,
+    "total": 8000000000,
+    "used": 12121212,
+    "disk": 5000000000,
+    "free": 25324242,
+    "gpu": null
+  },
+  "service": false,
+  "agents": [],
+  "addons": [],
+  "schedules": [],
+  "crashes": 0,
+  "failed": 0,
+  "elapsed": 12,
+  "queue": {
+    "jobs": [],
+    "message": ""
+  },
+  "update": {
+    "setUp": true,
+    "carrier": "app",
+    "version": "0.1.0",
+    "build": 7,
+    "auto": true,
+    "first": false,
+    "phase": "ready",
+    "offer": {
+      "version": "0.1.0",
+      "build": 8,
+      "notes": "The composer keeps a draft per thread.",
+      "size": 91234567
+    },
+    "checkedAt": 1795000000000
+  }
+}

@@ -1,0 +1,173 @@
+/* Round 14, lane phone2 (docs/reports/R14-PHONE2.md): lane solar's concept 5 (styles/r14-solar.css; Sam's "yes do all
+   together") on the phone's and the Fold's own screens: the rows' state circles in their colour, the tab bar's icons in
+   their meaning's colour with the chosen tab on a tint of it, the chosen filter and place two-tone, round keys and
+   pickers, fill steps in place of 1 px lines. Loaded with the phone's and the Fold's stylesheets, after r14.css.
+   Colours are tokens only; the strengths are r14-solar.css's (--duo-on, --duo-key, --duo-half). */
+
+/* ---------- 1. the rows: the state's icon in the circle's own colour ---------- */
+/* The circle is the state's colour at 15% (r14.css); its icon takes the same colour, so Finished is a grey tick on its
+   grey circle, as the comet's drawing has it, where the icon table's own green would win. The working circle is the
+   agent's (comet.css). */
+:root .ph .pr.r14 > .rc:not(.rt-work) > .ic.sol {
+  color: inherit;
+}
+/* A working row's circle and its icon in the agent's colour (comet.css's rule, which r14.css's working teal, loaded
+   later, had covered): Claude Code's orange, Codex's blue, a bot's violet. */
+:root .ph .pr.r14 > .rc.rt-work {
+  color: var(--rc-c, var(--color-acc-tx));
+}
+
+/* ---------- 2. the tab bar: each tab's icon in its meaning's colour, the chosen one on a tint of it ---------- */
+:root .ph .tcap > .k {
+  --tc: var(--color-m2);
+}
+:root .ph .tcap > .k:has(> .ic.sol[data-i='inbox']) {
+  --tc: var(--color-acc-tx);
+}
+:root .ph .tcap > .k:has(> .ic.sol[data-i='message-square-text']) {
+  --tc: var(--color-ask);
+}
+:root .ph .tcap > .k:has(> .ic.sol[data-i='git-pull-request']) {
+  --tc: var(--color-green);
+}
+:root .ph .tcap > .k:has(> .ic.sol[data-i='bot']) {
+  --tc: var(--color-bot);
+}
+:root .ph .tcap > .k > .ic.sol {
+  color: var(--tc);
+}
+:root .ph .tcap > .k.on {
+  background: color-mix(in srgb, var(--tc) var(--duo-on), transparent);
+  color: var(--color-tx);
+}
+
+/* ---------- 3. the chosen filter, the Fold's chosen place: the computer's two-tone chosen chip ---------- */
+/* The accent's tint under the accent's words and count (r14-solar.css's chosen place; 10% in light, 18% in dark, each
+   accent's words at 4.5:1 or more on it, checks/r14phone2.mjs). Replaces lane phone's chosen fill and its 8% ink. */
+:root .ph .ptabs.lf > .on,
+:root[data-dev='phone'] .ph .ptabs.lf > .on {
+  background: color-mix(in srgb, var(--color-acc) var(--duo-on), transparent);
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+:root .ph .ptabs.lf > .on .cpill,
+:root .ph .ptabs.lf.st > .on .c {
+  color: var(--color-acc-tx);
+}
+:root .fd .z14 .zk > .k.on {
+  background: color-mix(in srgb, var(--color-acc) var(--duo-on), transparent);
+  color: var(--color-acc-tx);
+}
+:root .fd .z14 .zk > .k.on .ic.sol,
+:root .fd .z14 .zk > .k.on .zc {
+  color: var(--color-acc-tx);
+}
+
+/* ---------- 4. soft shapes, no borders ---------- */
+/* The Fold's strip: its keys round, Search a soft disc, New the accent's round key (the computer's place strip). */
+:root .fd .z14 .zk > .k,
+:root .fd .z14 > .zb,
+:root .fd .z14 > .znew {
+  border-radius: 999px;
+}
+:root .fd .z14 > .zb,
+:root .fd .z14 > .znew {
+  width: 36px;
+  height: 36px;
+}
+:root .fd .z14 > .zb::after,
+:root .fd .z14 > .znew::after {
+  inset: -4px;
+}
+:root .fd .z14 > .zb .ic.sol {
+  color: var(--color-m2);
+}
+/* Machines: the groups, the usage card and the app's keys below them, each its fill alone at the soft corners; the lines
+   between a group's rows at half. */
+:root .ph .m14 .mgrp,
+:root .ph .m14 > .ucard,
+:root .ph .m14 > .mblock,
+:root .ph .s14 .sgrp {
+  border: 0;
+  border-radius: var(--radius-soft);
+  background: color-mix(in srgb, var(--color-tx) 5%, transparent);
+  box-shadow: none;
+}
+:root .ph .m14 .mgrp > * + * {
+  border-top-color: color-mix(in srgb, var(--color-tx) 4%, transparent);
+}
+:root .ph .m14 > .mblock .mrow {
+  border-bottom-color: color-mix(in srgb, var(--color-tx) 4%, transparent);
+}
+:root .ph .m14 > .mblock .mrow:last-child {
+  border-bottom: 0;
+}
+:root .ph .s14 .sgrp > * + * .srw,
+:root .ph .s14 .sgrp .srw + .srw {
+  border-top-color: color-mix(in srgb, var(--color-tx) 4%, transparent);
+}
+/* The find fields of Machines and Settings: round, their fill alone (the sidebar's search key's lifted ring, shell.css's
+   .sfind, reached Settings' field too); the focus ring stays. */
+:root .ph .m14 .mfind,
+:root .ph .s14 .sfind {
+  border-radius: 999px;
+}
+:root .ph .s14 .sfind:not(:focus-within) {
+  box-shadow: none;
+}
+/* (Machines' field had a menu's find field's line under it, compose.css's .mfind.) */
+:root .ph .m14 .mfind {
+  border: 0;
+}
+/* New thread's three pickers: round keys, their label one weight heavier. */
+:root .ph .np14 {
+  border-radius: 999px;
+  padding: 0 14px 0 12px;
+  font-weight: 600;
+}
+/* The sheets: their rows' lines at half. */
+:root .ph .sheet .mrow {
+  border-bottom-color: color-mix(in srgb, var(--color-rule) var(--duo-half), transparent);
+}
+:root .ph .sheet .mrow:last-child {
+  border-bottom: 0;
+}
+/* The way on over the message box ("Next: …"): a round key raised by its own shadow, no line round it. */
+:root .ph .pcomp > .pnext14 {
+  border-radius: 999px;
+  box-shadow: var(--shadow-pop);
+}
+/* A phone's thread bar: its divider at half, as the computer's bar. */
+:root .ph .pnav.r14t {
+  border-bottom-color: color-mix(in srgb, var(--color-tx) 4%, transparent);
+}
+
+/* ---------- 6. the rest of the old look on these screens ---------- */
+/* The answer that replaces a request's keys: its green fill alone, no line round it; a denial its quiet fill. */
+:root .ph .pkeys .after,
+:root .ph .pconv .after {
+  border-color: transparent;
+  border-radius: var(--radius-soft);
+}
+:root .ph .pkeys .after.no,
+:root .ph .pconv .after.no {
+  background: color-mix(in srgb, var(--color-tx) 5%, transparent);
+}
+/* A thread's cards on a phone and the Fold (the plan): their fill alone, no line and no lifted ring round them. */
+:root .ph .pconv .card {
+  border-color: transparent;
+  box-shadow: none;
+}
+/* The dot before what the agent does in a thread's bar: the agent's colour (WorkLine passes it), not the online green. */
+:root .ph .wline .wldot.wdot {
+  background: var(--cm);
+}
+/* The Fold's chosen row: the computer's, at 16 px corners. Round 27 (Sam's 65, lane lists): the raised card with no
+   colour, as on a computer (styles/shell.css). */
+:root .fd .flist .pr.r14.sel {
+  background: var(--color-raise);
+  border-radius: var(--radius-row);
+  /* The next swipe row paints over an outside edge. Keep the hairline inside
+     the existing hit area, including when the row touches the viewport edge. */
+  box-shadow: inset 0 0 0 1px var(--color-raise-line);
+}

@@ -1,0 +1,16 @@
+{
+  "id": "t1",
+  "agentId": "codex",
+  "model": "",
+  "primary": {
+    "projectId": "p1",
+    "path": "/work/app"
+  },
+  "linked": [
+    {
+      "projectId": "p2",
+      "path": "/work/lib"
+    }
+  ],
+  "text": "Update both."
+}

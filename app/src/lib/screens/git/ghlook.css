@@ -1,0 +1,282 @@
+/* Use theme inks for GitHub states across built-in and custom palettes. */
+:root {
+  --gh-merged: var(--color-blue);
+  --gh-mergedbg: color-mix(in srgb, var(--color-blue) 12%, var(--g));
+}
+.stl.merged {
+  color: var(--gh-merged);
+  background: var(--gh-mergedbg);
+}
+.stl .ic {
+  vertical-align: -1px;
+  margin-right: 3px;
+}
+
+/* ---------- avatars ---------- */
+.gface.gav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  line-height: 1;
+  vertical-align: middle;
+}
+.gface.gav.sq {
+  border-radius: calc(6px * var(--radius-scale, 1));
+}
+.gface.gav img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gmeta > .gav {
+  margin-right: 6px;
+}
+.ghrepo-t {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ghrepo-t > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ghbar > .gav:first-child {
+  margin-right: 2px;
+}
+
+/* ---------- labels ---------- */
+.glabels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+.glab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 220px;
+  height: 20px;
+  padding: 0 8px 0 6px;
+  border-radius: var(--radius-pill, 999px);
+  font: 600 11.5px/20px var(--font-sans);
+  color: var(--tx);
+  border: 1px solid color-mix(in srgb, var(--lab, var(--m2)) 45%, transparent);
+  background: color-mix(in srgb, var(--lab, var(--m2)) 14%, var(--g));
+}
+.gldot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lab, var(--m2));
+}
+
+/* ---------- the pane's tabs ---------- */
+.ghtabs {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding: 6px 10px 0;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ghtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--m1);
+  font: 500 12.5px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+.ghtab[aria-current='page'] {
+  color: var(--tx);
+  font-weight: 600;
+  border-bottom-color: var(--tx);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ghtab:not([aria-current='page']):hover {
+    color: var(--tx);
+  }
+}
+.ghtabs.touch .ghtab {
+  height: 44px;
+  font-size: 14px;
+}
+
+/* ---------- a repository's lists ---------- */
+.ghseg {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: calc(7px * var(--radius-scale, 1));
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.ghseg > button {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--m1);
+  font: 500 12.5px/1 var(--font-sans);
+  cursor: pointer;
+}
+.ghseg > button + button {
+  border-left: 1px solid var(--rule);
+}
+.ghseg > button[aria-pressed='true'] {
+  background: var(--sel);
+  color: var(--tx);
+  font-weight: 600;
+}
+.ghrows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: calc(8px * var(--radius-scale, 1));
+  overflow: hidden;
+}
+.ghrows > li + li {
+  border-top: 1px solid var(--line);
+}
+.ghrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--tx);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ghrow:hover {
+    background: var(--hov);
+  }
+}
+.ghrt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ghrtt {
+  font: 600 13.5px/19px var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.ghrt small {
+  color: var(--m1);
+  font-size: 12px;
+}
+.ghst {
+  flex: none;
+  margin-top: 2px;
+  display: inline-flex;
+}
+.ghst.open {
+  color: var(--color-green);
+}
+.ghst.merged {
+  color: var(--gh-merged);
+}
+.ghst.closed {
+  color: var(--color-red);
+}
+.ghst.draft {
+  color: var(--m1);
+}
+
+/* ---------- pictures in a page's words ---------- */
+.ghimg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 4px 0;
+  border-radius: calc(6px * var(--radius-scale, 1));
+}
+.ghimg.inl {
+  display: inline-block;
+  max-height: 1.6em;
+  vertical-align: middle;
+  margin: 0 2px;
+  border-radius: 0;
+}
+.ghimg-off {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 1px 7px;
+  border: 1px solid var(--rule);
+  border-radius: calc(5px * var(--radius-scale, 1));
+  background: var(--sel);
+  color: var(--m1);
+  font: 500 12px/18px var(--font-sans);
+  vertical-align: middle;
+  cursor: pointer;
+}
+.ghimg-wait {
+  display: inline-block;
+  width: 48px;
+  height: 18px;
+  border-radius: calc(4px * var(--radius-scale, 1));
+  background: var(--sel);
+  vertical-align: middle;
+}
+.ghpics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- a README's headings at their own sizes ---------- */
+.greadme .md h3[data-l='1'] {
+  font-size: 22px;
+  line-height: 30px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.greadme .md h3[data-l='2'] {
+  font-size: 18px;
+  line-height: 26px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.greadme .md h3[data-l='3'] {
+  font-size: 15.5px;
+}
+/* A phone's and the Fold's page: the tabs at the top of the page's scroll, under its nav row. */
+.ghscroll > .ghtabs.touch {
+  margin: 0 -20px 14px;
+  padding: 0 12px;
+}
+
+/* Round 18: a README's blocks and a conversation's items off the screen are neither styled, laid out nor painted until
+   they come near it (a README of 2,000 lines or 300 comments held the screen 60 to 100 ms each time it was laid out).
+   Each keeps the size it last had; a focus ring at its edge isn't cut. */
+.greadme > .md > *,
+.gtl > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44px;
+  overflow-clip-margin: 4px;
+}
+/* A README drawn in pieces (gh-pieces.ts): a piece's first heading keeps the room it has in the middle of the page. */
+.greadme > .md + .md > :first-child {
+  margin-top: 4px;
+}

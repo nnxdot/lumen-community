@@ -1,0 +1,43 @@
+{
+  "kind": "repair",
+  "at": 1795356180000,
+  "checks": [
+    {
+      "id": "engine",
+      "title": "The engine",
+      "level": "ok",
+      "words": "0.1.0 (build 214) answers, running for 3 h 2 min."
+    },
+    {
+      "id": "disk",
+      "title": "Disk space",
+      "level": "ok",
+      "words": "72.4 GB free."
+    },
+    {
+      "id": "folder",
+      "title": "Lumen's folder",
+      "level": "fixed",
+      "words": "It is this user's alone again."
+    },
+    {
+      "id": "database",
+      "title": "Threads and projects",
+      "level": "ok",
+      "words": "Saved whole: SQLite's own check finds nothing wrong."
+    },
+    {
+      "id": "leftovers",
+      "title": "Leftover files",
+      "level": "fixed",
+      "words": "Took out 3 leftover files."
+    },
+    {
+      "id": "agents",
+      "title": "Agents",
+      "level": "couldnt",
+      "words": "Looked again, and still: 2 agents ready; Cursor signed out. Sign in or update them in Settings, Agents.",
+      "go": "agents"
+    }
+  ]
+}

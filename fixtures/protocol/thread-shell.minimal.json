@@ -1,0 +1,18 @@
+{
+  "id": "t-Bb2",
+  "machineId": "m-7Hq2LkP0aZ",
+  "title": "",
+  "agentId": "fake",
+  "access": "plan",
+  "createdAt": 1795000000000,
+  "updatedAt": 1795000000000,
+  "run": "idle",
+  "attention": {
+    "kind": "none",
+    "at": 1795000000000
+  },
+  "unread": false,
+  "done": false,
+  "queued": 0,
+  "pinned": false
+}

@@ -1,0 +1,17 @@
+{
+  "setUp": true,
+  "carrier": "engine",
+  "version": "0.1.0",
+  "build": 8,
+  "auto": true,
+  "first": true,
+  "phase": "idle",
+  "stagedShare": 10,
+  "checkedAt": 1795000000000,
+  "changed": {
+    "fromBuild": 7,
+    "version": "0.1.0",
+    "build": 8,
+    "notes": "The composer keeps a draft per thread."
+  }
+}

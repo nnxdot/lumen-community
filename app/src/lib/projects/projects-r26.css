@@ -1,0 +1,93 @@
+/* Round 26, lane projects: a thread made a project (MakeProject.svelte) and a project moved to another computer
+   (MoveSheet.svelte). Built on projects.css's parts; colours only from the theme's tokens. */
+
+.pjmake form {
+  display: flex;
+  flex-direction: column;
+}
+.pjmake .pjinto .pjlab {
+  margin-top: 14px;
+}
+
+/* What moves and what stays, side by side on a computer, one over the other on a phone */
+.pjmvcols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .pjmvcols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pjmvbox {
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  background: var(--color-g);
+}
+.pjmvbox.quiet {
+  background: var(--color-s1);
+}
+.pjmvbox .pjlab {
+  margin: 0 0 8px;
+}
+.pjmvlist {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pjmvlist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.pjmvlist .ic {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-m1);
+}
+.pjmvbox.quiet li {
+  color: var(--color-m1);
+}
+.pjmvbox.quiet .ic {
+  color: var(--color-m2);
+}
+.pjmvblock {
+  margin-top: 10px;
+}
+.pjmvfrom {
+  margin: 0;
+  min-width: 0;
+}
+/* In a sheet (phone, Fold, short window) the keys share a row: "From" takes a row of its own above them */
+.r9sheet .pjkeys .pjmvfrom {
+  flex-basis: 100%;
+  text-align: center;
+}
+.pjmvout {
+  min-height: 84px;
+}
+
+/* A project moved to another computer: its mark in Settings, Projects */
+.pjmoved {
+  /* Kept whole: the card's other notes give way first */
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--color-m1);
+}
+.pjmoved .ic {
+  flex: none;
+}

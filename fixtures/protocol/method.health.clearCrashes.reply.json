@@ -1,0 +1,101 @@
+{
+  "selfRepair": true,
+  "lastLook": 1795300000000,
+  "lastRun": {
+    "kind": "look",
+    "at": 1795356120000,
+    "checks": [
+      {
+        "id": "engine",
+        "title": "The engine",
+        "level": "ok",
+        "words": "0.1.0 (build 214) answers, running for 3 h 2 min."
+      },
+      {
+        "id": "disk",
+        "title": "Disk space",
+        "level": "ok",
+        "words": "72.4 GB free."
+      },
+      {
+        "id": "folder",
+        "title": "Lumen's folder",
+        "level": "warn",
+        "words": "Other users of this computer can look inside Lumen's data folder.",
+        "fix": "Make it this user's alone."
+      },
+      {
+        "id": "database",
+        "title": "Threads and projects",
+        "level": "ok",
+        "words": "Saved whole: SQLite's own check finds nothing wrong."
+      },
+      {
+        "id": "leftovers",
+        "title": "Leftover files",
+        "level": "warn",
+        "words": "3 leftover files from earlier runs.",
+        "fix": "Take them out."
+      },
+      {
+        "id": "agents",
+        "title": "Agents",
+        "level": "warn",
+        "words": "2 agents ready; Cursor signed out.",
+        "fix": "Look for them again.",
+        "go": "agents"
+      }
+    ]
+  },
+  "did": [
+    {
+      "id": "did_Ab12",
+      "at": 1795300000000,
+      "check": "leftovers",
+      "outcome": "done",
+      "words": "Leftover files: Took out 2 leftover files."
+    },
+    {
+      "id": "did_Cd34",
+      "at": 1795200000000,
+      "check": "logs",
+      "outcome": "couldnt",
+      "words": "Logs: A log could not be cut: another program holds it."
+    }
+  ],
+  "crashes": [],
+  "backups": [
+    {
+      "id": "lumen-2026-11-25-0900-daily.lumenbackup",
+      "at": 1795338000000,
+      "bytes": 4718592,
+      "why": "auto",
+      "counts": {
+        "projects": 4,
+        "threads": 31,
+        "messages": 1204
+      },
+      "version": "0.1.0"
+    },
+    {
+      "id": "lumen-2026-11-20-1730.lumenbackup",
+      "at": 1794936600000,
+      "bytes": 4194304,
+      "why": "hand",
+      "counts": {
+        "projects": 3,
+        "threads": 28,
+        "messages": 1010
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "cli": {
+    "onPath": false,
+    "added": false,
+    "command": "~/.local/bin/lumen",
+    "file": "~/.zshrc",
+    "lines": "# Lumen Next: the lumen command (Settings, Health). `lumen path --remove` takes these lines out.\nexport PATH=\"$PATH:$HOME/.local/bin\"\n# End of Lumen Next's lines"
+  },
+  "working": 2
+}

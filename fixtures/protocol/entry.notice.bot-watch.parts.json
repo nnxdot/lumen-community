@@ -1,0 +1,30 @@
+{
+  "type": "notice",
+  "id": "e-n21",
+  "at": 1795000009500,
+  "notice": "bot-watch",
+  "bot": {
+    "botId": "b-Lm1",
+    "kind": "parts",
+    "threads": [
+      "t-a1",
+      "t-a2"
+    ],
+    "sources": [
+      {
+        "url": "https://example.com/notes",
+        "title": "Release notes"
+      }
+    ],
+    "pictures": [
+      {
+        "id": "a-p1",
+        "name": "chart.png",
+        "kind": "image",
+        "mime": "image/png",
+        "size": 20480
+      }
+    ],
+    "entryId": "e-a9"
+  }
+}

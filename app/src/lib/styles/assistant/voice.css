@@ -1,0 +1,113 @@
+:root .vcall {
+  background:
+    radial-gradient(ellipse 85% 53% at 50% 8%, var(--color-botbg), transparent 85%), var(--b47-paper);
+}
+:root .vcall > .btn.out {
+  background: var(--b47-paper);
+  border-color: var(--b47-rim);
+  color: var(--b47-brand);
+  font-size: 13px;
+  border-radius: var(--radius-pill);
+}
+:root .vcall > .btn.out::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--b47-brand);
+}
+:root .vcall .verr {
+  padding: 10px 13px;
+  border: 1px solid var(--color-amberline);
+  border-radius: var(--b47-round);
+  background: var(--color-amberbg);
+  color: var(--color-amber);
+  line-height: 1.45;
+}
+:root .vcall .vsaid {
+  border-radius: var(--b47-round);
+  padding: 10px;
+  background: color-mix(in srgb, var(--color-botbg) 45%, var(--b47-paper));
+  max-width: 100%;
+}
+:root .vcall .vsaid .vlab {
+  color: var(--color-bot);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.15px;
+  text-transform: none;
+}
+:root .vcall .vstate {
+  font-size: 14px;
+  font-weight: 600;
+}
+:root .vcall .vtop .vround {
+  background: var(--b47-paper);
+  border: var(--b47-hair);
+}
+:root .vcall .vkeys {
+  border-top: var(--b47-hair);
+  background: var(--b47-soft);
+  padding-top: 14px;
+}
+:root .vcentry {
+  border-radius: var(--b47-round);
+  border: var(--b47-hair);
+  background: var(--b47-paper);
+  min-width: min(256px, 100%);
+  overflow-wrap: anywhere;
+}
+:root .vcentry .vceh {
+  background: var(--b47-wash);
+  border: 0;
+  border-radius: var(--b47-round);
+}
+:root .vcentry .vceh[aria-expanded="true"] {
+  border-radius: var(--b47-round) var(--b47-round) 0 0;
+  border-bottom: 1px solid var(--b47-rim);
+}
+:root .vcentry .recap {
+  font-size: 13px;
+  background: none;
+  line-height: 1.5;
+  padding: 10px 14px 12px;
+}
+:root .vcentry .recap > b {
+  color: var(--b47-brand);
+  font-weight: 650;
+}
+:root .vcentry .recap > b:first-child {
+  --b47-art: url("./art/recap.svg");
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--b47-ink);
+  font-size: 14px;
+}
+:root .vcentry .recap > b:first-child::before {
+  width: 30px;
+  height: 28px;
+}
+:root .vcentry .recap p {
+  margin-block: 5px;
+}
+:root .vcentry .vcel {
+  border-top: var(--b47-hair);
+  background: var(--b47-soft);
+  padding: 12px 14px;
+  border-radius: 0 0 var(--b47-round) var(--b47-round);
+  margin: 0;
+}
+:root .vcentry .vcel li {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+:root .vcentry ol.vcel {
+  border-inline: 0;
+}
+:root .vcall .vsaid .vwords {
+  font-size: 17px;
+}

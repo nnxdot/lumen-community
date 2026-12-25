@@ -1,0 +1,5 @@
+{
+  "id": "q-8sKw2",
+  "decision": "deny",
+  "note": "Run only the upload tests, not the whole build."
+}

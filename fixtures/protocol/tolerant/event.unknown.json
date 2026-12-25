@@ -1,0 +1,7 @@
+{
+  "event": "weather",
+  "seq": 9,
+  "data": {
+    "rain": true
+  }
+}

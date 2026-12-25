@@ -1,0 +1,32 @@
+{
+  "service": "relay.example",
+  "signedIn": {
+    "login": "sam",
+    "provider": "github",
+    "since": 1763900000000
+  },
+  "listed": true,
+  "computers": [
+    {
+      "entryId": "k3vq7m2xa4bzd5ce6gfh8jn9pq",
+      "at": 1764000000000,
+      "locked": false,
+      "name": "Sam's Mac",
+      "os": "mac",
+      "relay": {
+        "address": "relay.example",
+        "hostId": "abcdefghijklmnopqrstuvwxyz234567"
+      },
+      "self": true,
+      "joined": true
+    },
+    {
+      "entryId": "t2rw4yx6zab7cd8ef9gh2jk3mn",
+      "at": 1763990000000,
+      "locked": true,
+      "self": false,
+      "joined": false
+    }
+  ],
+  "asks": []
+}

@@ -1,0 +1,23 @@
+{
+  "job": {
+    "id": "aj_U1",
+    "agentId": "codex",
+    "kind": "update",
+    "state": "working",
+    "startedAt": 1764068400000,
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Update Codex",
+        "command": "npm install -g @openai/codex@latest",
+        "state": "working"
+      },
+      {
+        "id": "look",
+        "title": "Look for Codex",
+        "state": "waiting"
+      }
+    ],
+    "before": "0.55.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "threadId": "t-Bb2",
+  "all": {
+    "usd": 0.0,
+    "replies": 0,
+    "priced": 0,
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "today": {
+    "usd": 0.0,
+    "replies": 0,
+    "priced": 0,
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "month": {
+    "usd": 0.0,
+    "replies": 0,
+    "priced": 0,
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "models": []
+}

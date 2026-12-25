@@ -1,0 +1,13 @@
+/* Round 18 (lane picker): the menu's effort part is r18-picker.css's, a segmented row at its foot. */
+/* Round 17: the effort inside the one key, "Claude Code · Opus 5.5 · High" (Composer.svelte); on a phone it is the
+   second thing to fold (phone/fit-row.ts "eff"), after the access key's words. */
+.ph .comp .cr[data-fit~='eff'] .agm .mdeff {
+  display: none;
+}
+/* On a computer's narrow box (a thread beside Preview), the effort's word goes with the access key's words, as the
+   effort key's word did (round 15): the model's words stay longer. */
+@container cbox (max-width: 470px) {
+  .comp .agm .mdeff {
+    display: none;
+  }
+}

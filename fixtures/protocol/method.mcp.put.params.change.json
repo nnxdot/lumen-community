@@ -1,0 +1,16 @@
+{
+  "id": "mcp_2",
+  "name": "docs",
+  "on": false,
+  "projects": [
+    "p_1"
+  ],
+  "transport": "http",
+  "url": "http://127.0.0.1:4100/mcp",
+  "headers": [
+    {
+      "key": "X-Api-Key",
+      "secret": true
+    }
+  ]
+}

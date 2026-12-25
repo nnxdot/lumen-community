@@ -1,0 +1,7 @@
+{
+  "set": "tabler",
+  "credit": "Tabler Icons by Paweł Kuna, MIT",
+  "icons": {
+    "archive": { "body": "<path fill=\"none\" stroke=\"currentColor\" d=\"M3 4h18v4H3zM5 8v11h14V8\"/>", "width": 24, "height": 24 }
+  }
+}

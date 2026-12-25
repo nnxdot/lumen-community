@@ -1,0 +1,166 @@
+/* r24-tailscale (TAILSCALE.md): the Tailscale row in this computer's card and a computer's routes under its card.
+   Colours from the theme's tokens only, corners from the radius tokens. Loaded with those two parts. */
+
+.d23 .d23this .dvrow + .d24ts,
+.d23 .d23this .dvaddr + .d24ts,
+.d23 .d23this .dvnote + .d24ts,
+.d23 .d23this .d24ts + .dvrow,
+.d23 .d23this .d24ts + .dvnote,
+.d23 .d23this .d24ts + .d23route {
+  border-top: 1px solid var(--color-rule);
+}
+.d24ts .swt {
+  min-width: 0;
+}
+.d24ts .d24tsl {
+  overflow-wrap: anywhere;
+}
+.d24ts .d24tsl.ell {
+  overflow-wrap: normal;
+}
+.d24ts .d24exit {
+  color: var(--color-amber);
+}
+
+/* ---------- a computer's routes ---------- */
+.d24pr {
+  padding-left: 46px;
+  min-width: 0;
+}
+.d24prt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  max-width: 100%;
+  min-width: 0;
+}
+.d24prt[aria-expanded='true'] .ic {
+  transform: rotate(180deg);
+}
+.d24prt .d24n {
+  font-weight: 400;
+  color: var(--color-m2);
+}
+.d24prt .d24now {
+  font-weight: 400;
+  color: var(--color-m1);
+  min-width: 0;
+}
+.d24lead {
+  margin: 6px 0;
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.d24list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-8);
+  min-width: 0;
+}
+.d24rt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 2px 4px 2px 8px;
+  font-size: 12px;
+  min-width: 0;
+}
+.d24rt + .d24rt {
+  border-top: 1px solid var(--color-rule);
+}
+.d24rt.use {
+  background: var(--color-acc-pale);
+}
+.d24k {
+  flex: none;
+  min-width: max(92px, 8.4em);
+  font-size: 11px;
+  color: var(--color-m1);
+}
+.d24k[data-kind='tailscale'],
+.d24rt.use .d24k {
+  color: var(--color-acc-tx);
+}
+.d24a {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-tx);
+}
+.d24relay .d24a {
+  color: var(--color-m1);
+}
+.d24use {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--color-acc-tx);
+}
+.d24use .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-acc);
+}
+.d24keys {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+}
+.d24add {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  min-width: 0;
+}
+.d24add .field {
+  flex: 1;
+  min-width: 0;
+}
+.d24bad {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--color-red);
+}
+.d24pr button.d24order {
+  margin-top: 6px;
+  padding: 8px 0;
+  padding-inline: 0;
+  width: 100%;
+  text-align: start;
+}
+
+/* the computer's card spans the grid's width while its routes are open */
+.d23grid .d23dev:has(.d24prt[aria-expanded='true']) {
+  grid-column: 1 / -1;
+}
+
+/* a phone and a short window: the kind above the address */
+@media (max-width: 520px) {
+  .d24pr {
+    padding-left: 0;
+  }
+  /* the folded line and its lead stay under the card's name, as its other lines do; the list takes the width */
+  .d24prt,
+  .d24lead {
+    margin-left: 46px;
+  }
+  .d24k {
+    min-width: max(78px, 7.6em);
+  }
+}
+
+/* ---------- where the relay stops (RelayRoute) ---------- */
+.d23 .d23rrow .swt > .d24stage {
+  color: var(--color-m1);
+}
+.d23 .d23rrow .swt > .d24hint {
+  color: var(--color-amber);
+  overflow-wrap: anywhere;
+}

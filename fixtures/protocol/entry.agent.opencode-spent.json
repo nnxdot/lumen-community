@@ -1,0 +1,42 @@
+{
+  "type": "agent",
+  "id": "e-oc1",
+  "at": 1795000000500,
+  "agentId": "opencode",
+  "model": "opencode-go/spark",
+  "state": "done",
+  "text": "Hello from OpenCode",
+  "steps": [
+    {
+      "id": "t-cmd",
+      "kind": "run",
+      "state": "denied",
+      "startedAt": 1795000001000,
+      "ms": 1,
+      "command": "npm test",
+      "cwd": "/home/dev/work",
+      "detail": "The user rejected permission to use this specific tool call."
+    },
+    {
+      "id": "t-allowed-0",
+      "kind": "run",
+      "state": "ok",
+      "startedAt": 1795000002000,
+      "ms": 40,
+      "command": "npm test",
+      "cwd": "/home/dev/work",
+      "exitCode": 0,
+      "output": [
+        "ok 1",
+        "ok 2"
+      ]
+    }
+  ],
+  "workedMs": 2100,
+  "spent": {
+    "input": 200,
+    "output": 20,
+    "cacheRead": 10,
+    "costUsd": 0.04
+  }
+}

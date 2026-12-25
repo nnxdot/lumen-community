@@ -1,0 +1,64 @@
+{
+  "sources": [
+    {
+      "app": "claude",
+      "place": "~/.claude/projects",
+      "threads": 215,
+      "imported": 0,
+      "newest": 1795299000000,
+      "peek": [
+        {
+          "title": "Fix the flaky upload test",
+          "at": 1795299000000,
+          "folder": "/Users/sam/code/lumen",
+          "messages": 14
+        },
+        {
+          "title": "Rename the settings keys",
+          "at": 1795290000000,
+          "messages": 3
+        }
+      ],
+      "continues": true
+    },
+    {
+      "app": "lumen",
+      "place": "~/.lumen-server/workspace",
+      "threads": 84,
+      "imported": 84,
+      "newest": 1795200000000,
+      "peek": [],
+      "continues": true
+    },
+    {
+      "app": "t3code",
+      "place": "~/.t3/userdata",
+      "threads": 0,
+      "imported": 0,
+      "peek": [],
+      "problem": "newer"
+    }
+  ],
+  "job": {
+    "id": "imp-Qe4mZ",
+    "app": "claude",
+    "state": "done",
+    "startedAt": 1795300000000,
+    "total": 215,
+    "done": 215,
+    "added": 208,
+    "updated": 4,
+    "projects": 3,
+    "skipped": [
+      {
+        "why": "unreadable",
+        "count": 2
+      },
+      {
+        "why": "empty",
+        "count": 1
+      }
+    ],
+    "endedAt": 1795300042000
+  }
+}

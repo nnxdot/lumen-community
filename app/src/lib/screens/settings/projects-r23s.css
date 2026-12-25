@@ -1,0 +1,166 @@
+/* Settings > Projects. Size to the pane, including the Fold's narrower right side. */
+.pjview {
+  container: projects / inline-size;
+  min-width: 0;
+}
+.pjtools, .pjsearch, .pjdevices, .pjdevices button, .pjgroup, .pjline, .pjbr, .pjdetails {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.pjtools { gap: 10px; margin: 2px 0 12px; }
+.pjsearch, .pjdevices {
+  background: var(--color-s1);
+  color: var(--color-m1);
+  border-radius: var(--radius-pill);
+}
+.pjsearch {
+  flex: 1;
+  gap: 6px;
+  padding-inline: 13px 2px;
+  height: 44px;
+}
+.pjsearch:focus-within { box-shadow: inset 0 0 0 1.5px var(--color-acc-tx); }
+.pjsearch input {
+  font-size: 15px;
+  min-width: 0;
+  flex: 1;
+  width: 0;
+  outline: none;
+  color: var(--color-tx);
+  background: transparent;
+}
+.pjsearch input::placeholder { color: var(--color-m2); }
+.sett .pjtools .btn {
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  padding-inline: 13px;
+  font-size: 14px;
+  gap: 6px;
+  flex: none;
+}
+.pjdevices {
+  gap: 3px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  margin-bottom: 6px;
+}
+.pjdevices button {
+  justify-content: center;
+  flex: 1 0 auto;
+  font-size: 13.5px;
+  font-weight: 500;
+  gap: 6px;
+  max-width: 68%;
+  padding-inline: 10px;
+  min-height: 38px;
+  border-radius: var(--radius-pill);
+}
+.pjdevices button:first-child { min-width: 44px; }
+.pjdevices svg { flex: none; }
+.pjdevices button[aria-pressed=true] { background: var(--color-acc); color: var(--color-acc-on); font-weight: 600; }
+.pjgroup {
+  width: 100%;
+  padding: 0 6px;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--color-m1);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pjgroup small { margin-inline-start: auto; color: var(--color-m2); font-size: 13px; font-weight: 450; flex: none; }
+.sett .pjview .pcards {
+  gap: 0;
+  margin: 0 1px 8px;
+  border-radius: calc(var(--radius-16) * 1.25);
+  box-shadow: 0 0 0 1px var(--color-raise-line);
+  background: var(--color-raise);
+}
+.sett .pjview .pcards .pcard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  min-height: 66px;
+  padding: 6px 5px 6px 10px;
+  border: 0;
+  background: transparent;
+}
+.sett .pjview .pcard:has(.pgrip) { padding-inline-start: 4px; }
+.sett .pjview .pcard.lifted { border-radius: var(--radius-12); background: var(--color-raise); }
+.sett .pjview .pcard .pn { flex: 1 1 0; min-width: 0; }
+.sett .pjview .pcard .pk { width: auto; gap: 0; }
+.sett .pjview .pcard .pk .ib, .sett .pjview .pjsearch .ib { width: 40px; height: 40px; color: var(--color-m1); }
+.sett .pjview .pcard .pk .pnew { color: var(--color-acc-tx); }
+.ph .sett .pjview .pcard .pk .ib, .ph .sett .pjview .pjsearch .ib { width: 44px; height: 44px; }
+.ph .sett .pjview :is(.ib,.pgrip)::after { inset: 0; }
+.ph .sett .pjview .pgrip { width: 44px; }
+.pjview .pjsummary {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  text-align: start;
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius-6);
+}
+.sett .pjview .pcard .pn b { font-size: 15.5px; font-weight: 560; line-height: 1.25; }
+.pjline {
+  gap: 5px;
+  color: var(--color-m2);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.pjbr { gap: 3px; }
+.pjline .pjn, .pjline .pjgo, .pjline .ic { flex: none; }
+.pjgo { width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--color-green); }
+.pjdetails {
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  padding: 8px 6px;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.pjdetails .pjpath { width: 100%; font-size: 12.5px; user-select: text; }
+.pjdetails .ic { display: inline-block; vertical-align: middle; }
+.pjspark { width: 80px; height: 24px; fill: none; stroke: var(--color-m2); stroke-width: 1.6; stroke-linejoin: round; }
+.pjquiet { margin-top: 16px; }
+.sett .pjquiet .pjhome {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  overflow-wrap: anywhere;
+}
+.pjquiet .pjht code { white-space: normal; user-select: text; }
+.pjview .emptybox .lk { display: block; margin: 8px auto; }
+@container projects (max-width: 354px) {
+  .pjdevices, .pjsearch { gap: 1px; }
+  .pjdevices button { padding-inline: 4px; gap: 4px; font-size: 13px; }
+  .pjsearch:has(input:not(:placeholder-shown)) > .ic { display: none; }
+  .sett .pjtools .btn { font-size: 13px; padding-inline: 10px; gap: 4px; }
+  .pjtools { gap: 7px; }
+  .sett .pjview .pcards .pcard { column-gap: 4px; padding-inline: 6px 0; }
+  .pjline { font-size: 12px; gap: 3px; }
+  .pjquiet .pjhi { display: none; }
+}
+@container projects (max-width: 270px) {
+  .pjtools { flex-wrap: wrap; }
+  .pjsearch { flex-basis: 100%; }
+  .sett .pjview .pcard .pk { width: 100%; justify-content: end; }
+}
+.pjview :is(.pjgroup, .pjsummary).k[aria-expanded=true] { background: transparent; }
+.pjview .pnew .ic, :root:is([data-look-icons=pixel],[data-look-icons=set]) .pnew .pjchat { display: none; }
+:root:is([data-look-icons=pixel],[data-look-icons=set]) .pjview .pnew .ic { display: block; }
+.pjview button:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) {
+  .pjview .pjsummary.k:hover, .pjview .pjgroup.k:hover { color: var(--color-acc-tx); }
+  .pjdevices button[aria-pressed=false]:hover { background: var(--color-hov); }
+}
+
+.pjview .pjsummary { grid-template-columns: minmax(0, 1fr); }
+.pjview .pjtitle { display: flex; align-items: center; gap: 6px; }
+.pjview .pjtitle :last-child { flex: none; color: var(--color-m1); }
+.pjview .pjsummary[aria-expanded=true] .pjtitle { color: var(--color-acc-tx); }

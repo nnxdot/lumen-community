@@ -1,0 +1,26 @@
+{
+  "repo": "acme/lumen",
+  "issues": [
+    {
+      "number": 3,
+      "title": "It is slow",
+      "open": true,
+      "author": "dee",
+      "at": 1795602030000,
+      "url": "https://github.com/acme/lumen/issues/3",
+      "comments": 1,
+      "labels": [
+        "bug"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "It is slow",
+      "open": false,
+      "author": "dee",
+      "at": 1795602030000,
+      "url": "https://github.com/acme/lumen/issues/3",
+      "comments": 0
+    }
+  ]
+}

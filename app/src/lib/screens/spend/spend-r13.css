@@ -1,0 +1,635 @@
+/* Round 13 (lumen-next-drawings/r13-bots-spending): This month redrawn, the limits block, the chart by agent, and the
+   phone's and the Fold's pages. Loaded with Spending, after spend.css. Values from UI-RULES.md; colours the kit's
+   tokens (the chart's series --color-sp0 to -sp5 and -spr); nothing moves by itself. */
+
+.smo {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  container: smo / inline-size;
+}
+.smh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+.smh h3,
+.smh2 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+  white-space: nowrap;
+}
+.smh2 {
+  margin: 16px 0 8px;
+}
+.smh .rt {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.smseg {
+  margin-left: auto;
+  padding: 2px;
+}
+.smseg > button {
+  height: 24px;
+  padding: 0 9px;
+}
+.smo .note {
+  text-align: left;
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-m2);
+}
+
+/* the figures */
+.smfig {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px 34px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--color-rule);
+}
+.smfig dl {
+  margin: 0;
+  min-width: 0;
+}
+.smfig dt {
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.smfig dd {
+  margin: 2px 0 1px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--color-tx);
+  white-space: nowrap;
+}
+.smfig .big {
+  margin-right: 30px;
+}
+.smfig .big dd {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.smfig dd.z0 {
+  color: var(--color-m1);
+}
+.smfig dd.soft {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--color-m1);
+  white-space: normal;
+}
+.smfig .ss {
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.smfig .wide {
+  max-width: 320px;
+}
+
+/* the page's two columns on a computer */
+.smgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 28px;
+  align-items: start;
+}
+.smmain {
+  min-width: 0;
+}
+.smtwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+.smside {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+@container smo (max-width: 760px) {
+  .smgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container smo (max-width: 520px) {
+  .smtwo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the chart */
+.smleg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--color-m1);
+  min-width: 0;
+}
+.smleg > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.smleg i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.sp0 {
+  background: var(--color-sp0);
+}
+.sp1 {
+  background: var(--color-sp1);
+}
+.sp2 {
+  background: var(--color-sp2);
+}
+.sp3 {
+  background: var(--color-sp3);
+}
+.sp4 {
+  background: var(--color-sp4);
+}
+.sp5 {
+  background: var(--color-sp5);
+}
+.spr {
+  background: var(--color-spr);
+}
+.dchart {
+  margin-top: 24px;
+}
+.dcplot {
+  position: relative;
+  height: 118px;
+  display: grid;
+  column-gap: 3px;
+  align-items: end;
+  margin-right: 38px;
+  border-bottom: 1px solid var(--color-line);
+}
+.dchart.wide .dcplot {
+  column-gap: 1px;
+}
+.dcg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--color-rule);
+  pointer-events: none;
+}
+.dcg span {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: -8px;
+  font-size: 11px;
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.dcb {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 3px 3px 0 0;
+}
+.dcb.on {
+  background: var(--color-s1);
+  outline: 0;
+}
+.dcst {
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 2px 2px 0 0;
+  overflow: hidden;
+}
+.dcst b {
+  display: block;
+  flex-basis: 0;
+  min-height: 1px;
+}
+/* Round 26: an hour or a day with nothing (`dz`, not `zero`: inbox.css's `.zero` is inbox zero's padded column, which
+   made each empty bar 48 px wide and spread the chosen one over the axis' figures). */
+.dcb.dz .dcst {
+  height: 2px !important;
+  background: var(--color-line);
+}
+/* Keep the selected value inside the plot at either end of the range. */
+.dctop.start { left:0; transform:translateY(-4px); }
+.dctop.end { left:auto; right:0; transform:translateY(-4px); }
+.dctop {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -4px);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+  white-space: nowrap;
+  pointer-events: none;
+  /* Its own ground, above its neighbours: by a taller bar beside it (today after a busy day) the figure was drawn on
+     that bar's colours. The chosen day's fill under it is the same --s1 the column takes. */
+  z-index: 1;
+  padding: 0 4px;
+  border-radius: 4px;
+  line-height: 16px;
+  background: var(--color-s1);
+}
+.dcx {
+  position: relative;
+  height: 18px;
+  margin-right: 38px;
+  font-size: 11px;
+  color: var(--color-m2);
+}
+.dcx span {
+  position: absolute;
+  top: 3px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.dcline {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.dcline::first-line {
+  color: var(--color-tx);
+}
+
+/* ranked rows */
+.smsec {
+  min-width: 0;
+}
+.smrk {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  align-items: center;
+  padding: 9px 0 8px;
+  border-top: 1px solid var(--color-rule);
+}
+.smrk .i {
+  display: inline-flex;
+}
+.smrk .nm {
+  font-size: 13.5px;
+  color: var(--color-tx);
+}
+.smrk .vl {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.smrk .meter {
+  grid-column: 2 / span 2;
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.smrk .meter b {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+}
+.smrk .meter b.ink {
+  background: var(--color-tx);
+}
+.smrk .sb {
+  grid-column: 2 / span 2;
+  display: flex;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.smrk .pc {
+  margin-left: auto;
+}
+.smrk.quiet .vl {
+  font-weight: 500;
+  color: var(--color-m1);
+}
+
+/* the limits */
+.slim .slag {
+  padding: 10px 0;
+  border-top: 1px solid var(--color-rule);
+}
+.slim .slag:first-of-type {
+  border-top: 0;
+}
+.sln {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-tx);
+  margin-bottom: 6px;
+}
+.slr {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) auto;
+  gap: 0 10px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  margin-top: 4px;
+}
+/* A window's name wraps under itself rather than cut ("Week, Opus" read "Week, O…"). */
+.slw {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.slm {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.slm b {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--color-meter-ok);
+}
+.slm b.t-mid {
+  background: var(--color-meter-mid);
+}
+.slm b.t-low {
+  background: var(--color-meter-low);
+}
+.slp {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.slp.mtx-ok {
+  color: var(--color-green);
+}
+.slp.mtx-mid {
+  color: var(--color-amber);
+}
+.slp.mtx-low {
+  color: var(--color-red);
+}
+.slrs {
+  grid-column: 2 / span 2;
+  font-size: 11px;
+  color: var(--color-m2);
+  margin-top: 1px;
+}
+.slno {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: var(--radius-12);
+  background: var(--color-s1);
+}
+.slmk {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.slmk > span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-g);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.slno p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-m1);
+}
+.slno b {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+
+/* the tokens */
+.smtbar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.smtbar i,
+.smtl i {
+  display: block;
+}
+/* Round 26, at the merge (lane projects' need): these three were global and painted any `.ti` in the app, the folder
+   picker's rows among them. */
+.smtbar .ti,
+.smtl .ti {
+  background: var(--color-m1);
+}
+.smtbar .to,
+.smtl .to {
+  background: var(--color-acc);
+}
+.smtbar .tc,
+.smtl .tc {
+  background: var(--color-ctl);
+}
+.smtl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  padding: 3px 0;
+}
+.smtl i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.smtl b {
+  margin-left: auto;
+  color: var(--color-tx);
+  font-weight: 600;
+}
+
+/* the first days */
+.smfirst {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-14);
+  padding: 14px 16px;
+}
+.smstrip {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 3px;
+}
+.smstrip i {
+  height: 22px;
+  border-radius: 3px;
+  background: var(--color-s1);
+}
+.smstrip i.wk {
+  background: var(--color-s2);
+}
+.smstrip i.on {
+  background: var(--color-sp1);
+}
+.smstrip i.today.on {
+  background: var(--color-acc);
+}
+.smstx {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--color-m2);
+}
+.smstx b {
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+.smsplit {
+  display: flex;
+  gap: 2px;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.smsplit i {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  min-width: 34px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-fill);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* empty */
+.smempty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px dashed var(--color-ctl);
+  border-radius: var(--radius-14);
+  font-size: 12.5px;
+  color: var(--color-m1);
+  line-height: 1.45;
+}
+.smempty b {
+  font-size: 14px;
+  color: var(--color-tx);
+}
+.smempty .ei {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-s1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-m1);
+  margin-bottom: 4px;
+}
+.smempty .btn {
+  margin-top: 6px;
+}
+
+/* a phone and the Fold */
+.smo.touch {
+  gap: 20px;
+}
+.smo.touch .smfig {
+  gap: 14px 22px;
+  margin-bottom: 0;
+}
+.smo.touch .smfig .big {
+  width: 100%;
+  margin-right: 0;
+}
+.smo.touch .smfig .fg {
+  flex: 1 1 0;
+  min-width: 84px;
+}
+.smo.touch .smfig dd {
+  font-size: 20px;
+}
+.smo.touch .smfig .big dd {
+  font-size: 30px;
+}
+.smo.touch .smh h3 {
+  font-size: 15.5px;
+}
+.smo.touch .smrk .nm,
+.smo.touch .smrk .vl {
+  font-size: 15.5px;
+}
+.smo.touch .smrk .sb,
+.smo.touch .dcline,
+.smo.touch .smh .rt,
+.smo.touch .slno p,
+.smo.touch .smtl,
+.smo.touch .slr {
+  font-size: 14px;
+}
+.smo.touch .dcplot {
+  column-gap: 2px;
+}
+.smo.touch .smseg > button {
+  height: 30px;
+}
+.smo.touch .slr {
+  grid-template-columns: 68px minmax(0, 1fr) auto;
+}
+.smo.touch .slrs {
+  font-size: 12.5px;
+}
+.psptop .spunit {
+  margin-left: auto;
+}
+/* Sam's 9: the Fold's left page starts clear of the rail with its own padding, the head in the flow above it. */
+.psp.fold[data-side='left'] .psptop {
+  padding: 8px 14px 6px 12px;
+}
+.psp.fold[data-side='left'] .pspbody {
+  padding: 4px 16px calc(24px + var(--sab, 0px)) 16px;
+}
+
+/* Budgets after the redrawn month on a phone and the Fold's left page. */
+.smbud {
+  margin-top: 20px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-rule);
+}

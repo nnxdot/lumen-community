@@ -1,0 +1,13 @@
+{
+  "terminal": {
+    "id": "tm_8Kq2xLw0",
+    "threadId": "t_4Hn7c2Qa",
+    "shell": "zsh",
+    "cwd": "/Users/dev/Code/lumen",
+    "cols": 120,
+    "rows": 30,
+    "startedAt": 1763900000000
+  },
+  "data": "\u001b[1mlumen\u001b[0m % echo hello\r\nhello\r\n\u001b[1mlumen\u001b[0m % ",
+  "offset": 51
+}

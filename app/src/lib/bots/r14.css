@@ -1,0 +1,156 @@
+/* Round 14, lane desk (docs/reports/R14-DESK.md): the Bots page, Sam's 11 and 20 (lumen-next-drawings/r14-app-polish/
+   x-bots.png, r14-major/n-bots.png). Loaded with the Bots page, after bots.css and r13.css. Colours are the kit's
+   tokens; hover only for a mouse; nothing here moves. */
+
+/* ---------- 11: Pause all as a key beside the search ---------- */
+.bfrow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.bfrow > .bsearch {
+  flex: 1;
+  min-width: 0;
+}
+.bfrow > .bpk {
+  flex: none;
+  margin: 2px 2px 8px 0;
+  color: var(--color-m1);
+}
+.bfrow > .bpk.on {
+  color: var(--color-amber);
+}
+/* A phone's and a Fold's field is taller; the key keeps its 44 px for a finger and sits level with it. */
+.ph .bfrow > .bpk,
+.fd .bfrow > .bpk {
+  width: 44px;
+  height: 44px;
+  margin: 0 -6px 0 0;
+}
+.ph .bpnav .bfrow,
+.fd .flist .bfrow {
+  gap: 4px;
+}
+
+/* ---------- 20: a bot's chat reads like a thread ---------- */
+/* A bot's run: its face, name and time on top; its words under them with no bubble, from the same left edge. */
+.botchat .brun.bot,
+.botchat .brun.bot.end {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-left: 0;
+}
+.bwho {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 20px;
+}
+.bwho b {
+  font-weight: 600;
+  color: var(--color-tx);
+  min-width: 0;
+}
+.bwho time {
+  flex: none;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-m2);
+  font-variant-numeric: tabular-nums;
+}
+.botchat .brun.bot .bcol {
+  max-width: min(100%, 640px);
+}
+.botchat .brun.bot .bcol .bub {
+  max-width: 100%;
+}
+/* No grey bubble: the words sit on the page as a thread's reply does. A failure keeps its red-edged box; the typing
+   dots keep their row. */
+.botchat .bub.bb:not(.bad):not(.typing) {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.botchat .bub.bb.typing {
+  background: none;
+  padding: 0 2px;
+  height: 22px;
+}
+
+/* The threads it lists: one list with hairlines between them, not cards in a card. */
+.botchat .tcards {
+  gap: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-g);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  overflow: hidden;
+}
+.botchat .tcards > .tcard {
+  border-radius: 0;
+  background: none;
+}
+.botchat .tcards > .tcard + .tcard {
+  border-top: 1px solid var(--color-rule);
+}
+@media (hover: hover) and (pointer: fine) {
+  .botchat .tcards > .tcard.k:hover {
+    background: var(--color-hov);
+  }
+}
+
+/* A phone's and a Fold's chat: the reply at the phone's reading size, the name a step larger. */
+.ph .botchat .bub.bb:not(.bad):not(.typing),
+.fd .botchat .bub.bb:not(.bad):not(.typing) {
+  font-size: 15px;
+}
+.ph .bwho,
+.fd .bwho {
+  font-size: 14px;
+}
+
+/* ---------- 20: the head's state as plain coloured words, no box ---------- */
+.bslab,
+.bslab.t-on,
+.bslab.t-work,
+.bslab.t-amber {
+  background: none;
+  padding: 0;
+  font-weight: 500;
+  margin-left: 4px;
+}
+.bslab.t-off {
+  color: var(--color-m2);
+}
+
+/* A watch event keeps its original thread link and optional alert history together. */
+.botchat .bday { gap:12px; align-items:center; padding:14px 0 18px; }
+.botchat .bday::before,.botchat .bday::after { content:""; flex:1; height:1px; background:var(--color-rule); }
+.botchat .bwho { gap:8px; font-size:14px; }
+.botchat .bwho b { font-weight:650; }
+.botchat .brun.bot .bcol.watch-event {
+  border-left:3px solid var(--color-acc);
+  padding:3px 0 3px 12px;
+  margin-block:4px;
+  min-width:0;
+}
+.botchat .watch-event .bwl { background:transparent; padding:0; font-weight:600; }
+.botchat .watch-event .tcards { margin:0; }
+.botchat .watch-history { color:var(--color-m1); font-size:12px; }
+.botchat .watch-history summary { padding:7px 0; color:var(--color-acc-tx); cursor:pointer; }
+.botchat .watch-history div { display:flex; flex-wrap:wrap; gap:4px 12px; }
+.botchat .bconv .tcard { background:var(--color-raise); border-radius:var(--radius-12); }
+.botchat .bconv button.tcard:hover { background:var(--color-hov); }
+.botchat .bconv .bwhy { font-size:12px; font-weight:550; }
+.botchat .bconv .brun.me .bmine:not(.discord-message) { background:var(--color-acc-pale); color:var(--color-tx); }
+.botchat .brun.bot.end { padding-bottom:19px; }
+.botchat .brun .bwk > button { font-size:12.5px; }

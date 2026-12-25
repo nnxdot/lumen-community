@@ -1,0 +1,21 @@
+{
+  "use": {
+    "on": true,
+    "never": [
+      {
+        "name": "Passwords",
+        "bundleId": "com.apple.Passwords"
+      }
+    ]
+  },
+  "perms": {
+    "accessibility": "notNeeded",
+    "screen": "notNeeded"
+  },
+  "driver": {
+    "present": true,
+    "version": "0.73.4",
+    "running": false,
+    "limit": "waylandGnome"
+  }
+}

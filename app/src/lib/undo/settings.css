@@ -1,0 +1,4 @@
+/* Round 9, lane undo: Keep awake, a switch row at the foot of Settings → General's This computer card. */
+.sett .card .karow {
+  border-top: 1px solid var(--color-rule);
+}

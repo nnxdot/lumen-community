@@ -1,0 +1,11 @@
+{
+  "id": "al-6nT1",
+  "threadId": "t-Zp4mQ1",
+  "kind": "review",
+  "at": 1795000009000,
+  "title": "Fix the flaky upload test",
+  "agentId": "claude",
+  "projectId": "p-Rk3vX9",
+  "detail": "I made the upload wait for the promise.",
+  "files": 3
+}

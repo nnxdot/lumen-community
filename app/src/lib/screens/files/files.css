@@ -1,0 +1,749 @@
+/* The Files panel (round 9, lane files): the computer's pane beside the thread, in Preview's place and with its
+   frame (the pane's bar 46 px, icon keys 28, the quiet edge with its grip), the phone's and the Fold's page, and Go to
+   File. Every value is from UI-RULES.md: tree rows 30 px (a nav row) in 6 px side padding, radius 7, 13 px words and
+   15 px icons; on a finger 44 px rows, 15 px words; section heads 12 px 600 in the third grey; code 12 px on 20 with
+   line numbers in the third grey; the filter a 30 px field (16 px on a phone, where iOS zooms into less); Go to File
+   the command menu's box (560 px, 86 px from the top, a 48 px search row, 34 px rows, 360 px at most). Loaded with the
+   panel, the first time it is shown. */
+
+/* Round 12 (lane r12-shell): the thread list no longer steps aside while the pane shows (list-side.svelte.ts). */
+
+/* ---------- a computer's pane ---------- */
+.det:has(> .fsw) {
+  position: relative;
+  padding-right: var(--fsw, 480px);
+}
+.fsw {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--fsw, 480px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-left: 1px solid var(--rule);
+  background: var(--g);
+  z-index: 2;
+}
+.fsgrip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -5px;
+  width: 9px;
+  cursor: col-resize;
+  z-index: 3;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fsknob {
+  width: 4px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--ctl);
+  transition: background-color 150ms var(--ease-out);
+}
+.fsw.dragging .fsknob,
+.fsgrip:focus-visible .fsknob {
+  background: var(--m2);
+}
+.fsgrip:focus-visible {
+  outline: none;
+}
+.fsgrip:focus-visible .fsknob {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fsgrip:hover .fsknob {
+    background: var(--m2);
+  }
+}
+.fsbar {
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid var(--rule);
+  user-select: none;
+  min-width: 0;
+  color: var(--m1);
+}
+.fsbar > .ic:first-child {
+  flex: none;
+}
+.fsbar .ib:first-child {
+  margin-left: -6px;
+}
+.fsbar .btn {
+  flex: none;
+}
+.fsbar .btn + .btn {
+  margin-left: 2px;
+}
+.fsbar .ib.on {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.fstitle {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--m2);
+  margin-left: 4px;
+}
+.fstitle b {
+  color: var(--tx);
+  font-weight: 600;
+}
+.fstitle .mono {
+  font-size: 12px;
+}
+.fstitle .dot {
+  margin: 0 6px;
+}
+.fscrumb {
+  min-width: 0;
+  font-size: 12px;
+  color: var(--tx);
+  margin: 0 2px;
+}
+.fscrumb .d {
+  color: var(--m2);
+}
+.fscrumb b {
+  font-weight: 600;
+}
+.fsbar .fst {
+  flex: none;
+}
+.fsbar .sp,
+.fsseg .sp {
+  flex: 1;
+}
+.dh .ib.on {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+
+/* ---------- the tree ---------- */
+.fstree {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fsfilter {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  margin: 10px 10px 4px;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--ctl);
+  border-radius: 8px;
+  color: var(--m2);
+  background: var(--g);
+}
+.fsfilter:focus-within {
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 3px var(--color-acc-ring);
+}
+.fsfilter input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--tx);
+}
+.fsfilter input::placeholder {
+  color: var(--m2);
+}
+.fsfilter .fsclr {
+  width: 22px;
+  height: 22px;
+}
+.fsrows {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 12px;
+}
+.fwin {
+  position: relative;
+}
+.fwr {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.fsh {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 16px 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+  user-select: none;
+}
+.fsh .num {
+  font-weight: 400;
+}
+.fsr {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: calc(100% - 12px);
+  height: 100%;
+  margin: 0 6px;
+  padding: 0 10px 0 calc(10px + var(--d, 0) * 16px);
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--tx);
+  text-align: left;
+  min-width: 0;
+}
+.fsr > .ic {
+  flex: none;
+  color: var(--m1);
+}
+.fsr .tw {
+  flex: none;
+  width: 13px;
+  display: inline-flex;
+  color: var(--m2);
+}
+.fsr .tw .ic {
+  transition: transform 150ms var(--ease-out);
+}
+.fsr .tw.open .ic {
+  transform: rotate(90deg);
+}
+.fsr .nm {
+  flex: 1;
+  min-width: 0;
+}
+.fsr .nm.gone {
+  color: var(--m2);
+}
+.fsr .pth {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.fsr .pth .d {
+  flex: 0 999 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--m2);
+}
+.fsr .pth .nm {
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fsr .cnt {
+  flex: none;
+  font-size: 12px;
+}
+.fsr .cnt .ad {
+  color: var(--green);
+}
+.fsr .cnt .dl {
+  color: var(--red);
+}
+/* Round 26 (lane head, Sam's 56): "Not made yet" beside the name on the row's own line, and the plus that says a press
+   makes the file. Its class was "fsadd", which Side by Side's add page also uses for itself as a full-page column
+   (screens/side/side.css): that rule took the whole row, so the name shrank to nothing and, on a phone, the words
+   dropped below the row by the top inset. */
+.fsr .fsnot {
+  flex: none;
+  font-size: 12px;
+  color: var(--m2);
+  white-space: nowrap;
+}
+.fsr .fsmk {
+  flex: none;
+  margin-left: auto;
+  color: var(--m2);
+}
+.fsr .nm.gone {
+  flex: 0 1 auto;
+}
+.fstree.touch .fsr .fsnot {
+  font-size: 13px;
+}
+.fsr .cdot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.fsr .fst {
+  flex: none;
+}
+.fsr.out,
+.fsr.note {
+  color: var(--m2);
+  font-size: 12.5px;
+}
+.fsr.out > .ic {
+  color: var(--m2);
+}
+.fsr.more {
+  color: var(--color-acc-tx);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.fsr.more > .ic {
+  color: var(--color-acc-tx);
+}
+.fsr:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+/* An open folder is not a key whose menu is open (inbox.css fills those). */
+.fsr.k[aria-expanded='true'] {
+  background: none;
+}
+button.fsr.k:active {
+  background: var(--sel);
+}
+@media (hover: hover) and (pointer: fine) {
+  button.fsr.k:hover {
+    background: var(--hov);
+  }
+}
+.fsun {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 17px;
+  padding: 0 6px;
+  border-radius: 5px;
+  color: var(--color-amberlab);
+  background: var(--amberbg);
+}
+.fswait {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  color: var(--m2);
+}
+.fsempty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--m2);
+}
+.fsempty b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.fsempty span {
+  font-size: 13px;
+  color: var(--m1);
+  margin-bottom: 6px;
+}
+.fsempty.bad > .ic {
+  color: var(--red);
+}
+
+/* ---------- a file, alone ---------- */
+.fsfile {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fsbody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  position: relative;
+}
+.fsbody.pad {
+  padding: 16px 22px 24px;
+}
+.fsseg {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.fsseg .seg3 {
+  flex: none;
+}
+.fsnote {
+  min-width: 0;
+  font-size: 12px;
+  color: var(--m2);
+}
+.fsstale {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 14px;
+  font-size: 12.5px;
+  color: var(--color-amberlab);
+  background: var(--amberbg);
+  border-bottom: 1px solid var(--color-amberline);
+}
+.fsstale > .ic {
+  flex: none;
+  color: var(--amber);
+}
+.fsfail {
+  flex: none;
+  margin: 0;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: var(--red);
+  border-bottom: 1px solid var(--rule);
+}
+.fcode {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--color-code);
+  padding: 6px 0 16px;
+}
+.fcode .fl {
+  display: flex;
+  height: 20px;
+  white-space: pre;
+}
+.fcode .fn {
+  position: sticky;
+  left: 0;
+  flex: none;
+  width: var(--gut);
+  padding-right: 14px;
+  text-align: right;
+  color: var(--m2);
+  background: var(--g);
+  user-select: none;
+}
+.fcode code {
+  font: inherit;
+  padding-right: 16px;
+}
+.fcode .fcut {
+  color: var(--m2);
+}
+.fsedit {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  resize: none;
+  outline: none;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--tx);
+  background: var(--g);
+  tab-size: 2;
+}
+.fspic {
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.fspic .plate {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--color-page);
+}
+.fspic img {
+  display: block;
+  max-width: 100%;
+  max-height: 62vh;
+  height: auto;
+  object-fit: contain;
+}
+.fspic figcaption {
+  font-size: 12px;
+  color: var(--m2);
+}
+.fspic .fspicnote {
+  margin: 0;
+  max-width: 340px;
+  font-size: 13px;
+  color: var(--m1);
+  text-align: center;
+}
+.fsmd {
+  max-width: 640px;
+}
+
+/* ---------- Go to File ---------- */
+.fsgo {
+  position: fixed;
+  z-index: 50;
+  top: 86px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(560px, calc(100vw - 32px));
+  background: var(--color-pop);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-menu);
+  overflow: hidden;
+  outline: none;
+}
+.fsgoq {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: var(--m2);
+  border-bottom: 1px solid var(--rule);
+}
+.fsgoq input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--tx);
+}
+.fsgoq input::placeholder {
+  color: var(--m2);
+}
+.fsgol {
+  max-height: 360px;
+  overflow: auto;
+  padding: 4px;
+}
+.fsgoh {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.fsgor {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  color: var(--tx);
+  text-align: left;
+  min-width: 0;
+}
+.fsgor > .ic {
+  flex: none;
+  color: var(--m1);
+}
+.fsgor .nm {
+  flex: none;
+  max-width: 55%;
+}
+.fsgor .d {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--m2);
+  text-align: right;
+}
+.fsgor[aria-selected='true'] {
+  background: var(--sel);
+}
+.fsgo .fswait {
+  padding: 14px 10px;
+}
+
+/* ---------- a phone and the Fold's right page ---------- */
+.ph .fspage,
+.ph .fsfile.touch {
+  position: absolute;
+  top: calc(var(--sat) + 54px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--g);
+  border-top: 1px solid var(--rule);
+}
+.fd .r .fspage,
+.fd .r .fsfile.touch {
+  top: calc(var(--sat) + 60px);
+}
+.ph[data-kb='open'] .fsfile.touch,
+.ph[data-kb='open'] .fspage {
+  bottom: var(--kb);
+}
+.fspage .fstree {
+  padding-bottom: max(24px, var(--sab));
+}
+.fstree.touch .fsfilter {
+  height: 44px;
+  margin: 10px 12px 6px;
+  padding: 0 6px 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-pfill);
+}
+.fstree.touch .fsfilter:focus-within {
+  box-shadow: 0 0 0 2px var(--color-acc);
+}
+.fstree.touch .fsfilter input {
+  font-size: 16px;
+}
+.fstree.touch .fsfilter .fsclr {
+  width: 36px;
+  height: 36px;
+}
+.fstree.touch .fsh {
+  padding: 0 16px 7px;
+  font-size: 13px;
+}
+.fstree.touch .fsr {
+  gap: 10px;
+  width: calc(100% - 16px);
+  margin: 0 8px;
+  padding: 0 12px 0 calc(12px + var(--d, 0) * 18px);
+  border-radius: 10px;
+  font-size: 15px;
+}
+.fstree.touch .fsr.out,
+.fstree.touch .fsr.note,
+.fstree.touch .fsr.more {
+  font-size: 14px;
+}
+.fstree.touch .fsr .tw {
+  width: 15px;
+}
+.fsfile.touch .fsseg {
+  height: 52px;
+  padding: 0 16px;
+}
+.fsfile.touch .fsseg .seg3 > button {
+  min-height: 36px;
+}
+.fsfile.touch .fsbody.pad {
+  padding: 14px 20px 24px;
+}
+.fsfile.touch .fcode {
+  font-size: 12.5px;
+}
+.fsfile.touch .fsedit {
+  font-size: 16px;
+  line-height: 24px;
+  padding: 12px 20px;
+}
+.fsfile.touch .fsstale {
+  padding: 8px 12px 8px 20px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.fsfile.touch .fsstale .btn {
+  height: 36px;
+}
+.fskeys {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px max(24px, var(--sab));
+  border-top: 1px solid var(--rule);
+  background: var(--g);
+}
+.ph[data-kb='open'] .fskeys {
+  padding-bottom: 10px;
+}
+.fskeys .btn {
+  flex: 1;
+  height: 50px;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 600;
+  justify-content: center;
+}
+.fssheet .fssnote {
+  margin: 4px 4px 0;
+  font-size: 13px;
+  color: var(--m2);
+}
+.fsgo.touch {
+  top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px));
+  width: calc(100vw - 24px);
+}
+.fsgo.touch .fsgoq {
+  height: 56px;
+}
+.fsgo.touch .fsgoq input {
+  font-size: 16px;
+}
+.fsgo.touch .fsgol {
+  max-height: min(60vh, 520px);
+}
+.fsgo.touch .fsgor {
+  height: 48px;
+  font-size: 15px;
+}
+
+/* Round 16 (lane ghlinks): the line a path in a reply named (`src/app.ts:42`), marked. */
+.fcode .fl.fmark {
+  background: var(--sel);
+}
+/* Round 24 (item 5): "Unsaved" before the folder in a phone's and a Fold's file head. */
+.fsnav .ttl small .fsun {
+  display: inline-block;
+  margin-inline-end: 6px;
+  font-family: var(--font-sans);
+  line-height: 16px;
+}
+
+.fcode ::selection { background: var(--code-selection, Highlight); }
+
+/* A single destination for the menu. Keep machine names out of fixed-height actions. */
+.fs-destination { max-width: min(260px, 76vw); padding: 7px 10px 5px; color: var(--color-m1); font-size: 12px; font-weight: 550; }
+.fs-destination ~ .pi { min-width: 0; white-space: nowrap; }

@@ -1,0 +1,26 @@
+{
+  "job": {
+    "id": "aj_7Hq2mP",
+    "agentId": "claude",
+    "kind": "install",
+    "state": "working",
+    "startedAt": 1764068400000,
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Download and run Claude Code's installer",
+        "command": "curl -fsSL https://claude.ai/install.sh | bash",
+        "state": "working",
+        "output": [
+          "Setting up Claude Code...",
+          "Downloading 2.1.40 for linux-x64"
+        ]
+      },
+      {
+        "id": "look",
+        "title": "Look for Claude Code",
+        "state": "waiting"
+      }
+    ]
+  }
+}

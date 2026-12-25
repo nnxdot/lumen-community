@@ -1,0 +1,1716 @@
+/* Lumi and bots (docs/BOTS.md): the Bots page, a bot's chat, activity and settings, and a bot's notes in a thread.
+   Loaded with the page (and with a thread, for its notes). Sizes from UI-RULES.md section 6; colours are the kit's
+   tokens. Hover rules sit inside the mouse's media query; nothing here animates but the held key's bar (transform). */
+
+.bots {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  flex: 1;
+  background: var(--g);
+}
+.bots .bth .crumb .ic {
+  color: var(--m1);
+}
+.botsnote {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 28px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--m1);
+  background: var(--s1);
+}
+
+/* The strip of bots on a computer and a Fold: each a chip with its face, name and state. */
+.botstrip {
+  display: flex;
+  gap: 6px;
+  padding: 10px 28px 0;
+  overflow-x: auto;
+  flex: none;
+  scrollbar-width: none;
+}
+.bchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--g);
+  font-size: 13px;
+  color: var(--tx);
+  flex: none;
+  min-width: 0;
+  max-width: 240px;
+}
+.bchip.on {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+}
+.bct {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+.bcn {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-weight: 600;
+}
+.bcs {
+  font-size: 11.5px;
+  color: var(--m2);
+  line-height: 14px;
+}
+.udot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin-left: 6px;
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bchip:hover {
+    background: var(--s1);
+  }
+}
+
+/* A phone's list of bots. */
+.botlist {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 16px 0;
+}
+.botlist .bchip {
+  height: auto;
+  min-height: 62px;
+  max-width: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 11px 4px;
+  gap: 12px;
+  box-shadow: none;
+  font-size: 15px;
+}
+.botlist .bcs {
+  font-size: 13px;
+  line-height: 18px;
+}
+.botlist .emptybox {
+  margin-top: 12px;
+}
+
+/* A bot's tabs and its keys. */
+.bottabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 28px 0;
+  flex: none;
+}
+.bottabs .tabs {
+  padding: 0;
+  border: 0;
+}
+.bottabs .tabs .k,
+.bottabs .ptabs .k {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bphone .bottabs {
+  padding: 8px 16px 0;
+}
+
+/* The chat. */
+.botchat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.botchat .msg.ag > .who {
+  display: none;
+}
+.botchat .bwho {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.botold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 28px 0;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.botempty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 40px 12px 20px;
+  color: var(--m1);
+  font-size: 13.5px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.botempty .keys {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.bface {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.bface.big {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--face-ink);
+  font: 700 20px/1 var(--font-sans);
+}
+.botask {
+  margin-top: 4px;
+}
+/* R20-LUMIASK: what was answered, under the question, while the bot carries on. */
+.botaskw {
+  margin: 4px 0 0;
+  color: var(--color-g);
+  white-space: pre-line;
+}
+.botcomp textarea:disabled {
+  background: transparent;
+}
+
+/* A bot's lines: in its chat for what it watches, and its answer in a thread. */
+.botline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--m1);
+  padding: 0 0 14px;
+}
+.botline .ic.amber {
+  color: var(--amber);
+}
+.botline .ic.bad {
+  color: var(--red);
+}
+.botline .ic.ok {
+  color: var(--green);
+}
+.botline .bl {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.botline .bld {
+  color: var(--tx);
+}
+.botnote {
+  border-left: 2px solid var(--rule);
+  padding-left: 12px;
+}
+.bnk {
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+/* Activity. */
+.botact .snote {
+  margin-bottom: 10px;
+}
+.actl {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  max-width: 640px;
+}
+.actr {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+.actr:last-child {
+  border-bottom: 0;
+}
+.actr > .ic {
+  margin-top: 2px;
+  flex: none;
+}
+.actr .ic.ok {
+  color: var(--green);
+}
+.actr .ic.bad {
+  color: var(--red);
+}
+.acb {
+  min-width: 0;
+  flex: 1;
+}
+.act1,
+.act2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.act2 {
+  font-size: 12px;
+  color: var(--m2);
+  margin-top: 2px;
+}
+.aco {
+  color: var(--m1);
+  font-size: 12.5px;
+}
+.o-refused .aco {
+  color: var(--red);
+}
+.act {
+  font-size: 12px;
+  color: var(--m2);
+  white-space: nowrap;
+}
+.aca {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--m1);
+  overflow-wrap: anywhere;
+}
+
+/* Settings and New bot. */
+.botset .in,
+.botset {
+  max-width: 640px;
+}
+.botset h4.hd {
+  margin: 20px 0 8px;
+}
+.botset .snote.out {
+  margin-top: 6px;
+}
+.botset .card .snote {
+  padding: 8px 12px;
+}
+.botset .hd:first-child {
+  margin-top: 0;
+}
+.bsrow {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  align-items: flex-start;
+}
+.bsf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.bsline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bslet {
+  width: 56px;
+  text-transform: uppercase;
+}
+.bsnum {
+  width: 96px;
+}
+.swatches {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.sw1 .dotc {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--face-ink);
+}
+.bsbrief {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+}
+.botlv,
+.botsc {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.botlv .opt b {
+  display: block;
+  margin-bottom: 2px;
+}
+.bhold {
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.bhold .hbar {
+  position: absolute;
+  inset: 0;
+  background: var(--color-redbg);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.bhold.holding .hbar {
+  transform: scaleX(1);
+  transition: transform 700ms linear;
+}
+.bhold > :not(.hbar) {
+  position: relative;
+}
+.bsthreads {
+  max-height: 260px;
+  overflow: auto;
+}
+.bsave {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 24px;
+}
+.bsask {
+  padding: 12px;
+  margin-bottom: 24px;
+}
+.bsask .keys {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.snote.bad {
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhold.holding .hbar {
+    transition: none;
+  }
+}
+
+/* A phone's page and a Fold's right page. */
+.bphone .botsnote,
+.bphone .botold {
+  margin: 10px 16px 0;
+}
+.bphone .db {
+  padding: 16px 16px 0;
+}
+.bphone .cwrap {
+  padding: 0 12px 12px;
+}
+[data-dev='fold'] .botstrip,
+[data-dev='fold'] .bottabs {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ======================================================================================================================
+   Round 9: Bots as messaging (docs/BOTS.md, "Bots as messaging"; drawings bots-polish/bots-messaging.png and
+   more-polish.png panel 1). Every size from UI-RULES.md sections 3 to 6, every colour a token, so dark follows.
+   Motion: a found message's mark fades (opacity), the typing dots move by transform, a phone's page slides in. */
+
+/* --- the chat list --------------------------------------------------------------------------------------------- */
+.blst {
+  min-height: 0;
+}
+.blist.cl {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 6px 8px;
+  overscroll-behavior: contain;
+}
+.bsearch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  margin: 2px 4px 8px;
+  padding: 0 6px 0 10px;
+  border-radius: 8px;
+  background: var(--s1);
+  color: var(--m2);
+  cursor: text;
+}
+.bsearch input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 13px;
+  color: var(--tx);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  padding: 0;
+}
+.bsearch input::placeholder {
+  color: var(--m2);
+}
+.bsearch input::-webkit-search-cancel-button {
+  display: none;
+}
+.bsearch:focus-within {
+  box-shadow: 0 0 0 1px var(--ctl);
+}
+.bsx {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m1);
+  flex: none;
+  position: relative;
+}
+.bsx::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.brows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brow {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  row-gap: 1px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 9px;
+  text-align: left;
+  cursor: default;
+  min-width: 0;
+}
+.brow.k:active {
+  transform: none;
+  background: var(--sel);
+}
+.brow.k:focus-visible {
+  outline-offset: -2px;
+}
+.brow.sel {
+  background: var(--color-ground-detail);
+  box-shadow: var(--shadow-row);
+}
+@media (hover: hover) and (pointer: fine) {
+  .brow:not(.sel):hover {
+    background: var(--hov);
+  }
+  .bhit.k:hover {
+    background: var(--hov);
+  }
+  .tcard:hover {
+    background: var(--hov);
+  }
+}
+.bav {
+  grid-row: span 2;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  align-self: start;
+}
+.bav .av {
+  display: block;
+}
+.bav .bface {
+  width: 27px !important;
+  height: 27px !important;
+  margin: 3.5px;
+}
+.bdot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  box-shadow: 0 0 0 2px var(--color-g);
+}
+.brow.sel .bdot {
+  box-shadow: 0 0 0 2px var(--color-ground-detail);
+}
+.bdot.off {
+  background: var(--color-dot-off);
+}
+.bn {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--tx);
+}
+.brow.unr .bn {
+  font-weight: 700;
+}
+.bw {
+  font-size: 12px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  justify-self: end;
+}
+.bw.unr {
+  color: var(--color-bot);
+  font-weight: 600;
+}
+.bl {
+  display: flex;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--m1);
+  line-height: 1.35;
+}
+.bl .bnomsg {
+  color: var(--m2);
+}
+.bdo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.bdo.t-work {
+  color: var(--color-acc-tx);
+  font-weight: 500;
+}
+.bdo.t-amber {
+  color: var(--amber);
+  font-weight: 500;
+}
+.bun {
+  justify-self: end;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 6px;
+  border-radius: 9px;
+  font: 600 11px/17px var(--font-sans);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-g);
+  background: var(--color-bot);
+}
+/* Three dots while a bot works: in its row and as its typing bubble. They move by transform only. */
+.dots {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+}
+.dots i,
+.typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  display: block;
+}
+.dots i:first-child,
+.typing i:first-child {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-effects='off']) .dots i,
+  :root:not([data-effects='off']) .typing i {
+    animation: bdot 1.2s ease-in-out infinite;
+  }
+  :root:not([data-effects='off']) .dots i:nth-child(2),
+  :root:not([data-effects='off']) .typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  :root:not([data-effects='off']) .dots i:nth-child(3),
+  :root:not([data-effects='off']) .typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+@keyframes bdot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+}
+.bfoot,
+.bnone {
+  margin: 14px 12px;
+  font-size: 12.5px;
+  color: var(--m2);
+  text-align: center;
+}
+.bpause {
+  flex: none;
+  border-top: 1px solid var(--rule);
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+.bpause .lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--m1);
+}
+.bempty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--m1);
+  font-size: 13px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+.bempty p {
+  margin: 0;
+}
+.bhits {
+  margin-top: 6px;
+}
+.bgh {
+  margin: 12px 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.bhit {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  text-align: left;
+  color: var(--m1);
+  min-width: 0;
+}
+.bhit > .ic {
+  margin-top: 2px;
+  flex: none;
+}
+.bht {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+.bhn {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--tx);
+}
+.bhn b {
+  font-weight: 600;
+  min-width: 0;
+}
+.bhn time {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--m2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bhs {
+  font-size: 12.5px;
+  color: var(--m1);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- a bot's head: face, name, what it does now; Chat, Activity and Settings as one switch ---------------------- */
+.bhead {
+  gap: 10px;
+}
+.bhface {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+}
+.bhface .bdot {
+  width: 9px;
+  height: 9px;
+  right: -1px;
+  bottom: -1px;
+}
+.bhname {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+  text-align: left;
+}
+.bhname .bhn {
+  font-size: 13.5px;
+}
+.bhname .bhn .ic {
+  color: var(--m2);
+  margin-left: 4px;
+  flex: none;
+}
+.bhs {
+  min-width: 0;
+}
+.bhname .bhs {
+  display: block;
+  font-size: 12px;
+  color: var(--m2);
+  -webkit-line-clamp: unset;
+}
+.bhname .bhs.t-work {
+  color: var(--color-acc-tx);
+}
+.bhname .bhs.t-amber {
+  color: var(--amber);
+}
+.bhead .seg3 {
+  flex: none;
+}
+.botsnote .lk {
+  margin-left: auto;
+}
+
+/* --- the conversation --------------------------------------------------------------------------------------------- */
+.bconv .in {
+  padding-top: 14px;
+}
+.bday {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 12px;
+}
+.bday span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.brun {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 4px;
+  min-width: 0;
+}
+.brun.end {
+  padding-bottom: 14px;
+}
+.brun.me {
+  flex-direction: column;
+  align-items: flex-end;
+}
+.brun.bot {
+  align-items: flex-end;
+  padding-left: 32px;
+}
+.brun.bot.end {
+  padding-left: 0;
+}
+.bfc {
+  flex: none;
+  width: 24px;
+  display: inline-flex;
+  align-self: flex-end;
+  margin-bottom: 20px;
+}
+.brun.bot:not(:has(.btime)) .bfc {
+  margin-bottom: 0;
+}
+.bcol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: min(calc(100% - 32px), 560px);
+}
+.bcol .bub {
+  max-width: min(100%, 520px);
+}
+.bsegrow {
+  flex: none;
+  padding: 8px 16px 0;
+  display: flex;
+}
+.bsegrow .seg3 {
+  flex: 1;
+}
+.bsegrow .seg3 > button {
+  flex: 1;
+}
+.bub {
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+.bub.bmine {
+  max-width: min(86%, 520px);
+  background: var(--color-mine);
+  color: var(--color-mine-tx);
+  white-space: pre-wrap;
+}
+.bub.bb {
+  background: var(--s1);
+  color: var(--tx);
+}
+.bub.bb .md > :first-child {
+  margin-top: 0;
+}
+.bub.bb .md > :last-child {
+  margin-bottom: 0;
+}
+.bub.bb.quiet {
+  color: var(--m1);
+}
+.bub.bb.bad {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--color-g);
+  border: 1px solid var(--color-redline);
+}
+.bub.bb.bad .ic {
+  color: var(--red);
+  margin-top: 2px;
+  flex: none;
+}
+.bub.typing {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  color: var(--m1);
+}
+.btime {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+.btime .read {
+  color: var(--color-acc-tx);
+}
+.bbw {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.bwk > .k {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--m1);
+  padding: 2px 0;
+}
+/* The chevron marks expanded work, as in the regular thread summary. */
+.bwk > .k[aria-expanded='true'] {
+  background: none;
+}
+.bwk > .k .ic {
+  transition: transform 0.15s var(--ease-out);
+}
+.bwk.open > .k .ic {
+  transform: rotate(90deg);
+}
+.bsteps {
+  margin: 4px 0 2px;
+  max-width: 520px;
+}
+.tcards {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: min(100%, 340px);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--s1);
+}
+.tcard {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--color-g);
+  text-align: left;
+  min-width: 0;
+}
+.tcard.k:active {
+  transform: none;
+  background: var(--sel);
+}
+.tcard.gone {
+  color: var(--m2);
+  font-size: 12.5px;
+}
+.tci {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--s1);
+  color: var(--m1);
+}
+.tci.k-request,
+.tci.k-stuck {
+  background: var(--color-amberbg);
+  color: var(--amber);
+}
+.tci.k-question {
+  background: var(--color-askbg);
+  color: var(--color-ask);
+}
+.tci.k-failure {
+  background: var(--color-redbg);
+  color: var(--red);
+}
+.tci.k-review,
+.tci.k-finished {
+  background: var(--color-greenbg);
+  color: var(--green);
+}
+.tci.k-working {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.tct {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.tct b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.tct b.unt {
+  color: var(--m2);
+}
+.tct > span {
+  font-size: 12px;
+  color: var(--m1);
+}
+.tca {
+  font-size: 12px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+.tcard .tcc {
+  color: var(--m2);
+}
+.bpics .atl {
+  margin: 0;
+}
+.bsrc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  min-width: 0;
+  max-width: 100%;
+}
+.bsh {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.bsrc .lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-acc-tx);
+}
+.bline {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0 14px;
+}
+.blp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--m1);
+  background: var(--color-g);
+  text-align: center;
+}
+.blp .ic {
+  flex: none;
+}
+.bline.t-amber .blp {
+  border-color: var(--color-amberline);
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+}
+.bwatch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.bwl {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--s1);
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.bwl .bld {
+  font-weight: 600;
+}
+.bwd {
+  margin: 0;
+  font-size: 12px;
+  color: var(--m1);
+  overflow-wrap: anywhere;
+}
+/* A found message, pointed out for a moment: a ring that fades (opacity only). */
+.brun {
+  position: relative;
+}
+.brun::after {
+  content: '';
+  position: absolute;
+  inset: -4px -6px 0;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px var(--color-acc-ring);
+  background: var(--color-acc-pale);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.6s var(--ease-out);
+}
+.brun.lit::after {
+  opacity: 1;
+  transition: none;
+}
+.bconv .in {
+  position: relative;
+  z-index: 0;
+}
+.bcsearch {
+  flex: none;
+  position: relative;
+  padding: 8px 28px 0;
+  z-index: 3;
+}
+.bcsearch .bsearch {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.bcres {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 46px;
+  max-width: 640px;
+  margin: 0 auto;
+  max-height: 320px;
+  overflow: auto;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--color-pop);
+  box-shadow: var(--shadow-pop, 0 6px 20px color-mix(in srgb, var(--color-shade) 10%, transparent));
+  border: 1px solid var(--line);
+}
+
+/* --- the message box: one line, attach and send ------------------------------------------------------------------ */
+.botcomp.one {
+  padding: 5px 5px 5px 6px;
+  border-radius: 14px;
+}
+.botcomp.one .atr {
+  padding: 3px 3px 6px;
+}
+.bcr {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.botcomp.one textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 0;
+  min-height: 30px;
+  resize: none;
+}
+.botcomp.one .batt {
+  flex: none;
+  margin-bottom: 1px;
+}
+/* Round 28 (lane small, Sam's 109): the box is the thread's box in one line: one line when empty, growing with the
+   words, the microphone at the foot beside Send. The dictation key's group shares its class with a visual card's
+   diagram (markdown/visual-card.css, `.vdg`, at least 120 px tall), which made this box 120 px tall with the
+   microphone floating in it once a diagram had been shown anywhere; here it is its own 28 px again, centred on Send. */
+.botcomp .vdg.pc {
+  min-height: 0;
+  overflow: visible;
+  border-radius: 0;
+  touch-action: manipulation;
+  cursor: auto;
+  margin-bottom: 1px;
+}
+.botcomp.one.lit {
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 3px var(--color-acc-ring);
+}
+
+/* --- a secret asked for -------------------------------------------------------------------------------------------- */
+.bsec {
+  max-width: 640px;
+  margin: 0 auto 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-amberline);
+  border-radius: 12px;
+  background: var(--color-amberbg);
+}
+.bsh2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--tx);
+}
+.bsh2 .ic {
+  color: var(--amber);
+  margin-top: 2px;
+  flex: none;
+}
+.bsp {
+  margin: 4px 0 0 23px;
+  font-size: 12.5px;
+  color: var(--color-amberlab);
+  overflow-wrap: anywhere;
+}
+.bsr {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+.bsr .field {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.bsn {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--color-amberlab);
+}
+
+/* --- How it answers ------------------------------------------------------------------------------------------------ */
+.btalk .srow {
+  align-items: center;
+}
+.bunit {
+  font-size: 13px;
+  color: var(--m1);
+}
+
+/* --- a phone ------------------------------------------------------------------------------------------------------ */
+.ph .bpnav .lt {
+  margin-top: 4px;
+}
+.ph .bpnav .bsearch,
+.fd .flist .bsearch {
+  height: 40px;
+  margin: 10px 0 8px;
+  padding: 0 8px 0 14px;
+  border-radius: 20px;
+  background: var(--color-pfill);
+  gap: 9px;
+}
+.ph .bpnav .bsearch input,
+.fd .flist .bsearch input {
+  font-size: 16px;
+}
+.ph .blist.plist {
+  top: calc(var(--sat) + 158px);
+  padding: 0 12px;
+}
+.ph .brow,
+.fd .brow {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 11px 4px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.fd .brow {
+  border-radius: 12px;
+  border-bottom: 0;
+  padding: 10px 8px;
+}
+.fd .brow.sel {
+  background: var(--sel);
+  box-shadow: none;
+}
+.ph .brow.k:active {
+  background: var(--hov);
+}
+.ph .bav,
+.fd .bav {
+  width: 40px;
+  height: 40px;
+}
+.ph .bav .av,
+.fd .bav .av {
+  width: 40px;
+  height: 40px;
+}
+.ph .bav .av .f,
+.fd .bav .av .f {
+  inset: 2px;
+  font-size: 13px;
+}
+.ph .bav .av canvas,
+.fd .bav .av canvas {
+  width: 40px;
+  height: 40px;
+}
+.ph .bav .bface,
+.fd .bav .bface {
+  width: 36px !important;
+  height: 36px !important;
+  margin: 2px;
+}
+.ph .bdot,
+.fd .bdot {
+  width: 12px;
+  height: 12px;
+}
+.ph .bn,
+.fd .bn {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.ph .bw,
+.fd .bw {
+  font-size: 13px;
+}
+.ph .bl,
+.fd .bl {
+  font-size: 14px;
+}
+.ph .bun,
+.fd .bun {
+  height: 20px;
+  min-width: 20px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 20px;
+}
+.ph .bfoot {
+  font-size: 13px;
+  margin: 22px 16px;
+}
+.ph .bhit,
+.fd .bhit {
+  padding: 10px 6px;
+}
+.ph .bhn,
+.fd .bhn {
+  font-size: 15px;
+}
+.ph .bhs,
+.fd .bhs {
+  font-size: 14px;
+}
+.ph .bgh,
+.fd .bgh {
+  font-size: 13px;
+  margin: 16px 6px 4px;
+}
+/* A bot's page: its head, the conversation under it, the message box at the bottom above the keyboard. */
+.ph .bots.bphone {
+  position: absolute;
+  inset: 0;
+  background: var(--color-g);
+}
+.ph .bcnav .rowx {
+  gap: 10px;
+}
+.ph .bcnav .bhname {
+  flex: 1;
+  padding: 2px 0;
+  position: relative;
+}
+.ph .bcnav .bhname::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.ph .bcnav .bhname .bhn {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.ph .bcnav .bhname .bhs {
+  font-size: 13px;
+}
+.ph .bcnav .bhface .fr {
+  width: 32px !important;
+  height: 32px !important;
+}
+.ph .bcnav .bhface .fa {
+  inset: 2px !important;
+  width: 28px !important;
+  height: 28px !important;
+  font-size: 12px !important;
+}
+.ph .bcnav .bhface .bface {
+  width: 32px !important;
+  height: 32px !important;
+}
+.ph .bcnav {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 6px;
+}
+.ph .rbs {
+  width: 40px;
+  flex: none;
+}
+.ph .botchat {
+  position: absolute;
+  top: calc(var(--sat) + 57px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+}
+.ph .botchat > .db.conv {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 0 16px;
+  overscroll-behavior: contain;
+}
+.ph .botchat .conv .in {
+  max-width: none;
+  padding-bottom: 110px;
+}
+.ph .botchat .bub {
+  font-size: 15px;
+}
+.ph .botchat .bub.bb .md {
+  font-size: 15px;
+}
+.ph .botchat .bwl {
+  font-size: 15px;
+}
+.ph .botchat .tct b {
+  font-size: 14.5px;
+}
+.ph .botchat .tct > span {
+  font-size: 13px;
+}
+.ph .botchat .tca {
+  font-size: 13px;
+}
+.ph .botchat .tcard {
+  padding: 10px 10px;
+}
+.ph .botchat .blp {
+  font-size: 13px;
+}
+.ph .botchat .bwk > .k {
+  font-size: 14px;
+  padding: 8px 0;
+  margin: -6px 0 -4px;
+}
+.ph .botchat .bcsearch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 16px;
+  background: var(--color-g);
+}
+.ph .botchat .bcsearch .bsearch {
+  height: 40px;
+  border-radius: 20px;
+  background: var(--color-pfill);
+  padding: 0 8px 0 14px;
+}
+.ph .botchat .bcsearch input {
+  font-size: 16px;
+}
+.ph .botchat .bcres {
+  left: 12px;
+  right: 12px;
+  top: 56px;
+  max-height: 60vh;
+}
+.ph .bcwrap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: max(30px, var(--sab));
+  padding: 0;
+  z-index: 6;
+  transform: translateY(calc(-1 * var(--kb)));
+}
+.ph[data-kb='open'] .bcwrap {
+  bottom: 12px;
+}
+.ph .botcomp.one {
+  border-radius: 24px;
+  padding: 5px 5px 5px 6px;
+}
+.ph .botcomp.one textarea {
+  font-size: 16px;
+  padding: 8px 0;
+  min-height: 38px;
+}
+.ph .botcomp.one .batt {
+  width: 36px;
+  height: 36px;
+}
+.ph .botcomp.one .send,
+.ph .botcomp.one .stop {
+  width: 38px;
+  height: 38px;
+}
+.ph .bsec {
+  margin-bottom: 8px;
+}
+.ph .bsr .btn {
+  height: 40px;
+  border-radius: 20px;
+}
+.ph .bsr .field {
+  font-size: 16px;
+}
+.ph .bpdet {
+  top: calc(var(--sat) + 54px);
+}
+.ph .bpdet.bseg-on {
+  top: calc(var(--sat) + 100px);
+}
+.ph .bseg {
+  margin: 4px 0 6px;
+  display: flex;
+}
+.ph .bseg > button {
+  flex: 1;
+  height: 32px;
+}
+.ph .bpdet .botset,
+.ph .bpdet .botact {
+  padding: 8px 0 120px;
+}
+.ph .botempty {
+  padding-top: 60px;
+}
+/* The Fold's left page: the list under its head. */
+.fd .flist.blist {
+  padding: 0 12px 24px;
+}
+.fd .fhead .cap2 {
+  margin-left: auto;
+}
+/* A Fold's right page: the head as a computer's. */
+.fd .half.r .bots .bconv .in {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* A switch's words in a bot's settings: its name over what it does (as Memory's and Devices' rows). */
+.botset .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+.botset .swt b {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--tx);
+}
+.botset .swt > span {
+  font-size: 12.5px;
+  color: var(--m1);
+  line-height: 1.4;
+}
+.ph .botset .swt b {
+  font-size: 15px;
+}
+.ph .botset .swt > span {
+  font-size: 13.5px;
+}
+.btalk .srow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btalk .srow .sl {
+  flex: 1;
+  width: auto;
+}
+.btalk .srow .bsnum {
+  width: 72px;
+  flex: none;
+}
+/* A phone's keyboard open: the conversation ends above the message box, and no line shows between it and the keys. */
+.ph[data-kb='open'] .botchat > .db.conv {
+  bottom: var(--kb);
+}
+.ph[data-kb='open'] .bcwrap::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: 50%;
+  bottom: -12px;
+  background: var(--color-g);
+  z-index: -1;
+}
+.ph .bseg {
+  width: 100%;
+}
+
+.ph .pnav:has(.bseg) {
+  border-bottom: 1px solid var(--rule);
+}
+/* A finger's 44 px (UI-RULES.md rule 11): the small keys keep their drawing and gain an unseen hit box. */
+.ph .bsx::after,
+.fd .bsx::after {
+  inset: -11px;
+}
+.ph .bsrc .lk,
+.fd .bsrc .lk {
+  position: relative;
+  padding: 4px 0;
+}
+.ph .bsrc .lk::after,
+.fd .bsrc .lk::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+.fd .bwk > .k,
+.ph .bwk > .k {
+  position: relative;
+}
+.fd .bwk > .k::after {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
+}
+/* A Fold's right page is a computer's detail in a phone's page: the head and the switch row in the flow, the
+   conversation filling the rest, the message box at its foot. */
+.fd .half.r .bots {
+  position: absolute;
+  inset: var(--sat) 0 0;
+  /* Round 18 (lane shell, Sam's 01): .bots' own height: 100% won over the inset, so the page was the screen's
+     height pushed down by the status bar and its foot, with the message box, sat that far under the screen's edge. */
+  height: auto;
+}
+.fd .half.r .botchat {
+  position: relative;
+  top: auto;
+  flex: 1;
+  min-height: 0;
+}
+.fd .half.r .botchat > .db.conv {
+  position: absolute;
+  inset: 0;
+}
+
+/* A mention's message: the thread it was asked from as a card above the person's words. */
+.bwhy {
+  font-size: 12px;
+  color: var(--m2);
+  margin-bottom: 3px;
+}
+.tcards.me {
+  max-width: min(86%, 420px);
+  margin-bottom: 4px;
+}
+.ph .bwhy {
+  font-size: 13px;
+}

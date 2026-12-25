@@ -1,0 +1,6 @@
+{
+  "about": "Every agent Lumen knows, for a theme's agent marks (marks.rs, marks/rules.ts). A set gives a mark for each in `need` (the agents built into the engine, plus bot: Lumi and every bot, drawn in each bot's own colour, so it takes no ink). The agents in `may` (the known ACP agents in screens/settings/acp-known.ts, and demo, the stand-in agent) wear the set's acp mark when it gives none of their own, as any ACP agent added by hand does. `alias` names other ids and names for a key.",
+  "need": ["claude", "codex", "cursor", "opencode", "antigravity", "muse", "pi", "devin", "acp", "bot"],
+  "may": ["harness", "demo", "gemini", "goose", "qwen", "kimi", "auggie", "vibe", "copilot", "kiro", "openhands"],
+  "alias": { "claude code": "claude", "claude-acp": "claude", "codex-acp": "codex", "fake": "demo", "demo agent": "demo" }
+}

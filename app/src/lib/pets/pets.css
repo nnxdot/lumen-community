@@ -1,0 +1,420 @@
+/* Round 24, lane pets (item 18): the composer pet on the message box's top edge, and its moods' motion as drawn in
+   drawings/composer-pets.html. Drawn outside the box's layout: absolutely placed inside the box's wrapper, no layer of
+   its own (no z-index), first in the wrapper's order, so the toolbar and every pop-up from the box draw over it; it takes
+   no pointer. Colours: the pet's palette is its art (data, set as --pet-a/s/c by ComposerPet.svelte, or its agent's
+   token when tinted); everything else is the theme's tokens. */
+
+.cpet {
+  --pet-w: 48px;
+  --pet-h: 40px;
+  /* The box's top padding (r14-thread.css): the pet stands on the edge, its feet 2 px over the line. */
+  --pet-pad: 30px;
+  position: absolute;
+  left: var(--pet-x, 0px);
+  top: calc(0px - var(--pet-pad) - var(--pet-h) + 2px);
+  width: var(--pet-w);
+  height: var(--pet-h);
+  pointer-events: none;
+  user-select: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+}
+.cpet * {
+  pointer-events: none;
+}
+.cpet.shown {
+  visibility: visible;
+  opacity: 1;
+}
+.ph .cpet,
+.cpet.touch {
+  --pet-w: 36px;
+  --pet-h: 30px;
+  --pet-pad: 32px;
+}
+/* Round 25 (lane feel, Sam's choice A): on a phone and the Fold, smaller, standing just above the box at its right
+   over the send key (ComposerPet.svelte places it: --pet-x, --pet-y from the box's own edge). */
+.cpet.above {
+  --pet-w: 24px;
+  --pet-h: 20px;
+  top: var(--pet-y, 0px);
+}
+.cpet.above .cpfx {
+  font-size: 9px;
+}
+/* Round 26 (lane composer, C1): on a phone and the Fold the "!" stands beside the pet's head, at its left, within the
+   pet's own height, not above it: above, it reached into whatever is over the box (a question's Skip key on the Fold).
+   ComposerPet.svelte also judges the mark's place as it judges the pet's (clear.ts, markBox). */
+.cpet.above.ask .cpfx {
+  left: -15px;
+  top: 0;
+}
+/* Round 26 (lane composer): the box's keys are its own bottom row now (compose/r26-box.css), so there is 10 px of the
+   box above the words, not 30: the pet still stands on the box's top edge. */
+.comp.ftb.inrow .cpet {
+  --pet-pad: 10px;
+}
+.cpet .cpb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+.cpet svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+/* The pixels: the palette (data) and the theme's own inks. */
+:is(.cpet, .petpic) .pa {
+  fill: var(--pet-a);
+}
+:is(.cpet, .petpic) .ps {
+  fill: var(--pet-s);
+}
+:is(.cpet, .petpic) .pc {
+  fill: var(--pet-c);
+}
+:is(.cpet, .petpic) .pk {
+  fill: var(--color-tx);
+}
+:is(.cpet, .petpic) .pw {
+  fill: var(--color-g);
+}
+:is(.cpet, .petpic) .pd {
+  fill: color-mix(in srgb, var(--color-shade) 14%, transparent);
+}
+/* A picture's frames: one row of the sheet per mood, stepped through while it moves. Round 25 (lane feel): the sheet is
+   an inner strip moved by transform alone (the app's motion rule: transform and opacity; checks/film.mjs), where it
+   was its background's position: the window (.cps) shows one frame, the strip (.cpss, the whole sheet) moves under it
+   a frame at a time, its row chosen by --row. */
+:is(.cpet, .petpic) .cps {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+:is(.cpet, .petpic) .cpss {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% * var(--cols));
+  height: 600%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  transform: translate(0, calc(var(--row) * -100% / 6));
+}
+.cpet.mv .cpss {
+  animation: cpet-frames calc(var(--n) * 0.14s) steps(var(--n)) infinite;
+}
+@keyframes cpet-frames {
+  from {
+    transform: translate(0, calc(var(--row) * -100% / 6));
+  }
+  to {
+    transform: translate(calc(-100% * var(--n) / var(--cols)), calc(var(--row) * -100% / 6));
+  }
+}
+
+/* The mood's mark: z z, ···, !, sparkles, x. */
+.cpet .cpfx {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-m2);
+}
+.cpet.touch .cpfx {
+  font-size: 10px;
+}
+.cpet.sleep .cpfx {
+  left: calc(var(--pet-w) - 4px);
+  top: -4px;
+}
+.cpet.work .cpfx {
+  left: calc(var(--pet-w) - 2px);
+  top: 6px;
+}
+.cpet.ask .cpfx {
+  left: calc(var(--pet-w) - 10px);
+  top: -14px;
+  padding: 3px 5px;
+  border-radius: var(--radius-4);
+  background: var(--color-fill-amber);
+  color: var(--color-on-fill);
+}
+.cpet.done .cpfx {
+  left: -10px;
+  top: -8px;
+  letter-spacing: 22px;
+  color: var(--color-green);
+}
+.cpet.fail .cpfx {
+  left: calc(var(--pet-w) - 4px);
+  top: 2px;
+  color: var(--color-red);
+}
+.cpet.fail .cpb {
+  filter: grayscale(0.85);
+  transform: translateY(1px) scaleY(0.95);
+}
+/* Watching holds its lean, moving or not. */
+.cpet.watch .cpb {
+  transform: translateX(4px) rotate(6deg);
+}
+.cpet.right.watch .cpb {
+  transform: translateX(-4px) rotate(-6deg);
+}
+
+/* Motion, only with Move on (pets.svelte.ts: off by itself under reduced motion). */
+.cpet.mv.sleep .cpb {
+  animation: cpet-breathe 3.2s ease-in-out infinite;
+}
+.cpet.mv.sleep .cpfx {
+  animation: cpet-zz 3.2s ease-in-out infinite;
+}
+.cpet.mv.watch .cpb {
+  animation: cpet-lean 0.9s ease-out both;
+}
+.cpet.mv.right.watch .cpb {
+  animation-name: cpet-lean-r;
+}
+.cpet.mv.work .cpb {
+  animation: cpet-bob 0.42s ease-in-out infinite;
+}
+.cpet.mv.ask .cpb {
+  animation: cpet-hop 1.2s ease-in-out infinite;
+}
+.cpet.mv.ask .cpfx {
+  animation: cpet-pulse 1.2s ease-in-out infinite;
+}
+.cpet.mv.done .cpb {
+  animation: cpet-jump 1.6s ease-in-out infinite;
+}
+.cpet.mv.done .cpfx {
+  animation: cpet-spark 1.6s ease-in-out infinite;
+}
+.cpet.mv.fail .cpb {
+  animation: cpet-droop 3s ease-in-out infinite;
+}
+/* Round 26 (lane composer, Sam's 49): a click or a tap on the pet's body (only its body, only while it is shown, so
+   never on a key: it is shown only where nothing is under it, clear.ts) plays its own short reaction (poke.ts), 0.7 s,
+   in place of its mood's motion. With Move off or under reduced motion only its face changes. */
+.cpet.shown .cpb {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cpet.mv.pk[data-poke='squish'] .cpb {
+  animation: cpet-squish 0.7s var(--ease-out, ease-out) both;
+}
+.cpet.mv.pk[data-poke='blink'] .cpb {
+  animation: cpet-shake 0.7s var(--ease-out, ease-out) both;
+}
+.cpet.mv.pk[data-poke='hop'] .cpb {
+  animation: cpet-hop2 0.7s var(--ease-out, ease-out) both;
+}
+.cpet.mv.pk[data-poke='wiggle'] .cpb {
+  animation: cpet-wiggle 0.7s var(--ease-out, ease-out) both;
+}
+.cpet.mv.pk .cpfx {
+  animation: cpet-spark 0.7s ease-in-out both;
+}
+@keyframes cpet-squish {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(1.18, 0.8);
+  }
+  45% {
+    transform: translateY(-5px) scale(0.9, 1.12);
+  }
+  70% {
+    transform: scale(1.06, 0.95);
+  }
+}
+@keyframes cpet-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-2px) rotate(-5deg);
+  }
+  45% {
+    transform: translateX(2px) rotate(5deg);
+  }
+  65% {
+    transform: translateX(-1px) rotate(-2deg);
+  }
+}
+@keyframes cpet-hop2 {
+  0%,
+  100% {
+    transform: none;
+  }
+  22% {
+    transform: translateY(-9px);
+  }
+  44% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+  66% {
+    transform: translateY(-5px);
+  }
+  84% {
+    transform: translateY(0);
+  }
+}
+@keyframes cpet-wiggle {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: rotate(-10deg);
+  }
+  35% {
+    transform: rotate(9deg);
+  }
+  55% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+/* The window is hidden: everything holds where it is. */
+.cpet.hid,
+.cpet.hid * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cpet,
+  .cpet * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@keyframes cpet-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.93) scaleX(1.03);
+  }
+}
+@keyframes cpet-zz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -10px);
+  }
+}
+@keyframes cpet-lean {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(4px) rotate(6deg);
+  }
+}
+@keyframes cpet-lean-r {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(-4px) rotate(-6deg);
+  }
+}
+@keyframes cpet-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes cpet-hop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-8px);
+  }
+  80% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes cpet-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+@keyframes cpet-jump {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    transform: translateY(-12px) scale(1.04, 0.96);
+  }
+  35% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+}
+@keyframes cpet-spark {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes cpet-droop {
+  0%,
+  100% {
+    transform: translateY(1px) scaleY(0.95);
+  }
+  50% {
+    transform: translateY(2px) scaleY(0.92);
+  }
+}
+
+/* A pet drawn still (settings' tiles, the sheets' previews). */
+.petpic {
+  display: inline-block;
+  flex: none;
+}
+.petpic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

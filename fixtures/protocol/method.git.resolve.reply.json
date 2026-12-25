@@ -1,0 +1,6 @@
+{
+  "op": "merge",
+  "theirs": "feature/x",
+  "ours": "main",
+  "files": []
+}

@@ -1,0 +1,187 @@
+{
+  "start": 1793516400000,
+  "end": 1796108400000,
+  "now": 1795000000000,
+  "month": {
+    "usd": 41.25,
+    "replies": 96,
+    "priced": 80,
+    "input": 1204000,
+    "output": 310500,
+    "cacheRead": 22100000,
+    "cacheWrite": 1800000
+  },
+  "today": {
+    "usd": 3.5,
+    "replies": 9,
+    "priced": 7,
+    "input": 98000,
+    "output": 21000,
+    "cacheRead": 1900000,
+    "cacheWrite": 120000
+  },
+  "days": [
+    {
+      "day": 1793516400000,
+      "usd": 2.25,
+      "replies": 6,
+      "priced": 5,
+      "input": 70000,
+      "output": 18000,
+      "cacheRead": 1400000,
+      "cacheWrite": 90000
+    },
+    {
+      "day": 1793602800000,
+      "usd": 2.75,
+      "replies": 6,
+      "priced": 5,
+      "input": 70000,
+      "output": 18000,
+      "cacheRead": 1400000,
+      "cacheWrite": 90000
+    },
+    {
+      "day": 1793689200000,
+      "usd": 0.0,
+      "replies": 0,
+      "priced": 0,
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  ],
+  "projects": [
+    {
+      "key": "p-Rk3vX9",
+      "usd": 21.5,
+      "replies": 40,
+      "priced": 38,
+      "input": 600000,
+      "output": 150000,
+      "cacheRead": 11000000,
+      "cacheWrite": 900000
+    },
+    {
+      "key": "",
+      "usd": 1.75,
+      "replies": 6,
+      "priced": 6,
+      "input": 40000,
+      "output": 9000,
+      "cacheRead": 300000,
+      "cacheWrite": 20000
+    }
+  ],
+  "agents": [
+    {
+      "key": "claude",
+      "usd": 39.5,
+      "replies": 70,
+      "priced": 70,
+      "input": 1000000,
+      "output": 260000,
+      "cacheRead": 21000000,
+      "cacheWrite": 1800000
+    },
+    {
+      "key": "codex",
+      "usd": 0.0,
+      "replies": 16,
+      "priced": 0,
+      "input": 180000,
+      "output": 40000,
+      "cacheRead": 1100000,
+      "cacheWrite": 0
+    }
+  ],
+  "models": [
+    {
+      "key": "claude-opus-5-5",
+      "usd": 39.5,
+      "replies": 70,
+      "priced": 70,
+      "input": 1000000,
+      "output": 260000,
+      "cacheRead": 21000000,
+      "cacheWrite": 1800000
+    },
+    {
+      "key": "",
+      "usd": 0.0,
+      "replies": 1,
+      "priced": 0,
+      "input": 400,
+      "output": 100,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  ],
+  "threads": [
+    {
+      "key": "t-Zp4mQ1",
+      "usd": 9.75,
+      "replies": 14,
+      "priced": 14,
+      "input": 200000,
+      "output": 50000,
+      "cacheRead": 4000000,
+      "cacheWrite": 300000
+    }
+  ],
+  "forecast": {
+    "usd": 88.5,
+    "perDay": 2.95
+  },
+  "budgets": [
+    {
+      "usd": 50.0,
+      "spent": 41.25,
+      "level": "warn"
+    },
+    {
+      "projectId": "p-Rk3vX9",
+      "usd": 20.0,
+      "spent": 21.5,
+      "level": "over"
+    }
+  ],
+  "daily": {
+    "start": 1793516400000,
+    "days": 3,
+    "agents": [
+      {
+        "key": "claude",
+        "usd": [
+          0.46,
+          0.0,
+          1.25
+        ],
+        "tokens": [
+          120000,
+          0,
+          340000
+        ]
+      },
+      {
+        "key": "*",
+        "usd": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tokens": [
+          0,
+          0,
+          5000
+        ]
+      }
+    ],
+    "replies": [
+      12,
+      0,
+      31
+    ]
+  }
+}

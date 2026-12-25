@@ -1,0 +1,555 @@
+/* Round 26, lane boat (Sam's 30, drawing 5-boat): the built-in add-on Boat sandboxes. Every colour a token (the chip
+   is the ask family, as the drawing's blue chip), every corner a radius token, sizes from the drawing's source. */
+
+/* The state's dot: green while it runs, grey once stopped. */
+.bt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-dot-on);
+  flex: none;
+}
+.bt-dot.off {
+  background: var(--color-dot-off);
+}
+
+/* The head's chip: 26 px, the mark, the name, the dot. */
+.bt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  min-width: 0;
+  max-width: 220px;
+  padding: 0 10px 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-askbg);
+  color: var(--color-ask);
+  font: 600 13px/1 var(--font-sans);
+  white-space: nowrap;
+  flex: 0 1 auto;
+}
+.bt-chip > .ic {
+  flex: none;
+}
+/* On a phone's bar: the mark and the dot; the name is in its label and tip. */
+.bt-chip.compact {
+  gap: 5px;
+  padding: 0 8px;
+}
+.bt-chip.off {
+  background: var(--color-s2);
+  color: var(--color-m1);
+}
+
+/* A step's mark: after its words, in the ask family's ink. */
+.bt-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  max-width: 180px;
+  min-width: 0;
+  vertical-align: middle;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-ask);
+  white-space: nowrap;
+}
+.bt-in > .ic {
+  flex: none;
+}
+
+/* The card under the step that started or opened it. */
+.bt-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  max-width: 600px;
+  margin: 6px 0 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-14);
+  background: var(--color-s1);
+}
+.bt-cic {
+  display: grid;
+  flex: none;
+  color: var(--color-ask);
+}
+.bt-card.off .bt-cic {
+  color: var(--color-m2);
+}
+.bt-cw {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bt-cw b {
+  font: 600 14.5px/1.3 var(--font-sans);
+  color: var(--color-tx);
+}
+.bt-cm,
+.bt-rm {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--color-m1);
+}
+.bt-keys {
+  display: inline-flex;
+  gap: 6px;
+  flex: none;
+}
+.bt-ask {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.bt-askw {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--color-m1);
+}
+.bt-askw b {
+  font-weight: 600;
+  color: var(--color-tx);
+}
+
+/* The bottom bar's key. Round 27 (lane updates, Sam's 63; drawing 3-foot-updates): of the foot's own family, 28 px
+   high, the count a figure beside its mark (no badge on its corner over the next key). */
+.bt-key.k {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--color-m1);
+  font: 600 12.5px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.bt-key.k.on {
+  background: color-mix(in srgb, var(--color-tx) 10%, transparent);
+  color: var(--color-ask);
+}
+.bt-ki {
+  display: grid;
+}
+.bt-n {
+  font: inherit;
+  color: inherit;
+}
+/* The open Fold's and a tablet's foot: a finger's 44 px, as its other keys (phone/foot18.css). */
+.fd .ffoot .pl-ffoot .bt-key.k {
+  height: 44px;
+  min-width: 44px;
+}
+
+/* Each panel has a single scrolling surface. */
+.pl-pop.bt-pop {
+  max-width: none;
+  padding: 0;
+  border-radius: var(--radius-16);
+}
+.ph .sheet.bt-sheet {
+  padding-inline: 0;
+}
+.ph .sheet.bt-sheet > h5 {
+  display: none;
+}
+.bt-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  container-type: inline-size;
+  --bt-pad: 20px;
+  font: 500 14px/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-tx);
+}
+.bt-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* The sheet already accounts for the safe area, keyboard and Fold hinge.
+   Pass its available height to the rows rather than scrolling the wallet away. */
+.ph .sheet.bt-sheet > .sb.scrolls {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.bt-list.insheet .bt-scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.bt-list.insheet .bt-rows {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.bt-list.insheet .bt-foot {
+  max-height: max(80px, 38dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bt-list.insheet .bt-usage {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 1;
+}
+@media (max-height: 460px) {
+  .bt-list.insheet .bt-summary { padding-block: 4px; }
+  .bt-list.insheet .bt-horizon { display: none; }
+}
+.bt-horizon {
+  position: relative;
+  display: flex;
+  background: linear-gradient(100deg, var(--color-pop), var(--color-askbg));
+}
+.bt-summary {
+  padding: 21px 0 21px var(--bt-pad);
+  flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.bt-art {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.bt-coast {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-height: 100%;
+  color: var(--color-ask);
+  pointer-events: none;
+}
+.bt-horizon h2 {
+  margin: 0;
+  font: 700 23px/1.35 var(--font-title);
+  letter-spacing: -0.5px;
+}
+:root[data-look-title-case='upper'] .bt-horizon h2 {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bt-counts, .bt-clock, .bt-title, .bt-actions, .bt-command {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.bt-counts, .bt-clock, .bt-command, .bt-r .bt-rm {
+  color: var(--color-m1);
+  font-size: 13px;
+}
+.bt-counts {
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.bt-counts .off {
+  margin-left: 5px;
+}
+.bt-r {
+  margin-inline: calc(var(--bt-pad) - 8px);
+  padding: 3px 8px;
+}
+.bt-r + .bt-r {
+  border-top: 1px solid var(--color-rule);
+}
+.bt-thread.k { width: 100%; }
+.bt-rn.k, .bt-thread.k {
+  min-width: 0;
+  text-align: left;
+  color: var(--color-tx);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bt-rn.k {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-block: 12px;
+  border-radius: var(--radius-10);
+}
+.bt-list .bt-rn.k[aria-expanded='true']:not(:hover) {
+  background: color-mix(in srgb, var(--color-ask) 5%, transparent);
+}
+.bt-hardware {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 6px 0 44px;
+  padding-top: 6px;
+  gap: 6px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.bt-hardware div { flex: 1 1 55px; min-width: 0; }
+.bt-hardware dt { font-size: 11px; color: var(--color-m1); }
+.bt-hardware dd { font-weight: 600; }
+.bt-label .bt-rm { display: flex; align-items: center; gap: 6px; }
+.bt-label .bt-dot.off { border-radius: var(--radius-4); }
+.bt-label, .bt-title .bidi {
+  flex: 1;
+  min-width: 0;
+}
+.bt-label b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 16px/1.35 var(--font-sans);
+}
+.bt-rm {
+  display: block;
+  margin-top: 2px;
+}
+.bt-price {
+  text-align: right;
+  max-width: 38%;
+  font-weight: 600;
+}
+.bt-price { color: var(--color-m1); font-size: 12px; }
+.bt-detail {
+  display: grid;
+  gap: 11px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 12px;
+}
+.bt-thread.k {
+  display: block;
+  background: var(--color-s1);
+  border-radius: var(--radius-14);
+  padding: 12px 14px;
+}
+.bt-title {
+  font: 600 14px/1.4 var(--font-sans);
+}
+.bt-command {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.bt-command code {
+  font: 500 12px/1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bt-track {
+  display: block;
+  height: 5px;
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--color-m1) 17%, transparent);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.bt-track i {
+  display: block;
+  height: 100%;
+  background: var(--color-ask);
+  border-radius: inherit;
+}
+.bt-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.bt-clock {
+  margin-right: auto;
+}
+.bt-ask, .bt-keys {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.bt-askw {
+  flex: 1 1 156px;
+  overflow-wrap: anywhere;
+}
+.bt-actions .btn.sm {
+  height: 36px;
+  padding-inline: 13px;
+  border-radius: var(--radius-10);
+}
+.bt-list.insheet .bt-actions .btn.sm, .bt-list.insheet .bt-set {
+  min-height: 44px;
+}
+.bt-thread.k:hover {
+  background: var(--color-s2);
+}
+@container (max-width: 480px) {
+  .bt-scroll { --bt-pad: 14px; }
+  .bt-summary { padding-block: 16px; }
+  .bt-horizon h2 { font-size: 20px; }
+  :root[data-look-title-case='upper'] .bt-horizon h2 { font-size: 13px; }
+  .bt-rn.k { gap: 7px; }
+  .bt-r .bt-rm, .bt-clock, .bt-counts { font-size: 12px; }
+  .bt-thread.k { padding: 10px 11px; }
+  .bt-title { font-size: 13px; }
+  .bt-askw { flex-basis: 100%; }
+}
+@container (max-width: 366px) {
+  .bt-hardware { margin-left: 34px; }
+  .bt-label b { font-size: 15px; }
+  .bt-actions .bt-keys, .bt-actions .bt-keys .btn { flex: 1 1 auto; }
+  .bt-actions .bt-keys { flex-basis: 100%; }
+  .bt-counts { gap: 4px; }
+}
+@container (max-width: 285px) {
+  .bt-coast { display: none; }
+}
+/* A desktop menu stays small even with a long history. On short windows the
+   entire menu scrolls so the header and footer never crowd out the rows. */
+.bt-pop .bt-list {
+  max-height: min(378px, 62dvh);
+  font-size: 13px;
+}
+@media (min-height: 520px) {
+  .bt-pop .bt-scroll {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bt-pop .bt-rows {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+.bt-pop .bt-scroll { --bt-pad: 12px; }
+.bt-pop .bt-summary { padding-block: 10px; }
+.bt-pop .bt-horizon h2 { font-size: 16px; }
+.bt-pop .bt-counts { margin-top: 2px; }
+.bt-pop .bt-r { padding-block: 1px; }
+.bt-pop .bt-rn.k {
+  padding-block: 5px;
+  min-height: 47px;
+  gap: 6px;
+}
+.bt-pop .bt-label b { font: 600 13px/1.35 var(--font-sans); }
+.bt-pop .bt-r .bt-rm { font-size: 11.5px; }
+.bt-pop .bt-detail { gap: 7px; padding-bottom: 8px; }
+.bt-pop .bt-actions .btn.sm { height: 32px; padding-inline: 9px; }
+.bt-pt {
+  white-space: nowrap;
+}
+.bt-none {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 8px;
+  color: var(--color-m2);
+}
+.bt-none > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.bt-none b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.bt-prob {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 2px 4px 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-8);
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.bt-prob > .ic {
+  flex: none;
+  margin-top: 1px;
+}
+/* A list row's mark, in its second line. */
+.bt-rowm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 6px;
+  max-width: 45%;
+  min-width: 0;
+  vertical-align: bottom;
+  color: var(--color-ask);
+  font-weight: 500;
+}
+.bt-rowm > .ic {
+  flex: none;
+}
+.bt-rowm.off {
+  color: var(--color-m2);
+}
+
+/* The phone's row on its Machines page. */
+.bt-prow.k {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-14);
+  background: var(--color-askbg);
+  color: var(--color-ask);
+  text-align: left;
+}
+.bt-pic {
+  display: grid;
+  flex: none;
+}
+.bt-pw {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.bt-pw b {
+  font: 600 15.5px/1.3 var(--font-sans);
+}
+.bt-pw small {
+  font: 400 13px/1.35 var(--font-sans);
+  color: var(--color-m1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bt-key.k:hover,
+  .bt-rn.k:not([aria-disabled='true']):hover {
+    background: var(--color-hov);
+  }
+}
+.bt-rn.k:focus-visible,
+.bt-key.k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}

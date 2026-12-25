@@ -1,0 +1,32 @@
+[package]
+name = "lumen-relay-link"
+description = "What a Lumen Next engine uses to stay reachable through a relay, and what a device uses to reach it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# The public authorities' roots, for a relay at a wss:// address with a certificate from one. Without it, a wss://
+# relay needs a rustls ClientConfig from the caller (Relay::with_tls).
+default = ["webpki-roots"]
+webpki-roots = ["dep:webpki-roots"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "sync", "time", "macros", "io-util"] }
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+rustls.workspace = true
+lumen-tls.workspace = true
+tokio-rustls.workspace = true
+ring.workspace = true
+getrandom.workspace = true
+socket2.workspace = true
+webpki-roots = { version = "1.0.9", optional = true }
+# The account's small HTTP client (docs/ACCOUNT.md): the version the relay already reads requests with.
+httparse = "1.10.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Threading"] }

@@ -1,0 +1,7 @@
+{
+  "event": "theme.gone",
+  "seq": 89,
+  "data": {
+    "id": "paper"
+  }
+}

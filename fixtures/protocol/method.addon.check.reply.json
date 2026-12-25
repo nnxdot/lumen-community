@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "problems": [
+    {
+      "field": "files.pane.html <style>",
+      "problem": "color: #fff is a colour written out; screens follow the theme that is on, so use var(--color-tx) for text."
+    }
+  ]
+}

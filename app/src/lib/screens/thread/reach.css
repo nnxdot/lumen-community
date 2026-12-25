@@ -1,0 +1,305 @@
+/* r22-reach (docs/REACH.md): the reach request's rows (R1) and the started agent's card (C). */
+
+/* ---------- the request's rows, inside the request's block ---------- */
+.rqb {
+  display: flex;
+  flex-direction: column;
+}
+.rqr {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--spacing) * 12);
+  min-height: calc(var(--spacing) * 44);
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 14);
+  border-top: 1px solid color-mix(in srgb, var(--color-amber) 22%, transparent);
+}
+.rqr:first-child {
+  border-top: 0;
+}
+.rql {
+  font: 400 13px/18px var(--font-sans);
+  color: var(--color-m2);
+}
+.rqv {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 8);
+  min-width: 0;
+  font: 400 14px/20px var(--font-sans);
+  color: var(--color-tx);
+}
+.rqv > b {
+  font-weight: 600;
+  min-width: 0;
+}
+.rqv .rqi {
+  flex: none;
+  color: var(--color-m1);
+}
+.rqq {
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.rqv .rqq.ell {
+  min-width: 0;
+}
+.rqst {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  flex: none;
+  color: var(--color-m2);
+  white-space: nowrap;
+  min-width: 0;
+}
+.rqst > i {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-dot-off);
+}
+.rqst.on > i {
+  background: var(--color-dot-on);
+}
+.rqpath {
+  font-size: 13px;
+  min-width: 0;
+}
+/* "It will be told": its words under the label, wrapping, folded past six lines. */
+.rqw {
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--spacing) * 4);
+  align-items: start;
+  padding-bottom: calc(var(--spacing) * 12);
+}
+.rqt {
+  font: 400 14px/21px var(--font-sans);
+  color: var(--color-tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: calc(21px * 6);
+  overflow: hidden;
+}
+/* The label line: the action and the computer in the reading weight. */
+.r10lab .rqa {
+  font-weight: 600;
+  color: var(--color-tx);
+}
+/* On a phone the label column narrows; the computer's state goes under its name. */
+@media (max-width: 560px) {
+  .rqr {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: calc(var(--spacing) * 10);
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 12);
+  }
+  .rqw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rqv {
+    flex-wrap: wrap;
+    row-gap: calc(var(--spacing) * 2);
+  }
+  .rqv .rqst {
+    flex-basis: 100%;
+  }
+  .rqv > .rqn {
+    flex-basis: 100%;
+    padding-left: calc(var(--spacing) * 23);
+  }
+  .rqv > .rqn::before {
+    content: none;
+  }
+}
+.rqn::before {
+  content: '· ';
+}
+
+/* ---------- the started agent's card ---------- */
+.rcs {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 10);
+  margin: calc(var(--spacing) * 10) 0 calc(var(--spacing) * 4);
+  max-width: 760px;
+}
+/* Scoped: a bare .rc also names a row's icon, and this overflow cut off its computer mark. */
+.rcs > .rc {
+  margin-bottom: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-12);
+  background: var(--color-raise);
+  overflow: hidden;
+}
+.rch {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 12) calc(var(--spacing) * 12) calc(var(--spacing) * 4) calc(var(--spacing) * 14);
+  min-width: 0;
+}
+.rch > b {
+  flex: 1;
+  min-width: 0;
+  font: 600 14.5px/20px var(--font-sans);
+  color: var(--color-tx);
+}
+.rcopen.k {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  height: 32px;
+  padding: 0 calc(var(--spacing) * 12);
+  border-radius: var(--radius-8);
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-tx);
+  font: 500 13px/1 var(--font-sans);
+}
+.rcm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 4) calc(var(--spacing) * 8);
+  padding: 0 calc(var(--spacing) * 14) calc(var(--spacing) * 12);
+  font: 400 13px/19px var(--font-sans);
+  color: var(--color-m2);
+  min-width: 0;
+}
+.rcm > span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  min-width: 0;
+  white-space: nowrap;
+}
+.rcm .rcs1 {
+  font-weight: 600;
+}
+.rcm .rcwh {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 0;
+}
+.rcm .rcwh > .ic {
+  margin-right: calc(var(--spacing) * 6);
+}
+.rcm .rcwh::before {
+  margin-right: calc(var(--spacing) * 8);
+}
+.rcm .rcwh::before {
+  content: '·';
+  margin-right: calc(var(--spacing) * 2);
+}
+.rcm .rcwh > .ell {
+  min-width: 0;
+}
+.rcm .rct {
+  flex: none;
+  white-space: pre;
+}
+.rcs1.working,
+.rcs1.starting {
+  color: var(--color-tx);
+}
+.rcs1.finished {
+  color: var(--color-green);
+}
+.rcs1.asks {
+  color: var(--color-amber);
+}
+.rcs1.failed {
+  color: var(--color-red);
+}
+.rcs1.offline,
+.rcs1.stopped {
+  color: var(--color-m1);
+}
+.rcl {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 14) calc(var(--spacing) * 12);
+  border-top: 1px solid color-mix(in srgb, var(--color-rule) 60%, transparent);
+  font: 400 13px/19px var(--font-sans);
+  color: var(--color-m1);
+  min-width: 0;
+}
+.rcl > .ic {
+  flex: none;
+  margin-top: calc(var(--spacing) * 2);
+}
+.rcl > span {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.rcl.asks {
+  color: var(--color-tx);
+}
+.rcl.asks > .ic {
+  color: var(--color-amber);
+}
+.rcl .mono {
+  font-size: 12.5px;
+}
+.rck {
+  display: flex;
+  gap: calc(var(--spacing) * 8);
+  padding: 0 calc(var(--spacing) * 14) calc(var(--spacing) * 12);
+}
+.rck .k {
+  height: 32px;
+  padding: 0 calc(var(--spacing) * 14);
+  border-radius: var(--radius-pill);
+  font: 500 13px/1 var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+}
+.rck .rcy {
+  background: var(--color-ink-key);
+  color: var(--color-ink-key-tx);
+  border: 0;
+}
+.rck .rcn {
+  background: var(--color-redbg);
+  color: var(--color-red);
+  border: 0;
+}
+.spin {
+  animation: rcspin 0.9s linear infinite;
+}
+@keyframes rcspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+@media (max-width: 560px) {
+  .rch {
+    padding: calc(var(--spacing) * 10) calc(var(--spacing) * 10) calc(var(--spacing) * 4) calc(var(--spacing) * 12);
+  }
+  .rcm,
+  .rcl,
+  .rck {
+    padding-left: calc(var(--spacing) * 12);
+    padding-right: calc(var(--spacing) * 12);
+  }
+  /* On a phone the state has its line, and where it runs, on what and since when the next. */
+  .rcm .rcwh {
+    flex-basis: 100%;
+  }
+  .rcm .rcwh::before {
+    content: none;
+  }
+}

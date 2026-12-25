@@ -1,0 +1,11 @@
+{
+  "refs": [
+    {
+      "repo": "facebook/react",
+      "number": 13968
+    },
+    {
+      "repo": "BurntSushi/ripgrep"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "t-Im2",
+  "machineId": "m-7Hq2LkP0aZ",
+  "title": "Fix the flaky upload test",
+  "agentId": "codex",
+  "access": "plan",
+  "createdAt": 1795000000000,
+  "updatedAt": 1795000000000,
+  "run": "idle",
+  "attention": {
+    "kind": "none",
+    "at": 1795000000000
+  },
+  "unread": false,
+  "done": true,
+  "queued": 0,
+  "pinned": false,
+  "imported": {
+    "app": "t3code",
+    "at": 1795300001000,
+    "folder": "/Users/sam/.t3/worktrees/lumen/fix-upload"
+  }
+}

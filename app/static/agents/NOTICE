@@ -1,0 +1,47 @@
+The agents' marks in this folder
+
+prism.svg is an original Lumen mark for Prism.
+
+The following files are the marks of the coding agents Lumen Next can run, used only to name each agent beside its name
+(Next/docs/POLISH.md, polish 37, noted by Sam on 2026-11-24). They were taken unchanged from the npm package
+@lobehub/icons-static-svg, version 1.106.0, which is published under the MIT licence
+(https://github.com/lobehub/lobe-icons):
+
+  claude.svg       from claudecode-color.svg   Claude Code, a mark of Anthropic
+  codex.svg        from codex-color.svg        Codex, a mark of OpenAI
+  opencode.svg     from opencode.svg           OpenCode, a mark of its makers (sst)
+  cursor.svg       from cursor.svg             Cursor, a mark of Anysphere
+  antigravity.svg  from antigravity-color.svg  Antigravity, a mark of Google
+  muse.svg         from muse.svg               "Muse" as that package names it; not checked to be the same Muse
+                                               that Lumen runs
+
+Added for the picker of known ACP agents (r11-more, at Sam's word on 2026-11-28: "u should fetch their logos"), from
+the same package and version:
+
+  gemini.svg       from geminicli-color.svg    Gemini CLI, a mark of Google
+  goose.svg        from goose.svg              Goose, a mark of Block
+  qwen.svg         from qwen-color.svg         Qwen Code, a mark of Alibaba
+  kimi.svg         from kimi.svg               Kimi CLI, a mark of Moonshot AI (the one-colour mark: the coloured one
+                                               draws part of itself in black, lost on a dark ground)
+  vibe.svg         from mistral-color.svg      Mistral Vibe, a mark of Mistral AI
+  copilot.svg      from githubcopilot.svg      GitHub Copilot, a mark of GitHub
+  kiro.svg         from kiro-color.svg         Kiro, a mark of Amazon
+  openhands.svg    from openhands-color.svg    OpenHands, a mark of All Hands AI
+
+Added for Devin and Pi (r13-agents, Sam's items 21 and 22, 2026-11-29):
+
+  devin.svg        Devin, a mark of Cognition, as the Agent Client Protocol's registry of agents gives it
+                   (cdn.agentclientprotocol.com/registry/v1/latest/devin.svg, read once on 2026-12-01 by lane
+                   r17-agents; its one path unchanged, drawn in the text colour). It replaced the package's
+                   devin-color.svg, which Sam said was someone else's mark.
+  pi.svg           pi.dev/logo-auto.svg        Pi, the mark of Earendil Works' Pi coding agent, as its own site
+                                               serves it (its repository is under the MIT licence)
+
+The package has no mark for Augment Code; it keeps its letter. The ACP adapters for Claude Code and Codex show
+claude.svg and codex.svg.
+
+The package's licence covers its drawings. Each mark itself belongs to its company, and its use stays under that
+company's own rules for its mark. Nothing carrying these marks is published without Sam's word.
+
+The app loads them as images (src/lib/ui/AgentIcon.svelte), never in its first script. An agent without a file here
+(the Demo agent, an ACP agent added by hand) shows its first letter in a small neutral tile.

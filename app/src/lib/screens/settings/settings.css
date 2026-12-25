@@ -1,0 +1,1134 @@
+/* Settings (screens/settings). Loaded with it, never in the first page. Every value is UI-RULES.md's: the key and
+   value rows' 96 px label column and 10 by 12 padding, the 30 px button and field, the card, the review's tabs. */
+
+.stabs {
+  padding: 0 22px 0 28px;
+}
+.sett .in {
+  padding-bottom: 22px;
+}
+/* 69: About opens with Lumen's mark at 40 px and its name in plain ink. */
+.sett .abmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 18px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tx);
+}
+.sett h4.hd {
+  margin-top: 4px;
+}
+.sett .hdr {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sett .hdr h4.hd {
+  margin: 0;
+}
+.sett .srow {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  min-width: 0;
+}
+.sett .srow:first-child {
+  border-top: 0;
+}
+.sett .sl {
+  color: var(--m2);
+}
+.sett .btn.sel {
+  justify-self: start;
+  max-width: 100%;
+  min-width: 0;
+  font-weight: 500;
+}
+.sett .btn.sel > .ell {
+  min-width: 0;
+}
+.sett .sctl {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.sett .sfield {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.sett .sfield .field {
+  flex: 1;
+  min-width: 0;
+}
+.sett .snote {
+  margin: 0;
+  padding: 0 12px 10px;
+  font-size: 12.5px;
+  color: var(--m1);
+  overflow-wrap: anywhere;
+}
+.sett .snote.out {
+  padding: 0;
+  margin: -2px 0 10px;
+  max-width: 62ch;
+}
+.sett .fl.end {
+  padding: 10px 12px;
+  gap: 8px;
+}
+.sett .sopts {
+  grid-template-columns: 1fr 1fr;
+}
+.sett .opts .opt span {
+  display: block;
+}
+.sett .agent .ah {
+  padding: 10px 12px;
+  gap: 10px;
+}
+.sett .agent .ah b {
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 0;
+}
+.sett .agent .ah .vs {
+  color: var(--m1);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sett .agent .ah .vs.need {
+  color: var(--amber);
+}
+.sett .agent.off .ah b {
+  color: var(--m1);
+}
+.sett .agent .kv {
+  border-top: 1px solid var(--rule);
+}
+.sett .agent .cmd {
+  border-top: 1px solid var(--line);
+}
+.sett .agent .snote {
+  padding-top: 0;
+}
+.sett .kv .mono {
+  font-size: 12px;
+}
+.sett .kv .dim {
+  color: var(--m2);
+}
+.sett .proj {
+  padding: 9px 12px;
+  gap: 10px;
+  align-items: center;
+}
+.sett .proj .sw {
+  flex: none;
+}
+.sett .proj .pn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+.sett .proj .pn b {
+  font-weight: 600;
+  font-size: 13px;
+}
+.sett .proj .pn .mono {
+  font-size: 12px;
+  color: var(--m1);
+}
+.sett .proj .pn small {
+  font-size: 12px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+/* A branch cut in the middle (UI-RULES.md 13): its last 12 characters always show, the full name in its tooltip. */
+.sett .pm {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.sett .pm > span {
+  flex: none;
+}
+.sett .pm .bm {
+  display: inline-flex;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.sett .bm .ma {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.sett .bm .mb {
+  flex: none;
+}
+.sett .proj .pk {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.sett .proj .pk .lk {
+  margin-left: 6px;
+}
+.sett .dv {
+  padding: 10px 12px;
+  gap: 10px;
+  font-size: 13px;
+}
+.sett .dv .dot {
+  width: 7px;
+  height: 7px;
+  margin: 0 4.5px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  flex: none;
+}
+.sett .dv .dot.off {
+  background: var(--color-dot-off);
+}
+.sett .keysl {
+  align-items: center;
+}
+.sett .keysl dt {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.sett .acpf .field {
+  min-width: 0;
+}
+.sett .emptybox {
+  margin-bottom: 14px;
+}
+/* A menu item with a line under its name (the access levels). */
+.pop .pi.tall {
+  height: auto;
+  min-height: 30px;
+  padding: 5px 10px;
+}
+.pop .pi .pi2 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pop .pi .pi2 b {
+  font-weight: 500;
+}
+.pop .pi .pi2 small {
+  font-size: 12px;
+  color: var(--m1);
+}
+.pop .pi[data-disabled] {
+  opacity: 0.45;
+}
+/* A project's icon (ICONS.md) and its colour. */
+.pop.swatches {
+  min-width: 0;
+}
+.pop.swatches:has(.ich) {
+  width: 232px;
+}
+.ich h6,
+.pop .ich2 {
+  margin: 4px 8px 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--m2);
+}
+.ich p {
+  margin: 0 8px 4px;
+  font-size: 12px;
+  color: var(--m1);
+}
+.ich .pi {
+  width: 100%;
+}
+.pop .ich2 {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+.pop.swatches:has(.ich) .sws {
+  padding: 0 4px 4px;
+}
+.sws {
+  display: grid;
+  grid-template-columns: repeat(4, 28px);
+  gap: 4px;
+}
+.sws .ib {
+  position: relative;
+}
+.sws .ib .ic {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 13px;
+  height: 13px;
+  color: var(--tx);
+}
+
+/* A phone and a Fold: the page's own sizes (UI-RULES.md section 3: 14 px rows and values, 16 px fields). */
+.ph .sett .ptabs {
+  margin: 0 0 14px;
+}
+.ph .sett .srow,
+.ph .sett .kv,
+.ph .sett .dv,
+.ph .sett .agent .ah b,
+.ph .sett .proj .pn b {
+  font-size: 14px;
+}
+.ph .sett .snote,
+.ph .sett .proj .pn .mono,
+.ph .sett .proj .pn small {
+  font-size: 13px;
+}
+.ph .sett .field {
+  font-size: 16px;
+  height: 44px;
+}
+.ph .sett .proj {
+  flex-wrap: wrap;
+}
+.ph .sett .proj .pk {
+  width: 100%;
+  justify-content: flex-end;
+}
+.ph .sett .ib {
+  position: relative;
+}
+/* To a finger every control is at least 44 px (UI-RULES.md 1.11): the drawing stays, the hit box grows. */
+.ph .sett .ib::after,
+.ph .sett .lk::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.ph .sett .ib.sm::after {
+  inset: -10px;
+}
+.ph .sett .lk::after {
+  inset: -13px -8px;
+}
+.ph .sett .lk {
+  position: relative;
+}
+.ph .sett .sopts {
+  grid-template-columns: 1fr;
+}
+.ph .sett .opt {
+  font-size: 14px;
+}
+.ph .sett .opt b {
+  font-size: 14.5px;
+}
+.ph .sett .demo {
+  flex-wrap: wrap;
+}
+
+/* ---------- a project's memory (docs/MEMORY.md), under Projects ----------
+   The switch rows are Notifications' (the Viewed box's 14 px, radius 3, the key and value row's 10 by 12 padding); the
+   meter is the sidebar's usage bar (4 px, track --s2, fill #3a3a38); a note is a key and value row's padding with a
+   28 px icon key for its switch and the 26 px small icon keys of saved prompts to move it. */
+.mem .mback {
+  gap: 4px;
+  margin: 0 0 6px -2px;
+}
+.mem h4.hd .mcnt {
+  font-weight: 400;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+.mem .sw {
+  width: 100%;
+  text-align: left;
+  align-items: flex-start;
+  padding: 10px 12px;
+  gap: 10px;
+}
+.mem .bx {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ctl);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-acc-on);
+  flex: none;
+}
+.mem .sw .bx {
+  margin-top: 2px;
+}
+.mem .bx.on {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+.mem .bx .ic {
+  stroke-width: 3.2;
+}
+.mem .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mem .swt b {
+  font-weight: 500;
+  color: var(--tx);
+  font-size: 13px;
+}
+.mem .swt span {
+  color: var(--m1);
+  font-size: 12.5px;
+}
+.mem .mused {
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mem .mu1 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--m1);
+  font-variant-numeric: tabular-nums;
+}
+.mem .mu2 {
+  color: var(--m2);
+}
+.mem .bar {
+  height: 4px;
+  background: var(--color-s2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mem .bar b {
+  display: block;
+  height: 100%;
+  background: var(--color-bar);
+  border-radius: 2px;
+}
+.mem .mleft {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.mem .mfiles {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.mem .mfiles .ic {
+  flex: none;
+  margin-top: 2px;
+  color: var(--m1);
+}
+.mem .mnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px 8px 6px;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.mem .mnote:first-child {
+  border-top: 0;
+}
+.mem .mon {
+  flex: none;
+}
+.mem .mbody {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mem .mtext {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mem .mtext.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+.mem .mnote.off .mtext {
+  color: var(--m1);
+}
+.mem .mmeta {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+.mem .mmeta .mthr {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+}
+/* A thread's title in a note's line is cut at its end (UI-RULES.md 13). */
+.mem .mmeta .mthr .ell {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mem .mkeys {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.mem .mkeys .lk {
+  margin-left: 8px;
+}
+.mem .mempty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.mem .mempty b {
+  color: var(--tx);
+  font-weight: 600;
+}
+.mem .mempty .btn {
+  margin-top: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mem .sw:hover {
+    background: var(--hov);
+  }
+}
+.ph .mem .swt b,
+.ph .mem .mtext {
+  font-size: 14px;
+}
+.ph .mem .swt span,
+.ph .mem .mu1,
+.ph .mem .mleft,
+.ph .mem .mmeta,
+.ph .mem .mmeta .mthr {
+  font-size: 13px;
+}
+.ph .mem .mnote {
+  flex-wrap: wrap;
+}
+.ph .mem .mkeys {
+  width: 100%;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.ph .mem .sw {
+  min-height: 44px;
+}
+/* The note dialog when Settings opens before a thread's stylesheet (work.css) has loaded: its rules, the same values. */
+.dialog.ask {
+  max-height: calc(100dvh - 160px);
+  overflow-y: auto;
+}
+.dialog.wide {
+  width: 560px;
+  margin-left: -280px;
+}
+.dialog .lab {
+  display: block;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+  margin: 10px 0 4px;
+}
+.dialog .labrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.field.area {
+  height: auto;
+  min-height: 44px;
+  max-height: calc(13px * 1.45 * 8 + 16px);
+  padding: 8px 10px;
+  line-height: 1.45;
+  overflow-y: auto;
+  resize: none;
+}
+.dialog .mcount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.dialog .mcount.over,
+.dialog .mover {
+  color: var(--red);
+}
+.dialog .mover {
+  font-size: 12.5px;
+  margin: 4px 0 10px;
+}
+
+/* The accent's swatches (polish 12): 18 px circles in 28 px icon keys; the chosen one holds a white tick. On a phone
+   each key is 44 px to a finger by the icon key's own hit box. */
+.sett .accs {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.sett .acc .dotc {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-acc-on);
+}
+.sett .acc .dotc .ic {
+  stroke-width: 3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ich .pi.k:hover {
+    background: var(--hov);
+  }
+}
+.ich .pi.k:focus-visible {
+  outline-offset: -2px;
+}
+/* A tick box with its words (an ACP agent marked a bot, ICONS.md). */
+.sett .tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--m1);
+  cursor: pointer;
+}
+.sett .tick input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--color-acc);
+}
+/* On a phone the swatches stand 16 px apart, so their 44 px hit boxes do not overlap. */
+.ph .sett .accs {
+  gap: 16px;
+}
+
+/* ---------- Settings as its own pop-up on a computer (POLISH.md, "Settings as its own pop-up"; R4-SETTINGS.md) ----------
+   920 by 626 px, centred, radius 14, on a scrim, with the overlay's shadow; at the left the 214 px section list on the
+   sidebar's ground, at the right the pane. Values are the drawing's (polish/settings.mjs). A window too short for it
+   gets it at its own height less 24 px a side; under 520 px tall, the whole window. */
+:root {
+  /* The scrim and each section's tile (white icon, 3:1 or more on each) are tokens in styles/dark.css. */
+  --shadow-dialog: 0 0 0 1px rgba(60, 45, 25, 0.1), 0 24px 60px rgba(60, 45, 25, 0.22), 0 4px 14px rgba(60, 45, 25, 0.08);
+}
+.scrim.sscrim {
+  background: var(--color-scrim-dialog);
+}
+.sdlg {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(920px, calc(100vw - 48px));
+  height: min(626px, calc(100vh - 48px));
+  z-index: 41;
+  display: flex;
+  /* clip, not hidden: a hidden box can still be scrolled by focus or scrollIntoView, and a stray absolute label in a
+     section (an agent's plan's .sr) once scrolled the whole pop-up, its title and search out of sight (r13-agents). */
+  overflow: clip;
+  background: var(--color-g);
+  border-radius: var(--radius-14);
+  box-shadow: var(--shadow-dialog);
+  font-size: 13px;
+  outline: none;
+}
+@media (max-height: 519.5px) {
+  .sdlg {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+}
+.srail {
+  width: 214px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 10px 12px;
+  background: var(--color-side);
+  border-right: 1px solid var(--color-rule);
+}
+.srail .srt {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 2px 8px 12px;
+}
+.ssearch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  margin: 0 2px 12px;
+  padding: 0 7px 0 9px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-8);
+  background: var(--color-g);
+  color: var(--color-m2);
+  flex: none;
+}
+.ssearch:focus-within {
+  border-color: var(--color-typing);
+}
+.ssearch input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--color-tx);
+}
+.ssearch input::placeholder {
+  color: var(--color-m2);
+}
+.ssearch input::-webkit-search-cancel-button {
+  display: none;
+}
+.snav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+  outline: none;
+  /* room for a key's focus ring inside the scrolling list */
+  margin: -4px -6px;
+  padding: 4px 6px;
+}
+.sni {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--radius-8);
+  color: var(--color-tx);
+  text-align: left;
+  flex: none;
+}
+.sni.on {
+  background: var(--color-chosen);
+  box-shadow: 0 0 0 1px var(--color-line), 0 1px 3px color-mix(in srgb, var(--color-shade) 7%, transparent);
+  font-weight: 600;
+}
+.sni .cpill {
+  margin-left: auto;
+}
+.stile {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-fill);
+  flex: none;
+}
+.stile.t-general { background: var(--color-tile-general); }
+.stile.t-agents { background: var(--color-tile-agents); }
+.stile.t-projects { background: var(--color-tile-projects); }
+.stile.t-devices { background: var(--color-tile-devices); }
+.stile.t-notifications { background: var(--color-tile-notifications); }
+.stile.t-keys { background: var(--color-tile-keys); }
+.stile.t-about { background: var(--color-tile-about); }
+.stile.t-account { background: var(--color-tile-account); }
+/* Search's results: each section, then the rows that matched under it. */
+.shit {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 6px;
+}
+.sfr {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px 0 40px;
+  border-radius: var(--radius-6);
+  font-size: 12.5px;
+  color: var(--color-m1);
+  text-align: left;
+  min-width: 0;
+}
+.snone {
+  padding: 4px 8px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sni.k:not(.on):hover,
+  .sfr.k:hover {
+    background: var(--color-hov);
+  }
+}
+.srail .rsp {
+  flex: 1;
+}
+.swho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 12px;
+  color: var(--color-m1);
+  flex: none;
+  min-width: 0;
+}
+.swho > .ell {
+  min-width: 0;
+}
+.swho b {
+  display: block;
+  color: var(--color-tx);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.swho .gd {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  flex: none;
+}
+.spane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.shead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 24px 14px 28px;
+  flex: none;
+}
+.shead .sht {
+  min-width: 0;
+}
+.shead h3 {
+  font-size: var(--text-20);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+}
+.shead p {
+  font-size: 13px;
+  color: var(--color-m1);
+  margin-top: 2px;
+}
+.shead .scls {
+  /* 66: the round Close key (styles/keys.css), level with the section's name. */
+  margin: -4px -6px 0 auto;
+  flex: none;
+}
+.sdlg .db.sett {
+  padding: 0;
+}
+.sdlg .sett .in {
+  max-width: none;
+  padding: 2px 28px 28px;
+}
+.sdlg .sett h4.hd {
+  margin: 18px 0 8px;
+}
+.sdlg .sett .in > h4.hd:first-child,
+.sdlg .sett .in > .hdr:first-child h4.hd {
+  margin-top: 4px;
+}
+/* A head with a key beside it (Text in threads' Reset) keeps a plain head's room above and below it. */
+.sdlg .sett .hdr {
+  margin-top: 18px;
+}
+.sdlg .sett .hdr h4.hd {
+  margin: 0;
+}
+.sdlg .sett .in > .hdr:first-child {
+  margin-top: 0;
+}
+/* A row: the label with one line of help at the left, the control at the right. */
+.sdlg .sett .srow {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 11px 14px;
+  gap: 4px 16px;
+}
+.sdlg .sett .sl {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-tx);
+}
+.sdlg .sett .btn.sel {
+  justify-self: end;
+  min-width: 210px;
+  max-width: 340px;
+}
+.sdlg .sett .btn.sel > .ell {
+  flex: 1;
+  text-align: left;
+}
+.sdlg .sett .sfield {
+  justify-self: end;
+  width: 340px;
+  max-width: 100%;
+}
+.sdlg .sett .sctl {
+  justify-content: flex-end;
+}
+.sdlg .sett .agent .srow,
+.sdlg .sett .acpf .srow {
+  grid-template-columns: 120px minmax(0, 1fr);
+}
+.sdlg .sett .agent .srow .sctl {
+  justify-self: end;
+}
+.sdlg .sett .acpf .srow .sl {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-m2);
+}
+.sett .sl small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-m1);
+  margin-top: 1px;
+}
+/* A phone's and a Fold's rows keep the 96 px label column: no room for the help line there. */
+.ph .sett .sl small {
+  display: none;
+}
+/* The row a search led to. */
+.sett .found {
+  background: var(--color-acc-pale);
+}
+dt.found {
+  border-radius: var(--radius-4);
+}
+
+/* Switches (the pop-up's): 34 by 20 px at the right of their row, in the accent; the knob 16 px. In Settings on every
+   device, where a row's `.bx` is a switch's (role=switch). */
+.sett .sw .swt {
+  flex: 1;
+}
+.sett .sw[role='switch'] .bx {
+  order: 2;
+  margin: 0 0 0 auto;
+  width: 34px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-ctl);
+  position: relative;
+  align-self: center;
+}
+.sett .sw[role='switch'] .bx .ic {
+  display: none;
+}
+.sett .sw[role='switch'] .bx::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-knob);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shade) 25%, transparent);
+}
+.sett .sw[role='switch'] .bx.on {
+  background: var(--color-acc);
+}
+.sett .sw[role='switch'] .bx.on::after {
+  left: 16px;
+  background: var(--color-knob-on);
+}
+.sett .sw[role='switch'][aria-disabled='true'] .bx {
+  opacity: 0.55;
+}
+
+/* Appearance (12, 26): five 22 px swatches, the chosen one ringed in its colour with a white tick; Theme as three. */
+.sett .app-card .accs {
+  gap: 2px;
+}
+.sett .app-card .acc .dotc {
+  width: 22px;
+  height: 22px;
+}
+.sett .app-card .acc .dotc.on {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+/* On a phone the accent's row stacks (the owner's fault 5: at 360 px the fifth swatch ran past the card): the label,
+   then the swatches under it, 16 px apart so each keeps its 44 px hit area, wrapping if a page is narrower still. */
+.ph .sett .srow:has(> .accs) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ph .sett .app-card .accs {
+  margin-left: 0;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-self: start;
+}
+.seg3 {
+  /* 66: its look is the keys' (styles/keys.css); here only where it sits. */
+  justify-self: end;
+}
+.seg3 > button[aria-disabled='true'] {
+  cursor: default;
+}
+.ph .sett .seg3 > button {
+  height: 44px;
+  /* A short word ("Off") is a finger's width too (round 7; it was 43 px). */
+  min-width: 44px;
+}
+
+/* 22: an agent's head line: what is left of its limit as a 4 px bar and its words, its version, then its state's label. */
+.sett .agent .ah .vs {
+  flex: none;
+}
+.aleft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-m1);
+  white-space: nowrap;
+  flex: none;
+}
+.abar {
+  display: block;
+  width: 150px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.abar b {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+.ph .abar {
+  width: 56px;
+}
+.stl.ags {
+  margin-right: 0;
+  flex: none;
+}
+/* The default access level's key, tinted as its chip (8, 48). */
+.sett .btn.sel.acb.lv-plan {
+  background: var(--color-askbg);
+  border-color: var(--color-askline);
+}
+.sett .btn.sel.acb.lv-edit {
+  background: var(--color-amberbg);
+  border-color: var(--color-amberline);
+}
+.sett .btn.sel.acb.lv-auto {
+  background: var(--color-greenbg);
+  border-color: var(--color-greenline);
+}
+.sett .btn.sel.acb.lv-full {
+  background: var(--color-redbg);
+  border-color: var(--color-redline);
+}
+.sett .acb.lv-plan .acl {
+  color: var(--color-lv-plan);
+}
+.sett .acb.lv-edit .acl {
+  color: var(--color-lv-edit);
+}
+.sett .acb.lv-auto .acl {
+  color: var(--color-lv-auto);
+}
+.sett .acb.lv-full .acl {
+  color: var(--color-lv-full);
+}
+.pop .pi > .lvi {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 1px;
+}
+.sdlg .sett .proj .sw {
+  width: 30px;
+  height: 30px;
+}
+/* In the pop-up the pane's own head already names Projects: its list's heading is kept for a screen reader only. */
+.sdlg .sett .pjh h4.hd {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sdlg .sett .pjh {
+  justify-content: flex-end;
+}
+/* Menus and popovers opened inside the pop-up stand above it (Bits UI gives their wrapper the content's z-index). */
+body:has(.sdlg) .pop {
+  z-index: 45;
+}
+/* On a phone and a Fold the swatches keep 16 px between them, so their 44 px hit boxes do not overlap. */
+.ph .sett .app-card .accs {
+  gap: 16px;
+}
+/* The window's own keys (Windows, Linux) stay above the pop-up's scrim, so the window can still be closed, maximised
+   or minimised by the pointer while Settings is open. */
+body:has(.sdlg) .wkeys {
+  z-index: 42;
+}

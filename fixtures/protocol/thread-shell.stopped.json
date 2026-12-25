@@ -1,0 +1,18 @@
+{
+  "id": "t-Dd4",
+  "machineId": "m-7Hq2LkP0aZ",
+  "title": "Rebuild",
+  "agentId": "fake",
+  "access": "plan",
+  "createdAt": 1795000000000,
+  "updatedAt": 1795000000000,
+  "run": "idle",
+  "attention": {
+    "kind": "stopped",
+    "at": 1795000009000
+  },
+  "unread": false,
+  "done": false,
+  "queued": 0,
+  "pinned": false
+}

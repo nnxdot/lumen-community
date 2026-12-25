@@ -1,0 +1,15 @@
+{
+  "stashes": [
+    {
+      "id": "5f0c3e8a9b1d2c4e6f708192a3b4c5d6e7f80912",
+      "index": 0,
+      "message": "half of the upload",
+      "at": 1795602030000,
+      "branch": "main",
+      "files": [
+        "src/upload.ts",
+        "notes.md"
+      ]
+    }
+  ]
+}

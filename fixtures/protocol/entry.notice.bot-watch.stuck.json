@@ -1,0 +1,12 @@
+{
+  "type": "notice",
+  "id": "e-n22",
+  "at": 1795000009600,
+  "notice": "bot-watch",
+  "bot": {
+    "botId": "b-Lm1",
+    "kind": "stuck",
+    "text": "npm test",
+    "minutes": 6
+  }
+}

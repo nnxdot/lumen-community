@@ -1,0 +1,20 @@
+{
+  "id": "t1",
+  "primary": {
+    "projectId": "p1",
+    "path": "/work/app"
+  },
+  "target": {
+    "projectId": "p2",
+    "path": "/work/lib"
+  },
+  "branch": "main",
+  "head": "abc1234",
+  "files": [
+    {
+      "path": "lib.rs",
+      "fingerprint": "deleted"
+    }
+  ],
+  "message": "Remove library"
+}

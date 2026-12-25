@@ -1,0 +1,21 @@
+/* Round 17 (lane compose, Sam's 24 and 13): the window's keys as the systems draw theirs: square-cornered keys with a
+   soft fill under the pointer (close keeps its red, styles/inbox.css), never round discs; and GitHub's pane keeps the room under them as the
+   other panes' bars do (styles/r11-bar.css). */
+:root .wkeys .winkey.ib.k {
+  border-radius: 6px;
+  color: var(--color-m1);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .wkeys .winkey.ib.k:not(.close):hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+  /* Round 18 (fixa): the ink above this file's own colour, so Close's glyph is white on its red as inbox.css says (it
+     stayed the m1 grey: 1.28:1 in light, 2.43:1 in dark). */
+  :root .wkeys .winkey.ib.k.close:hover {
+    color: var(--color-on-fill);
+  }
+}
+.det.wkeys-on .ghv.pane > .ghbar {
+  padding-right: calc(var(--inset-right) + 14px);
+}

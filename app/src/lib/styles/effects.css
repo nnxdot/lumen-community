@@ -1,0 +1,450 @@
+/* The working effects (POLISH.md 70, 71, 77, 79; Next/docs/reports/R5-P2.md). What is in force is on the root as
+   data-effects (off, calm or full; Off under reduced motion), put there before the first paint by static/accent.js.
+   Every motion here is `transform` or `opacity`, so the compositor runs it and the page's own thread paints nothing per
+   frame; nothing here runs at rest. */
+
+/* The beam's colours. Round 14 (lane solar, Sam's "do the comet"): a working beam is one colour, the working agent's
+   (--beam-c, set on the ring by ui/Beam.svelte from ui/comet.ts; the working teal where none is given): its head in
+   that colour, its tail fading to nothing. It was the accent with the oil's film, pale step and glint. A waiting
+   request keeps its amber. */
+:root {
+  --beam-amber: 163 92 0;
+  --beam-dur: 3.4s;
+  --beam-edge: 1.5px;
+  /* Calm: a short bright arc with a longer faint tail. */
+  --beam-tail: 230deg;
+  --beam-head: 318deg;
+  --beam-glow: 0.42;
+}
+/* Full: the arc longer and brighter, the edge wider, the glow stronger. */
+:root[data-effects='full'] {
+  --beam-dur: 2.8s;
+  --beam-edge: 2px;
+  --beam-tail: 170deg;
+  --beam-head: 300deg;
+  --beam-glow: 0.7;
+}
+
+/* ---------- the ring (ui/Beam.svelte) ---------- */
+.bmh {
+  position: relative;
+  isolation: isolate;
+}
+/* The box the beam goes round: the measured border box of what it wraps (beam-budget.svelte.ts), or its parent's. */
+.bmr {
+  position: absolute;
+  left: var(--bl, 0);
+  top: var(--bt, 0);
+  width: var(--bw, 100%);
+  height: var(--bh, 100%);
+  border-radius: var(--br, 12px);
+  pointer-events: none;
+}
+.bmr.self {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+}
+/* The still edge: always under a moving beam (faint), and alone (in full) where nothing moves. */
+.bmr.bm-ring.on::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--beam-edge) color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 90%, transparent);
+}
+.bmr.bm-ring.waiting.on::before {
+  box-shadow: inset 0 0 0 1.5px rgb(var(--beam-amber) / 0.45);
+}
+.bmr.bm-ring.working.run::before {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 22%, transparent);
+}
+
+/* The moving parts, hidden until they run; they fade in over 300 ms when the agent begins on screen (a beam that is
+   already running when it appears is simply there: a transition never runs on a first style). */
+.bmg,
+.bme,
+.bmp,
+.bml {
+  position: absolute;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  display: none;
+}
+/* Only where the border can be cut out of a box (mask-composite); elsewhere the still edge alone shows. */
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .bmg,
+  .bme {
+    display: block;
+  }
+}
+.bmp,
+.bml {
+  display: block;
+}
+.run > .bmg,
+.run > .bme,
+.run > .bmp,
+.run > .bml {
+  opacity: 1;
+}
+/* The edge: the box's outer 1.5 px (2 under Full), the turning light seen through it. */
+.bme {
+  inset: 0;
+  z-index: 1;
+  padding: var(--beam-edge);
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* The glow: the same light through a 4 px ring, blurred, behind the box (whose own ground hides its inner half). The
+   ring box makes no stacking context of its own, so the glow goes under the box and the edge over it. */
+.bmg {
+  inset: -2px;
+  z-index: -1;
+  filter: blur(5px);
+}
+.run > .bmg {
+  opacity: var(--beam-glow);
+}
+.bmx {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--br, 12px) + 2px);
+  padding: 4px;
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* The turning square, stretched toward the box's shape, centred on it. */
+.bmf {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: scale(var(--bk, 1), 1);
+}
+.bms {
+  position: absolute;
+  width: var(--bs, 200px);
+  height: var(--bs, 200px);
+  left: calc(var(--bs, 200px) / -2);
+  top: calc(var(--bs, 200px) / -2);
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent var(--beam-tail),
+    color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 55%, transparent) var(--beam-head),
+    var(--beam-c, var(--color-acc-tx)) 357deg,
+    transparent 360deg
+  );
+}
+/* The glow's light: the head's colour only, so the blur reads as light, not as a smudge. */
+.bmg .bms {
+  background: conic-gradient(
+    transparent 0deg,
+    transparent var(--beam-head),
+    color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 70%, transparent) 340deg,
+    color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 90%, transparent) 356deg,
+    transparent 360deg
+  );
+}
+.run .bms {
+  animation: bm-turn var(--beam-dur) linear infinite;
+}
+@keyframes bm-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* A request that waits for you: a slow amber breath just outside the card, no travelling light. */
+.bmp {
+  inset: 0;
+  z-index: -1;
+  box-shadow:
+    0 0 0 2px rgb(var(--beam-amber) / 0.22),
+    0 0 14px 2px rgb(var(--beam-amber) / 0.3);
+}
+.run > .bmp {
+  animation: bm-breathe 2.6s ease-in-out infinite;
+}
+:root[data-effects='full'] .bmp {
+  box-shadow:
+    0 0 0 3px rgb(var(--beam-amber) / 0.28),
+    0 0 22px 5px rgb(var(--beam-amber) / 0.36);
+}
+@keyframes bm-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Under Full: a line along the lower edge of a working row, its light sliding along it. */
+.bmr.bm-line:not(.on) {
+  display: none;
+}
+.bmr.bm-line {
+  top: auto;
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  width: auto;
+  height: 2px;
+  border-radius: 1px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 28%, transparent);
+}
+.bml {
+  inset: 0;
+}
+.bmm {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 60%, transparent) 55%, var(--beam-c, var(--color-acc-tx)) 92%, transparent);
+  transform: translateX(-100%);
+  will-change: transform;
+}
+.run .bmm {
+  animation: bm-slide 3.2s linear infinite;
+}
+@keyframes bm-slide {
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* A resting composer needs no masked surfaces. Calm keeps the moving edge, without a
+   second rotating layer under a blur. Full retains the original travelling glow. */
+.bmr:not(.on) > :is(.bmg, .bme, .bmp),
+:root[data-effects='calm'] .bm-ring.working > .bmg,
+:root[data-effects='off'] .bm-ring > :is(.bmg, .bme, .bmp) {
+  display: none;
+}
+:root[data-effects='calm'] .bm-ring.working.run::before {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 22%, transparent),
+    0 0 7px color-mix(in srgb, var(--beam-c, var(--color-acc-tx)) 12%, transparent);
+}
+/* Calm announces work and then rests. The persistent edge, label and time remain.
+   Full continues to animate for as long as the agent works. */
+:root[data-effects='calm'] .bm-ring.run :is(.bms, .bmp),
+:root[data-effects='calm'] .bm-line.run .bmm,
+:root[data-effects='calm'] .comet.run .cmf {
+  animation-iteration-count: 2;
+}
+/* Keep status readable in an unfocused window without rendering decorative frames. */
+:root:is([data-window-away], [data-page-hidden]) .md-writing *::after,
+:root:is([data-window-away], [data-page-hidden]) .cpet *,
+:root:is([data-window-away], [data-page-hidden]) .curec,
+.bm-idle *,
+:root[data-page-hidden] .bmr *,
+:root[data-beam-covered] .bmr *,
+:root[data-window-away] :is(.bmr *, .shq *, .comet .cmf, .fseam > i) {
+  animation-play-state: paused !important;
+}
+/* Off and reduced motion: nothing moves, whatever else says. */
+:root[data-effects='off'] .bmr * {
+  animation: none !important;
+  opacity: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bmr *,
+  .shq * {
+    animation: none !important;
+  }
+  .bmr .bmg,
+  .bmr .bme,
+  .bmr .bmp,
+  .bmr .bml {
+    opacity: 0 !important;
+  }
+}
+
+/* ---------- 77: the working words shimmer, under Full only (ui/Shim.svelte) ---------- */
+/* Round 23 (lane motion): the words as they are; over them a copy in the light's colour (.sht) seen through a soft
+   window (.shw, its soft edges .shm) that slides right while the copy slides left by as much, so only the light moves. The window is 2.6
+   times the words' width with its light in the middle 24%, the old gradient's 260% and 38/50/62 stops, so the light
+   comes in from beyond the left edge and leaves beyond the right in 2.2 s, as before. .shq clips it all to the words'
+   box (out of the flow, so the words' line and baseline are untouched). transform only: the compositor runs both.
+   Round 23 settings (lane fix): the copy is named only inside its window (.shm > .sht). A bare .sht also matched
+   Settings' own header (.shead .sht: the pane's name and its line), which took this absolute place and the endless
+   slide: Sam's heading that moved to the side, jumped away and came back slowly, over and over. */
+.shim.lit {
+  position: relative;
+  display: inline-block;
+}
+.shq {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.shw {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 260%;
+  animation: bm-shim 2.2s linear infinite;
+}
+/* The window's soft light: a mask on a box that moves only with the window, never by an animation of its own. */
+.shm {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: linear-gradient(90deg, transparent 38%, #000 50%, transparent 62%);
+  mask: linear-gradient(90deg, transparent 38%, #000 50%, transparent 62%);
+}
+.shm > .sht {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  /* The words' own width (100% of .shq) inside a window 2.6 times as wide. */
+  width: calc(100% / 2.6);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-acc-tx);
+  animation: bm-shim-back 2.2s linear infinite;
+}
+.shm > .sht::before {
+  content: attr(data-t);
+}
+@keyframes bm-shim {
+  from {
+    transform: translateX(calc(-1.6 / 2.6 * 100%));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes bm-shim-back {
+  from {
+    transform: translateX(160%);
+  }
+  to {
+    transform: none;
+  }
+}
+.shim.bm-idle .shq *,
+:root[data-page-hidden] .shq * {
+  animation-play-state: paused;
+}
+
+/* ---------- 79: the Effects row in Settings → General → Appearance ---------- */
+.sett .srow.fxrow .fxdoes {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+
+/* The compact helper count (screens/steps/HelperPanel.svelte). */
+.wpl {
+  position: relative;
+  flex: none;
+  min-width: 0;
+  max-width: 46%;
+}
+/* Over the keys' reset (.k, .k[aria-expanded]) whatever order the stylesheets load in. */
+.wpl .wpb.k {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 0 12px 0 5px;
+  border-radius: 999px;
+  background: var(--color-pill);
+  color: var(--color-pill-tx);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wmk {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-g);
+}
+.wpl .wtm {
+  flex: none;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+.wpl .ic {
+  flex: none;
+  opacity: 0.78;
+}
+/* The pill's words shimmer under Full in a light of their own colour, the pill being dark. */
+.wpl .shim .shm > .sht {
+  color: color-mix(in srgb, currentColor 40%, var(--color-on-fill));
+}
+/* Running details in the mobile sheet. */
+.wnow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px 12px;
+  padding: 6px 14px 0;
+}
+.wnl {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+.wnx {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.wnx b {
+  font-weight: 600;
+}
+.wnx .mono {
+  font-size: 12px;
+}
+.sb .wnow {
+  padding: 4px 0 8px;
+  color: var(--color-tx);
+}
+.sb .wnx {
+  font-size: 14px;
+  line-height: 20px;
+}
+/* A blocking layer covers the work indicators. Live events still advance the underlying state. */
+body:has(> .scrim[data-state='open']) #app .run :is(.bms, .bmp) { animation-play-state: paused; }

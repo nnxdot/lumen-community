@@ -1,0 +1,138 @@
+/* r12-settings: the last 30 days above By project and By agent (TrendBars.svelte). Six muted colours and a grey for
+   the rest, each 3:1 or more on the page in both themes (their dark values are in styles/dark.css, checked by
+   tools/dark.mjs); the list's rows carry the same colour as a small square. */
+:root {
+  --color-sp0: #3b6fb6;
+  --color-sp1: #2f8a68;
+  --color-sp2: #b5751c;
+  --color-sp3: #8457bd;
+  --color-sp4: #c0504a;
+  --color-sp5: #2f8da3;
+  --color-spr: #8c8a84;
+}
+.trend {
+  position: relative;
+  min-width: 0;
+  margin: 2px 0 14px;
+}
+.trtop {
+  height: 16px;
+  font-size: 11px;
+  color: var(--color-m2);
+}
+.trplot {
+  display: grid;
+  align-items: end;
+  column-gap: 3px;
+  height: 88px;
+  border-bottom: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-rule);
+}
+.trb {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+.trst {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  overflow: hidden;
+  gap: 1px;
+}
+.trs {
+  display: block;
+  flex-basis: 0;
+  min-height: 1px;
+}
+.trb:not(.on) .trst {
+  opacity: 0.82;
+}
+@media (hover: hover) and (pointer: fine) {
+  .trb:hover .trst {
+    opacity: 1;
+  }
+}
+.trb.on .trst {
+  opacity: 1;
+  outline: 1px solid var(--color-tx);
+  outline-offset: 1px;
+}
+.trb:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+.trx {
+  position: relative;
+  height: 18px;
+  font-size: 11px;
+  color: var(--color-m2);
+}
+.trx > span {
+  position: absolute;
+  top: 3px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.trx > span:last-child {
+  transform: translateX(-80%);
+}
+.trline {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  min-height: 18px;
+  overflow-wrap: anywhere;
+}
+.spc0 { background: var(--color-sp0); }
+.spc1 { background: var(--color-sp1); }
+.spc2 { background: var(--color-sp2); }
+.spc3 { background: var(--color-sp3); }
+.spc4 { background: var(--color-sp4); }
+.spc5 { background: var(--color-sp5); }
+.spcr { background: var(--color-spr); }
+/* A row's colour in the list under the graph. */
+.spkey {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+  display: inline-block;
+}
+.trend.sptouch .trplot {
+  column-gap: 2px;
+}
+.trend.sptouch .trline {
+  font-size: 14px;
+}
+.splist .spn .spkey {
+  margin-right: 7px;
+  vertical-align: 1px;
+}
+/* The first figures (Spending.svelte, `.sprecent`): four across where they fit, else two by two, never three and one.
+   A touch screen's are two by two already (spend.css). */
+.spg {
+  container-type: inline-size;
+}
+.spfig.sprecent {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+}
+/* Four in dollars need about 520 px, in tokens about 640. */
+@container (max-width: 540px) {
+  .spfig.sprecent {
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+@container (max-width: 660px) {
+  .spfig.sprecent.sptok {
+    grid-template-columns: repeat(2, max-content);
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "defaultAgent": "claude",
+  "defaultModels": {
+    "claude": "opus"
+  },
+  "defaultEfforts": {
+    "claude": "high"
+  },
+  "defaultAccess": "acceptEdits",
+  "defaultWorktree": true,
+  "machineName": "Sam's PC"
+}

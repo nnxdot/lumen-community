@@ -1,0 +1,28 @@
+[package]
+name = "lumen-update"
+description = "How Lumen Next updates itself (docs/UPDATES.md): the signed release list, the staged share, the download, the swap and the guard"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+ring.workspace = true
+getrandom.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "io-util", "time", "macros", "fs", "process"] }
+rustls.workspace = true
+lumen-tls.workspace = true
+tokio-rustls.workspace = true
+# The public authorities' roots for an https address: the version lumen-relay-link already brings.
+webpki-roots = "1.0.9"
+# Round 20 (docs/CRYPTO.md, "Releases"): the post-quantum halves of a hybrid release signature. Pinned exactly; the
+# three lanes of round 20 use these same versions.
+ml-dsa = { version = "=0.1.2", default-features = false, features = ["alloc"] }
+slh-dsa = "=0.2.0-rc.5"
+
+[dev-dependencies]
+# What Tauri's updater checks an app's download with (the version tauri-plugin-updater brings): tests/app_download.rs.
+minisign-verify = "0.3.0"
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "io-util", "time", "macros", "fs", "process"] }

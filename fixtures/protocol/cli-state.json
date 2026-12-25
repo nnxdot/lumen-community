@@ -1,0 +1,7 @@
+{
+  "onPath": false,
+  "added": false,
+  "command": "~/.local/bin/lumen",
+  "file": "~/.zshrc",
+  "lines": "# Lumen Next: the lumen command (Settings, Health). `lumen path --remove` takes these lines out.\nexport PATH=\"$PATH:$HOME/.local/bin\"\n# End of Lumen Next's lines"
+}

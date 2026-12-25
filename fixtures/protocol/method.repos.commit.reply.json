@@ -1,0 +1,9 @@
+{
+  "commit": {
+    "id": "abcd1234",
+    "short": "abcd123",
+    "subject": "Remove library",
+    "at": 1,
+    "author": "A"
+  }
+}

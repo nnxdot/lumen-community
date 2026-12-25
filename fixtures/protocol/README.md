@@ -1,0 +1,655 @@
+# Protocol fixtures
+
+One JSON example of every object, every method's params and reply, every event and every frame in
+`docs/PROTOCOL.md`. `crates/lumen-proto/tests/fixtures.rs` reads each file into its Rust type and
+writes it back; the JSON must come back unchanged (compared as JSON values, so key order and
+spacing do not matter). The UI's TypeScript tests read the same files.
+
+Names:
+
+- `<object>.json`, and `<object>.<variant>.json` for a second example of the same type
+  (`thread-shell.minimal.json`). The object part names the type: `thread-shell` is `ThreadShell`.
+- `alert.finished.json`
+- `alert.limit.json`
+- `bot-activity.json`
+- `bot-activity.refused.json`
+- `bot-face.json`
+- `bot-watch.json`
+- `bot-watch.projects.json`
+- `bot.json`
+- `bot.waiting.json`
+- `bots-state.json`
+- `entry.notice.bot-note.json`
+- `entry.notice.bot-watch.asked.json`
+- `entry.notice.bot-watch.json`
+- `entry.notice.bot-watch.limit.json`
+- `event.bot.activity.json`
+- `event.bot.gone.json`
+- `event.bot.json`
+- `event.bots.json`
+- `method.<method>.params.json` and `method.<method>.reply.json`, with `.params.<variant>` for a
+  second shape (`pending.answer` has a request answer, `.deny` and `.question`).
+- `event.<event>.json`: the whole frame, `{"event", "seq", "data"}`; `.variant` as above.
+- `frame.*.json`: the three frame shapes.
+- `tolerant/`: things a newer engine might send (unknown fields, unknown enum values, unknown
+  entry and pending types, an unknown event). A client must read them without failing; they are
+  not round-tripped.
+
+Fractional numbers (`usedPct`) are written with a fraction so that a round trip through a float
+gives the same JSON.
+
+## Files
+
+- `about.device.json`
+- `about.json`
+- `acp-agent.bot.json`
+- `acp-agent.json`
+- `agent.bot.json`
+- `agent.json`
+- `agent.not-installed.json`
+- `agent.problem.json`
+- `alert-settings.default.json`
+- `alert-settings.json`
+- `alert.failure.json`
+- `alert.json`
+- `alert.question.json`
+- `alert.review.json`
+- `attachment.file.json`
+- `attachment.json`
+- `attention.failure.json`
+- `attention.request.json`
+- `attention.stopped.json`
+- `attention.working.json`
+- `branch.json`
+- `commit.json`
+- `device.json`
+- `device.never-seen.json`
+- `diff-line.json`
+- `engine-file.json`
+- `engine-info.json`
+- `entry.agent.failed.json`
+- `entry.agent.json`
+- `entry.agent.offers.json`
+- `entry.agent.stopped.json`
+- `entry.notice.agent-changed.json`
+- `entry.notice.comment.json`
+- `entry.notice.comment.owner.json`
+- `entry.notice.json`
+- `entry.notice.merged.json`
+- `entry.notice.restored.json`
+- `entry.user.answer.json`
+- `entry.user.attachments.json`
+- `entry.user.json`
+- `event.agents.json`
+- `event.alert.json`
+- `event.alert.review.json`
+- `event.alerts.json`
+- `event.commands.json`
+- `event.entries.reset.json`
+- `event.entry.answer.json`
+- `event.entry.json`
+- `event.entry.text.json`
+- `event.entry.user.json`
+- `event.git.json`
+- `event.machines.json`
+- `event.memory.gone.json`
+- `event.memory.json`
+- `event.memory.order.json`
+- `event.memory.switch.json`
+- `event.pending.gone.json`
+- `event.pending.json`
+- `event.pending.question.json`
+- `event.plan.json`
+- `event.project.gone.json`
+- `event.project.json`
+- `event.prompts.json`
+- `event.queue.json`
+- `event.remote.json`
+- `event.review.json`
+- `event.settings.json`
+- `event.shell.gone.json`
+- `event.shell.json`
+- `event.step.json`
+- `event.step.output.json`
+- `event.terminal.exited.json`
+- `event.terminal.gone.json`
+- `event.terminal.json`
+- `event.terminal.output.json`
+- `event.terminal.output.reset.json`
+- `event.usage.json`
+- `frame.reply.err.json`
+- `frame.reply.ok.json`
+- `frame.request.json`
+- `git-state.json`
+- `git-state.no-git.json`
+- `machine.json`
+- `memory-note.agent.json`
+- `memory-note.changed.json`
+- `memory-note.json`
+- `memory-offer.dismissed.json`
+- `memory-offer.json`
+- `memory-offer.saved.json`
+- `method.acp.put.params.bot.json`
+- `method.acp.put.params.json`
+- `method.acp.put.reply.json`
+- `method.acp.remove.params.json`
+- `method.acp.remove.reply.json`
+- `method.agents.refresh.params.json`
+- `method.agents.refresh.reply.json`
+- `method.alerts.get.params.json`
+- `method.alerts.get.reply.json`
+- `method.alerts.set.params.clear.json`
+- `method.alerts.set.params.json`
+- `method.alerts.set.reply.json`
+- `method.attachment.begin.params.json`
+- `method.attachment.begin.reply.json`
+- `method.attachment.chunk.params.json`
+- `method.attachment.chunk.reply.json`
+- `method.attachment.end.params.json`
+- `method.attachment.end.reply.json`
+- `method.attachment.fromPath.params.json`
+- `method.attachment.fromPath.reply.json`
+- `method.attachment.read.params.json`
+- `method.attachment.read.reply.json`
+- `method.bot.activity.params.json`
+- `method.bot.activity.reply.json`
+- `method.bot.fresh.params.json`
+- `method.bot.fresh.reply.json`
+- `method.bot.mention.params.json`
+- `method.bot.mention.reply.json`
+- `method.bot.send.params.json`
+- `method.bot.send.reply.json`
+- `method.bot.send.reply.refused.json`
+- `method.bots.get.params.json`
+- `method.bots.get.params.peek.json`
+- `method.bots.get.reply.json`
+- `method.bots.pause.params.json`
+- `method.bots.pause.reply.json`
+- `method.bots.put.params.change.json`
+- `method.bots.put.params.json`
+- `method.bots.put.reply.json`
+- `method.bots.remove.params.json`
+- `method.bots.remove.reply.json`
+- `method.device.leave.params.json`
+- `method.device.leave.reply.json`
+- `method.device.tokenSaved.params.json`
+- `method.device.tokenSaved.reply.json`
+- `method.device.remove.params.json`
+- `method.device.remove.reply.json`
+- `method.device.update.params.json`
+- `method.device.update.reply.json`
+- `method.engine.cost.params.json`
+- `method.engine.cost.reply.device.json`
+- `method.engine.cost.reply.json`
+- `method.files.search.params.json`
+- `method.files.search.params.project.json`
+- `method.files.search.reply.json`
+- `method.git.branches.params.json`
+- `method.git.branches.reply.json`
+- `method.git.commit.params.json`
+- `method.git.commit.reply.json`
+- `method.git.log.params.json`
+- `method.git.log.reply.json`
+- `method.git.message.params.json`
+- `method.git.message.reply.json`
+- `method.git.pull.params.json`
+- `method.git.pull.reply.json`
+- `method.git.push.params.json`
+- `method.git.push.reply.json`
+- `method.git.state.params.json`
+- `method.git.state.params.project.json`
+- `method.git.state.reply.json`
+- `method.git.state.reply.no-git.json`
+- `method.hello.params.json`
+- `method.hello.reply.json`
+- `method.inbox.day.params.json`
+- `method.inbox.day.reply.json`
+- `method.memory.get.params.json`
+- `method.memory.get.reply.json`
+- `method.memory.offer.params.dismiss.json`
+- `method.memory.offer.params.json`
+- `method.memory.offer.reply.dismiss.json`
+- `method.memory.offer.reply.json`
+- `method.memory.order.params.json`
+- `method.memory.order.reply.json`
+- `method.memory.put.params.change.json`
+- `method.memory.put.params.json`
+- `method.memory.put.reply.json`
+- `method.memory.remove.params.json`
+- `method.memory.remove.reply.json`
+- `method.memory.set.params.json`
+- `method.memory.set.reply.json`
+- `method.pair.params.json`
+- `method.pair.reply.json`
+- `method.pending.answer.params.deny.json`
+- `method.pending.answer.params.json`
+- `method.pending.answer.params.question.json`
+- `method.pending.answer.reply.json`
+- `method.pr.create.params.json`
+- `method.pr.create.reply.json`
+- `method.pr.refresh.params.json`
+- `method.pr.refresh.reply.json`
+- `method.project.add.params.json`
+- `method.project.add.reply.json`
+- `method.project.icon.params.json`
+- `method.project.icon.reply.json`
+- `method.project.iconSet.params.find.json`
+- `method.project.iconSet.params.json`
+- `method.project.iconSet.params.letter.json`
+- `method.project.iconSet.reply.json`
+- `method.project.remove.params.json`
+- `method.project.remove.reply.json`
+- `method.project.update.params.json`
+- `method.project.update.reply.json`
+- `method.prompts.list.params.json`
+- `method.prompts.list.reply.json`
+- `method.prompts.put.params.json`
+- `method.prompts.put.params.new.json`
+- `method.prompts.put.reply.json`
+- `method.prompts.remove.params.json`
+- `method.prompts.remove.reply.json`
+- `method.remote.get.params.json`
+- `method.remote.get.reply.json`
+- `method.remote.pair.cancel.params.json`
+- `method.remote.pair.cancel.reply.json`
+- `method.remote.pair.start.params.json`
+- `method.remote.pair.start.reply.json`
+- `method.remote.set.params.both.json`
+- `method.remote.set.params.json`
+- `method.remote.set.params.relay.json`
+- `method.remote.set.reply.json`
+- `method.review.get.params.json`
+- `method.review.get.reply.json`
+- `method.review.lines.params.json`
+- `method.review.lines.reply.json`
+- `method.review.send.params.json`
+- `method.review.send.reply.json`
+- `method.review.viewed.params.json`
+- `method.review.viewed.reply.json`
+- `method.search.params.json`
+- `method.search.reply.json`
+- `method.settings.get.params.json`
+- `method.settings.get.reply.device.json`
+- `method.settings.get.reply.json`
+- `method.settings.set.params.clear.json`
+- `method.settings.set.params.json`
+- `method.settings.set.reply.json`
+- `method.sync.params.json`
+- `method.sync.reply.json`
+- `method.terminal.ack.params.json`
+- `method.terminal.ack.reply.json`
+- `method.terminal.attach.params.json`
+- `method.terminal.attach.reply.json`
+- `method.terminal.clear.params.json`
+- `method.terminal.clear.reply.json`
+- `method.terminal.close.params.json`
+- `method.terminal.close.reply.json`
+- `method.terminal.detach.params.json`
+- `method.terminal.detach.reply.json`
+- `method.terminal.list.params.json`
+- `method.terminal.list.reply.json`
+- `method.terminal.open.params.json`
+- `method.terminal.open.reply.json`
+- `method.terminal.resize.params.json`
+- `method.terminal.resize.reply.json`
+- `method.terminal.write.params.json`
+- `method.terminal.write.reply.json`
+- `method.thread.close.params.json`
+- `method.thread.close.reply.json`
+- `method.thread.comment.params.json`
+- `method.thread.comment.reply.json`
+- `method.thread.create.params.json`
+- `method.thread.create.params.worktree.json`
+- `method.thread.create.reply.json`
+- `method.thread.delete.params.json`
+- `method.thread.delete.reply.json`
+- `method.thread.discard.params.json`
+- `method.thread.discard.reply.json`
+- `method.thread.editResend.params.json`
+- `method.thread.editResend.reply.json`
+- `method.thread.entries.params.json`
+- `method.thread.entries.reply.json`
+- `method.thread.export.params.json`
+- `method.thread.export.reply.json`
+- `method.thread.fork.params.json`
+- `method.thread.fork.reply.json`
+- `method.thread.isolate.params.json`
+- `method.thread.isolate.reply.json`
+- `method.thread.merge.params.json`
+- `method.thread.merge.reply.json`
+- `method.thread.open.params.json`
+- `method.thread.open.params.limit.json`
+- `method.thread.open.reply.json`
+- `method.thread.requeue.params.json`
+- `method.thread.requeue.params.now.json`
+- `method.thread.requeue.reply.json`
+- `method.thread.restore.undo.params.json`
+- `method.thread.restore.undo.reply.json`
+- `method.thread.retry.params.json`
+- `method.thread.retry.reply.json`
+- `method.thread.retryWith.params.json`
+- `method.thread.retryWith.reply.json`
+- `method.thread.send.params.json`
+- `method.thread.send.params.later.json`
+- `method.thread.send.reply.json`
+- `method.thread.sendNow.params.json`
+- `method.thread.sendNow.reply.json`
+- `method.thread.steer.params.json`
+- `method.thread.steer.reply.json`
+- `method.thread.stop.params.json`
+- `method.thread.stop.reply.json`
+- `method.thread.undo.params.json`
+- `method.thread.undo.reply.json`
+- `method.thread.unqueue.params.json`
+- `method.thread.unqueue.reply.json`
+- `method.thread.update.params.json`
+- `method.thread.update.params.memory.json`
+- `method.thread.update.params.pinned.json`
+- `method.thread.update.reply.json`
+- `method.usage.refresh.params.json`
+- `method.usage.refresh.reply.json`
+- `model.json`
+- `pending.question.json`
+- `pending.request.edit.json`
+- `pending.request.json`
+- `plan-row.json`
+- `project-icon.json`
+- `project-icon.picked.json`
+- `project-memory.empty.json`
+- `project-memory.json`
+- `project.icon.json`
+- `project.json`
+- `project.letter.json`
+- `project.no-git.json`
+- `pull-request.json`
+- `queued-message.json`
+- `queued-message.later.json`
+- `relay-state.json`
+- `relay-state.waiting.json`
+- `remote-state.json`
+- `remote-state.no-relay.json`
+- `remote-state.off.json`
+- `restore.json`
+- `review-file.binary.json`
+- `review-file.json`
+- `review-file.renamed.json`
+- `review.json`
+- `review.worked.json`
+- `saved-prompt.json`
+- `search-hit.json`
+- `search-hit.title.json`
+- `settings.default.json`
+- `settings.json`
+- `slash-command.json`
+- `slash-command.lumen.json`
+- `snapshot.guest.json`
+- `snapshot.json`
+- `snapshot.settings.json`
+- `step.agent.json`
+- `step.edit.json`
+- `step.read.json`
+- `step.run.json`
+- `step.stopped.json`
+- `step.sub-agent.json`
+- `step.think.json`
+- `step.tool.json`
+- `terminal.closed.json`
+- `terminal.exited.json`
+- `terminal.json`
+- `thread-detail.json`
+- `thread-shell.json`
+- `thread-shell.memory-off.json`
+- `thread-shell.memory.json`
+- `thread-shell.minimal.json`
+- `thread-shell.snoozed.json`
+- `thread-shell.stopped.json`
+- `thread-shell.worktree.json`
+- `usage.json`
+- `usage.no-limits.json`
+- `usage.unreadable.json`
+- `worktree.json`
+
+In `tolerant/`:
+
+- `tolerant/agent.json`
+- `tolerant/device.json`
+- `tolerant/entry.agent.json`
+- `tolerant/entry.unknown-type.json`
+- `tolerant/event.unknown.json`
+- `tolerant/pending.unknown-type.json`
+- `tolerant/review-file.json`
+- `tolerant/thread-shell.json`
+- `tolerant/usage.json`
+
+## Push (docs/PUSH.md, from gen-push-fixtures.py)
+
+- `event.push.json`
+- `method.push.devices.params.json`
+- `method.push.devices.reply.json`
+- `method.push.get.params.json`
+- `method.push.get.reply.json`
+- `method.push.register.params.json`
+- `method.push.register.reply.json`
+- `method.push.unregister.params.json`
+- `method.push.unregister.reply.json`
+- `push-message.alert.json`
+- `push-message.gone.json`
+- `push-mine.json`
+- `push-mine.no-relay.json`
+- `push-state.json`
+- `push-state.limited.json`
+- `account-state.json`
+- `account-state.signed-out.json`
+- `event.account.json`
+- `found-computer.json`
+- `found-computer.locked.json`
+- `method.account.answer.params.json`
+- `method.account.answer.reply.json`
+- `method.account.ask.cancel.params.json`
+- `method.account.ask.cancel.reply.json`
+- `method.account.ask.params.json`
+- `method.account.ask.reply.json`
+- `method.account.delete.params.json`
+- `method.account.delete.reply.json`
+- `method.account.get.params.json`
+- `method.account.get.reply.json`
+- `method.account.list.params.json`
+- `method.account.list.reply.json`
+- `method.account.refresh.params.json`
+- `method.account.refresh.reply.json`
+- `method.account.signin.cancel.params.json`
+- `method.account.signin.cancel.reply.json`
+- `method.account.signin.params.json`
+- `method.account.signin.params.relay.json`
+- `method.account.signin.reply.json`
+- `method.account.signout.params.json`
+- `method.account.signout.reply.json`
+
+## The Preview pane's files (PREVIEW.md)
+
+- `event.preview.changed.json`
+- `event.preview.ws.closed.gone.json`
+- `event.preview.ws.closed.json`
+- `event.preview.ws.message.binary.json`
+- `event.preview.ws.message.json`
+- `method.preview.check.params.json`
+- `method.preview.check.reply.json`
+- `method.preview.close.params.json`
+- `method.preview.close.reply.json`
+- `method.preview.fetch.params.json`
+- `method.preview.fetch.params.post.json`
+- `method.preview.fetch.reply.json`
+- `method.preview.fetch.reply.more.json`
+- `method.preview.more.params.json`
+- `method.preview.more.reply.end.json`
+- `method.preview.more.reply.json`
+- `method.preview.open.params.json`
+- `method.preview.open.reply.json`
+- `method.preview.open.reply.none.json`
+- `method.preview.set.params.clear.json`
+- `method.preview.set.params.json`
+- `method.preview.set.reply.json`
+- `method.preview.watch.params.json`
+- `method.preview.watch.params.off.json`
+- `method.preview.watch.reply.json`
+- `method.preview.ws.close.params.json`
+- `method.preview.ws.close.reply.json`
+- `method.preview.ws.open.params.json`
+- `method.preview.ws.open.reply.json`
+- `method.preview.ws.send.params.binary.json`
+- `method.preview.ws.send.params.json`
+- `method.preview.ws.send.reply.json`
+- `preview-check.down.json`
+- `preview-check.json`
+- `preview-check.none.json`
+- `preview-check.refused.json`
+- `thread-preview.cleared.json`
+- `thread-preview.json`
+- `thread-shell.preview.json`
+
+Added for Cursor and OpenCode (`docs/AGENTS-A.md`):
+
+- `agent.cursor.json`
+- `agent.opencode.json`
+- `model.opencode.json`
+- `model.no-efforts.json`
+- `entry.agent.opencode-spent.json` (`spent`, as Antigravity and Muse report it)
+- `event.set.json`
+- `method.remote.pair.guest.params.json`
+- `method.remote.pair.guest.reply.json`
+- `method.set.answer.params.json`
+- `method.set.answer.reply.json`
+- `method.set.ask.params.json`
+- `method.set.ask.reply.json`
+- `method.set.folders.params.home.json`
+- `method.set.folders.params.json`
+- `method.set.folders.reply.json`
+- `method.set.get.params.json`
+- `method.set.get.reply.json`
+- `method.set.join.params.json`
+- `method.set.join.reply.json`
+- `method.set.key.params.json`
+- `method.set.key.reply.json`
+- `method.set.machine.params.json`
+- `method.set.machine.reply.json`
+- `reach.json`
+- `set-member.device.json`
+- `set-member.json`
+- `set-member.unreachable.json`
+- `set-state.alone.json`
+- `set-state.joining.json`
+- `set-state.json`
+
+## Updates (docs/UPDATES.md)
+
+- `event.update.json`
+- `event.update.went-back.json`
+- `method.update.apply.params.json`
+- `method.update.apply.reply.json`
+- `method.update.check.params.json`
+- `method.update.check.reply.json`
+- `method.update.download.params.json`
+- `method.update.download.reply.json`
+- `method.update.get.params.json`
+- `method.update.get.reply.json`
+- `method.update.report.params.failed.json`
+- `method.update.report.params.json`
+- `method.update.report.reply.json`
+- `method.update.seen.params.json`
+- `method.update.seen.reply.json`
+- `method.update.set.params.json`
+- `method.update.set.reply.json`
+- `update-download.json`
+- `update-offer.json`
+- `update-state.json`
+- `update-state.off.json`
+- `update-state.staged.json`
+- `update-state.went-back.json`
+
+## Schedules (SCHEDULES.md)
+
+- `event.schedule.gone.json`
+- `event.schedule.json`
+- `event.schedules.paused.json`
+- `method.schedule.create.params.json`
+- `method.schedule.create.params.minimal.json`
+- `method.schedule.create.reply.json`
+- `method.schedule.list.params.json`
+- `method.schedule.list.reply.json`
+- `method.schedule.next.params.json`
+- `method.schedule.next.reply.json`
+- `method.schedule.pause.params.all.json`
+- `method.schedule.pause.params.json`
+- `method.schedule.pause.reply.json`
+- `method.schedule.remove.params.json`
+- `method.schedule.remove.reply.json`
+- `method.schedule.runNow.params.json`
+- `method.schedule.runNow.reply.json`
+- `method.schedule.runs.params.json`
+- `method.schedule.runs.reply.json`
+- `method.schedule.update.params.json`
+- `method.schedule.update.params.seen.json`
+- `method.schedule.update.reply.json`
+- `schedule-run.failed.json`
+- `schedule-run.json`
+- `schedule-run.missed.json`
+- `schedule-run.skipped.json`
+- `schedule-run.working.json`
+- `schedule-when.cron.json`
+- `schedule-when.daily.json`
+- `schedule-when.every-day.json`
+- `schedule-when.hours.json`
+- `schedule-when.once.json`
+- `schedule.json`
+- `schedule.off.json`
+- `thread-shell.schedule.json`
+
+## Round 9, lane inbox (PROTOCOL-2.md, "Archive, tags and folders")
+
+- `thread-shell.filed.json`: a shell archived, with tags and in a folder.
+- `method.thread.update.params.filing.json`, `method.folder.rename.params.json`, `method.folder.rename.reply.json`,
+  `method.settings.set.params.archive.json`.
+- `method.inbox.day.reply.json` gains `doneIds`, the threads `done` counts.
+
+## The Files panel's files (PROTOCOL-2.md, round 9)
+
+- `method.files.list.params.json`
+- `method.files.list.params.page.json`
+- `method.files.list.reply.json`
+- `method.files.list.reply.page.json`
+- `method.files.open.params.editor.json`
+- `method.files.open.params.json`
+- `method.files.open.reply.json`
+- `method.files.read.params.json`
+- `method.files.read.reply.big.json`
+- `method.files.read.reply.json`
+- `method.files.write.params.json`
+- `method.files.write.params.new.json`
+- `method.files.write.reply.json`
+
+## Round 9, lane mcp (TOOLS.md)
+
+- `method.mcp.list.params.json`, `method.mcp.list.reply.json` (a stdio server with a kept secret, an HTTP one for one
+  project, switched off), `method.mcp.list.reply.no-keystore.json`.
+- `method.mcp.put.params.json` (a new server with a secret's value), `method.mcp.put.params.change.json` (a secret
+  sent without a value keeps the kept one), `method.mcp.put.reply.json`, `method.mcp.remove.params.json`,
+  `method.mcp.remove.reply.json`, `event.mcp.json`.
+- `event.preview.ask.json`, `method.preview.answer.params.json` (console lines), `method.preview.answer.params.shot.json`
+  (a picture), `method.preview.answer.params.cannot.json`, `method.preview.answer.reply.json`.
+- `thread-shell.lumen-off.json` ("Let this thread use Lumen" off), `method.thread.update.params.lumen.json`,
+  `method.settings.set.params.lumen.json`.
+- `alert.note.json`: an agent's `notify_user`, its words in `detail`.
+
+## Round 9, lane spend (PROTOCOL-2.md, "Spend and budgets"; from gen-spend-fixtures.py)
+
+- `spend-report.json`, `spend-report.empty.json`, `thread-spend.json`, `thread-spend.none.json`, `budget.json`,
+  `budget.project.json`, `thread-spend.stopped.json`.
+- `spent.claude.json`: a reply's spend with `cacheWrite` and its cost.
+- `method.spend.get.*`, `method.spend.thread.*`, `method.spend.budget.*` (and `.params.project`).
+- `event.spend.json`, `event.spend.crossed.json`, `event.spend.budget.json`.
+- `entry.notice.budget-stopped.json`.
+
+## Round 16, lane answer (TURNS.md, "An answer carries the work on")
+
+- `entry.agent.goes-on.json`: a part of a reply that ended where the person answered its question (`goesOn`), the
+  question and her answer as its step; the reply goes on in the next agent entry, after her words.

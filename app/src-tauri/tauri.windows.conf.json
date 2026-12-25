@@ -1,0 +1,26 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Lumen Next",
+        "width": 1200,
+        "height": 750,
+        "minWidth": 640,
+        "minHeight": 600,
+        "center": true,
+        "dragDropEnabled": true,
+        "visible": false,
+        "decorations": false,
+        "shadow": true
+      }
+    ]
+  },
+  "bundle": {
+    "windows": { "nsis": { "installerHooks": "share.nsh" } },
+    "targets": [
+      "nsis"
+    ]
+  }
+}

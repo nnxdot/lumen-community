@@ -1,0 +1,9 @@
+{
+  "id": "claude~work",
+  "base": "claude",
+  "name": "Claude Code (work)",
+  "home": "/Users/dev/Library/Application Support/LumenNext/instances/claude-work",
+  "env": [
+    "CLAUDE_CONFIG_DIR"
+  ]
+}

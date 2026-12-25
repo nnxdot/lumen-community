@@ -1,0 +1,14 @@
+{
+  "agentId": "claude~work",
+  "values": [
+    {
+      "key": "HTTPS_PROXY",
+      "value": "http://proxy.local:3128"
+    },
+    {
+      "key": "ANTHROPIC_API_KEY",
+      "value": "sk-ant-made-up-for-the-fixture",
+      "secret": true
+    }
+  ]
+}

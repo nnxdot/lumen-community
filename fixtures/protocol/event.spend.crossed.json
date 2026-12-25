@@ -1,0 +1,12 @@
+{
+  "event": "spend",
+  "seq": 813,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "crossed": {
+      "level": "warn",
+      "spent": 41.25,
+      "usd": 50.0
+    }
+  }
+}

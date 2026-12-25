@@ -1,0 +1,19 @@
+{
+  "id": "ba-10",
+  "botId": "b-Lm1",
+  "at": 1795000012000,
+  "tool": "tell",
+  "outcome": "ok",
+  "jobThreadId": "t-Lb1",
+  "kind": "chat",
+  "threadId": "t-9",
+  "what": "told",
+  "note": {
+    "botId": "b-Lm1",
+    "kind": "failed",
+    "threadId": "t-9",
+    "title": "Nightly build: retry the signer",
+    "text": "notarytool: The keychain is locked",
+    "agentId": "codex"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "path": "C:\\Users\\dev\\code",
+  "parent": "C:\\Users\\dev",
+  "folders": [
+    {
+      "name": "certael",
+      "path": "C:\\Users\\dev\\code\\certael",
+      "git": true
+    },
+    {
+      "name": "notes",
+      "path": "C:\\Users\\dev\\code\\notes"
+    }
+  ]
+}

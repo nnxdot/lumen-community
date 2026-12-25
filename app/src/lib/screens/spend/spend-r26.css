@@ -1,0 +1,292 @@
+/* Round 26 (Sam's 28, drawing r26-notes/4-spending.html, approved): the one Spending page. On a computer it fills the
+   window under one bar (the places' row, the range and $ / Tokens) with the list's foot under it; its body is a grid of
+   two wide columns and a side one of 270 px, as drawn: the figures and the month's budget, the chart and the tokens,
+   then By project, By agent and Limits. Narrower, the columns stack. After spend.css and spend-r13.css; colours from
+   the tokens, values from UI-RULES.md's scales; nothing moves by itself. */
+
+/* ---------- the page on a computer ---------- */
+.spplace.s26page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--color-ground-detail);
+}
+.s26bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+  height: 46px;
+  padding-right: calc(14px + var(--inset-right, 0px));
+  border-bottom: 1px solid var(--color-rule);
+}
+.win.noside .s26bar > .lh.pl-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: 10px;
+}
+.s26ctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  align-self: stretch;
+}
+.s26scroll {
+  padding: 22px 28px 40px;
+}
+.s26page .spg {
+  max-width: 1180px;
+}
+.s26foot {
+  flex: none;
+  min-width: 0;
+}
+
+/* ---------- the grid ---------- */
+.smo.s26 {
+  --s26side: 270px;
+  gap: 0;
+}
+.s26top,
+.s26mid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--s26side);
+  gap: 18px 26px;
+  min-width: 0;
+}
+.s26top {
+  align-items: end;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-rule);
+}
+.s26top .smfig {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+  gap: 14px 36px;
+}
+.s26top .smfig .big {
+  margin-right: 8px;
+}
+/* The range shown, lit: its figure's name in the text colour and bold. */
+.smfig .fg.on dt {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.s26budgets {
+  margin: -6px 0 22px;
+}
+.s26mid {
+  align-items: start;
+  margin-bottom: 26px;
+}
+.s26cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--s26side);
+  gap: 24px 26px;
+  align-items: start;
+  min-width: 0;
+}
+.s26cols.s26none {
+  grid-template-columns: minmax(0, 1fr) var(--s26side);
+}
+.s26c,
+.s26wide,
+.s26tok {
+  min-width: 0;
+}
+.s26models {
+  margin-top: 22px;
+}
+.s26day .smh {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.s26day .smleg {
+  margin-left: 4px;
+}
+
+/* Narrower: By project and By agent side by side, Limits under them; then one column. */
+@container smo (max-width: 860px) {
+  .s26cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .s26cols > .s26lim {
+    grid-column: 1 / -1;
+  }
+}
+@container smo (max-width: 620px) {
+  .s26top,
+  .s26mid,
+  .s26cols,
+  .s26cols.s26none {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s26cols > .s26lim {
+    grid-column: auto;
+  }
+}
+
+/* ---------- the month's budget ---------- */
+.s26bud {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px 8px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-14);
+  background: var(--color-raise);
+}
+.s26budh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.s26budh .lk {
+  flex: none;
+  font-size: 12.5px;
+}
+.s26budv {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s26budm {
+  display: block;
+  height: 6px;
+  border-radius: calc(3px * var(--radius-scale, 1));
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.s26budm b {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+}
+.s26buds {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.s26budn {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-m1);
+}
+.s26budset.btn {
+  align-self: flex-start;
+}
+.s26budo.k {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  height: 26px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-m1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .s26budo.k:hover {
+    color: var(--color-tx);
+  }
+}
+
+/* ---------- Limits: Show all ---------- */
+.slall.k {
+  margin-left: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.slall-l {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.slall-l li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 7px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--color-tx);
+}
+.slall-l .slx {
+  grid-column: 2;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-m2);
+}
+
+/* ---------- a phone and the Fold ---------- */
+.smo.s26.touch {
+  gap: 22px;
+}
+.smo.s26.touch .s26top {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+  gap: 16px;
+}
+.smo.s26.touch .s26budgets {
+  margin: 0;
+}
+.s26bud.touch .s26budh,
+.s26bud.touch .lk {
+  font-size: 14px;
+}
+.s26bud.touch .s26budv,
+.s26bud.touch .s26budn {
+  font-size: 16px;
+}
+.s26bud.touch .s26budo.k {
+  height: 40px;
+  font-size: 14px;
+}
+.smo.touch .lrows.stack {
+  font-size: 14px;
+}
+.smo.touch .lrows.stack .lrl {
+  min-height: 26px;
+}
+.smo.touch .lrows.stack .lrr {
+  font-size: 12.5px;
+}
+.smo.touch .slall.k {
+  font-size: 14px;
+  min-height: 32px;
+}
+.smo.touch .slall-l li {
+  font-size: 14px;
+}
+.psprange {
+  flex: none;
+  padding: 0 16px 8px;
+}
+.psprange .sprange {
+  display: flex;
+}
+.psprange .sprange > .k {
+  flex: 1 1 0;
+}
+.psp.fold[data-side='right'] .psprange {
+  padding: calc(10px + var(--sat, 0px)) 16px 0;
+}

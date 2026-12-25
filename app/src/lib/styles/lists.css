@@ -1,0 +1,262 @@
+/* Lane A, the lists (POLISH.md 1, 11, 17, 19, 20, 35, 39, 40, 54, 57; Next/docs/reports/R4-LISTS.md). The computer's
+   Inbox and Threads; the phone's and the Fold's own are in phone/plists.css. Colours are the kit's tokens only. */
+
+/* 1: a row's second line, its label then the rest; a command in mono at 11.5 px. */
+.ir .s {
+  position: relative;
+}
+.ir .s .mono,
+.pr .s .mono {
+  font-size: 11.5px;
+}
+
+/* 17: how long a request or a question has waited, in amber, 600. */
+.ir .a.wt {
+  color: var(--color-amber);
+  font-weight: 600;
+}
+
+/* 35: a row picture's badge filled with its state's colour, a white icon, a little larger. Done and finished keep
+   the white badge with a grey tick. White on each fill holds 4.5:1 (amber 5.2, blue 6.6, green 5.2, red 5.7). */
+.av .bd.request,
+.av .bd.question,
+.av .bd.review,
+.av .bd.failure {
+  color: var(--color-g);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 1.5px var(--color-g);
+}
+.av .bd.request {
+  background: var(--color-amber);
+}
+.av .bd.question {
+  background: var(--color-ask);
+}
+.av .bd.review {
+  background: var(--color-green);
+}
+.av .bd.failure {
+  background: var(--color-red);
+}
+
+/* 54: a row that stops working changes in place: crossfade the text for 120 ms and finish the badge within 200 ms. */
+.rl-old {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  animation: rl-out 0.12s ease forwards;
+}
+.rl-new {
+  animation: rl-in 0.12s ease backwards;
+}
+@keyframes rl-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rl-in {
+  from {
+    opacity: 0;
+  }
+}
+.sw .av canvas.ro {
+  animation: rl-ring 0.2s ease forwards;
+}
+@keyframes rl-ring {
+  to {
+    opacity: 0;
+  }
+}
+.sw .av .bd {
+  animation: rl-bd 0.15s var(--ease-out) 0.05s backwards;
+}
+@keyframes rl-bd {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* 40: a row's quick actions, a small raised bar where the time was, on the row under a mouse or with keyboard focus
+   (ListColumn renders it only there). */
+.irw {
+  position: relative;
+}
+.irw > .qa {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  display: flex;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--color-g);
+  box-shadow: var(--shadow-row);
+  color: var(--color-m1);
+}
+.qa > .k {
+  width: 26px;
+  height: 24px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qa > .k.ok {
+  color: var(--color-green);
+}
+.qa > .k[aria-pressed='true'] {
+  color: var(--color-tx);
+}
+.qa > .k:focus-visible {
+  outline-offset: -2px;
+}
+.irw.qon > .ir .a {
+  visibility: hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa > .k:hover {
+    background: var(--color-hov);
+  }
+}
+
+/* 19: a project's group head: its icon, its name in ink 600, how many threads at the right. */
+.gh.gp {
+  color: var(--color-tx);
+  font-weight: 600;
+  gap: 8px;
+}
+.gh .gn {
+  margin-left: auto;
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--color-m2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 11: the tabs' counts as coloured pills; a plain count keeps the old look. */
+.tabs .cpill {
+  margin-left: -1px;
+}
+
+/* 39: the Threads list's state chips after All, one per state that has threads. */
+.tabs.st {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 5px;
+}
+.tabs.st::-webkit-scrollbar {
+  display: none;
+}
+.tabs.st > * {
+  padding: 0 9px;
+  gap: 5px;
+  flex: none;
+}
+.sdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+}
+canvas.sdot {
+  border-radius: 50%;
+}
+.sdot.waiting {
+  background: var(--color-amber);
+}
+.sdot.ready {
+  background: var(--color-meter-ok);
+}
+.sdot.failed {
+  background: var(--color-red);
+}
+.tabs > .on .sdot.waiting,
+.tabs > .on .sdot.ready,
+.tabs > .on .sdot.failed {
+  box-shadow: 0 0 0 1.5px var(--color-g);
+}
+
+/* 20: Inbox zero shows the day: Lumen's mark at 56 px, then three figures. */
+.zero .zmark {
+  margin-bottom: 6px;
+}
+.zero .zt {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  margin: 2px 0 4px;
+}
+.zero .zt > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--color-m1);
+}
+.zero .zt b {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--color-tx);
+  font-variant-numeric: tabular-nums;
+}
+.zero .zt .g b {
+  color: var(--color-green);
+}
+.zero .zt .r b {
+  color: var(--color-m2);
+}
+.zero .zt .r.n b {
+  color: var(--color-red);
+}
+
+/* 57: Inbox zero arrives after the last item (rare): the mark scales from .9 with a fade in 300 ms, then the title,
+   each figure, the sentence and the key rise 6 px with a fade, 220 ms each, 60 ms apart. Not a list (UI-RULES §8). */
+.zero.in .zmark {
+  animation: z-mark 0.3s var(--ease-out) backwards;
+}
+.zero.in > b,
+.zero.in .zt > span,
+.zero.in > .zs,
+.zero.in > .btn {
+  animation: z-in 0.22s var(--ease-out) backwards;
+}
+.zero.in > b {
+  animation-delay: 0.08s;
+}
+.zero.in .zt > span:nth-child(1) {
+  animation-delay: 0.14s;
+}
+.zero.in .zt > span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.zero.in .zt > span:nth-child(3) {
+  animation-delay: 0.26s;
+}
+.zero.in > .zs {
+  animation-delay: 0.32s;
+}
+.zero.in > .btn {
+  animation-delay: 0.38s;
+}
+@keyframes z-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes z-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

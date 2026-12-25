@@ -1,0 +1,35 @@
+/* Round 18, lane shell: ui/Pick.svelte, Lumen's own menu where a native <select> was. The key is the field it
+   replaces (its height, border and corners from .field), its value at the start and a chevron at the end; the menu
+   at least the key's width, scrolling when it holds more than the screen has room for. */
+.field.pickf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+  color: var(--color-tx);
+  cursor: default;
+}
+.field.pickf[data-state='open'] {
+  border-color: var(--color-typing);
+}
+.field.pickf:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+.field.pickf > .pkv {
+  flex: 1;
+  min-width: 0;
+}
+.field.pickf > .pkc {
+  flex: none;
+  color: var(--color-m2);
+}
+.field.pickf:disabled {
+  opacity: 0.55;
+}
+.pop.pickpop {
+  min-width: max(160px, var(--bits-dropdown-menu-anchor-width, 0px));
+  max-height: min(60vh, var(--bits-dropdown-menu-content-available-height, 60vh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

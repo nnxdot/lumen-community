@@ -1,0 +1,22 @@
+The cloud providers' marks in this folder
+
+These files are the marks of the cloud providers Settings → Cloud can make servers with, used only to name each
+provider beside its name, on its card and on its servers' rows (Sam's item 62, round 27, 2026-12-07: "Each Cloud
+provider should have its own respective icon"). Each is the provider's published mark, drawn on a square that the app
+rounds with its own corner (src/lib/cloud/CloudMark.svelte), as the agents' marks beside them are kept:
+
+  hetzner.svg       Hetzner, a mark of Hetzner Online GmbH: its red square and white H. The H is the path of
+                    simple-icons 15.22.0 (icons/hetzner.svg, CC0 1.0, source www.hetzner.com, colour #D50C2D),
+                    drawn white on the red square instead of cut out of it.
+  digitalocean.svg  DigitalOcean, a mark of DigitalOcean, LLC: its mark from @lobehub/icons-static-svg 1.106.0
+                    (icons/digitalocean.svg, MIT), unchanged, drawn white on DigitalOcean Blue (#0069FF) as its press
+                    page shows it reversed.
+  azure.svg         Microsoft Azure, a mark of Microsoft: its colour mark from @lobehub/icons-static-svg 1.106.0
+                    (icons/azure-color.svg, MIT), unchanged but for its gradients' names, on white, since its darkest
+                    part is lost on a dark ground.
+
+The packages' licences cover their drawings. Each mark itself belongs to its company, and its use stays under that
+company's own rules for its mark. Nothing carrying these marks is published without Sam's word.
+
+The app loads them as images, never in its first script. Under pixel icons (Phosphor) each provider is a 9 by 9 mark in
+the theme's own ink instead (src/lib/cloud/marks-pixel.ts), as the agents are.

@@ -1,0 +1,12 @@
+{
+  "grants": [
+    {
+      "tool": "edit",
+      "key": "/Users/dev/Developer/lumen/src/app.ts"
+    },
+    {
+      "tool": "run",
+      "key": "npm test"
+    }
+  ]
+}

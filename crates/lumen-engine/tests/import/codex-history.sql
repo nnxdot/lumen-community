@@ -1,0 +1,7 @@
+-- Codex's history (thread_history_1.sqlite), as its columns are named; made-up rows only.
+CREATE TABLE thread_items(thread_id TEXT, turn_id TEXT, item_id TEXT, rollout_ordinal INTEGER, created_at_ms INTEGER, item_json TEXT, item_type TEXT);
+INSERT INTO thread_items VALUES('7b0c0de0-0000-4000-8000-00000000db01','turn-1','di-1',1,1796000001000,'{"type": "userMessage", "id": "di-1", "content": [{"type": "text", "text": "Make the build faster"}]}','userMessage');
+INSERT INTO thread_items VALUES('7b0c0de0-0000-4000-8000-00000000db01','turn-1','di-2',2,1796000002000,'{"type": "reasoning", "id": "di-2", "summary": []}','reasoning');
+INSERT INTO thread_items VALUES('7b0c0de0-0000-4000-8000-00000000db01','turn-1','di-3',3,1796000060000,'{"type": "commandExecution", "id": "di-3", "command": "npm run build", "cwd": "@HOME@/code/site", "aggregatedOutput": "built in 58s\n", "exitCode": 0, "durationMs": 58000, "status": "completed"}','commandExecution');
+INSERT INTO thread_items VALUES('7b0c0de0-0000-4000-8000-00000000db01','turn-1','di-4',4,1796000070000,'{"type": "fileChange", "id": "di-4", "changes": [{"path": "vite.config.js", "kind": {"type": "update"}, "diff": "@@\n-a\n+b\n"}], "status": "completed"}','fileChange');
+INSERT INTO thread_items VALUES('7b0c0de0-0000-4000-8000-00000000db01','turn-1','di-5',5,1796000080000,'{"type": "agentMessage", "id": "di-5", "text": "The build now caches its deps.", "phase": "final"}','agentMessage');

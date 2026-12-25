@@ -1,0 +1,5 @@
+{
+  "state": "down",
+  "url": "http://localhost:5173/",
+  "reason": "The server at localhost:5173 is not answering."
+}

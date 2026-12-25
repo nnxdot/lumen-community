@@ -1,0 +1,1030 @@
+/* A reply's pictures, math, diagrams and charts, the picture viewer and its mark-up (round 9, lane reply; THREAD-01,
+   13, 16, 17). Loaded as a file of its own the first time a reply has one of them (view.svelte.ts `sheet`). Values from
+   UI-RULES.md: a picture and a chart sit in a card (1 px --line, radius 10 and 12), a pop-up has --color-pop and the
+   menu's shadow, keys are the kit's (keys.css). Pictures never go dark (rule 14): they stand on --color-page. */
+
+/* A series keeps its colour in every chart, in this order (the current Lumen's Charts.kt palette, each 3:1 or more
+   on the card in its theme); and the mark-up's six inks, which are the picture's own colours in both themes. */
+:root {
+  --color-ser1: #2a78d6;
+  --color-ser2: #eb6834;
+  --color-ser3: #1baf7a;
+  --color-ser4: #eda100;
+  --color-ser5: #e87ba4;
+  --color-ser6: #008300;
+  --color-ser7: #6250d6;
+  --color-ser8: #e34948;
+  --color-mk-red: #ff3b30;
+  --color-mk-yellow: #ffcc00;
+  --color-mk-green: #34c759;
+  --color-mk-blue: #007aff;
+  --color-mk-black: #000000;
+  --color-mk-white: #ffffff;
+}
+:root[data-theme='dark'] {
+  --color-ser1: #3987e5;
+  --color-ser2: #d95926;
+  --color-ser3: #199e70;
+  --color-ser4: #c98500;
+  --color-ser5: #d55181;
+  --color-ser6: #1f9a1f;
+  --color-ser7: #9085e9;
+  --color-ser8: #e66767;
+}
+
+/* ---------- a picture in a reply ---------- */
+.md .rpics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.md .rpic {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-page);
+  overflow: hidden;
+  max-width: 100%;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.md .rpic img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.md .rpics:not(.one) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+}
+.md .rpics:not(.one) .rpic {
+  width: 100%;
+}
+.md .rpics > .rhtml,
+.md .rpics > .rmod {
+  flex: 1 1 100%;
+  grid-column: 1 / -1;
+  margin: 0;
+  min-width: 0;
+}
+.md .rpics:not(.one) .rpic img {
+  width: 100%;
+  height: 160px;
+  max-height: none;
+}
+.md .rpic.inl {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 6px;
+}
+.md .rpic.inl img {
+  max-height: 88px;
+  max-width: 160px;
+}
+.md .rpic-wait {
+  display: grid;
+  place-items: center;
+  width: min(100%, 320px);
+  height: 160px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-s1);
+  color: var(--color-m2);
+  font-size: 12px;
+  padding: 0 12px;
+  text-align: center;
+  overflow: hidden;
+}
+.md .rpic-wait > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.md .rpic-wait.inl {
+  display: inline-grid;
+  width: 120px;
+  height: 64px;
+  vertical-align: middle;
+}
+.md .rpic-off {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-s1);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-m1);
+}
+.md .rpic-off .ic {
+  color: var(--color-m2);
+}
+.md .rpic-off .rp-w {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.md .rpic-off .rp-p {
+  flex-basis: 100%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-m2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 22px;
+}
+.md .rpic-off.inl {
+  display: inline-flex;
+  width: auto;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.md .rpic-off .lk {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+}
+
+/* ---------- math ---------- */
+.md .mth {
+  font-size: 1.06em;
+}
+.md .mth math {
+  font-family: 'STIX Two Math', 'Latin Modern Math', 'Cambria Math', math;
+}
+.md .mth.disp {
+  display: block;
+  margin: 6px 0 12px;
+  padding: 4px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+.md .mth.disp math {
+  font-size: 1.12em;
+}
+.md .mth mtd {
+  padding: 0.15em 0.5em;
+}
+
+/* ---------- a diagram ---------- */
+.md .rdiag {
+  margin: 4px 0 12px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-g);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.md .rdiag-in {
+  position: relative;
+  margin: 0 auto;
+}
+.md .rdiag svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.md .rdiag .rd-w {
+  fill: none;
+  stroke: var(--color-m2);
+  stroke-width: 1;
+}
+.md .rdiag .rd-w.rd-dash {
+  stroke-dasharray: 4 3;
+}
+.md .rdiag .rd-hd {
+  fill: var(--color-m2);
+}
+.md .rdiag .rd-dm {
+  fill: var(--color-s1);
+  stroke: var(--color-ctl);
+  stroke-width: 1;
+}
+.md .rdiag .rd-nd {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--color-ctl);
+  border-radius: 8px;
+  background: var(--color-g);
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-tx);
+  text-align: center;
+}
+.md .rdiag .rd-nd .rd-t {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.md .rdiag .rd-nd.rd-round,
+.md .rdiag .rd-nd.rd-circle {
+  border-radius: 22px;
+}
+.md .rdiag .rd-nd.rd-circle {
+  box-shadow: inset 0 0 0 3px var(--color-g), inset 0 0 0 4px var(--color-line);
+}
+.md .rdiag .rd-nd.rd-diamond {
+  border: 0;
+  background: none;
+  padding: 0 24px;
+}
+.md .rdiag .rd-nd.rd-start {
+  border-color: var(--color-acc);
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+.md .rdiag .rd-el {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0 4px;
+  background: var(--color-g);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-m1);
+  white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- a chart ---------- */
+.md .rvis {
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-g);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+:is(.md, .vc-full) .rvis .rv-ti {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--color-tx);
+}
+:is(.md, .vc-full) .rvis .rv-cap {
+  margin: 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-m1);
+}
+.md .rvis.rv-drawing {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.md .rvis.rv-drawing .rv-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.md .rvis.rv-drawing .rv-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-m2);
+}
+:is(.md, .vc-full) .rvis .rv-xyw {
+  width: 100%;
+  overflow: hidden;
+}
+.md .rvis svg.rv-xy {
+  display: block;
+  overflow: visible;
+}
+:is(.md, .vc-full) .rvis .rv-grid {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+:is(.md, .vc-full) .rvis .rv-grid.rv-zero {
+  stroke: var(--color-line);
+  stroke-dasharray: none;
+}
+:is(.md, .vc-full) .rvis .rv-ax {
+  font-size: 11px;
+  fill: var(--color-m2);
+  font-variant-numeric: tabular-nums;
+}
+:is(.md, .vc-full) .rvis .rv-tot {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--color-m1);
+  font-variant-numeric: tabular-nums;
+}
+:is(.md, .vc-full) .rvis .rv-ln {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+:is(.md, .vc-full) .rvis .rv-area {
+  fill-opacity: 0.14;
+}
+:is(.md, .vc-full) .rvis .rv-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-m1);
+}
+:is(.md, .vc-full) .rvis .rv-leg > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+:is(.md, .vc-full) .rvis .rv-leg i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+:is(.md, .vc-full) .rvis .rv-leg.rv-col {
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+:is(.md, .vc-full) .rvis .rv-leg.rv-col .rv-n {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(.md, .vc-full) .rvis .rv-pie {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+:is(.md, .vc-full) .rvis .rv-pie svg {
+  flex: none;
+}
+:is(.md, .vc-full) .rvis .rv-mets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  gap: 10px;
+}
+:is(.md, .vc-full) .rvis .rv-met {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  min-width: 0;
+}
+:is(.md, .vc-full) .rvis .rv-met .rv-ml {
+  font-size: 12px;
+  color: var(--color-m1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(.md, .vc-full) .rvis .rv-met .rv-mv {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+:is(.md, .vc-full) .rvis .rv-met .rv-dl {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 17px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--color-greenbg);
+  color: var(--color-green);
+  font-variant-numeric: tabular-nums;
+}
+:is(.md, .vc-full) .rvis .rv-met .rv-dl.rv-down {
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+.md .rvis .mdt {
+  margin: 0;
+}
+:is(.md, .vc-full) .rvis .rv-chk {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+:is(.md, .vc-full) .rvis .rv-chk li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+}
+:is(.md, .vc-full) .rvis .rv-chk .rv-box {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border: 1px solid var(--color-ctl);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+}
+:is(.md, .vc-full) .rvis .rv-chk li.rv-done .rv-box {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+:is(.md, .vc-full) .rvis .rv-chk .rv-box svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: var(--color-acc-on);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:is(.md, .vc-full) .rvis .rv-chk li.rv-done .rv-t {
+  color: var(--color-m1);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-m2);
+}
+:is(.md, .vc-full) .rvis .rv-d {
+  display: block;
+  font-size: 12px;
+  color: var(--color-m1);
+  text-decoration: none;
+}
+:is(.md, .vc-full) .rvis .rv-tl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+:is(.md, .vc-full) .rvis .rv-tl li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 12px 22px;
+  font-size: 13px;
+}
+:is(.md, .vc-full) .rvis .rv-tl li:last-child {
+  padding-bottom: 0;
+}
+:is(.md, .vc-full) .rvis .rv-tl li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-acc);
+}
+:is(.md, .vc-full) .rvis .rv-tl li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 15px;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-line);
+}
+:is(.md, .vc-full) .rvis .rv-tl .rv-t {
+  font-weight: 500;
+}
+:is(.md, .vc-full) .rvis .rv-prog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+:is(.md, .vc-full) .rvis .rv-pr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+:is(.md, .vc-full) .rvis .rv-pr .num {
+  font-size: 12px;
+  color: var(--color-m1);
+  font-variant-numeric: tabular-nums;
+}
+:is(.md, .vc-full) .rvis .rv-pr .rv-bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-s2);
+  overflow: hidden;
+}
+:is(.md, .vc-full) .rvis .rv-pr .rv-bar i {
+  display: block;
+  height: 100%;
+  background: var(--color-acc);
+  transform-origin: left;
+}
+:is(.md, .vc-full) .rvis .rv-plate {
+  position: relative;
+  height: 150px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background-color: var(--color-s1);
+  background-image: linear-gradient(var(--color-rule) 1px, transparent 1px), linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+}
+:is(.md, .vc-full) .rvis .rv-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-4px, -50%);
+  max-width: 45%;
+}
+:is(.md, .vc-full) .rvis .rv-pin i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-acc);
+  box-shadow: 0 0 0 2px var(--color-g);
+}
+:is(.md, .vc-full) .rvis .rv-pin b {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--color-g);
+  border: 1px solid var(--color-line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:is(.md, .vc-full) .rvis .rv-pls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+:is(.md, .vc-full) .rvis .rv-pls li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 0 0 4px;
+}
+:is(.md, .vc-full) .rvis .rv-pls .rv-t {
+  flex: 1;
+  min-width: 0;
+}
+:is(.md, .vc-full) .rvis .rv-pls .num {
+  font-size: 12px;
+  color: var(--color-m2);
+  font-variant-numeric: tabular-nums;
+}
+:is(.md, .vc-full) .rvis .rv-pls .rv-d {
+  flex-basis: 100%;
+}
+.md .rvis-off {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-redline);
+  border-radius: 10px;
+  background: var(--color-redbg);
+}
+.md .rvis-off .rv-h {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-red);
+}
+.md .rvis-off .rv-w {
+  flex: 1 1 160px;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+
+/* ---------- the viewer: a pop-up over the window on a computer, the whole screen on a phone and the Fold ---------- */
+.mvscrim {
+  z-index: 60;
+}
+.mview.picv {
+  position: fixed;
+  inset: 24px;
+  transform: none;
+  max-width: none;
+  max-height: none;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-pop);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-menu);
+  overflow: hidden;
+  outline: none;
+}
+.mview.picv.touch {
+  inset: 0;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mvh {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--color-rule);
+  min-width: 0;
+}
+.mview.touch .mvh {
+  height: 52px;
+  padding: 0 12px 0 4px;
+}
+.mview.touch .mvh.mu {
+  padding: 0 12px 0 16px;
+}
+.mvh [role='heading'] {
+  margin: 0;
+  min-width: 0;
+  flex: 0 1 auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mview.touch .mvh [role='heading'] {
+  font-size: 15px;
+}
+.mvh .mvn {
+  flex: none;
+  font-size: 12px;
+  color: var(--color-m2);
+  font-variant-numeric: tabular-nums;
+}
+.mvh .sp {
+  flex: 1;
+}
+.mvz {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.mvz .mvp {
+  min-width: 52px;
+  justify-content: center;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.mvsep {
+  flex: none;
+  width: 1px;
+  height: 18px;
+  background: var(--color-rule);
+  margin: 0 4px;
+}
+.mvh .mva {
+  margin-left: 4px;
+}
+.mvb {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-s1);
+  touch-action: none;
+  cursor: default;
+}
+.mvb.zoomed {
+  cursor: grab;
+}
+.mvb.zoomed:active {
+  cursor: grabbing;
+}
+.mvb > img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  background: var(--color-page);
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.mvwhy {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: max-content;
+  max-width: 360px;
+  padding: 0 16px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--color-m1);
+  text-align: center;
+}
+.mvwhy.wait {
+  color: var(--color-m2);
+}
+/* Beside the picture: absolute over work.css's [data-layout] .picv .ib, which a phone's keys take for their hit box. */
+/* Round 27 (Sam's 95): over the picture at any zoom, and a press on them is theirs (Viewer.svelte). */
+.mview.picv .mvb > .ib.mvprev,
+.mview.picv .mvb > .ib.mvnext {
+  position: absolute;
+  z-index: 1;
+  cursor: pointer;
+  top: 50%;
+  margin-top: -14px;
+  background: var(--color-pop);
+  border: 1px solid var(--color-line);
+}
+.mview.picv .mvb > .mvprev {
+  left: 12px;
+}
+.mview.picv .mvb > .mvnext {
+  right: 12px;
+}
+.mvnote {
+  flex: none;
+  margin: 0;
+  padding: 8px 16px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.mvf {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--color-rule);
+}
+.mvk {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 96px;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 500;
+  color: var(--color-tx);
+}
+.mvf > .mvk.download { flex-grow: 1.35; }
+.mvk > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mvk:active {
+  background: var(--color-key-soft);
+}
+.mview .mvx {
+  width: 44px;
+  height: 44px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mvk:hover {
+    background: var(--color-key-soft);
+  }
+}
+
+/* ---------- mark-up ---------- */
+.mu .mut-t {
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+.mview.touch .mu .mut-t {
+  flex: 1;
+  text-align: center;
+}
+.mu .mua {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-m1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mu .mua b {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.mut {
+  flex: none;
+}
+.mut > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.muc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 6px;
+}
+.muc .mu-sw {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-shade) 18%, transparent);
+}
+.muc .mu-sw[aria-checked='true'] {
+  outline: 2px solid var(--color-acc);
+  outline-offset: 2px;
+}
+.mview.touch .muc .mu-sw::after {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
+}
+.mub {
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.mupic {
+  position: relative;
+  background: var(--color-page);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+.mupic img,
+.mupic canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.mupic canvas {
+  cursor: crosshair;
+  touch-action: none;
+}
+.mupic canvas.mu-txt {
+  cursor: text;
+}
+.mutx {
+  position: absolute;
+  z-index: 2;
+  min-width: 160px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--color-ctl);
+  border-radius: 8px;
+  background: var(--color-pop);
+  font: 600 13.5px/28px var(--font-sans, inherit);
+  outline: none;
+}
+.mview.touch .mutx {
+  font-size: 16px;
+}
+.mutools {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+/* ---------- a 3D model and an HTML card (THREAD-17) ---------- */
+.md .rmod {
+  margin: 4px 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-s1);
+}
+.md .rvis .rmod {
+  margin: 0;
+}
+.md .rmod .rm-c {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.md .rmod .rm-c:active {
+  cursor: grabbing;
+}
+.md .rmod canvas {
+  display: block;
+}
+.md .rmod .rm-c:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 2px var(--color-blue);
+  pointer-events: none;
+}
+.md .rm-bar,
+.md .rh-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 6px 0 12px;
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-g);
+  font-size: 12.5px;
+  color: var(--color-m1);
+  min-width: 0;
+}
+.md .rh-bar {
+  border-top: 0;
+  border-bottom: 1px solid var(--color-rule);
+  padding-right: 12px;
+  gap: 6px;
+}
+.md .rm-bar .sp,
+.md .rh-bar .sp {
+  flex: 1;
+}
+.md .rm-n {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--color-tx);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.md .rm-n .num {
+  font-weight: 400;
+  color: var(--color-m2);
+}
+.md .rmod > .rpic-off,
+.md .rmod > .rpic-wait {
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+}
+.md .rhtml {
+  margin: 4px 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-g);
+}
+.md .rvis .rhtml {
+  margin: 0;
+}
+.md .rh-t {
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.md .rh-n {
+  color: var(--color-m2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.md .rhtml iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--color-page);
+  color-scheme: light;
+}

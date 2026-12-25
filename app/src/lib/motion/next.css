@@ -1,0 +1,88 @@
+/* Motion never reserves space or moves the list's measurement boxes. */
+@keyframes next-appear { from { opacity: 0; transform: translateY(6px); } }
+@keyframes next-confirm { from { opacity: 0; transform: scale(.84); } }
+@keyframes next-meter { from { transform: scaleX(0); } }
+@keyframes next-day { from { transform: scaleY(0); } }
+@keyframes next-count { from { opacity: .3; transform: translateY(-3px); } }
+@keyframes next-usage { from { opacity: 0; transform: translateY(10px) scale(.93); } }
+@keyframes next-fade { from { opacity: 0; } }
+
+.ph .archive-hint { display: none; }
+.ph .swbg.left.archive { background: var(--color-acc); }
+.ph .swbg.archive.left .ss { opacity: 0; }
+.ph .swbg.archive ~ .archive-hint {
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  right: calc(22 * var(--spacing));
+  align-items: center;
+  gap: calc(8 * var(--spacing));
+  font-weight: 600;
+  color: var(--color-acc-on);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-effects='off']):not([data-look-motion='dissolve']) {
+    .pl-usepop.pl-pop[data-state='open'] {
+      transform-origin: left bottom;
+      animation: next-usage 240ms var(--ease-out) backwards;
+    }
+    .pl-usepop .ucard .bar b {
+      transform-origin: left;
+      animation: next-meter 320ms var(--ease-out) 130ms backwards;
+    }
+    .lrows .lrb b, .pl-foot .pl-u .pl-bar b { transition: transform 360ms var(--ease-out); }
+    .ticket-count { animation: next-count 200ms var(--ease-out); }
+    .r10rec.receipt-fresh { animation: next-fade 200ms var(--ease-out) backwards; }
+    .reset-copy, .after, .cpop.files-in, .bk9 {
+      animation: next-appear 220ms var(--ease-out) backwards;
+    }
+    .r10rec.receipt-fresh .rri, .after .okc, .pk9i, .draft-view .ref.mentioned .source {
+      animation: next-confirm 200ms var(--ease-settle) backwards;
+    }
+    .r10qk:has(.going) .r10qc:not(.going) { opacity: .45; }
+    .r10qc { transition: opacity 150ms; }
+    .qline .qw { transition: opacity 150ms var(--ease-out); }
+    .qline.handingOff .qw { opacity: .35; }
+    .qnow:active, .r10qc.going { transform: scale(.98); }
+    .moving > .vl > .vi:has(.pin-landing) {
+      z-index: 2;
+      transition: transform 300ms var(--ease-drawer);
+    }
+    .moving > .vl > .vi .pin-landing { animation: none; }
+    .pin-landing .r26pin { animation: next-confirm 200ms var(--ease-settle) 200ms backwards; }
+    .dbplot .dbb b, .dchart .dcst {
+      transform-origin: bottom;
+      animation: next-day 280ms var(--ease-out) var(--day-delay, 0ms) backwards;
+    }
+    .comp .stop .ic { animation: next-confirm 200ms var(--ease-settle); }
+    .caught-up { animation: next-appear 200ms var(--ease-out); }
+  }
+  :root[data-look-motion='dissolve']:not([data-effects='off']) :is(.caught-up, .r10rec.receipt-fresh, .ticket-count, .dbplot, .dcplot, .after) {
+    animation: next-fade 200ms steps(5) backwards;
+  }
+}
+:root[data-effects='off'] :is(.ph .pbk9, .plan .pr2 .plbar.slid, .plan .pr2 .ic.tickin, .plan .pr2 .ic.spinin, .plan .pr2 .ic.spinout, .plan .tk, .pl-usepop.pl-pop[data-state='open']) {
+  animation: none !important;
+}
+:root[data-effects='off'] .plan .spinout { opacity: 0; }
+
+.caught-up {
+  position: absolute;
+  top: calc(12 * var(--spacing) + var(--sat, 0px));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: calc(6 * var(--spacing));
+  align-items: center;
+  padding: calc(6 * var(--spacing)) calc(12 * var(--spacing));
+  border-radius: var(--radius-pill);
+  background: var(--color-greenbg);
+  color: var(--color-green);
+  box-shadow: var(--shadow-toast);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 4;
+  pointer-events: none;
+}

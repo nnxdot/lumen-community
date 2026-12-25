@@ -1,0 +1,56 @@
+/* Build 39. Never animate virtual row heights or scroll offsets. */
+.peek39 {position:absolute;inset:0;overflow:hidden;padding:max(28px,env(safe-area-inset-top)) 18px;background:var(--color-g)}
+.peek39 div {padding-block:18px;border-bottom:1px solid var(--color-rule)}
+.peek39 + .page {background:var(--color-g)}
+.quote39,.ref39 {position:fixed;pointer-events:none;z-index:120;max-width:calc(100vw - 16px);background:var(--color-s1);border:1px solid var(--color-rule);border-radius:var(--radius-12);padding:8px 12px}
+.quote39[data-ready=true],.copy39.copied,.scope39 button[aria-pressed=true] {background:var(--color-acc-pale);color:var(--color-acc-tx)}
+.ref39 {width:max-content;max-height:min(32vh,210px);overflow:hidden;margin:0;font-size:12px;line-height:1.5;text-overflow:ellipsis;white-space:pre;box-shadow:0 6px 22px var(--color-rule)}
+:root[data-hide=on] .ref39 {display:none}
+.code39 {min-width:0;margin:6px 0 12px;border:1px solid var(--color-rule);border-radius:var(--radius-soft);background:var(--color-head)}
+.code39 .fence-head {display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;padding:4px 6px 4px 12px;border-bottom:1px solid var(--color-rule);font:500 12px/1.4 var(--font-sans);color:var(--color-m1)}
+.code39 .fence-file {font-weight:600;color:var(--color-tx);min-width:0;overflow-wrap:anywhere}
+.code39 .fence-lang {background:var(--color-s1);border-radius:var(--radius-7);padding:2px 6px;overflow-wrap:anywhere}
+.code39 .copy39 {display:flex;align-items:center;gap:5px;margin-inline-start:auto;padding:6px 9px;border-radius:var(--radius-10);background:var(--color-s1);font-size:12px;color:var(--color-tx)}
+.md .code39 > pre {margin:0;border:0;background-color:transparent;padding:11px 12px;tab-size:4}
+.md .copy39.copied {background:var(--color-acc-pale);color:var(--color-acc-tx)}
+.ph .code39 .copy39 {min-height:44px}
+.count39 {display:inline-block;font-variant-numeric:tabular-nums}
+[data-update=confirmed] {color:var(--color-acc-tx)}
+[data-update=failed] {font-weight:600}
+.pr39 {display:flex;align-items:center;gap:7px;padding:6px 10px;min-width:0;color:var(--color-acc-tx);background:var(--color-acc-pale);border-radius:var(--radius-10);font-size:13px}
+.pr39 .ell {min-width:0;flex:1}
+.pr39 small {flex:none}
+@media(pointer:coarse) {
+  .code39 .copy39 {min-height:44px}
+}
+@keyframes rise39 {from {opacity:.32;translate:0 5px}}
+@keyframes arrive39 {from {opacity:.32;scale:.92}}
+@keyframes appear39 {from {opacity:.4}}
+@keyframes edge39 {from {opacity:.35;translate:-9px 0}}
+@keyframes peek39 {from {opacity:.35;scale:.97;translate:0 4px}}
+@keyframes focus39 {from {box-shadow:inset 3px 0 var(--color-acc);background-color:var(--color-acc-pale)}}
+@keyframes copied39 {from {background-position:120% 0} to {background-position:-125% 0}}
+@keyframes draw39 {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes run39 {from {opacity:.58} to {opacity:1}}
+@keyframes unfold39 {from {clip-path:inset(0 0 100%);opacity:.6} to {clip-path:inset(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference) {
+  :root:not([data-effects=off]):not([data-look-motion=dissolve]) {
+    .registry39,.fast-agent,.fast-key[aria-pressed=true] .ic,.fast-mode[aria-checked=true] .ic,
+    .count39,.acc[aria-checked=true] .dotc,.ac23card .acface,.hlpill .ic,.copy39.copied .ic {animation:arrive39 210ms ease-out}
+    .nbk,.inline-quote.composing,.quote39,.pr39,.ghchip,.chk,.uchg,.acodebox,.ac23card,
+    .hlcheck[aria-busy=false] .hlr,.arow[data-agent^="acp:"],.aaon,.mmenu .mrow,.mmenu .mtab,
+    .vdg-nd,.vdg-hd,[data-update],.ap-sample,.wd:not(.open) > .wds {animation:rise39 205ms cubic-bezier(.18,.8,.25,1)}
+    .hlr:nth-child(2),.vdg-nd:nth-of-type(2) {animation-delay:35ms;animation-fill-mode:backwards}
+    .hlr:nth-child(3),.vdg-nd:nth-of-type(3) {animation-delay:70ms;animation-fill-mode:backwards}
+    .hlcheck[aria-busy=true] .hlpl,[data-update=waiting] {animation:run39 690ms ease-in-out alternate 4}
+    .menu[data-state=open],.ref39,.mmenu.msheet .pick39 {animation:peek39 205ms ease-out}
+    .fstree {animation:edge39 230ms ease-out}
+    .loaded39 > .in,.hiderow[aria-checked=true] .swt {animation:appear39 180ms ease-out}
+    .menu .mi:is([aria-selected=true],[data-selected=true]),.agw.found,.msg.found,.wd:not(.open) > button[aria-expanded=false]:focus-visible {animation:focus39 310ms ease-out}
+    .fence-head:has(.copy39.copied) + pre {background-image:linear-gradient(105deg,transparent 39%,color-mix(in srgb,var(--color-acc) 20%,transparent),transparent 61%);background-size:250% 100%;animation:copied39 720ms cubic-bezier(.35,0,.25,1) both}
+    .vdg-w:not(.dash) {stroke-dasharray:1;animation:draw39 420ms ease-out}
+    .uchg ul,.hlcheck[aria-busy=false] .hlrows {animation:unfold39 270ms ease-out}
+    .ap-sample,.ap-sample *,.hiderow .bx,.scope39 button,.quote39,.menu .mi,.mmenu .mstar {transition:background-color 165ms,color 165ms,border-color 165ms}
+  }
+  :root[data-look-motion=dissolve]:not([data-effects=off]) :is(.registry39,.fast-agent,.pr39,.ghchip,.ac23card,.uchg,.fstree,.menu,.ref39,.inline-quote,.count39,.mmenu .mrow,.nbk,.hlr,[data-update],.vdg-nd) {animation:appear39 160ms ease-out}
+}

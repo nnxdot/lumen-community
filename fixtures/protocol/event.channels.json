@@ -1,0 +1,46 @@
+{
+  "event": "channels",
+  "seq": 610,
+  "data": {
+    "channels": {
+      "botId": "b-Sc2",
+      "channels": [
+        {
+          "kind": "telegram",
+          "on": true,
+          "token": true,
+          "state": "ready",
+          "handle": "@lumi_helper_bot",
+          "owner": {
+            "id": "42",
+            "name": "@sam",
+            "at": 1764000000000
+          },
+          "access": "plan",
+          "approvals": true
+        },
+        {
+          "kind": "slack",
+          "on": true,
+          "token": true,
+          "appToken": true,
+          "state": "binding",
+          "handle": "@lumi",
+          "code": "482913",
+          "codeUntil": 1764000600000,
+          "access": "acceptEdits"
+        },
+        {
+          "kind": "discord",
+          "on": false,
+          "token": false,
+          "state": "failed",
+          "problem": "Discord didn't take the bot token. Reset it on the Bot page and give the new one.",
+          "access": "plan",
+          "profile": "Discord answered 429: You are changing your avatar too fast."
+        }
+      ],
+      "keystore": true
+    }
+  }
+}

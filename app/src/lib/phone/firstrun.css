@@ -1,0 +1,397 @@
+/* Round 9's first-open lane (reports/R9-FIRSTRUN.md), on a phone and a Fold: the Machines page as cards (more-polish
+   panel 3), Connect with its three steps and the picture of the computer's card (polish10-phone p6), and Can't reach
+   with its causes as rows, on two pages of the Fold (p8). Loaded with the phone's and the Fold's layouts, Connect and
+   Can't reach. Sizes from UI-RULES.md: the usage card's box (10 px radius on a 1 px rule), 15.5 px names, 13 px
+   sublines, 50 px rows, 44 px to a finger. */
+
+/* ---------- Machines ---------- */
+.ph .mcards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 calc(max(24px, var(--sab)) + 76px);
+}
+/* On a Fold the page has no tab bar under it. */
+.fd .mcards {
+  padding-bottom: 20px;
+}
+.ph .mcard {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--color-g);
+  overflow: hidden;
+}
+.ph .mcard .mtop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 62px;
+  padding: 11px 12px 11px 12px;
+  text-align: left;
+}
+.ph .mcard .mtop.k:active {
+  transform: none;
+  background: var(--hov);
+}
+.ph .mcard .mic {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-8);
+  background: var(--s1);
+  color: var(--m1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph .mcard .mt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ph .mcard .mt b {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.ph .mcard .mt small {
+  font-size: 13px;
+  color: var(--m1);
+}
+.ph .mcard .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+}
+.ph .mcard .dot.off {
+  background: var(--color-dot-off);
+}
+.ph .mcard .dot.hold {
+  background: var(--amber);
+}
+.ph .mcard .chev {
+  flex: none;
+  color: var(--m2);
+  margin-right: -2px;
+}
+.ph .mcard .mfoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--m1);
+}
+.ph .mcard .mfoot.words {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.45;
+  padding: 10px 12px 12px;
+}
+.ph .mcard .mfoot.words b {
+  color: var(--tx);
+  font-weight: 600;
+}
+.ph .mcard .mfoot .mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--m2);
+  overflow-wrap: anywhere;
+}
+.ph .mcard .marks {
+  display: inline-flex;
+  flex: none;
+}
+.ph .mcard .marks .amk {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-g);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph .mcard .marks .amk + .amk {
+  margin-left: -6px;
+}
+.ph .mcard .sp {
+  flex: 1;
+}
+.ph .mcard .mwk {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--green);
+}
+.ph .mcard .mwk i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.ph .mcard .mwk.bot {
+  color: var(--tx);
+}
+.ph .mcards .ucard {
+  margin: 0;
+}
+.ph .mblock {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--color-g);
+  padding: 0 6px;
+}
+.ph .mblock .mrow {
+  gap: 12px;
+  padding: 0 6px;
+}
+.ph .mblock .mrow .chev {
+  color: var(--m2);
+}
+.ph .mblock .mfail,
+.ph .mblock .mlook {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+}
+.ph .mblock .mfail {
+  color: var(--red);
+  background: var(--color-redbg);
+}
+.ph .mblock .mlook {
+  color: var(--amber);
+  background: var(--color-amberbg);
+}
+
+/* ---------- Can't reach (p8): the causes as rows, and on a Fold the computer and its keys on the right page ---------- */
+.ph .reach .rgh {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--m2);
+  margin: 10px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.ph .reach .causes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ph .reach .causes li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--tx);
+}
+.ph .reach .cic {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-8);
+  background: var(--s1);
+  color: var(--m1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph .reach .self {
+  margin: 0 0 4px;
+}
+.ph .reach .big.no.red {
+  color: var(--red);
+}
+/* The Fold: two pages with a plain seam between them (no oil: nothing is writing), each page its own column. */
+.reachfd .seam.plain {
+  background: var(--side);
+  border-inline: 1px solid var(--rule);
+}
+.reachfd .half .reach {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.reachfd .who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+.reachfd .who .pcic {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-14);
+  background: var(--s1);
+  color: var(--m1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.reachfd .who b {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.reachfd .who .st {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--m1);
+}
+.reachfd .who .st i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+}
+.reachfd .who .st i.on {
+  background: var(--amber);
+}
+.reachfd .who small {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--m1);
+}
+.reachfd .keys {
+  display: flex;
+  flex-direction: column;
+}
+/* The keys sit in the right page's bottom third, as a phone's do. */
+.reachfd .r .reach .grow:first-child {
+  flex: 1.2;
+}
+
+/* ---------- Connect (p6): three numbered steps and a picture of the computer's card ---------- */
+.ph .reach .csteps {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ph .reach .csteps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tx);
+}
+.ph .reach .csteps .n {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
+  border-radius: 50%;
+  background: var(--s1);
+  color: var(--m1);
+  font: 600 12.5px/24px var(--font-sans);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ph .reach .csteps b {
+  font-weight: 600;
+}
+.ph .reach .grow.cg {
+  flex: 0.6;
+  min-height: 18px;
+}
+.ph .cardpic {
+  margin: 0 auto;
+  width: min(100%, 300px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ph .cardpic .scr {
+  width: calc(100% - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 16px 16px 18px;
+  border: 1px solid var(--ctl);
+  border-bottom: 0;
+  border-radius: var(--radius-10) var(--radius-10) 0 0;
+  background: var(--g);
+}
+.ph .cardpic .cw {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.ph .cardpic .cw b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.ph .cardpic .cw small {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--m1);
+  text-align: left;
+}
+/* A sketch of a code, not a real one: it takes the theme's ink and ground like the rest of the picture. */
+.ph .cardpic .code {
+  flex: none;
+}
+.ph .cardpic .code .plate {
+  fill: var(--g);
+}
+.ph .cardpic .code .mods {
+  fill: var(--tx);
+}
+.ph .cardpic .base {
+  width: 100%;
+  height: 10px;
+  border: 1px solid var(--ctl);
+  border-radius: 0 0 var(--radius-8) var(--radius-8);
+  background: var(--s1);
+}
+.ph .cardpic figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--m2);
+}
+
+/* Connect on an open Fold: the card's picture alone on the right page, in its middle. */
+.ph.cright {
+  left: calc((100vw + 20px) / 2);
+  right: 0;
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  border-left: 1px solid var(--rule);
+}
+.ph.cright .cardpic {
+  width: min(100%, 340px);
+}
+
+/* A note above the keys reads from its icon, not centred. */
+.ph .reach .err {
+  text-align: left;
+}

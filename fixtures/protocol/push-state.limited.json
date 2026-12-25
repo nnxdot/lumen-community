@@ -1,0 +1,12 @@
+{
+  "relay": true,
+  "devices": [
+    {
+      "deviceId": "d-7Fw2",
+      "service": "fcm",
+      "since": 1795000001000
+    }
+  ],
+  "problem": "limited",
+  "problemAt": 1795000009200
+}

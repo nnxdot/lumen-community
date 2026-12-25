@@ -1,0 +1,6 @@
+# Tauri's generated schemas and the sidecar copied in by scripts/build.mjs
+/gen/schemas
+/binaries/lumen-engine-*
+/target
+/binaries/cua-driver-*
+/binaries/.cua-driver-*

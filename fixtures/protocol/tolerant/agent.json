@@ -1,0 +1,35 @@
+{
+  "id": "claude",
+  "name": "Claude Code",
+  "mark": "CC",
+  "installed": true,
+  "version": "2.1.40",
+  "models": [
+    {
+      "id": "opus",
+      "name": "Opus"
+    },
+    {
+      "id": "sonnet",
+      "name": "Sonnet"
+    }
+  ],
+  "defaultModel": "opus",
+  "efforts": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "reviewed",
+    "fullAccess": "sometimes"
+  },
+  "can": [
+    "teleport",
+    "steer"
+  ],
+  "problem": "on-fire",
+  "color": "red"
+}

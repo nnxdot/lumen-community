@@ -1,0 +1,8 @@
+{
+  "botId": "b-Sc2",
+  "kind": "slack",
+  "appToken": "xapp-1",
+  "access": "acceptEdits",
+  "approvals": false,
+  "bind": true
+}

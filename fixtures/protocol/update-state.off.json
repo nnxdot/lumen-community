@@ -1,0 +1,9 @@
+{
+  "setUp": false,
+  "carrier": "app",
+  "version": "0.1.0",
+  "build": 0,
+  "auto": true,
+  "first": false,
+  "phase": "idle"
+}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name={{name}}
+Comment={{comment}}
+Exec=lumen-next %F
+Icon={{icon}}
+Terminal=false
+Categories={{categories}}
+StartupWMClass=lumen-next
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/heic;image/heif;image/avif;application/pdf;text/plain;application/x-mswinurl;

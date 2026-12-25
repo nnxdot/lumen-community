@@ -1,0 +1,28 @@
+// r23-dictionary: the words of Settings → Voice → Dictionary. Plain words, whole sentences (UI-RULES.md section 12).
+
+export const WD = {
+  head: 'Dictionary',
+  yours: 'Your words',
+  help: 'Dictation already knows your agents, models, projects, branches, computers and Lumen’s own words. Add the ones it still gets wrong.',
+  known: (n: number) => `It knows ${n.toLocaleString('en')} words by itself.`,
+  keptOn: (name: string) => `Kept on ${name} and used on every device connected to it.`,
+  word: 'Word',
+  wordPh: 'How it’s written',
+  sounds: 'Sounds like',
+  soundsPh: 'What dictation writes instead (optional)',
+  soundsHelp: 'Separate several with commas.',
+  add: 'Add',
+  save: 'Save',
+  cancel: 'Cancel',
+  change: (w: string) => `Change ${w}`,
+  remove: (w: string) => `Remove ${w}`,
+  none: 'No words of your own yet.',
+  soundsLike: (s: string[]) => `Sounds like ${s.join(', ')}`,
+  added: (w: string) => `Added ${w} to the dictionary.`,
+  saved: (w: string) => `Changed ${w}.`,
+  removed: (w: string) => `Removed ${w} from the dictionary.`,
+  full: (n: number) => `The dictionary holds ${n} words. Remove one to add another.`,
+  tooLong: (n: number) => `A word or a sound is at most ${n} characters.`,
+  tooMany: (n: number) => `A word can have at most ${n} sounds.`,
+  there: (w: string) => `${w} is already in the dictionary.`,
+};

@@ -1,0 +1,15 @@
+{
+  "agentId": "opencode",
+  "machine": "build-box",
+  "update": {
+    "id": "own",
+    "label": "OpenCode's own updater",
+    "commands": [
+      "opencode upgrade"
+    ]
+  },
+  "signInNote": "OpenCode signs in through its own list of providers, which needs its own screen: run opencode auth login in a terminal on build-box, then Check again.",
+  "site": "https://opencode.ai",
+  "foundAt": "~/.opencode/bin/opencode",
+  "chosen": "/home/dev/.opencode/bin/opencode"
+}

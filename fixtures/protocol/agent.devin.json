@@ -1,0 +1,28 @@
+{
+  "id": "devin",
+  "name": "Devin",
+  "mark": "DV",
+  "installed": true,
+  "version": "3000.15.14",
+  "models": [
+    {
+      "id": "adaptive",
+      "name": "Adaptive"
+    }
+  ],
+  "defaultModel": "adaptive",
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "reviewed",
+    "fullAccess": "unasked"
+  },
+  "can": [
+    "files",
+    "plan"
+  ],
+  "apiKey": {
+    "name": "WINDSURF_API_KEY",
+    "own": true
+  }
+}

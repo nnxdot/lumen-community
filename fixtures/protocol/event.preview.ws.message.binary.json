@@ -1,0 +1,8 @@
+{
+  "event": "preview.ws.message",
+  "seq": 42,
+  "data": {
+    "socketId": "pw_1",
+    "data": "AAEC"
+  }
+}

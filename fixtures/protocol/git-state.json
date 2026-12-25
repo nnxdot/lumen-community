@@ -1,0 +1,11 @@
+{
+  "isGit": true,
+  "branch": "main",
+  "upstream": "origin/main",
+  "ahead": 1,
+  "behind": 0,
+  "dirty": true,
+  "remote": "git@github.com:example/lumen.git",
+  "host": "github",
+  "gh": "ready"
+}

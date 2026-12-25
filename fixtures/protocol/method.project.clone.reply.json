@@ -1,0 +1,15 @@
+{
+  "job": {
+    "id": "pj_3Kd9",
+    "kind": "clone",
+    "machineId": "m_mac01",
+    "source": "sample-org/lumen",
+    "path": "/Users/dev/Developer/lumen",
+    "state": "working",
+    "startedAt": 1764068400000,
+    "output": [
+      "Cloning into '/Users/dev/Developer/lumen'...",
+      "Receiving objects:  42% (420/1000)"
+    ]
+  }
+}

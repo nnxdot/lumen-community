@@ -1,0 +1,183 @@
+/* Round 23 settings (lane rest), About as drawn (r23-settings index.html "about", polish 22): one card that opens on
+   what's new (the mark, the build and its state, three lines, Copy details and Check now), the updates' settings as
+   its rows; this computer as one row. Tokens only (docs/THEMES.md). */
+.sett .abhd {
+  padding: 0;
+}
+.sett .abhd .abtop {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 14);
+  padding: calc(var(--spacing) * 16);
+  min-width: 0;
+}
+.sett .abhd .abt2 {
+  flex: none;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.sett .abhd .abtx2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.sett .abhd .abn2 {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 22px;
+  color: var(--color-tx);
+}
+.sett .abhd .abvrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px calc(var(--spacing) * 10);
+  min-width: 0;
+}
+.sett .abhd .abvl {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  text-align: left;
+  cursor: default;
+  user-select: none;
+  border-radius: var(--radius-4);
+}
+.sett .abhd .abst {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.sett .abhd .abdot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-green);
+}
+.sett .abhd .abdot.wait {
+  background: var(--color-amber);
+}
+.sett .abhd .abnewh {
+  margin-top: calc(var(--spacing) * 8);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-m2);
+}
+.sett .abhd .abnew {
+  margin: calc(var(--spacing) * 2) 0 0;
+  padding-left: calc(var(--spacing) * 16);
+  list-style: disc;
+  color: var(--color-m1);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.sett .abhd .abks {
+  display: flex;
+  flex: none;
+  gap: calc(var(--spacing) * 8);
+}
+/* The updates' parts as the card's rows. */
+.sett .abhd .ubare {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--color-rule);
+  background: none;
+}
+.sett .abhd .uset.ubare > .sw {
+  padding: calc(var(--spacing) * 11) calc(var(--spacing) * 16);
+}
+.sett .abhd .uset.ubare > .sw + .sw {
+  border-top: 1px solid var(--color-rule);
+}
+/* This computer (and on a phone, this phone) as one row. */
+.sett .abone {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 12);
+  padding: calc(var(--spacing) * 12) calc(var(--spacing) * 14);
+  min-width: 0;
+}
+.sett .abone .abic {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-7);
+  background: var(--color-s1);
+  color: var(--color-m1);
+}
+.sett .abone .abot {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.sett .abone .abot b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.sett .abone .abot > span {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.sett .abone .gd {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-dot-on);
+}
+.sett .ablinks {
+  display: flex;
+  gap: calc(var(--spacing) * 14);
+  margin: calc(var(--spacing) * -6) 0 calc(var(--spacing) * 4);
+  font-size: 12.5px;
+}
+/* A phone and a Fold: the keys under the words, across the card. */
+.ph .sett .abhd .abtop {
+  flex-wrap: wrap;
+}
+.ph .sett .abhd .abks {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding-left: 58px;
+}
+.ph .sett .abone .abot > span {
+  font-size: 13px;
+  white-space: normal;
+}
+/* A phone's About: the computer's update state and its note inside the same card, with the card's own padding. */
+.sett .abhd > .hd {
+  margin: 0;
+  padding: calc(var(--spacing) * 12) calc(var(--spacing) * 16) calc(var(--spacing) * 4);
+  border-top: 1px solid var(--color-rule);
+}
+.sett .abhd > .snote {
+  margin: 0;
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 16) calc(var(--spacing) * 14);
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Round 24 (item 7): the version line (pressed seven times for the game) is 44 px to a finger, as every control. */
+.ph .sett .abhd .abvl {
+  position: relative;
+}
+.ph .sett .abhd .abvl::after {
+  content: '';
+  position: absolute;
+  inset: -13px -6px;
+}

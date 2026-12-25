@@ -1,0 +1,230 @@
+/* Round 28, lane spending (Sam's 115): the budgets set in place in Settings → Spending (BudgetList, BudgetRow): a row
+   each, what it covers with its spend and bar, its own amount field and a Set or Save key. Colours from the theme's
+   tokens only, corners from the radius tokens; nothing moves. On a computer, a phone and the Fold. */
+.s28bl {
+  container: s28bl / inline-size;
+  min-width: 0;
+}
+.s28blh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.s28blh p {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-m2);
+}
+.s28blh .s28blu {
+  flex: none;
+}
+.s28blu > .k {
+  min-width: 44px;
+}
+.s28blsub {
+  margin: 0;
+  padding: 12px 12px 2px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-m1);
+}
+.s28blnone {
+  margin: 0;
+  padding: 6px 12px 12px;
+  font-size: 12.5px;
+  color: var(--color-m2);
+}
+
+/* a budget's row */
+.s28bud {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 124px auto;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 10px 12px;
+  border-top: 1px solid var(--color-rule);
+  min-width: 0;
+}
+.s28blsub + .s28bud {
+  border-top: 0;
+}
+.s28bui {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  color: var(--color-m1);
+}
+.s28bum {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.s28bum > b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-tx);
+}
+.s28bub {
+  display: block;
+  height: 6px;
+  max-width: 360px;
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.s28bub b {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transform-origin: left center;
+  background: var(--color-acc);
+}
+.s28bub b.t-warn {
+  background: var(--color-amber);
+}
+.s28bub b.t-over {
+  background: var(--color-red);
+}
+.s28bub b.quiet {
+  background: var(--color-ctl);
+}
+.s28bus {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s28bus.t-warn {
+  color: var(--color-amber);
+  font-weight: 500;
+}
+.s28bus.t-over {
+  color: var(--color-red);
+  font-weight: 500;
+}
+.s28buf {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.s28buf .field {
+  width: 100%;
+  text-align: right;
+}
+.s28buf:not(.tok) .field {
+  padding-left: 22px;
+}
+.s28bucur {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--color-m2);
+  pointer-events: none;
+}
+.s28bukey.btn {
+  min-width: 58px;
+  justify-content: center;
+}
+.s28bukey.idle {
+  visibility: hidden;
+}
+.s28buerr {
+  grid-column: 2 / -1;
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--color-red);
+}
+.s28blmore.k {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 44px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-acc);
+  text-align: left;
+}
+.s28blmore > svg {
+  margin-left: auto;
+  color: var(--color-m2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .s28blmore.k:hover {
+    background: var(--color-key-soft);
+  }
+}
+
+/* a phone and the Fold */
+.s28bl.touch .s28bud {
+  grid-template-columns: 24px minmax(0, 1fr) 100px auto;
+  padding: 12px;
+}
+.s28bl.touch .s28bui {
+  width: 24px;
+}
+.s28bl.touch .s28bum > b {
+  font-size: 14.5px;
+}
+.s28bl.touch .s28bus,
+.s28bl.touch .s28blh p,
+.s28bl.touch .s28buerr {
+  font-size: 13.5px;
+}
+.s28bl.touch .s28buf .field {
+  height: 40px;
+  font-size: 16px;
+}
+.s28bl.touch .s28bucur {
+  font-size: 15px;
+}
+.s28bl.touch .s28bukey.btn {
+  height: 40px;
+  min-width: 64px;
+  font-size: 14px;
+}
+.s28bl.touch .s28blsub {
+  font-size: 13px;
+}
+.s28bl.touch .s28blmore.k {
+  height: 46px;
+  font-size: 14px;
+  padding-left: 48px;
+}
+
+/* Narrow (a phone, the Fold, a narrow pane): the help over the switch; last, so it wins over the touch sizes. */
+@container s28bl (max-width: 480px) {
+  .s28blh {
+    flex-wrap: wrap;
+  }
+  /* The key under the field, only while there is something to do; the spend line may wrap. */
+  .s28bud,
+  .s28bl.touch .s28bud {
+    grid-template-columns: 24px minmax(0, 1fr) 104px;
+    gap: 6px 10px;
+  }
+  .s28bukey.btn,
+  .s28bl.touch .s28bukey.btn {
+    grid-column: 3;
+    justify-self: stretch;
+  }
+  .s28bukey.idle {
+    display: none;
+  }
+  .s28bus {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "toolu_e",
+  "kind": "edit",
+  "state": "ok",
+  "startedAt": 1795000008000,
+  "ms": 2100,
+  "path": "src/ThreadStore.kt",
+  "add": 2,
+  "del": 1,
+  "diff": [
+    { "kind": "hunk", "text": "@@ -12,2 +12,3 @@" },
+    { "kind": "context", "old": 12, "new": 12, "text": "fun page() {" },
+    { "kind": "del", "old": 13, "text": "  val n = 60" },
+    { "kind": "add", "new": 13, "text": "  val n = PAGE" },
+    { "kind": "add", "new": 14, "text": "  val more = 10" }
+  ],
+  "diffMore": 120
+}

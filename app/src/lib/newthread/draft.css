@@ -1,0 +1,121 @@
+/* Round 25 (lane draft): New thread as a thread (NewThreadPane, NewPage) and a draft's row in the lists (DraftRows).
+   Colours from the theme's tokens only; sizes from UI-RULES.md and the thread's own rows and boxes. */
+
+/* ---------- a computer: New thread in the thread pane ---------- */
+/* The wrapper keeps the box's own rules (`.ntd …`, newthread.css) and lays nothing out: the bar, the empty
+   conversation and the box are the detail column's rows, as a thread's are. */
+.ntd.ntp {
+  display: contents;
+}
+.ntd.ntp .ntph .crumb .ntt {
+  font: inherit;
+  font-weight: 600;
+  margin: 0;
+  min-width: 0;
+}
+.ntd.ntp .ntph .crumb .ntt.unt {
+  color: var(--color-m2);
+}
+.ntd.ntp .ntempty {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* The box as wide as a thread's, its chips on one row where there is room. */
+.ntd.ntp .ntb {
+  padding: 0 28px;
+}
+.ntd.ntp .ntb .comp.big {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.ntd.ntp .ntn {
+  max-width: 816px;
+  width: 100%;
+  margin: 10px auto 0;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+/* The keys under the box and Start thread, on the box's own width; no rule above them (it is a thread's foot). */
+.ntd.ntp .ntf {
+  border-top: 0;
+  max-width: 816px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 28px 16px;
+  box-sizing: border-box;
+  flex: none;
+}
+.ntd.ntp .ntkeys {
+  min-width: 0;
+  overflow: hidden;
+}
+/* A short window: the chips wrap inside the box rather than run past it. */
+.ntd.ntp .ntr .ntc {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+/* ---------- a phone and the Fold: New thread as a page ---------- */
+.ph .pcomp.ntpc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ph .pcomp.ntpc > .ntl {
+  background: var(--color-g);
+}
+.ph .pcomp.ntpc > .comp {
+  margin: 0;
+  max-width: none;
+}
+.ph .ntpn .ttl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ph .ntpn h1.unt,
+.ph .ntpn .wl.unt {
+  color: var(--color-m2);
+}
+.ph .ntpn .fwt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ph .ntpn .stl.drl,
+.ntph .stl.drl {
+  flex: none;
+}
+
+/* ---------- a draft's row ---------- */
+/* Its mark: the circle drawn with a dashed line round the pen, no fill (the drawing's draft). */
+:root .ir.r10 > .rc.drc,
+:root .ph .pr.r14 > .rc.drc {
+  background: none;
+  border: 1.5px dashed var(--color-m2);
+  color: var(--color-m2);
+  box-sizing: border-box;
+}
+:root .drs .drf > .rc.drc svg {
+  color: var(--color-m2);
+}
+.drs .drf > .s .drw-w {
+  font-weight: 600;
+  color: var(--color-m2);
+}
+.drs .drf > .s .drw-w.go {
+  color: var(--color-work);
+}
+/* The agent's mark faint: nothing runs yet. */
+.drs .drf .ragt.drag {
+  opacity: 0.55;
+}
+.drs.phone .gh.drgh {
+  padding-top: 10px;
+}
+
+/* Wrap complete shortcuts into a clipped second line. The primary action keeps its space. */
+.ntd.ntp .ntkeys { flex-wrap: wrap; height: 24px; row-gap: 8px; }
+.ntd.ntp .ntkeys > span { height: 24px; flex: none; display: inline-flex; align-items: center; gap: 5px; }
+.ntd.ntp .ntgo { flex: none; }

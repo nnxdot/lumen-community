@@ -1,0 +1,9 @@
+{
+  "lines": [
+    { "kind": "hunk", "text": "@@ -1,4 +1,5 @@" },
+    { "kind": "context", "old": 1, "new": 1, "text": "import { api } from './api';" },
+    { "kind": "add", "new": 2, "text": "import { retry } from './retry';" }
+  ],
+  "total": 3,
+  "staged": [{ "at": 0, "staged": "part" }]
+}

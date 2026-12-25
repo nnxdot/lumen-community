@@ -1,0 +1,152 @@
+/* ---------- round 5, lane p4 (Next/docs/reports/R5-P4.md): lists and usage ----------
+   74 rows arrive, 75 numbers count, 76 the selected card slides, 65 the usage card. Motion by transform and opacity
+   only, nothing at rest, still under reduced motion and under Effects: Off (`data-effects="off"` on the root). */
+
+/* 74: a row that arrives fades and rises 6 px in 220 ms; the rows below make room in 220 ms, by the transform each
+   row of a windowed list already stands at. A row drawn arriving where it now is never slides across the others. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.vl > .vi .arrive {
+  animation: rise-in 0.22s var(--ease-out) 0.04s backwards;
+}
+.moving > .vl > .vi {
+  transition: transform 0.22s var(--ease-out);
+}
+.moving > .vl > .vi:has(.arrive) {
+  transition: none;
+}
+:root[data-effects='off'] .vl > .vi .arrive,
+:root[data-effects='off'] .cnt .cdi {
+  animation: none;
+}
+:root[data-effects='off'] .moving > .vl > .vi {
+  transition: none;
+}
+
+/* 76: the one card behind the rows, shown only while it moves; the row's own lift waits under it. */
+.vl > .vlift {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.vl.sliding > .vlift {
+  display: block;
+}
+.vl.sliding > .vi .sel {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* A Fold's rows stand opaque on their ground (for a swipe's colour): clear while the card passes under them. */
+.vl.sliding > .vi .pr {
+  background: transparent !important;
+}
+
+/* 75: a count that rolls. Each digit in its own clipped column; the new digit comes in from below as the number
+   grows (from above as it falls) and the old one leaves the other way, drawn by the new digit's ::before. */
+.cnt {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cnt .cd {
+  display: inline-block;
+  clip-path: inset(0 -2px);
+}
+.cnt .cdi {
+  display: inline-block;
+  position: relative;
+}
+.cnt .cdi.up {
+  animation: cnt-up 0.3s var(--ease-out);
+}
+.cnt .cdi.dn {
+  animation: cnt-dn 0.3s var(--ease-out);
+}
+.cnt .cdi.up::before,
+.cnt .cdi.dn::before {
+  content: attr(data-was) / '';
+  position: absolute;
+  left: 0;
+}
+.cnt .cdi.up::before {
+  bottom: 100%;
+}
+.cnt .cdi.dn::before {
+  top: 100%;
+}
+@keyframes cnt-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes cnt-dn {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+/* 65: the usage card, compact. Each agent's tightest limit, the figure in the meter's text colour and which window
+   it is after it; words where an agent has not run yet. */
+.ucard {
+  cursor: default;
+}
+.usage h5 .ukey {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  margin-block: -4px;
+  margin-right: -6px;
+  padding: 0 4px 0 8px;
+  border-radius: var(--radius-10, 8px);
+  font-weight: 400;
+  color: var(--m2);
+}
+.usage .num .uw {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--m2);
+}
+.usage .num {
+  font-weight: 600;
+}
+.usage .u.first .num {
+  font-weight: 400;
+}
+@media (hover: hover) and (pointer: fine) {
+  .usage h5 .ukey:hover {
+    background: var(--hov);
+    color: var(--tx);
+  }
+}
+/* On a phone's and a Fold's Machines page, a card of its own between the machines and the app's keys. */
+.ph .ucard {
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+}
+.ph .ucard h5 {
+  font-size: 13px;
+}
+.ph .ucard .u {
+  font-size: 13px;
+}
+.ph .ucard .ukey {
+  height: 44px;
+  margin-block: -12px;
+  padding: 0 6px 0 12px;
+}
+
+/* r24-usage (her usage list, the first Claude Code mark half cut on its left): the agent's mark sits outside the
+   box that cuts a long name, so its tile, drawn 2 px round the mark (ui/AgentIcon.svelte), is whole; the row's name
+   part may shrink, so a long name ends in "…" rather than pushing the figure out. */
+.usage .u .un {
+  min-width: 0;
+}

@@ -1,0 +1,294 @@
+/* What a reply can show (round 9, lane reply; THREAD-01): tables, task lists, nested lists, callouts, struck words,
+   and the places math and pictures hold while their modules load. Loaded with Markdown.svelte, so small; the pictures',
+   math's, diagrams' and charts' own styles are in media/media.css, loaded with them. Values from UI-RULES.md: a table
+   is a diff file's card (radius 10, 1 px --line, its head on the card header's fill, rows on --rule), its cells 13 px
+   as key and value rows (14 on a phone); a callout is a tinted card as a request's (radius 10, padding 10 by 14). */
+
+/* ---------- tables: scroll inside themselves when wider than the column ---------- */
+:is(.md, .vc-full) .mdt {
+  margin: 4px 0 12px;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-g);
+  outline: none;
+}
+:is(.md, .vc-full) .mdt table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  font-size: 13px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+:is(.md, .vc-full) .mdt th,
+:is(.md, .vc-full) .mdt td {
+  padding: 6px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-rule);
+  min-width: 56px;
+  max-width: 280px;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+:is(.md, .vc-full) .mdt th {
+  background: var(--color-head);
+  color: var(--color-m1);
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+:is(.md, .vc-full) .mdt tr:last-child td {
+  border-bottom: 0;
+}
+:is(.md, .vc-full) .mdt th + th,
+:is(.md, .vc-full) .mdt td + td {
+  border-left: 1px solid var(--color-rule);
+}
+:is(.md, .vc-full) .mdt .c {
+  text-align: center;
+}
+:is(.md, .vc-full) .mdt .r {
+  text-align: right;
+}
+
+/* ---------- lists: nested, and task boxes ---------- */
+/* Round 17: a list's own marks (Tailwind's reset takes them away: a reply's lists had no bullets or numbers). */
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li::marker {
+  color: var(--color-m1);
+}
+.md li > ul,
+.md li > ol {
+  margin: 2px 0 0;
+}
+/* A list inside a task list keeps its own marks (list-style is inherited). */
+.md li > ul:not(.md-tasks) {
+  list-style: disc;
+}
+.md li > ol {
+  list-style: decimal;
+}
+.md ul.md-tasks {
+  list-style: none;
+  padding-left: 2px;
+}
+.md li.md-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 8px;
+}
+.md li.md-task > .md-li {
+  flex: 1;
+  min-width: 0;
+}
+.md li.md-task > ul,
+.md li.md-task > ol {
+  flex-basis: 100%;
+  /* Under the task's words (its box, 14, and the gap, 8), with room for the marks before them. */
+  padding-left: 42px;
+}
+.md li.md-task .md-box {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: calc((1.55em - 14px) / 2);
+  border: 1px solid var(--color-ctl);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  background: var(--color-g);
+}
+.md li.md-task.md-done .md-box {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+.md li.md-task .md-box svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: var(--color-acc-on);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.md li.md-task.md-done > .md-li {
+  color: var(--color-m1);
+}
+/* Round 17: a key, a footnote's text, raised and lowered words. */
+.md kbd {
+  font: 500 0.85em var(--font-mono, ui-monospace, monospace);
+  padding: 1px 5px;
+  border: 1px solid var(--color-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--color-raise);
+}
+.md .md-fn {
+  font-size: 0.9em;
+  color: var(--color-m1);
+}
+.md sup,
+.md sub {
+  font-size: 0.75em;
+  line-height: 0;
+}
+/* Round 17: a link Lumen doesn't follow (a heading's #anchor, another scheme): its words, the target said when
+   pointed at. */
+:is(.md, .vc-full) .mdtip {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--color-m2);
+  text-underline-offset: 3px;
+}
+.md del {
+  color: var(--color-m1);
+  text-decoration-color: var(--color-m2);
+}
+
+/* ---------- callouts: a note, a tip and what is important on the quiet fill; a warning amber, a caution red ---------- */
+.md .md-call {
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-s1);
+}
+.md .md-callh {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--color-m1);
+  margin-bottom: 2px;
+}
+.md .md-callh svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.md .md-callb {
+  overflow-wrap: anywhere;
+}
+.md .md-call.c-warning {
+  background: var(--color-amberbg);
+  border-color: var(--color-amberline);
+}
+.md .c-warning .md-callh {
+  color: var(--color-amberlab);
+}
+.md .md-call.c-caution {
+  background: var(--color-redbg);
+  border-color: var(--color-redline);
+}
+.md .c-caution .md-callh {
+  color: var(--color-red);
+}
+
+/* ---------- while their modules load: math as its TeX, a picture as its words ---------- */
+.md .tex {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--color-m1);
+}
+.md .mdpic-wait {
+  color: var(--color-m2);
+}
+
+/* ---------- a phone and the Fold ---------- */
+.ph :is(.md, .vc-full) .mdt table {
+  font-size: 14px;
+}
+.ph :is(.md, .vc-full) .mdt th {
+  font-size: 13px;
+}
+.ph :is(.md, .vc-full) .mdt th,
+.ph :is(.md, .vc-full) .mdt td {
+  padding: 8px 12px;
+}
+
+/* Only full reply tables can leave the prose column. Use the scrollport's content
+   width so list toggles, split views and scrollbars all change the available space. */
+.db.conv {
+  container: conversation / inline-size;
+}
+@container conversation (width > 684px) {
+  .msg.ag > .md > .mdt.wide {
+    --table-width: max(100%, min(100cqi, 1040px));
+    width: var(--table-width);
+    max-width: none;
+    margin: 18px calc((100% - var(--table-width)) / 2);
+  }
+  .msg.ag > .md > .mdt.wide th:first-child:nth-last-child(4) {
+    width: 17%;
+  }
+  /* Keep local scrolling for large matrices instead of squeezing every column. */
+  .msg.ag > .md > .mdt.wide:not(.dense) table {
+    width: 100%;
+    table-layout: fixed;
+  }
+}
+.msg.ag > .md > .mdt.wide table {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.msg.ag > .md > .mdt.wide th {
+  font-size: 13px;
+}
+.msg.ag > .md > .mdt.wide :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 11px 15px;
+}
+@container conversation (width <= 684px) {
+  .msg.ag > .md > .mdt.wide thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .msg.ag > .md > .mdt.wide :is(table, tbody, tr, td) {
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    text-align: start;
+    border: none;
+  }
+  .msg.ag > .md > .mdt.wide tr + tr {
+    border-top: 1px solid var(--color-line);
+  }
+  .msg.ag > .md > .mdt.wide td {
+    padding: 10px 15px 0;
+  }
+  .msg.ag > .md > .mdt.wide td:first-child {
+    background: var(--color-head);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .msg.ag > .md > .mdt.wide td:last-child {
+    padding-bottom: 15px;
+  }
+  .msg.ag > .md > .mdt.wide td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--color-m2);
+    font-size: 12px;
+    font-weight: 550;
+  }
+}

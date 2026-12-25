@@ -1,0 +1,586 @@
+/* Settings, Health (HEALTH.md): Check Lumen's lines, Repair by itself and Done by itself, backups, the report and
+   crash records, lumen in a terminal, the restart, and their sheets. Every size is UI-RULES.md's (a card, the 10 by
+   12 rows, the 34 px keys and 28 px small keys, the switch box of Notifications, a failed log line's colours); every
+   colour a token. Loaded with the part. */
+
+/* ---------- Check Lumen ---------- */
+.hl .hlsum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.hl .hlsi {
+  flex: none;
+  display: inline-flex;
+  color: var(--amber);
+}
+.hl .hlsi.ok {
+  color: var(--green);
+}
+.hl .hlst {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.hl .hlst b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.hl .hlst small,
+.hl .hlnever {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.hl .hlsk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.hlsheet .hlsk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hl .hlsk.end,
+.hlsheet .hlsk.end {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+/* The keys stay in view while what is above them scrolls (a short window, a phone): over a ground of their own. */
+.hlsheet .hlsk.end {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: 6px;
+  padding: 8px 0 2px;
+  background: var(--color-pop);
+}
+.hl .hlrows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.hl .hlr,
+.hl .hlb,
+.hlsheet .hlb {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.hl .hlr:first-child,
+.hl .hlb:first-child,
+.hlsheet .hlb:first-child {
+  border-top: 0;
+}
+.hl .hli,
+.hlsheet .hli {
+  flex: none;
+  display: inline-flex;
+  margin-top: 1px;
+  color: var(--m2);
+}
+.hl .hlr.lv-ok .hli,
+.hl .hlr.lv-fixed .hli,
+.hl .hli.ok {
+  color: var(--green);
+}
+.hl .hlr.lv-warn .hli {
+  color: var(--amber);
+}
+.hl .hlr.lv-fail .hli,
+.hl .hlr.lv-couldnt .hli {
+  color: var(--red);
+}
+/* A check that is wrong, or that Repair could not fix, reads as a failed log line does (UI-RULES.md section 6). */
+.hl .hlr.lv-fail,
+.hl .hlr.lv-couldnt {
+  background: var(--color-badline);
+  box-shadow: inset 3px 0 0 var(--red);
+}
+.hl .hlt,
+.hlsheet .hlt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hl .hlt b,
+.hlsheet .hlt b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tx);
+}
+.hl .hlr.lv-fail .hlt b,
+.hl .hlr.lv-couldnt .hlt b {
+  font-weight: 600;
+}
+.hl .hlw,
+.hlsheet .hlw {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.hl .hlf {
+  font-size: 12.5px;
+  color: var(--tx);
+}
+.hl .hlgo {
+  flex: none;
+  align-self: center;
+  font-size: 12.5px;
+  gap: 2px;
+}
+.hl .hlfoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--rule);
+}
+.hl .hlfoot .lk,
+.hl .hlmore {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  gap: 6px;
+}
+
+/* ---------- switch rows: Notifications' box ---------- */
+.hl .sw,
+.hlrep .sw {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 12px;
+  gap: 10px;
+}
+.hl .sw .bx,
+.hlrep .sw .bx {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ctl);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-acc-on);
+  flex: none;
+  margin-top: 2px;
+}
+.hl .sw .bx.on,
+.hlrep .sw .bx.on {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+.hl .sw .bx .ic,
+.hlrep .sw .bx .ic {
+  stroke-width: 3.2;
+}
+.hl .swt,
+.hlrep .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.hl .swt b,
+.hlrep .swt b {
+  font-weight: 500;
+  color: var(--tx);
+  font-size: 13px;
+}
+.hl .swt span,
+.hlrep .swt span {
+  color: var(--m1);
+  font-size: 12.5px;
+}
+
+/* ---------- Done by itself, crash records ---------- */
+.hl .hldid,
+.hlsheet .hldid {
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--rule);
+}
+.hlsheet .hldid {
+  border-top: 0;
+  padding: 0;
+}
+.hl .hlsub {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.hl .hldid ul,
+.hlsheet .hldid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hl .hldid li,
+.hlsheet .hldid li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 12.5px;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.hl .hldid time,
+.hlsheet .hldid time {
+  color: var(--m2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.hl .hldid li.no span,
+.hlsheet .hldid li.no span {
+  color: var(--m1);
+}
+.hl .hlcr em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tx);
+}
+.hl .hlcr code {
+  margin-left: 6px;
+  font: 11.5px var(--font-mono);
+  color: var(--m2);
+}
+.hl .hlnone {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.hl .hlnone.pad,
+.hl .hlmore.pad {
+  margin: 0 12px 8px;
+}
+.hl .hlmore {
+  margin-top: 2px;
+}
+
+.hl .hlfoot .sp {
+  flex: 1;
+}
+.hl .hlno,
+.hlsheet .hlno {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font: 600 11px/17px var(--font-sans, inherit);
+  font-style: normal;
+  color: var(--red);
+  background: var(--color-redbg);
+}
+
+/* ---------- backups ---------- */
+.hl .hlline {
+  margin: 0;
+  padding: 10px 12px 8px;
+  font-size: 12.5px;
+  color: var(--m1);
+  overflow-wrap: anywhere;
+}
+.hl .hlbks,
+.hlsheet .hlbks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hl .hlbks {
+  border-top: 1px solid var(--rule);
+}
+.hl .hlb .hlt b,
+.hlsheet .hlb .hlt b {
+  font-weight: 500;
+}
+.hl .hlbkeys,
+.hlsheet .hlbkeys {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  align-self: center;
+}
+.hl .hlbkeys .lk,
+.hlsheet .hlbkeys .lk {
+  font-size: 12.5px;
+}
+.hl .hlkeys {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+}
+.hl .hlkeys .sp {
+  flex: 1;
+}
+
+/* ---------- a row with its key ---------- */
+.hl .hlrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.hl .hlrow > .btn,
+.hl .hlrow > .lk {
+  flex: none;
+}
+
+/* ---------- lumen in a terminal ---------- */
+.hl .hlterm .hlrow .hli {
+  align-self: flex-start;
+  margin-top: 1px;
+}
+.hl .hlcode {
+  margin: 0 12px 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  background: var(--color-head);
+  font: 12px/1.5 var(--font-mono);
+  color: var(--tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hl .hltry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--m2);
+}
+.hl .hltry code {
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--s1);
+  font: 12px var(--font-mono);
+  color: var(--tx);
+}
+
+/* ---------- the sheets ---------- */
+.hlsheet .hlq {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.hlsheet .hlq.sure {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--red);
+  font-weight: 600;
+}
+.hlsheet .hlq.sure .ic {
+  flex: none;
+  margin-top: 2px;
+}
+.hlsheet .hlp {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--m1);
+  overflow-wrap: anywhere;
+}
+.hlsheet .hlp.warn {
+  color: var(--amber);
+  font-weight: 500;
+}
+.hlsheet .hlcmp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.hlsheet .hlcmp > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.hlsheet .hlcmp span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.hlsheet .hlcmp b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.hlsheet .hlcmp small {
+  font-size: 12px;
+  color: var(--m1);
+}
+.hlsheet .hlcmp > .ic {
+  flex: none;
+}
+.hlrep .hlticks {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.hlrep .hlticks .sw + .sw {
+  border-top: 1px solid var(--rule);
+}
+.hlrep .hlout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 8px;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.hlrep .hlout .ic {
+  flex: none;
+  color: var(--green);
+}
+.hlrep .hltext {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+  outline-offset: 2px;
+  margin: 0;
+  height: 34vh;
+  min-height: 140px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-8);
+  background: var(--color-head);
+  font: 11.5px/1.5 var(--font-mono);
+  color: var(--tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hlrep .hltext[aria-busy='true'] {
+  color: var(--m2);
+}
+.hlrep .hlname {
+  font-size: 12px;
+  color: var(--m2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hlrep .hlsk .sp {
+  flex: 1;
+}
+.hllist .hlb .hlbkeys .lk {
+  display: none;
+}
+
+/* ---------- busy ---------- */
+.hl .ic.spin {
+  animation: hlspin 0.9s linear infinite;
+}
+@keyframes hlspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl .ic.spin {
+    animation: none;
+  }
+}
+
+/* ---------- a phone and a Fold ---------- */
+.ph .hl .hlsum {
+  flex-wrap: wrap;
+}
+.ph .hl .hlsum .hlsk {
+  flex: 1 1 100%;
+}
+.ph .hl .hlsum .hlsk .btn,
+.ph .hl .hlrow > .btn {
+  flex: 1;
+  justify-content: center;
+}
+.ph .hl .hlrow {
+  flex-wrap: wrap;
+}
+.ph .hl .hlrow > .btn {
+  flex: 1 1 100%;
+}
+.ph .hl .hldid li,
+.ph .hlsheet .hldid li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.ph .hl .hlkeys .btn {
+  flex: 1 1 100%;
+  justify-content: center;
+}
+.ph .hl .hlkeys .sp {
+  display: none;
+}
+.ph .hl .hlkeys .lk.red {
+  margin: 0 auto;
+}
+.ph .hlsheet .hlsk.end .btn {
+  flex: 1;
+  justify-content: center;
+}
+.ph .hlrep .hlsk.end {
+  flex-wrap: wrap;
+}
+.ph .hlrep .hlname {
+  flex: 1 1 100%;
+  text-align: center;
+}
+.ph .hlrep .hlsk .sp {
+  display: none;
+}
+/* Round 16 (recover): Health that couldn't be read says why, with Try again. */
+.hl .hlwhy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+.hl .hlwhy span {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hl .hlwhy b {
+  font-weight: 600;
+  color: var(--color-tx);
+}

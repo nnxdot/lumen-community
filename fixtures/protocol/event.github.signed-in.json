@@ -1,0 +1,17 @@
+{
+  "event": "github",
+  "seq": 527,
+  "data": {
+    "machineId": "m-workpc",
+    "status": {
+      "gh": "missing",
+      "login": "sam",
+      "signIn": {
+        "id": "g-2",
+        "state": "signed-in",
+        "url": "https://github.com/login/device"
+      },
+      "via": "lumen"
+    }
+  }
+}

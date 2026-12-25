@@ -1,0 +1,21 @@
+{
+  "name": "github",
+  "on": true,
+  "transport": "stdio",
+  "command": "npx",
+  "args": [
+    "-y",
+    "@modelcontextprotocol/server-github"
+  ],
+  "env": [
+    {
+      "key": "GITHUB_TOKEN",
+      "value": "ghp_example",
+      "secret": true
+    },
+    {
+      "key": "GITHUB_HOST",
+      "value": "github.com"
+    }
+  ]
+}

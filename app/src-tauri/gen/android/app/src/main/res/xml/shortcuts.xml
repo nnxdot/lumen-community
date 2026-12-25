@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A long press on Lumen Next's icon (PLATFORM-17): each opens a place, as a link does (src/links.rs); none acts by
+     itself. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new"
+        android:enabled="true"
+        android:icon="@drawable/ic_stat_lumen"
+        android:shortcutShortLabel="@string/shortcut_new"
+        android:shortcutLongLabel="@string/shortcut_new_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="lumen-next://new"
+            android:targetPackage="fyi.nnx.lumen"
+            android:targetClass="fyi.nnx.lumen.next.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="inbox"
+        android:enabled="true"
+        android:icon="@drawable/ic_stat_lumen"
+        android:shortcutShortLabel="@string/shortcut_inbox"
+        android:shortcutLongLabel="@string/shortcut_inbox_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="lumen-next://inbox"
+            android:targetPackage="fyi.nnx.lumen"
+            android:targetClass="fyi.nnx.lumen.next.MainActivity" />
+    </shortcut>
+</shortcuts>

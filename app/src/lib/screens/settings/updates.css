@@ -1,0 +1,127 @@
+/* Updates (docs/UPDATES.md): About's part, the sidebar's line and the restart question. Tokens only. */
+.sett .upd .ul {
+  margin: 0;
+  padding: 10px 12px 4px;
+  font-size: 13px;
+  color: var(--tx);
+}
+.sett .upd .ust {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: var(--m1);
+  overflow-wrap: anywhere;
+}
+.sett .upd .ust > svg {
+  flex: none;
+  margin-top: 2px;
+}
+.sett .upd .ust > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.sett .upd .ust b {
+  color: var(--tx);
+  font-weight: 600;
+}
+.sett .upd .ust.go > svg {
+  color: var(--green);
+}
+.sett .upd .ust.warn,
+.sett .upd .ust.bad {
+  margin: 6px 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+.sett .upd .ust.warn {
+  background: var(--amberbg);
+  color: var(--amber);
+  align-items: center;
+}
+.sett .upd .ust.bad {
+  background: var(--redbg);
+  color: var(--red);
+}
+.sett .upd .ust.warn b,
+.sett .upd .ust.bad b {
+  color: inherit;
+}
+.sett .upd .uchg {
+  margin: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.sett .upd .uchg p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 8px 10px 4px;
+  font-size: 13px;
+}
+.sett .upd .uchg p span {
+  color: var(--m1);
+}
+.sett .upd .uchg ul {
+  margin: 0;
+  padding: 2px 10px 6px 28px;
+  font-size: 13px;
+  color: var(--tx);
+}
+.sett .upd .uchg li + li {
+  margin-top: 2px;
+}
+.sett .upd .uchg .fl.end {
+  padding: 4px 10px 8px;
+}
+.sett .upd .ucheck {
+  border-top: 1px solid var(--rule);
+}
+.sett .upd .ucheck .snote {
+  padding: 0;
+}
+
+/* The two switches: the rows of Notifications' (notify.css), which this part does not load. */
+.sett .uset .sw {
+  width: 100%;
+  text-align: left;
+  align-items: flex-start;
+  padding: 10px 12px;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+}
+.sett .uset > .sw:first-child {
+  border-top: 0;
+}
+.sett .uset .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sett .uset .swt b {
+  font-weight: 500;
+  color: var(--tx);
+  font-size: 13px;
+}
+.sett .uset .swt span {
+  color: var(--m1);
+  font-size: 12.5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sett .uset .sw:not([disabled]):hover {
+    background: var(--hov);
+  }
+}
+/* Round 25, lane fix, item 3: the bar under a download, an install or a look (ui/UpdBar.svelte), in line with the
+   words above it (after their icon). */
+.ubarw {
+  padding: 2px 0 6px 22px;
+}

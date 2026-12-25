@@ -1,0 +1,122 @@
+/* Lumen's own right-click menu (POLISH.md 64): loaded with it (lazy.svelte.ts). By a pointer or a key it is the
+   app's popover (.pop, .pi, .sepr in inbox.css) with each action's key as keycaps at the right; by a finger it is a
+   small sheet from the bottom with 44 px rows. */
+.pop.cxm {
+  min-width: min(262px, calc(100vw - 16px));
+  max-width: min(360px, calc(100vw - 16px));
+  max-height: min(calc(100dvh - 16px), var(--bits-dropdown-menu-content-available-height, 100dvh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--color-pop);
+}
+.pop.cxm .pi {
+  min-height: 34px;
+  border-radius: var(--radius-8);
+  gap: 10px;
+}
+.pop.cxm .pi > .ic:first-child { flex: none; width: 16px; height: 16px; }
+.pop.cxm .cx-keys {
+  margin-inline-start: auto;
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+  white-space: nowrap;
+  color: var(--color-m1);
+}
+.pop.cxm .sepr { margin: 6px 8px; background: var(--color-rule); }
+.pop.cxm .pi .ell {
+  min-width: 0;
+}
+.pop.cxm .pi .kbd {
+  flex: none;
+}
+.pop.cxm .pi .kbd + .kbd {
+  margin-left: -5px;
+}
+.pop.cxm .pi > .ic:last-child {
+  margin-left: auto;
+}
+
+.cxscrim {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  border: 0;
+  padding: 0;
+  background: var(--color-scrim);
+}
+.cxs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  margin: 0 auto;
+  max-width: 480px;
+  max-height: 72vh;
+  max-height: min(82dvh, calc(100dvh - env(safe-area-inset-top) - 12px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: var(--color-g);
+  border-radius: var(--radius-soft) var(--radius-soft) 0 0;
+  box-shadow: var(--shadow-toast);
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+  outline: none;
+}
+.cxs .grab {
+  display: block;
+  width: 38px;
+  height: 5px;
+  border-radius: var(--radius-6);
+  background: var(--color-ctl);
+  margin: 0 auto 8px;
+}
+.cxs .cxr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-10);
+  font-size: 15.5px;
+  color: var(--color-tx);
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cxs .cxr .ell {
+  flex: 1;
+  min-width: 0;
+}
+.cxs .cxr .ic {
+  flex: none;
+  color: var(--color-m1);
+}
+.cxs .cxr:active {
+  background: var(--color-hov);
+}
+.cxs .cxr:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+.cxs .cxr.red,
+.cxs .cxr.red .ic {
+  color: var(--color-red);
+}
+.cxs .cxr[aria-disabled='true'] {
+  color: var(--color-m2);
+}
+.cxs .cxr small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--color-m2);
+}
+.cxs .cxsep {
+  height: 1px;
+  background: var(--color-rule);
+  margin: 4px 6px;
+}

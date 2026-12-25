@@ -1,0 +1,379 @@
+/* THEMES.md, Settings → Appearance: the themes as cards (ThemesSection.svelte). Built as the theme's three pictures
+   above them are (screens/settings/r9.css .thpic): the card, a 2 px accent ring when chosen, the round mark, the name
+   under the picture. Every colour a token; the pictures inside take the theme's own colours from its file. */
+.sett .lk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding: 8px 14px 12px;
+}
+.sett .lk-foot .lk-sub {
+  margin: 0;
+  flex: 1 1 220px;
+}
+.sett .lk-import {
+  gap: 6px;
+}
+.sett .lk-note {
+  margin: 0 14px 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-8);
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+  font-size: 12.5px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.sett .lk-note.lk-bad {
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+/* Round 23, settings, lane look (polish 1): the looks as cards in a grid, each a mini Lumen in its own colours over
+   its name, the one in use ringed in the accent with a tick, its … key beside the name. The last card is Your own
+   look…. Two across on a phone, as many as fit at 150 px or more on a computer. */
+.sett .lk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 12px 14px 12px;
+  border-top: 1px solid var(--color-rule);
+}
+.sett .lk-grid.touch {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+.sett .lk-list {
+  display: contents;
+}
+.sett .lk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.sett .lk-use {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--color-tx);
+}
+.sett .lk-mini {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 12 / 7;
+  border-radius: var(--radius-8);
+  box-shadow: 0 0 0 1px var(--color-line);
+  overflow: hidden;
+}
+.sett .lk-card.on .lk-mini {
+  box-shadow: 0 0 0 2px var(--color-acc);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sett .lk-card:not(.on) .lk-use:hover .lk-mini {
+    box-shadow: 0 0 0 1px var(--color-m2);
+  }
+}
+.sett .lk-plus {
+  display: grid;
+  place-items: center;
+  background: var(--color-s1);
+  color: var(--color-m1);
+}
+.sett .lk-own.on .lk-plus {
+  color: var(--color-acc-tx);
+}
+.sett .lk-tick {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.sett .lk-foot1 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 34px;
+}
+.sett .lk-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sett .lk-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--color-tx);
+}
+.sett .lk-name.upper {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sett .lk-by {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-m1);
+}
+/* Round 26 (item 51): the card of the theme last refused here says so, in the red of a problem. */
+.sett .lk-by.lk-no {
+  color: var(--color-red);
+}
+.sett .lk-card .lk-more {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--color-m1);
+}
+.ph .sett .lk-card .lk-more {
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+}
+.sett .lk-sep {
+  display: block;
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--color-rule);
+}
+.sett .lk-all {
+  align-self: flex-start;
+  margin: 8px 14px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+}
+.ph .sett .lk-all {
+  min-height: 44px;
+}
+/* The input replaces the whole caption while editing, including its menu.
+   Give the focused field room even when the keyboard reduces the viewport. */
+.sett .lk-card .lk-rename {
+  margin-top: 3px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--color-acc);
+  border-radius: var(--radius-8);
+  background: var(--color-g);
+  color: var(--color-tx);
+  font-size: 14px;
+  scroll-margin-block: 16px;
+}
+.ph .sett .lk-card .lk-rename {
+  height: 42px;
+  font-size: 16px;
+}
+.sett .lk-pop {
+  position: absolute;
+  z-index: 30;
+  right: 0;
+  top: calc(100% - 4px);
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 4px;
+  background: var(--color-pop);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  box-shadow: var(--shadow-menu);
+}
+.sett .lk-pop > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-6);
+  font-size: 13px;
+  color: var(--color-tx);
+  text-align: left;
+  white-space: nowrap;
+}
+.ph .sett .lk-pop > button {
+  height: 44px;
+}
+.sett .lk-pop > button:focus-visible {
+  background: var(--color-hov);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sett .lk-pop > button:hover {
+    background: var(--color-hov);
+  }
+}
+.sett .lk-pop > button.danger {
+  color: var(--color-red);
+}
+.sett .lk-ask {
+  position: absolute;
+  z-index: 31;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  border-radius: var(--radius-8);
+  gap: 6px;
+  padding: 8px;
+  background: var(--color-pop);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.sett .lk-ask p {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--color-tx);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+.sett .lk-ask span {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+.sett .btn.danger {
+  color: var(--color-red);
+}
+.sett .lk-sub {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-m1);
+}
+.sett .lk-sub .lnk {
+  color: var(--color-acc-tx);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sett .lk-hist {
+  margin: 0 14px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  background: var(--color-g);
+}
+.sett .lk-histh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.sett .lk-hist ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 260px;
+  overflow: auto;
+}
+.sett .lk-hist li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 12.5px;
+}
+.sett .lk-hist li:last-child {
+  border-bottom: 0;
+}
+.sett .lk-hv {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  color: var(--color-tx);
+}
+.sett .lk-hv .ell {
+  color: var(--color-m1);
+}
+.sett .lk-hw {
+  color: var(--color-m1);
+  max-width: 200px;
+}
+.sett .lk-hnow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+  padding: 0 6px;
+}
+.sett .lk-yours {
+  margin: 0 14px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+}
+.sett .lk-yoursh {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 8px 10px 14px;
+  color: var(--color-tx);
+  font-size: 13.5px;
+}
+.sett .lk-yoursh > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sett .lk-yoursh small {
+  font-size: 12px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.sett .lk-seg {
+  border-top: 1px solid var(--color-rule);
+}
+/* A phone: the Theme toggle and Make it yours's rows as Effects is (screens/settings/r9.css): the chosen one's name at
+   the row's right, the choice under it at the card's width, each part a finger's width. */
+.ph .sett .throw,
+.ph .sett .lk-seg {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ph .sett .throw .seg3,
+.ph .sett .lk-seg .seg3 {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-self: stretch;
+}
+.ph .sett .throw .seg3 > button,
+.ph .sett .lk-seg .seg3 > button {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+}
+/* Round 28: a row with more than four choices (Effort fill's six) is two rows of three on a phone, so no word is ever
+   broken in the middle ("Spark/le" under a mono face). */
+.ph .sett .lk-seg .seg3.many {
+  flex-wrap: wrap;
+}
+.ph .sett .lk-seg .seg3.many > button {
+  flex: 1 1 30%;
+  overflow-wrap: normal;
+}

@@ -1,0 +1,18 @@
+{
+  "format": "lumen-addon/1",
+  "id": "run-tests",
+  "name": "Run tests",
+  "version": "1.0.0",
+  "description": "When an agent's turn finishes, runs the project's tests (the command you set) and posts whether they passed. It asks you first, exactly as an agent's command would.",
+  "author": "Lumen",
+  "licence": "MIT",
+  "credits": [],
+  "icon": "icon:play",
+  "logic": "logic.js",
+  "parts": [
+    { "kind": "hook", "id": "after-turn", "on": ["computer"], "when": "turn.finished", "match": {}, "handler": "afterTurn" },
+    { "kind": "pane", "id": "setup", "on": ["computer"], "title": "Run tests", "entry": "pane.html", "icon": "icon:play", "scope": "thread" },
+    { "kind": "badge", "id": "result", "on": ["all"], "handler": "badge", "every": 60 }
+  ],
+  "permissions": { "threads": "write", "commands": true, "notify": true, "events": ["turn.finished"] }
+}

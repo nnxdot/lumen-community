@@ -1,0 +1,18 @@
+{
+  "id": "ba-9",
+  "botId": "b-Lm1",
+  "at": 1795000009100,
+  "tool": "job",
+  "outcome": "ok",
+  "jobThreadId": "t-Lb1",
+  "jobEntryId": "e-a2",
+  "kind": "chat",
+  "what": "job",
+  "jobId": "j-4",
+  "said": "Watch the relay tests and tell me when they pass.",
+  "ms": 4100,
+  "agentId": "claude",
+  "usd": 0.03,
+  "tokens": 18200,
+  "calls": 3
+}

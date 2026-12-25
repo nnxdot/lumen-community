@@ -1,0 +1,10 @@
+{
+  "watch": {
+    "number": 12,
+    "tellAgent": true,
+    "mergeWhenGreen": false,
+    "since": 1795602030000,
+    "looked": 1795602120000,
+    "checks": "pending"
+  }
+}

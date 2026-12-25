@@ -1,0 +1,364 @@
+/* Settings, Health as redrawn in round 23 (lane health): the status line's four pills (polish 14), the … menu, the
+   backups' last 14 days (15), the crash records grouped by cause (16), Last fixed with its History, and the terminal's
+   sheet. Every colour a theme token, every corner a radius token, so each look (Phosphor's square corners and pixel
+   icons among them) covers it. Loaded with the part. */
+
+/* ---------- the status line (14) ---------- */
+.hl .hlpills {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.hl .hlpl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.hl .hlpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: 600 12px/1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.hl .hlpill .ic {
+  flex: none;
+}
+.hl .hlpill.t-g {
+  background: var(--color-greenbg);
+  border-color: var(--color-greenline);
+  color: var(--color-green);
+}
+.hl .hlpill.t-a {
+  background: var(--color-amberbg);
+  border-color: var(--color-amberline);
+  color: var(--color-amber);
+}
+.hl .hlpill.t-r {
+  background: var(--color-redbg);
+  border-color: var(--color-redline);
+  color: var(--color-red);
+}
+.hl .hlpill:hover {
+  border-color: currentColor;
+}
+.hl .hlpill[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.hl .hlmenu {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+}
+.hl .hlcheck > .hlnever {
+  border-top: 1px solid var(--color-rule);
+}
+.hl .hlfoot .hlwhen {
+  font-size: 12px;
+  color: var(--color-m2);
+}
+
+/* ---------- by itself ---------- */
+.hl .hlself .hllast {
+  border-top: 1px solid var(--color-rule);
+}
+.hl .hllast .swt {
+  flex: 1;
+  min-width: 0;
+}
+.hl .hllast .swt span.no {
+  color: var(--color-m1);
+}
+.hl .hlno {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-red);
+}
+.hl .hlhist {
+  flex: none;
+}
+
+/* ---------- a section's head with a note or a key on its right ---------- */
+.hl .hlhdr {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.hl .hlhdr h4.hd {
+  margin: 0;
+}
+.hl .hlnote {
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.hl h4.hd:focus {
+  outline: none;
+}
+.hl h4.hd:focus-visible {
+  outline: 2px solid var(--color-acc-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- the backups' last 14 days (15) ---------- */
+.hl .hltl {
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 8px 8px;
+  min-width: 0;
+}
+.hl .hlday {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 10.5px;
+  color: var(--color-m2);
+}
+.hl button.hlday {
+  cursor: pointer;
+  border-radius: var(--radius-4);
+}
+.hl .hlday i {
+  display: block;
+  width: 12px;
+  max-width: 70%;
+  border-radius: var(--radius-4);
+  background: var(--color-acc);
+}
+.hl button.hlday:hover i {
+  background: var(--color-acc-hov);
+}
+.hl .hlday.hand i {
+  background: var(--color-amber);
+}
+.hl .hlday i.miss {
+  height: 12px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--color-line);
+}
+/* Past the week daily backups are kept: one may have been made and not kept, so it is faint, not a gap. */
+.hl .hlday.thin i.miss {
+  height: 3px;
+  box-shadow: none;
+  background: var(--color-rule);
+}
+.hl .hlday.today span {
+  font-weight: 700;
+  color: var(--color-tx);
+}
+.hl .hlday.today i:not(.miss) {
+  outline: 1.5px solid var(--color-acc);
+  outline-offset: 2px;
+}
+.hl .hlday.today.hand i {
+  outline-color: var(--color-amber);
+}
+.hl .hlbk .hlbks {
+  border-top: 1px solid var(--color-rule);
+}
+.hl .hllegend {
+  margin: 0;
+  padding: 0 12px 8px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.hl .hllegend:empty {
+  display: none;
+}
+.hl .hlnone1 {
+  padding-top: 10px;
+}
+.hlsheet .hlkept {
+  margin: 0 0 8px;
+}
+
+/* ---------- crashes grouped by cause (16) ---------- */
+.hl .hlcgs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hl .hlcg + .hlcg {
+  border-top: 1px solid var(--color-rule);
+}
+.hl .hlcgr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.hl .hltile {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-7);
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+.hl .hlcg .hlt b {
+  font-weight: 600;
+}
+.hl .hlcg .hlw em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.hl .hldet {
+  flex: none;
+}
+.hl .hldl {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0 12px 12px 50px;
+  font-size: 12.5px;
+  color: var(--color-tx);
+}
+.hl .hldl dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-m2);
+  padding-top: 1px;
+}
+.hl .hldl dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hl .hldl code {
+  font: 12px/1.5 var(--font-mono);
+  color: var(--color-tx);
+}
+.hl .hlstack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hl .hlclear {
+  font-size: 12.5px;
+}
+
+/* ---------- the terminal's sheet (from the … menu) ---------- */
+.hltermsheet .hlrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 2px 0 10px;
+}
+.hltermsheet .hli.ok {
+  color: var(--color-green);
+}
+.hltermsheet .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hltermsheet .swt b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.hltermsheet .swt span {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.hltermsheet .hlcode {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-8);
+  background: var(--color-head);
+  font: 12px/1.5 var(--font-mono);
+  color: var(--color-tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hltermsheet .hltry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.hltermsheet .hltry code {
+  padding: 1px 6px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-4);
+  background: var(--color-s1);
+  font: 12px var(--font-mono);
+  color: var(--color-tx);
+}
+.hlhistrc .hldid {
+  padding: 8px 0 0;
+}
+
+/* ---------- a phone and a Fold ---------- */
+.ph .hl .hlpl {
+  flex: 1 1 100%;
+}
+.ph .hl .hlpill {
+  height: 30px;
+}
+.ph .hl .hlsum .hlsk .hlmenu {
+  flex: none;
+}
+.ph .hl .hldl {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding-left: 12px;
+}
+.ph .hl .hldl dd + dt {
+  margin-top: 6px;
+}
+.ph .hl .hlcgr {
+  flex-wrap: wrap;
+}
+.ph .hl .hlcgr .hlt {
+  flex: 1 1 calc(100% - 40px);
+}
+.ph .hl .hldet {
+  margin-left: 38px;
+}
+.ph .hl .hlkeys .lk.hlallb {
+  margin: 0 auto;
+}
+
+/* A Health sheet shown as a page in Settings on a computer: its sticky keys over the page's own ground, not the
+   pop-up's (a light band under the keys before). */
+.spage.hlsheet .hlsk.end {
+  background: var(--color-g);
+}
+/* The details' code reads as text in its column: no box of its own, so every value starts at one edge. */
+.hl .hldl code {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+}

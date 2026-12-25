@@ -1,0 +1,119 @@
+/* Round 15, lane desk (docs/reports/R15-DESK.md): several projects in the project picker (item 5) and the thread's top
+   line giving the project's name its room first (item 7). Colours by token only. */
+
+/* ---------- 5: the project picker's key with several chosen, or more than three projects ---------- */
+/* Three marks at most, then how many: "+37" quietly after every project's marks, "5 projects" in ink with several. */
+.pl-pick.k .pl-more {
+  flex: none;
+  margin-left: -3px;
+  color: var(--m2);
+  font-variant-numeric: tabular-nums;
+}
+.pl-pick.k.many .pl-stack {
+  padding-right: 3px;
+}
+
+/* ---------- 5: each project's check box in the menu ---------- */
+/* Over the row's first column (the 18 px where the one chosen project's tick used to be), the row's whole height: a
+   14 px box with a 1 px edge, filled with the accent and a white tick once the project is shown. */
+.pl-pjmenu .pl-rw .pl-tick.k {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  outline: none;
+}
+:is(.pl-pjmenu, .sprw) .pl-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  background: var(--color-pop);
+  box-shadow: inset 0 0 0 1px var(--color-ctl);
+  color: var(--color-acc-on);
+}
+.pl-pjmenu .pl-tick.k.on .pl-box {
+  background: var(--color-acc);
+  box-shadow: none;
+}
+:is(.pl-pjmenu, .sprw) .pl-box .ic {
+  width: 12px;
+  height: 12px;
+}
+.pl-pjmenu .pl-tick.k:focus-visible .pl-box {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pl-pjmenu .pl-tick.k:not(.on):hover .pl-box {
+    box-shadow: inset 0 0 0 1px var(--m2);
+  }
+}
+
+/* ---------- 5: a phone's and the Fold's filter sheet: the check box at each project's row's end ---------- */
+/* The row keeps its 50 px and its rule; the box is 18 px inside a 50 px key a finger can reach, the name's own key
+   stops short of it. */
+.ph .sprw {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+}
+.ph .sprw > .mrow {
+  border-bottom: 0;
+  padding-right: 56px;
+}
+.ph .sprw > .sptick.k {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  outline: none;
+}
+.ph .sprw .pl-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+.ph .sprw .sptick.k.on .pl-box {
+  background: var(--color-acc);
+  box-shadow: none;
+}
+.ph .sprw .sptick.k:focus-visible .pl-box {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.ph .sprw .sptick.k:active .pl-box {
+  transform: scale(0.92);
+}
+
+/* ---------- 7: the thread's top line gives the project's name its room first ---------- */
+/* Sam (r15/7-breadcrumb.jpg): the project was cut to "n.." while the title kept its length. The project's name now
+   shows whole up to about 24 letters (20ch: the width of twenty noughts, about 165 px at 13 px), then
+   shortens; the title is what shortens first, down to 40 px (five letters or so,
+   only for a title longer than eight letters: a short one keeps its own width), and only then the project, down to
+   its icon. Over r11-bar.css's "the project's name gives way first" in the thread's bar and Side by Side's columns,
+   and over inbox.css's 160 px. With no pane open the pane keys fold into More before the project's name
+   is cut (bar/ToolKeys.svelte); with one open they stay to show which (round 14's item 3), and the name gives way
+   there after the title has reached its least. */
+:root .crumb .cp,
+:root .dh.lsk .crumb .cp,
+:root .win .sbs .dh:not(.sbh) .crumb .cp {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 20ch;
+}
+/* A million to one: at a thousand the project still took a fraction of a pixel of a long title's shrink, enough for
+   its name to end in an ellipsis (the pill's lesson in r14-thread.css). */
+:root .crumb > b.ell {
+  flex: 0 1000000 auto;
+}
+:root .crumb > b.ell.long {
+  min-width: 40px;
+}

@@ -1,0 +1,46 @@
+/* The conversation's text (round 9, PLATFORM-37 and SHELL-28; Settings, General, Text in threads): what agents and
+   the person write in a thread, at a size, a code size and in a typeface of the person's choosing. Lumen's own words
+   (the lists, the bars, the keys) keep UI-RULES.md's sizes, which stay locked. The choice is on the root before the
+   first paint (static/accent.js, screens/settings/prefs-r9.ts): nothing here applies until one is made, but the
+   ligatures. Zoom scales a block's words, its lines and its gaps together, so a bigger size keeps its proportions. */
+:root[data-tsize='s'] {
+  --conv-z: 0.9;
+}
+:root[data-tsize='l'] {
+  --conv-z: 1.12;
+}
+:root[data-tsize='xl'] {
+  --conv-z: 1.25;
+}
+:root[data-csize='s'] {
+  --code-z: 0.9;
+}
+:root[data-csize='l'] {
+  --code-z: 1.15;
+}
+:root[data-csize='xl'] {
+  --code-z: 1.3;
+}
+:root[data-tsize] .md,
+:root[data-tsize] .msg .bub {
+  zoom: var(--conv-z, 1);
+}
+/* Code inside: its own size, whatever the words around it are (a zoom inside a zoom multiplies). */
+:root:is([data-tsize], [data-csize]) .md pre,
+:root:is([data-tsize], [data-csize]) .md :not(pre) > code,
+:root:is([data-tsize], [data-csize]) .msg .bub code {
+  zoom: calc(var(--code-z, 1) / var(--conv-z, 1));
+}
+:root[data-tface='mono'] :is(.md, .msg .bub) {
+  font-family: var(--font-mono);
+}
+:root[data-tface='serif'] :is(.md, .msg .bub) {
+  font-family: ui-serif, 'New York', Georgia, 'Noto Serif', 'Times New Roman', serif;
+}
+/* Code ligatures are always on (Sam, 2026-12-04: "make code ligatures a default, remove the toggle entirely"). */
+code,
+pre,
+.mono,
+.cm {
+  font-variant-ligatures: normal;
+}

@@ -1,0 +1,468 @@
+/* Round 5 (POLISH.md 62, 63): New thread as a pop-up and the composer. Loaded with every screen that holds a
+   composer (state/lazy.svelte.ts). The composer's outer box (.comp) keeps its border and ring as they were: the beam
+   (70) is drawn round it from outside by its own lane. */
+/* Round 9's composer and queue (lane turnui), in a file of their own. */
+@import './turn.css';
+:root {
+  --shadow-new: 0 0 0 1px rgba(60, 45, 25, 0.1), 0 24px 60px rgba(60, 45, 25, 0.22), 0 4px 14px rgba(60, 45, 25, 0.08);
+}
+
+/* ---------- 63: the composer ---------- */
+.comp textarea {
+  min-height: calc(13.5px * 1.45 * 2);
+}
+.comp .cr {
+  margin-top: 8px;
+}
+/* The attach key: a round key on a soft fill. */
+.comp .ib.catt {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-s1);
+  color: var(--color-m1);
+}
+.comp .chip.acck,
+.ntk.accm {
+  gap: 0;
+}
+/* The access key's chevron sits inside its tinted chip, as the lock does at the other end (r12-activity, 4): each 9 px
+   in from the chip's edge (its border and 8 px), each 6 px from the words; the chip as wide as before. */
+.accm .acc-chip {
+  padding-left: 8px;
+  padding-right: 27px;
+}
+.accm .chev {
+  margin-left: -22px;
+  position: relative;
+  pointer-events: none;
+}
+/* New thread's key (no gap of its own) ends where its chip does, so the chip never spills out of it. */
+.ntk.accm .chev {
+  margin-right: 9px;
+}
+.accm .chev,
+.ntk .chev,
+.comp .mdl .chev {
+  color: var(--color-m2);
+  flex: none;
+}
+/* One key for agent, model and effort: "Claude Code · Opus 5.5 · High". */
+.comp .mdl.agm {
+  height: 30px;
+  padding: 0 8px 0 9px;
+  border: 1px solid var(--color-line);
+  border-radius: 15px;
+  gap: 6px;
+  min-width: 0;
+  flex: 0 1 auto;
+  color: var(--color-m1);
+}
+.comp .mdl .mdlt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.comp .mdl .agn {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.comp .cr {
+  min-width: 0;
+}
+/* Round 29 (Sam's 140: "long enough model names on mobile in general cuts off the access level off screen"). The keys'
+   band is a whole row of the box (r26-box.css, flex 1 0 100%), and as a flex item it would not go narrower than its
+   words (min-width auto, the model's words unbroken), so a long model pushed the band, and the access key at its end,
+   past the box. Held to the box, the row's keys share its width: the model's words give way (an ellipsis; then
+   phone/fit-row.ts folds the access key to its lock, then the effort's word), and the access key stays whole. */
+.comp.ftb.inrow > .cin > .ctbw,
+.ph .comp.ftb.inrow > .cin > .ctbw {
+  min-width: 0;
+}
+:root .comp.ftb .ctbw > .cr.ctb {
+  min-width: 0;
+  max-width: 100%;
+}
+.comp.ftb .ctb .accm {
+  flex: none;
+}
+.comp .send,
+.comp .stop {
+  flex: none;
+}
+/* A phone and a Fold: the agent's mark stands for its name where a model is shown, so the model stays readable. */
+.ph .comp .mdl.agm {
+  display: inline-flex;
+  height: 36px;
+  border-radius: 18px;
+}
+.ph .comp .agm .mdlt:has(.mdx) .agn,
+.ph .comp .agm .mdx:first-of-type .dsep {
+  display: none;
+}
+.ph .comp .agm .mdx:first-of-type {
+  margin-left: 0;
+}
+/* ---------- the menus: model, agent, access ---------- */
+.pop.mmenu,
+.pop.amenu {
+  min-width: 260px;
+  max-width: 340px;
+  max-height: min(460px, calc(100vh - 32px));
+  overflow-y: auto;
+}
+.pop.amenu {
+  width: 340px;
+}
+.pop .pi.k {
+  text-align: left;
+}
+.pop .pi .mq {
+  font-size: 12px;
+  color: var(--color-m2);
+  white-space: nowrap;
+  flex: none;
+}
+.pop .pi .tick {
+  color: var(--color-acc-tx);
+  flex: none;
+}
+.pop .pi[aria-checked='true'] {
+  background: var(--color-s1);
+}
+.pop .pi[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.pop .pi.k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+.pop .pi .nleft {
+  flex: none;
+}
+.mfind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-m2);
+}
+.mfind input {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-tx);
+  background: none;
+  outline: none;
+}
+.mfind:focus-within {
+  color: var(--color-tx);
+}
+.mfind input::placeholder {
+  color: var(--color-m2);
+}
+.mfind input::-webkit-search-cancel-button {
+  display: none;
+}
+.mback {
+  color: var(--color-m1);
+  font-weight: 600;
+}
+.mnone {
+  padding: 8px 10px;
+  font-size: 12.5px;
+  color: var(--color-m2);
+}
+/* Effort: a small segmented choice. */
+.mseg {
+  display: flex;
+  gap: 2px;
+  padding: 0 6px 6px;
+}
+.mseg button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.mseg button[aria-checked='true'] {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+/* The access levels: two lines, the icon in a small tinted tile, the name in its colour. */
+.pop .pi.lvrow {
+  height: auto;
+  min-height: 48px;
+  padding: 7px 10px;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.lvt {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.lvt.lv-plan {
+  background: var(--color-askbg);
+  color: var(--color-ask);
+}
+.lvt.lv-edit {
+  background: var(--color-amberbg);
+  color: var(--color-amber);
+}
+.lvt.lv-auto {
+  background: var(--color-greenbg);
+  color: var(--color-green);
+}
+.lvt.lv-full {
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+.lvw {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.lvn {
+  font-weight: 600;
+  font-size: 13px;
+}
+.lvl {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-m1);
+  white-space: normal;
+}
+.lvrow.lv-plan .lvn {
+  color: var(--color-lv-plan);
+}
+.lvrow.lv-edit .lvn {
+  color: var(--color-lv-edit);
+}
+.lvrow.lv-auto .lvn {
+  color: var(--color-lv-auto);
+}
+.lvrow.lv-full .lvn {
+  color: var(--color-lv-full);
+}
+.pop .pi.lvrow .ic {
+  width: 15px;
+  height: 15px;
+}
+.pop .pi.lvrow > .ic:first-child {
+  color: var(--color-m1);
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.lvrow > .kbd {
+  flex: none;
+  position: relative;
+}
+/* Full access fills from the left while it is held. */
+.lvrow.lv-full::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-redbg);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.lvrow.lv-full.holding::before {
+  transform: scaleX(1);
+  transition: transform 600ms linear;
+}
+.lvrow.lv-full > * {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lvrow.lv-full.holding::before {
+    transition: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .pop .pi.k:not([aria-disabled='true']):hover {
+    background: var(--color-hov);
+  }
+  .mseg button:not([aria-checked='true']):hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+  .comp .ib.catt:hover {
+    background: var(--color-s2);
+    color: var(--color-tx);
+  }
+  .comp .mdl.agm:hover {
+    border-color: var(--color-ctl);
+  }
+  .ntk.k:hover {
+    border-color: var(--color-ctl);
+    background: var(--color-s1);
+  }
+  .ctools .tk:hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+  .ntf .btn.quiet:hover {
+    background: var(--color-hov);
+  }
+}
+/* To a finger each row is 44 px. */
+[data-layout='phone'] .pop .pi.k,
+[data-layout='fold'] .pop .pi.k {
+  min-height: 44px;
+  flex: none;
+}
+[data-layout='phone'] .mseg button,
+[data-layout='fold'] .mseg button {
+  height: 44px;
+  padding: 0 14px;
+}
+/* ---------- 62: New thread's box (round 25: in the thread pane, NewThreadPane; it was a pop-up) ---------- */
+.ntopen {
+  flex: 1;
+  margin-left: 10px;
+}
+.ntb {
+  padding: 0 24px;
+}
+/* The big field's box is newthread.css's (round 9, p1). r13-desk: the rule that drew it with no box of its own is gone;
+   it weighed as much as newthread.css's box, so once newthread.css loaded first, a box with words in it and the
+   keyboard elsewhere (a click in the pop-up, Alt+Tab) lost its border, corners and padding to it. */
+.ntd .comp.big textarea {
+  font-size: 15px;
+  min-height: calc(15px * 1.45 * 4);
+  max-height: calc(15px * 1.45 * 10);
+}
+.ctools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0 0 -8px;
+  cursor: default;
+}
+.ctools .tk {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.ctools .tk .at {
+  font: 600 14px/1 var(--font-mono);
+  width: 15px;
+  text-align: center;
+}
+.ntc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--color-rule);
+}
+.ntk {
+  height: 30px;
+  max-width: 280px;
+  padding: 0 9px 0 9px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--color-tx);
+  background: var(--color-g);
+  white-space: nowrap;
+  min-width: 0;
+}
+.ntk > .ell {
+  min-width: 0;
+}
+.ntk .mdx {
+  color: var(--color-m2);
+  flex: none;
+}
+.ntk[data-state='open'] {
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 3px var(--color-acc-ring);
+}
+.ntk.still {
+  color: var(--color-m1);
+  border-style: dashed;
+  border-color: var(--color-line);
+}
+.ntk.nta {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ntk.nta .acc-chip {
+  height: 30px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.ntk.nta[data-state='open'] .acc-chip {
+  box-shadow: 0 0 0 3px var(--color-acc-ring);
+}
+.ntk .nleft {
+  font-size: 11px;
+  font-weight: 600;
+}
+.ntn {
+  padding: 0 24px 12px;
+}
+.ntd .demohint {
+  font-size: 12px;
+  color: var(--color-m1);
+  margin: 0;
+}
+.ntf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 16px 24px;
+  border-top: 1px solid var(--color-rule);
+}
+.ntf .sp {
+  flex: 1;
+}
+.ntkeys {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.ntkeys .kbd + .kbd {
+  margin-left: -2px;
+}
+.ntkeys .dotsep {
+  margin: 0 4px;
+}
+.ntf .btn.quiet {
+  color: var(--color-tx);
+  background: none;
+}
+/* The beam and the shimmer hold still while something covers them (`data-covered` on the root). */
+:root[data-covered] .bmr *,
+:root[data-covered] .shq * {
+  animation-play-state: paused !important;
+}

@@ -1,0 +1,50 @@
+/* Round 23 (lane shell): Settings on a phone and a Fold. Each group's name over its card (drawing "nav"), and
+   Search's results with the pane and section under each, the typed words marked (polish 23). Tokens only. */
+.ph .s14 .sgh {
+  margin: 0 4px 8px;
+  font: 500 13px var(--font-sans);
+  color: var(--color-m2);
+}
+.ph .s14 .sresn {
+  margin: 0 4px 8px;
+  font-size: 13px;
+  color: var(--color-m2);
+}
+.ph .s14 .srw.sres {
+  height: auto;
+  min-height: 58px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.ph .s14 .sres .srt2 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.ph .s14 .sres .srt2 small {
+  font: 400 13px var(--font-sans);
+  color: var(--color-m2);
+}
+.ph .s14 .sres.lit {
+  background: var(--color-chosen, var(--color-raise));
+}
+.ph .s14 .sres mark {
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+  border-radius: var(--radius-3);
+  padding: 0 1px;
+}
+.fd .s14 .srw[aria-current="page"] {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.fd .s14 .srw[aria-current="page"] .sn {
+  color: inherit;
+  font-weight: 600;
+}
+.ph .pdet.s14 {
+  padding-bottom: calc(max(var(--sab), var(--kb)) + 40px);
+  scroll-padding-bottom: calc(var(--kb) + 16px);
+}

@@ -1,0 +1,45 @@
+{
+  "schedule": {
+    "id": "sc-n1",
+    "name": "Nightly build",
+    "projectId": "p-Rk3vX9",
+    "agentId": "claude",
+    "model": "opus",
+    "effort": "high",
+    "access": "auto",
+    "worktree": true,
+    "text": "Check the nightly build and fix what failed. Start with @ci/nightly.yml",
+    "when": {
+      "kind": "daily",
+      "time": "09:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "thread": "new",
+    "overlap": "skip",
+    "catchUp": 60,
+    "dayMost": 24,
+    "on": true,
+    "by": "person",
+    "createdAt": 1795392000000,
+    "updatedAt": 1795392000000,
+    "nextAt": 1795683600000,
+    "failures": 1,
+    "last": {
+      "id": "sr-a2",
+      "scheduleId": "sc-n1",
+      "dueAt": 1795510800000,
+      "at": 1795510800000,
+      "state": "failed",
+      "threadId": "t-Q2",
+      "detail": "npm test exited with 1",
+      "endedAt": 1795510860000
+    },
+    "look": "failed"
+  }
+}

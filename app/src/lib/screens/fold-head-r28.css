@@ -1,0 +1,11 @@
+/* Round 28 (lane small, Sam's 122): one place and one way for every fold's arrow in the lists. The chevron is the
+   last thing in the head, at its right end, after the name, the count and the hairline a computer's head draws to the
+   edge; it points down when open and right when folded (the turn is r9-inbox.css's, .gh.fold .fch). The Group key's
+   heads (inbox/grouping.css) and Done (inbox/groups.css) follow the same rule; this is a project's folder and the
+   Archived group in the Threads list. */
+.gh.fold > .fch.fend {
+  order: 1;
+  flex: none;
+  margin-left: auto;
+  color: var(--color-m2);
+}

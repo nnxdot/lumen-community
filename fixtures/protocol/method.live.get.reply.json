@@ -1,0 +1,48 @@
+{
+  "machineId": "m-Qx81",
+  "machine": "Mac mini",
+  "at": 1795000020000,
+  "threads": [
+    {
+      "threadId": "t-Rl4",
+      "title": "Fix relay retry backoff",
+      "agentId": "codex",
+      "agent": "Codex",
+      "projectId": "p-relay",
+      "project": "relay",
+      "color": "#2f9e8f",
+      "state": "asks",
+      "startedAt": 1795000001000,
+      "tool": "run",
+      "pendingId": "q-7Ua"
+    },
+    {
+      "threadId": "t-Zp4mQ1",
+      "title": "Paged thread list",
+      "agentId": "claude",
+      "agent": "Claude Code",
+      "projectId": "p-lumen",
+      "project": "lumen",
+      "color": "#7c3aed",
+      "iconV": "3f2a",
+      "state": "working",
+      "startedAt": 1795000005000,
+      "step": {
+        "kind": "edit",
+        "what": "ThreadStore.kt"
+      },
+      "planDone": 5,
+      "planOf": 8
+    },
+    {
+      "threadId": "t-Sp9",
+      "title": "Spring launch page",
+      "agentId": "opencode",
+      "agent": "OpenCode",
+      "state": "done",
+      "startedAt": 1795000000000,
+      "endedAt": 1795000019000,
+      "files": 6
+    }
+  ]
+}

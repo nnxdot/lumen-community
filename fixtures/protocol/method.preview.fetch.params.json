@@ -1,0 +1,15 @@
+{
+  "forwardId": "pf_1",
+  "method": "GET",
+  "path": "/src/main.ts?t=1",
+  "headers": [
+    [
+      "Accept",
+      "*/*"
+    ],
+    [
+      "Origin",
+      "http://localhost:5173"
+    ]
+  ]
+}

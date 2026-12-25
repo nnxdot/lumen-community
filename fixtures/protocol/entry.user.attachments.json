@@ -1,0 +1,23 @@
+{
+  "type": "user",
+  "id": "e-u3",
+  "at": 1795000000000,
+  "text": "The upload test fails one run in five. Find out why.",
+  "attachments": [
+    {
+      "id": "a-Pq7Xw2",
+      "name": "screenshot.png",
+      "mime": "image/png",
+      "size": 48213,
+      "kind": "image"
+    },
+    {
+      "id": "a-Lm3",
+      "name": "build.log",
+      "mime": "text/plain",
+      "size": 9120,
+      "kind": "file"
+    }
+  ],
+  "checkpoint": "9f1c2b7e4d3a5f60718293a4b5c6d7e8f9012345"
+}

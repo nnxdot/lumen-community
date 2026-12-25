@@ -1,0 +1,109 @@
+/* r16-devin: an agent that isn't installed (AgentMissing.svelte): what it is and how to get it, under its row in
+   Settings → Agents, its line in the first open, and New thread's note; the "Through ACP" word beside Devin's name. */
+.amiss {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 14px 11px 40px;
+}
+.amiss .amw {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.amiss .amw b {
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.amiss .amlk {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.amiss .amkeys {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.amiss .amkeys .lk {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.amiss .amlm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.amiss.compact {
+  margin: 0;
+  padding: 2px 0 8px 26px;
+}
+.ntn .amiss.compact {
+  padding: 0;
+}
+.ph .sett .arow.phone .amiss {
+  margin-left: 14px;
+}
+.ph .sett .arow.phone .amiss .amkeys .btn {
+  flex: 1 1 100%;
+  margin: 0;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  justify-content: center;
+}
+.ph .sett .arow.phone .amiss .amw,
+.ph .sett .arow.phone .amiss .amkeys .lk {
+  font-size: 13.5px;
+}
+.ph .sett .arow.phone .amiss .amkeys .lk {
+  min-height: 44px;
+}
+.sett .arow .athru {
+  font-size: 12px;
+  color: var(--color-m1);
+  white-space: nowrap;
+}
+/* r16-devin: an agent's environment line whose read failed: the reason, and Try again (AgentEnvPart.svelte). */
+.sett .arow .aekv .aefail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-amberlab);
+  overflow-wrap: anywhere;
+}
+.sett .arow .aekv .aefail {
+  flex: 1 1 auto;
+}
+.sett .arow .aekv .aeagain {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* With values kept, the reason takes the next line where the row is narrow. */
+.sett .arow .aekv dd:has(.aefail) {
+  flex-wrap: wrap;
+}
+
+/* r17-agents: on touch the version line is a row whose version gives way first, so "Through ACP" stays whole. */
+.sett .agent .avl {
+  display: flex;
+  min-width: 0;
+  white-space: pre;
+}
+.sett .agent .avl > .ell {
+  min-width: 0;
+}
+.sett .agent .avl > .athru {
+  flex: none;
+}

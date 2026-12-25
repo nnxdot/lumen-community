@@ -1,0 +1,14 @@
+{
+  "id": "p_8Lumen01",
+  "scripts": [
+    {
+      "name": "Setup",
+      "command": "npm ci",
+      "setup": true
+    },
+    {
+      "name": "Dev server",
+      "command": "npm run dev -- --port $PORT"
+    }
+  ]
+}

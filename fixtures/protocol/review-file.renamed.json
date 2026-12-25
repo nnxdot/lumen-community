@@ -1,0 +1,10 @@
+{
+  "path": "src/uploader.ts",
+  "status": "renamed",
+  "from": "src/upload-old.ts",
+  "add": 0,
+  "del": 0,
+  "binary": false,
+  "viewed": false,
+  "lines": 0
+}

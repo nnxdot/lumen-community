@@ -1,0 +1,4 @@
+/* Settings' Import section's tile (IMPORT.md): one of the tiles' own colours, as Health took Projects'. */
+.stile.t-import {
+  background: var(--color-tile-devices);
+}

@@ -1,0 +1,27 @@
+{
+  "event": "import",
+  "seq": 610,
+  "data": {
+    "job": {
+      "id": "imp-Qe4mZ",
+      "app": "claude",
+      "state": "writing",
+      "startedAt": 1795300000000,
+      "total": 215,
+      "done": 120,
+      "added": 110,
+      "updated": 4,
+      "projects": 3,
+      "skipped": [
+        {
+          "why": "unreadable",
+          "count": 2
+        },
+        {
+          "why": "empty",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

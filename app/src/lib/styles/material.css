@@ -1,0 +1,234 @@
+/* The native shell enables material only on supported, accessible main windows.
+   Sidebar mode is shared by every navigation column. Whole app adds work surfaces,
+   then overlays, whose stronger tint and local blur keep underlying text out of focus. */
+:root {
+  --color-ground-list-mat: rgb(238 235 228 / 0.55);
+  --color-ground-side-mat: rgb(231 228 221 / 0.9);
+  --color-side-hov-mat: rgb(255 255 255 / 0.38);
+  --color-side-sel-mat: rgb(255 255 255 / 0.62);
+  --color-rule-mat: rgb(60 45 25 / 0.13);
+  /* The thread on the material (Sam, 2026-11-29, translucency/full/): its ground, the bar over it, the cards, code and
+     command cards on it (the drawing's frost), and the message box, more solid than drawn. */
+  --color-ground-detail-mat: color-mix(in srgb, var(--color-ground-detail) 55%, transparent);
+  --color-bar-mat: rgb(251 250 247 / 0.72);
+  --color-frost-mat: rgb(255 255 255 / 0.68);
+  --color-frost-s1-mat: color-mix(in srgb, var(--color-s1) 68%, transparent);
+  --color-comp-mat: rgb(255 255 255 / 0.94);
+  /* A change's added lines in the conversation (the join of r12-activity and mica): the steps a working turn shows open
+     have no card, so their green count meets the thread's own 55% (4.37:1 at the darkest placement); the green a chosen
+     row uses holds there. */
+  --color-add-mat: var(--color-addsel);
+  /* The thread's own grounds as the theme has them, for what stays opaque inside it (menus, pop-ups, dialogs). */
+  --mat-g0: var(--color-g);
+  --mat-head0: var(--color-head);
+  --mat-s10: var(--color-s1);
+  /* r13-desk (Sam's 12, "Mica is there but very unnoticeable"): the list's fill came down from 90% to the thread's
+     55% in light (66% to 50% in dark), so the material shows behind the list as it does behind the thread. The words
+     that fell under 4.5:1 there over the drawing's wallpaper were darkened on the list instead of raising the fill:
+     the amber "Asks to run" (3.97:1 at 50%), the blue count (4.17), the green "#411 passing" (4.29) and the third grey
+     (4.32). Dark held at 50% with today's colours. */
+  --color-amber-mat: rgb(128 68 0);
+  --color-blue-mat: rgb(33 82 170);
+  --color-green-mat: rgb(24 105 64);
+  --color-m2-mat: color-mix(in srgb, var(--color-m2) 88%, var(--color-tx));
+}
+:root[data-theme='dark'] {
+  --color-ground-list-mat: rgb(20 19 18 / 0.5);
+  --color-ground-side-mat: rgb(18 16 15 / 0.66);
+  --color-side-hov-mat: rgb(255 255 255 / 0.04);
+  --color-side-sel-mat: rgb(255 255 255 / 0.07);
+  --color-rule-mat: rgb(255 255 255 / 0.07);
+  --color-ground-detail-mat: color-mix(in srgb, var(--color-ground-detail) 50%, transparent);
+  --color-bar-mat: rgb(30 29 27 / 0.58);
+  --color-frost-mat: rgb(41 39 36 / 0.62);
+  --color-frost-s1-mat: color-mix(in srgb, var(--color-s1) 62%, transparent);
+  --color-comp-mat: color-mix(in srgb, var(--color-raise) 92%, transparent);
+  --color-add-mat: var(--color-green);
+  --color-amber-mat: var(--color-amber);
+  --color-blue-mat: var(--color-blue);
+  --color-green-mat: var(--color-green);
+  --color-m2-mat: var(--color-m2);
+}
+/* The window's own ground lets the material through. */
+:root[data-material='on'],
+:root[data-material='on'] body {
+  background: transparent;
+}
+/* What stands in the window's columns while a place loads has no ground of its own: the thread's, as before. */
+:root[data-material='on'] .win > div:not([class]) {
+  background: var(--color-ground-detail);
+}
+/* The list (and the Review's files and the bots' list in its column), unless it is shown over the thread. */
+:root[data-material='on'] .win:not(.lspeek) :is(.lst, .gcol, .schcol) {
+  background: var(--mat-list);
+  border-right-color: var(--color-rule-mat);
+  /* The list's words on its fill (r13-desk): each by both of its names. */
+  --color-amber: var(--color-amber-mat);
+  --amber: var(--color-amber-mat);
+  --red: color-mix(in srgb, var(--color-red) 91%, var(--color-tx));
+  --color-blue: var(--color-blue-mat);
+  --blue: var(--color-blue-mat);
+  --color-green: var(--color-green-mat);
+  --green: var(--color-green-mat);
+  --color-m2: var(--color-m2-mat);
+  --m2: var(--color-m2-mat);
+}
+:root[data-material='on'] .win:not(.lspeek) > .lst .pl-foot {
+  border-top-color: var(--color-rule-mat);
+}
+:root[data-material='on'] .win:not(.lspeek) > .lst .pl-k.k .pl-b,
+:root[data-material='on'] .win:not(.lspeek) > .lst .pl-mi em {
+  box-shadow: 0 0 0 2px var(--mat-list);
+}
+:root[data-material='on'] .win:not(.lspeek) > .lst .pl-pick.k .pl-stack .pji {
+  box-shadow: none;
+}
+/* The list's own soft fills (the chosen row, a row under the pointer, the chosen place and chip, Settings' key on): the
+   ink over the list's ground, as today, and opaque, so the words on them hold today's contrast over any desktop. */
+:root[data-material='on'] .win:not(.lspeek) > .lst :is(.pl-k.k.on, .pl-chip.k.on, span.pl-chip.on, .pl-set.on) {
+  background: linear-gradient(color-mix(in srgb, var(--color-tx) 10%, transparent) 0 0), var(--color-ground-list);
+}
+:root[data-material='on'] .win:not(.lspeek) > .lst .ir.r10.sel:not(.pk9) {
+  background: var(--color-raise);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-material='on'] .win:not(.lspeek) > .lst .irw .ir.r10:not(.sel):not(.pk9):hover {
+    background: linear-gradient(color-mix(in srgb, var(--color-tx) 4%, transparent) 0 0), var(--color-ground-list);
+  }
+  :root[data-material='on'] .win:not(.lspeek) > .lst .ir.r10.sel:not(.pk9):hover {
+    background: var(--color-raise);
+  }
+}
+/* These two places own a grid behind both columns. Clear the backing layer
+   even in sidebar mode, leaving their independent right column opaque. */
+:root[data-material='on'] .win > :is(.gplace,.schplace) {
+  background:transparent;
+}
+:root[data-material='on']:not([data-material-sidebar]) .win > div:not([class]) {
+  background:var(--mat-detail);
+}
+:root[data-material='on'][data-dots] .win:not(:has(> .det)) {
+  background:transparent;
+}
+:root[data-material='on'][data-material-sidebar][data-dots] .win > .det {
+  background:var(--color-ground-detail);
+}
+:root[data-material='on'] .win.lspeek > .lst {
+  background:var(--mat-overlay);
+  backdrop-filter:blur(22px);
+}
+
+/* The detail column also hosts Review, Bots, New Thread and empty or loading
+   states. Derive its surfaces here so nested pages inherit the same material. */
+:root[data-material='on']:not([data-material-sidebar]) .win > :is(.det,.spplace,.gplace,.schplace) {
+  --color-ground-detail: var(--mat-detail);
+  --color-g: var(--mat-sheet);
+  --g: var(--mat-sheet);
+  --color-head: var(--mat-sheet);
+  --color-raise: var(--mat-card);
+  --color-raise-bar: var(--mat-card);
+  --color-s1: var(--color-frost-s1-mat);
+  --s1: var(--color-frost-s1-mat);
+}
+:root[data-material='on']:not([data-material-sidebar]) .win > :is(.det,.spplace) {
+  background-color:var(--mat-detail);
+}
+:root[data-material='on']:not([data-material-sidebar]) .win .det :is(.dh,.sdh,.sbh) {
+  background-color:var(--mat-sheet);
+  border-bottom-color:var(--color-rule-mat);
+}
+:root[data-material='on']:not([data-material-sidebar]) .win .det :is(.pvw,.fsw,.sdw,.sbs,.sbc,.ghv) {
+  background-color:var(--mat-detail);
+}
+:root[data-material='on']:not([data-material-sidebar]) .win .db.conv .ad {
+  color: var(--color-add-mat);
+}
+:root[data-material='on']:not([data-material-sidebar]) .win .det :is(.comp,.aside-entry) {
+  background-color:var(--mat-composer);
+}
+
+:root[data-material='on']:not([data-material-sidebar]) .win .det .bots {
+  background-color:transparent;
+}
+
+/* Dialogs and menus may be portaled directly under body. Keep the frosted
+   layer on the floating surface only, never on the scrolling conversation. */
+:root[data-material='on']:not([data-material-sidebar]) body :is(.dialog,.sdlg,.pop,.menu,.cpop,.lk-pop,dialog[open],[role='dialog']:not(.sdw),[role='alertdialog']:not(.card)) {
+  --color-g:var(--mat-g0);
+  --g:var(--mat-g0);
+  --color-s1:var(--mat-s10);
+  --s1:var(--mat-s10);
+  --color-head:var(--mat-head0);
+  --color-raise:var(--mat-card);
+  background-color:var(--mat-overlay);
+  backdrop-filter:blur(22px);
+}
+:root[data-material='on']:not([data-material-sidebar]) .wpl {
+  --color-pill:color-mix(in srgb, var(--mat-pill) calc(72% + var(--surface-weight) * .28), transparent);
+}
+/* Use one frosted surface per popup. A second tint on the inner page or
+   Usage card would multiply the opacity and obscure the material. */
+:root[data-material='on']:not([data-material-sidebar]) body :is(.sdlg,.pop.pl-usepop,.pop.uvpop,.pop.mmenu,.dialog.pjnew,.dialog.aadlg) {
+  background-color:var(--mat-panel);
+}
+:root[data-material='on']:not([data-material-sidebar]) .pop.pl-usepop {
+  border-radius:var(--radius-14,14px);
+}
+:root[data-material='on']:not([data-material-sidebar]) :is(.pl-usepop .usage.ucard,.sdlg .spage) {
+  background-color:transparent;
+}
+:root[data-material='on']:not([data-material-sidebar]) :is(.sdlg .avp,.sdlg .spage,.dialog.aadlg,.dialog.pjnew) {
+  --color-raise:var(--mat-inset);
+}
+:root[data-material='on']:not([data-material-sidebar]) :is(.pjnew,.aadlg,.aepage,.agflow) :is(.opt,.field,.pjpath,.pjm:not(.on)) {
+  --color-g:var(--mat-inset);
+  --color-head:var(--mat-inset);
+}
+:root[data-material='on']:not([data-material-sidebar]) .win .det .term {
+  /* The renderer supplies the tint. Avoid doubling it behind the viewport. */
+  background-color:transparent;
+}
+:root[data-material='on']:not([data-material-sidebar]) .pop.mmenu .mleft {
+  background-color:var(--mat-rail);
+}
+:root[data-material='on']:not([data-material-sidebar]) .sdlg .srail {
+  background:var(--mat-rail);
+}
+:root[data-material='on']:not([data-material-sidebar]) .sdlg .spane:has(.spage) > :is(.shead,#set-pane) {
+  visibility:hidden;
+}
+/* The sidebar, where it shows in a column (not the one that slides over the list). */
+:root[data-material='on'] .side:not(.overlay) {
+  background: var(--mat-side);
+  border-right-color: var(--color-rule-mat);
+}
+:root[data-material='on'] .side:not(.overlay) :is(.ni.on, .k[aria-expanded='true'], .k[data-state='open'], .ib.on) {
+  background: var(--color-side-sel-mat);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-material='on'] .side:not(.overlay) :is(.ni, .ib):hover {
+    background: var(--color-side-hov-mat);
+  }
+  :root[data-material='on'] .side:not(.overlay) .ni.on:hover {
+    background: var(--color-side-sel-mat);
+  }
+}
+
+/* Limit the clear end of the slider so text retains a tint behind it. */
+:root[data-material='on'] {
+  --surface-weight: calc(100% - var(--material-strength, .5) * 90%);
+  --mat-pill:var(--color-pill);
+  --mat-panel: color-mix(in srgb, var(--color-pop) calc(35% + var(--surface-weight) * .65), transparent);
+  --mat-inset: color-mix(in srgb, var(--color-raise) calc(var(--surface-weight) * .55), transparent);
+  --mat-sheet: color-mix(in srgb, var(--color-g) calc(50% + var(--surface-weight) * .5), transparent);
+  --mat-card: color-mix(in srgb, var(--color-raise) calc(50% + var(--surface-weight) * .5), transparent);
+  --mat-rail: color-mix(in srgb, var(--color-side) var(--surface-weight), transparent);
+  --mat-composer: color-mix(in srgb, var(--color-raise) calc(35% + var(--surface-weight) * .65), transparent);
+  --mat-overlay: color-mix(in srgb, var(--color-pop) calc(60% + var(--surface-weight) * .4), transparent);
+  /* Legacy themes can supply opaque -mat tokens. Derive the actual window
+     fills from the active theme and the device's slider, outside that namespace. */
+  --mat-list: color-mix(in srgb, var(--color-ground-list) var(--surface-weight), transparent);
+  --mat-detail: color-mix(in srgb, var(--color-ground-detail) var(--surface-weight), transparent);
+  --mat-side: color-mix(in srgb, var(--color-ground-side) var(--surface-weight), transparent);
+}
+:root[data-material='on'][data-glass] { --surface-weight: calc(100% - var(--material-strength,.5) * 65%); }

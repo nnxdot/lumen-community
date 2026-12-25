@@ -1,0 +1,250 @@
+/* Round 26, lane head (docs/reports/R26-HEAD.md). Colours only from the theme's tokens, radii from the radius tokens;
+   the keys keep the family's own colours (styles/keys.css and lane look's), only their sizes and states are here.
+
+   Item 34 (drawing r26-notes/1-notice-head.html, choice B): a computer's thread head is two lines, 56 px, with the
+   project's icon at 34 px as the thread's picture, the title at 15 px and under it the state in its colour, the
+   project at 13 px (round 27, item 86: the agent's name is gone from it). The list's key at its left is 32 px. */
+.dh.dh26 {
+  height: 56px;
+  gap: 10px;
+}
+.dh.dh26 .crumb.c26 {
+  gap: 10px;
+  overflow: clip;
+  /* Never less than its picture and a few letters of the title (what bar/ToolKeys.svelte counts for it): in a bar
+     crowded by a review's Back key and the branch the chips give way, not the thread's picture. */
+  min-width: 108px;
+}
+.dh.dh26 .c26 > .c26i {
+  flex: none;
+}
+/* Beside the running pill the head keeps its picture and a few words of the title (round 14's order still: the
+   title down to its least, the tool keys, then the pill's words). */
+:root .dh.dh26:has(> .wpl) > .crumb.c26 {
+  min-width: 150px;
+}
+.dh.dh26 .c26t {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+:root .dh.dh26 .crumb.c26 .c26t > b.ell {
+  flex: none;
+  min-width: 0;
+  font: 600 15px/20px var(--font-sans);
+  color: var(--color-tx);
+}
+.dh.dh26 .c26s {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  font: 400 13px/17px var(--font-sans);
+  color: var(--color-m1);
+  white-space: nowrap;
+}
+/* The dots between the line's parts are drawn, not written (no text node between them, as the crumb's rule says). */
+.dh.dh26 .c26s > .cp:not(:first-child)::before {
+  content: '·';
+  padding: 0 6px;
+  color: var(--color-m2);
+}
+:root .dh.dh26 .crumb .c26s > .cp {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 20ch;
+}
+/* The state as a word in its colour, as the lists and the Fold's head write it (no chip). */
+:root .dh.dh26 .c26s .stl.c26st {
+  /* The state's word keeps its room first; in a bar crowded by chips it ends in an ellipsis, never cut mid-letter. */
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  font: 600 13px/17px var(--font-sans);
+  vertical-align: baseline;
+}
+.dh.dh26 .c26s .stl.c26st.grey {
+  color: var(--color-m1);
+}
+:root .dh.dh26 .c26s .stl.c26st:is(.st-working, .st-running) {
+  color: var(--thread-working, var(--color-acc-tx));
+}
+
+/* The list's key: 32 px, one icon in two states. While the list is hidden its left pane is empty: the solid pane of
+   the two-pane glyph (Solar's panel-left, its second shape) is drawn as an outline. A theme's own icon set and the
+   pixel icons draw the same glyph in both states; the key's aria-pressed and its tint say which. */
+:root .dh .lskey.lsk26.k {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  margin-right: 0;
+}
+.lsk26.out .ic.sol > g > path:nth-child(2) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+}
+
+/* The panes beside the thread start their bars at the head's height, so the rule under them runs on one line. */
+.det:has(> .dh.dh26) > .pvw > .pvbar,
+.det:has(> .dh.dh26) > .fsw .fsbar,
+.det:has(> .dh.dh26) > .sdw > .sdh {
+  height: 56px;
+}
+/* Windows and Linux: the window's own keys stay in the middle of the taller bar. */
+.det.wkeys-on:has(> .dh.dh26) > .wkeys {
+  top: 14px;
+}
+/* …and each still answers a press over the bar's whole height, the very top row of pixels too (inbox.css's 9 px reach
+   left the top 5 px of the 56 px bar dead). */
+.det.wkeys-on:has(> .dh.dh26) > .wkeys .winkey::after {
+  top: -14px;
+  bottom: -14px;
+}
+
+/* ---------- Item 36 (drawing 8-bars-usage.html, choice B): one switch, the open pane named ---------- */
+/* The pill is a real segmented control: the open pane's key lifts onto the raised ground with the accent's icon and
+   its name; the others are icons with tips. In a narrow bar the name drops first (bar/ToolKeys.svelte's toolBare),
+   then the keys fold into More. */
+.dh .tkeys.tk26 > .ib.k {
+  position: relative;
+}
+:root .dh .tkeys.tk26 > .ib.k.on {
+  background: var(--color-raise);
+  color: var(--color-acc-tx);
+  box-shadow: var(--shadow-usage);
+}
+:root .dh .tkeys.tk26 > .ib.k.named {
+  width: auto;
+  padding: 0 11px 0 7px;
+}
+.dh .tkeys.tk26 .tkn {
+  display: inline-block;
+  margin-left: 6px;
+  font: 600 13px/1 var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.dh .tkeys.tk26.bare .tkn {
+  max-width: 0;
+  margin-left: 0;
+}
+:root .dh .tkeys.tk26.bare > .ib.k.named {
+  width: 28px;
+  padding: 0;
+}
+/* What a pane has to say, on its key's corner: the Files key's number of changed files. */
+.dh .tkeys.tk26 .tkc {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-chgbg);
+  color: var(--color-chgtx);
+  box-shadow: 0 0 0 2px var(--color-g);
+  font: 700 10px/16px var(--font-sans);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ---------- Round 27 (lane motion, item 83; drawing 15-pane-motion.html, A): the name slides out ---------- */
+/* Every key with a name holds it, folded to nothing while its pane is shut: pressed, the key lifts and its name slides
+   out beside the icon (280 ms, the contents' curve); shut, it folds back quicker (200 ms, gathering speed). */
+:root .dh .tkeys.tk26 > .ib.k.nm27 {
+  width: auto;
+  min-width: 28px;
+  padding: 0 6px;
+  transition:
+    padding 200ms var(--ease-in),
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
+}
+:root .dh .tkeys.tk26 > .ib.k.nm27 .tkn {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  transition:
+    max-width 200ms var(--ease-in),
+    margin-left 200ms var(--ease-in),
+    opacity 120ms ease;
+}
+:root .dh .tkeys.tk26 > .ib.k.nm27.named {
+  padding: 0 11px 0 7px;
+  transition:
+    padding 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
+}
+:root .dh .tkeys.tk26 > .ib.k.nm27.named .tkn {
+  max-width: 120px;
+  margin-left: 6px;
+  opacity: 1;
+  transition:
+    max-width 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin-left 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms ease 60ms;
+}
+:root .dh .tkeys.tk26.bare > .ib.k.nm27 {
+  padding: 0;
+  width: 28px;
+}
+:root .dh .tkeys.tk26.bare > .ib.k.nm27 .tkn {
+  max-width: 0;
+  margin-left: 0;
+}
+/* Closed panes and icon-only bars keep a zero-width label for measurement.
+   Mark that truncation as intentional. Open labels are still checked in full. */
+:root .dh .tkeys.tk26 > .ib.k.nm27:not(.named) .tkn,
+:root .dh .tkeys.tk26.bare > .ib.k.nm27 .tkn {
+  text-overflow: ellipsis;
+}
+/* Pressed, a key gives a little, as the drawing's do. */
+.dh .tkeys.tk26 > .ib.k:active {
+  transform: scale(0.94);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .dh .tkeys.tk26 > .ib.k.nm27,
+  :root .dh .tkeys.tk26 > .ib.k.nm27 .tkn {
+    transition-duration: 120ms;
+    transition-delay: 0s;
+    transition-timing-function: ease;
+  }
+  .dh .tkeys.tk26 > .ib.k:active {
+    transform: none;
+  }
+}
+:root[data-effects='off'] .dh .tkeys.tk26 > .ib.k.nm27,
+:root[data-effects='off'] .dh .tkeys.tk26 > .ib.k.nm27 .tkn {
+  transition-duration: 120ms;
+  transition-delay: 0s;
+  transition-timing-function: ease;
+}
+
+/* ---------- Round 27 (lane motion, D4; Sam: "yes fix those") ---------- */
+/* At 1,200 px on a Windows or Linux bar (the window keys at its right) a working thread's 20-letter project showed
+   about 16 letters: beside the running pill the crumb gave way first, the pill kept its words. With the agent's name
+   gone from the line (86), the order of giving way on a computer's window is now: the title down to its least, the tool
+   keys (they fold into More), the pill's words, and only then the project's name. The line under the title keeps the
+   state's word and the project (to its 20ch cap) while no pane is open; on a narrower window, round 14's order as before. */
+@media (min-width: 1100px) {
+  /* --c26-least: the picture, its gap, the state's word and the project to its cap, measured by bar/ToolKeys.svelte
+     while no pane is open. */
+  :root .dh.dh26:has(> .wpl) > .crumb.c26 {
+    min-width: max(150px, var(--c26-least, 150px));
+  }
+}

@@ -1,0 +1,22 @@
+// The words of the dither background's picker (Settings → Appearance → Background).
+export const WBG = {
+  head: 'Background',
+  pictures: 'Picture',
+  scenes: { none: 'None', dunes: 'Dunes', glow: 'Glow', tide: 'Tide', lake: 'Lake', own: 'Your picture' } as Record<string, string>,
+  strength: 'Strength',
+  strengths: { quiet: 'Quiet', clear: 'Clear' } as Record<string, string>,
+  strengthDoes: { quiet: 'A thick veil over light dots.', clear: 'A thinner veil over stronger dots.' } as Record<string, string>,
+  style: 'Style',
+  styles: { lake: 'Lake', dunes: 'Dunes', glow: 'Glow', tide: 'Tide', translucent: 'Translucent' } as Record<string, string>,
+  styleDoes: { lake: "Dots by the picture's light and dark, as Lake.", dunes: "Flat bands of dots, as Dunes' hills.", glow: 'Light from the top corner, fading, as Glow.', tide: 'Bands of waves across it, as Tide.', translucent: 'Your picture blurred behind the app, which keeps its own look.' } as Record<string, string>,
+  translucentLine: 'The picture shows blurred behind the list and the page. The app keeps its own look, its words a shade stronger, so they stay easy to read.',
+  ink: 'Ink',
+  inks: { acc: 'Accent', tx: 'Neutral', amber: 'Amber', 'sw-plum': 'Plum', red: 'Red' } as Record<string, string>,
+  line: 'Any picture becomes dots in two inks of your theme, so text stays easy to read.',
+  choose: 'Choose a picture…',
+  another: 'Another picture…',
+  remove: 'Remove picture',
+  notPicture: "That file isn't a picture Lumen can read. Try a PNG, JPEG or WebP.",
+  own: 'Your picture stays on this device and is never sent anywhere.',
+  lake: '"Lake Mountain Landscape" by Bonnie Moreland, CC0.',
+};

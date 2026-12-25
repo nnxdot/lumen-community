@@ -1,0 +1,37 @@
+{
+  "type": "question",
+  "id": "q-12",
+  "threadId": "t-Zp4mQ1",
+  "at": 1795000009500,
+  "text": "Which checks should I run?",
+  "choices": [
+    {
+      "id": "c0",
+      "title": "Unit tests"
+    },
+    {
+      "id": "c1",
+      "title": "Lint"
+    }
+  ],
+  "allowText": true,
+  "multi": true,
+  "header": "Checks",
+  "more": [
+    {
+      "text": "Where should the build go?",
+      "choices": [
+        {
+          "id": "c0",
+          "title": "dist"
+        },
+        {
+          "id": "c1",
+          "title": "build"
+        }
+      ],
+      "allowText": true,
+      "header": "Build"
+    }
+  ]
+}

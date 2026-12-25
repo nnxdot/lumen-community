@@ -1,0 +1,48 @@
+/* What can be selected (the owner's fault 1, 2026-11-24: Ctrl A lit every label, key, row and bar). The app's chrome
+   is not text: bars, the sidebar, list rows, labels, keys, tabs, chips, menus, headings and footers select nothing,
+   and a drag over them selects nothing. What a person would copy stays text: a message, code and inline code, a
+   diff's lines, a command and its output, a log, a path, a commit id, an error's words, and every field. The
+   terminal keeps its own selection. Ctrl A outside a field selects the conversation on screen (keys.ts). */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.md,
+.bub,
+.says-t,
+.cm,
+.log,
+pre,
+code,
+.ln,
+.kv dd,
+.said,
+.tl .mono,
+.cmr .sh,
+.askc.t-red .ah b,
+.err > span,
+.path,
+input,
+textarea,
+[contenteditable='true'],
+[contenteditable=''] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* Never inside a key, a menu's item or an option, wherever it sits. */
+.k .path,
+.k code,
+.k .mono,
+.k .md,
+.k .cm,
+[role='menuitem'] *,
+[role='option'] * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* No picture or icon drags out of the window (fault 6; the page's dragstart guard backs this up). */
+img,
+svg,
+canvas {
+  -webkit-user-drag: none;
+}

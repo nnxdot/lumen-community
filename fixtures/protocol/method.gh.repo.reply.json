@@ -1,0 +1,16 @@
+{
+  "repo": {
+    "repo": "acme/lumen",
+    "url": "https://github.com/acme/lumen",
+    "description": "Run agents everywhere",
+    "private": true,
+    "defaultBranch": "main",
+    "stars": 5,
+    "forks": 1,
+    "openIssues": 4,
+    "openPrs": 2,
+    "language": "Rust",
+    "pushedAt": 1795602030000,
+    "readme": "# Lumen\n"
+  }
+}

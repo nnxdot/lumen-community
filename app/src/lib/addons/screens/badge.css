@@ -1,0 +1,49 @@
+/* Round 19, lane addons-screens: an add-on's badge on an Inbox row and the thread's head (in the first script). */
+/* ---------- a badge on a row and the thread's head ---------- */
+.adb {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-4);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+  background: var(--color-s1);
+  color: var(--color-m1);
+}
+.adb.t-ok {
+  background: var(--color-greenbg);
+  color: var(--color-green);
+}
+.adb.t-warn {
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+}
+.adb.t-bad {
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+.adb.t-info {
+  background: var(--color-askbg);
+  color: var(--color-ask);
+}
+.adbs {
+  display: inline-flex;
+  gap: 4px;
+  min-width: 0;
+  flex: none;
+}
+.crumb .adbs {
+  margin-left: 6px;
+}
+.s .adbs {
+  vertical-align: 1px;
+  margin-right: 6px;
+}
+

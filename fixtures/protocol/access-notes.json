@@ -1,0 +1,4 @@
+{
+  "acceptEdits": "Muse can't ask you while it works here, so at this level it runs no commands at all: it reads, edits files and answers.",
+  "auto": "Muse's own judge decides what it may run; nobody can be asked here, so what the judge refuses is refused."
+}

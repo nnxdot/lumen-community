@@ -1,0 +1,13 @@
+{
+  "scripts": [
+    {
+      "name": "Setup",
+      "command": "pnpm install",
+      "setup": true
+    },
+    {
+      "name": "Run",
+      "command": "pnpm dev"
+    }
+  ]
+}

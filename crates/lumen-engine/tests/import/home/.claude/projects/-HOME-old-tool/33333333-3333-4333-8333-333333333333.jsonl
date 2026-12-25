@@ -1,0 +1,2 @@
+{"type": "user", "uuid": "g-u1", "sessionId": "33333333-3333-4333-8333-333333333333", "cwd": "@HOME@/old/tool", "timestamp": "2026-10-01T09:00:00Z", "message": {"role": "user", "content": "<command-name>/review</command-name><command-args>main</command-args>"}}
+{"type": "assistant", "uuid": "g-a1", "sessionId": "33333333-3333-4333-8333-333333333333", "cwd": "@HOME@/old/tool", "timestamp": "2026-10-01T09:00:04Z", "isApiErrorMessage": true, "message": {"role": "assistant", "content": [{"type": "text", "text": "API Error: overloaded"}]}}

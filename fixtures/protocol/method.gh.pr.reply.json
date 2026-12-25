@@ -1,0 +1,71 @@
+{
+  "pr": {
+    "number": 12,
+    "title": "Make the upload retry",
+    "state": "open",
+    "author": "ann",
+    "head": "lumen/fix-the-upload-ab12c",
+    "base": "main",
+    "at": 1795602030000,
+    "url": "https://github.com/acme/lumen/pull/12",
+    "checks": "failing",
+    "review": "changes",
+    "comments": 3,
+    "add": 40,
+    "del": 2,
+    "repo": "acme/lumen",
+    "body": "It retries.",
+    "createdAt": 1795515630000,
+    "mergeable": "conflicts",
+    "checkRuns": [
+      {
+        "name": "build",
+        "state": "failing",
+        "workflow": "CI",
+        "url": "https://github.com/acme/lumen/actions/runs/1"
+      },
+      {
+        "name": "lint",
+        "state": "skipped"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/upload.ts",
+        "add": 40,
+        "del": 2
+      }
+    ],
+    "events": [
+      {
+        "kind": "commit",
+        "at": 1795515630000,
+        "author": "ann",
+        "body": "Retry the upload",
+        "short": "abcdef1"
+      },
+      {
+        "kind": "review",
+        "at": 1795602030000,
+        "author": "cy",
+        "body": "Please add a test",
+        "review": "changes"
+      },
+      {
+        "kind": "comment",
+        "at": 1795602030000,
+        "author": "bob"
+      }
+    ],
+    "lineComments": [
+      {
+        "path": "src/upload.ts",
+        "line": 3,
+        "author": "cy",
+        "at": 1795602030000,
+        "body": "why?"
+      }
+    ],
+    "mine": true
+  }
+}

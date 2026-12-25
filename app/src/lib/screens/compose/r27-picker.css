@@ -1,0 +1,582 @@
+/* Round 27 (lane picker, Sam's 81 with 71, 72, 77 F and 79; drawing r27-notes/12-model-picker.html, picked). The
+   agent's, model's and effort's one picker (ModelMenu.svelte): on a computer 440 by 360 (480 since round 29) and always that size, a
+   search over both columns at its top, thin scroll bars (thin-bar.ts), where a model comes from as a small tag, the
+   warm effort capsule (EffortCapsule.svelte) and Lumen's own menu for the search's words (FindMenu.svelte). Every
+   colour is a theme token, every corner a radius token, so every look (built-in, saved, made by an agent) themes the
+   new parts with nothing added; the picker is a `.pop` and its keys `.k`, the hooks a theme's layer reaches. */
+
+/* ---------- one size ---------- */
+/* Round 29 (Sam's 135: "a little bigger BUT NOT TOO MUCH MORE"): 40 px wider, so a found or a favourite model's agent
+   ("OpenCode") shows whole beside its name, in the message box and in Settings alike; the agents' column as it was. */
+:root .pop.mmenu.r27.cols:not(.msheet) {
+  width: min(480px, calc(100vw - 16px));
+  height: min(360px, calc(100vh - 32px), var(--bits-popover-content-available-height, 100vh));
+}
+.pop.mmenu.r27.cols .mcols {
+  grid-template-columns: 146px minmax(0, 1fr);
+}
+.pop.mmenu.r27 :is(.mleft, .mright) {
+  position: relative;
+}
+
+/* ---------- the search, over both columns ---------- */
+.pop.mmenu.r27 > .mfind.r27 {
+  flex: none;
+  height: 40px;
+  margin: 0;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--color-rule);
+}
+.pop.mmenu.r27:not(.cols) > .mfind.r27 {
+  margin: -4px -4px 4px;
+}
+.pop.mmenu.r27 .mfind.r27 input {
+  height: 100%;
+}
+.pop.mmenu.r27 .mclr {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-s1);
+  color: var(--color-m1);
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pop.mmenu.r27 .mclr:hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+}
+.pop.mmenu.r27 .mclr:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+
+/* ---------- the agents ---------- */
+.pop.mmenu.r27.cols:not(.msheet) .mtabs {
+  gap: 1px;
+  padding: 6px 10px 6px 6px;
+}
+.pop.mmenu.r27.cols:not(.msheet) .mtab {
+  height: 30px;
+  padding: 0 8px;
+}
+
+/* ---------- thin scroll bars (thin-bar.ts puts the thumb at a list's right edge) ---------- */
+.pop.mmenu.r27 .mthumb {
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  margin-left: -6px;
+  touch-action: none;
+}
+.pop.mmenu.r27 .mthumb::before {
+  content: '';
+  position: absolute;
+  inset: 0 2px 0 4px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-ctl);
+  transform-origin: right;
+  transform: scaleX(.67);
+  transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out);
+}
+.pop.mmenu.r27 .mthumb[hidden] {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pop.mmenu.r27 .mthumb:hover::before,
+  .pop.mmenu.r27 .mthumb.on::before {
+    transform: scaleX(1);
+    background: var(--color-m2);
+  }
+}
+.pop.mmenu.r27.msheet .mthumb::before {
+  transform: scaleX(.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop.mmenu.r27 .mthumb::before {
+    transition: none;
+  }
+}
+:root[data-effects='off'] .pop.mmenu.r27 .mthumb::before {
+  transition: none;
+}
+
+/* ---------- the models ---------- */
+.pop.mmenu.r27 .mscroll {
+  padding-right: 10px;
+}
+.pop.mmenu.r27.msheet .mscroll {
+  padding-right: 12px;
+}
+.pop.mmenu.r27 .mright > .mscroll {
+  margin-right: -4px;
+}
+/* Where a model comes from (OpenCode's), and a favourite's or a found model's agent: a small tag after its name. */
+.pop.mmenu.r27 .pi .msrc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-s1);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  color: var(--color-m1);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pop.mmenu.r27 .pi .msrc > .ell {
+  min-width: 0;
+}
+.pop.mmenu.r27 .pi .msrc > :first-child:not(.ell) {
+  flex: none;
+}
+/* The model's name before its tag: the tag gives way first. */
+.pop.mmenu.r27 .pi > .ell.bidi {
+  flex: 0 0 auto;
+  max-width: 64%;
+}
+
+/* Favourites keep their saved order. Reserve the check column even on
+   unselected rows so changing models never moves a source or a star. */
+.pop.mmenu.r27 .mscroll.favourites {
+  container-type: inline-size;
+  margin-bottom: 0;
+}
+.pop.mmenu.r27 .fav-model > .pi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max(148px, 48%) 14px;
+  gap: 4px;
+  padding-inline: 7px 0;
+}
+.pop.mmenu.r27 .fav-model .pi > .ell.bidi {
+  min-width: 0;
+  max-width: none;
+  letter-spacing: -0.1px;
+}
+.pop.mmenu.r27 .fav-model .pi .msrc {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  font-weight: 400;
+}
+.pop.mmenu.r27 .fav-model:has([aria-checked=true]) {
+  border-radius: var(--radius-item);
+  background: var(--color-acc-pale);
+}
+.pop.mmenu.r27 .fav-model .pi[aria-checked=true] {
+  background: none;
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+/* Leave four complete rows above the desktop footer with Fast enabled. */
+.pop.mmenu.r27:not(.msheet) .favourites:has(~ .fast-mode) {
+  padding-top: 0;
+}
+.pop.mmenu.r27:not(.msheet) .favourites:has(~ .fast-mode) .pgh {
+  padding-block: 4px 2px;
+}
+.pop.mmenu.r27:not(.msheet) .favourites:has(~ .fast-mode) .mrow > .pi {
+  height: 27px;
+}
+@container (min-width: 354px) {
+  .pop.mmenu.r27.msheet .fav-model > .pi {
+    grid-template-columns: minmax(0, 1fr) max(163px, 48%) 14px;
+  }
+}
+@container (width < 354px) {
+  .pop.mmenu.r27.msheet .fav-model .pi .msrc {
+    font-size: 11px;
+  }
+}
+@container (width < 336px) {
+  .pop.mmenu.r27.msheet .fav-model > .pi {
+    grid-template-columns: minmax(0, 1fr) 14px;
+    row-gap: 0;
+    min-height: 44px;
+    padding-block: 3px;
+  }
+  .pop.mmenu.r27.msheet .fav-model .msrc {
+    grid-column: 1;
+  }
+  .pop.mmenu.r27.msheet .fav-model .tick {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+/* ---------- effort: the warm capsule ---------- */
+.pop.mmenu.r27 .meff.r27 {
+  padding: 4px 12px 8px;
+}
+.pop.mmenu.r27 .meff.r27 .mseg {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.pop.mmenu.r27 .meff.r27 .mer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 0 6px;
+}
+.pop.mmenu.r27 .meff.r27 .mer .pgh {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+}
+/* Auto: the model's own effort, a small key of its own. */
+.pop.mmenu.r27 .meff.r27 .msk.mauto {
+  flex: none;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill, 999px);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-m1);
+  font-size: 11.5px;
+}
+.pop.mmenu.r27 .meff.r27 .msk.mauto[aria-checked='true'] {
+  background: var(--color-acc-pale);
+  box-shadow: inset 0 0 0 1px var(--color-acc);
+  color: var(--color-acc-tx);
+}
+/* The capsule (round 28, way E: counter and clicks; r28-notes/23-effort-motion.html E, 27-effort-themes.html): its
+   track, the fill (the theme's effort-1, effort-2 and effort-3 across the capsule's whole width, shown up to the chosen
+   level, its end flat where the knob is), the notches of the levels above, the level's name rolling on the fill like a
+   counter, the knob. Every move takes 0.5 s on --ease-settle, which overshoots a little and settles (the drawing's). */
+.pop.mmenu.r27 .mcap {
+  --end: calc(13px + (100% - 26px) * var(--f, 0));
+  --mch: 26px;
+  --mcmove: 500ms var(--ease-settle);
+  position: relative;
+  height: var(--mch);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-effort-track);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  touch-action: none;
+  cursor: default;
+}
+.pop.mmenu.r27 .mcfill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-pill, 999px);
+  background: linear-gradient(90deg, var(--color-effort-1), var(--color-effort-2) 45%, var(--color-effort-3));
+  clip-path: inset(0 calc(100% - var(--end)) 0 0 round var(--radius-pill, 999px) 0 0 var(--radius-pill, 999px));
+  transition: clip-path var(--mcmove);
+}
+.pop.mmenu.r27 .mcap.auto .mcfill {
+  clip-path: inset(0 100% 0 0);
+}
+/* The fill's motion (the theme's fillMotion). Sheen: a soft light runs along now and then, more often higher up. */
+.pop.mmenu.r27 .mcsheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 42%, color-mix(in srgb, var(--color-on-fill) 28%, transparent) 50%, transparent 58%);
+  transform: translateX(-100%);
+  animation: mcsheen 900ms var(--ease-out) both;
+}
+:root[data-theme='dark'] .pop.mmenu.r27 .mcsheen {
+  background: linear-gradient(100deg, transparent 42%, color-mix(in srgb, var(--color-on-fill) 20%, transparent) 50%, transparent 58%);
+}
+@keyframes mcsheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+/* Drift: the shades flow slowly back and forth along the fill. */
+.pop.mmenu.r27 .mcdrift {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -30%;
+  width: 160%;
+  background: linear-gradient(90deg, var(--color-effort-3), var(--color-effort-1) 30%, var(--color-effort-2) 55%, var(--color-effort-3) 80%, var(--color-effort-1));
+  animation: mcdrift 800ms ease-in-out both;
+}
+@keyframes mcdrift {
+  from {
+    transform: translateX(-17%);
+  }
+  to {
+    transform: translateX(17%);
+  }
+}
+/* Grain, sparkle and pixels: drawn on a canvas (effort-fx.ts); Phosphor's pixels stay square. */
+.pop.mmenu.r27 .mcfx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.pop.mmenu.r27 .mcfx.px {
+  image-rendering: pixelated;
+}
+.pop.mmenu.r27 .mnotch {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: calc(13px + (100% - 26px) * var(--k));
+  width: 2px;
+  margin-left: -1px;
+  border-radius: var(--radius-3);
+  background: var(--color-line);
+  transition:
+    background-color 250ms var(--ease-out),
+    transform 250ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+/* A level the fill has passed has no notch; one it passes flashes, taller, in the fill's middle shade. */
+.pop.mmenu.r27 .mnotch.past {
+  opacity: 0;
+}
+.pop.mmenu.r27 .mnotch.hit {
+  background: var(--color-effort-2);
+  transform: scaleY(1.5);
+}
+.pop.mmenu.r27 .mcword {
+  position: absolute;
+  top: 0;
+  right: calc(100% - var(--end) + 16px);
+  height: var(--mch);
+  max-width: calc(var(--end) - 24px);
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--color-effort-word);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+  transition:
+    right var(--mcmove),
+    opacity 200ms var(--ease-out);
+}
+:root[data-look-icons='pixel'] .pop.mmenu.r27 .mcword {
+  font-weight: 600;
+}
+.pop.mmenu.r27 .mroll {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  transform: translateY(calc(var(--mch) * var(--at, 0) * -1));
+  transition: transform var(--mcmove);
+}
+.pop.mmenu.r27 .mroll > span {
+  height: var(--mch);
+  line-height: var(--mch);
+}
+.pop.mmenu.r27 .mknob {
+  position: absolute;
+  top: 50%;
+  left: var(--end);
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: var(--color-effort-knob);
+  box-shadow: 0 0 0 2px var(--color-effort-3), 0 2px 6px color-mix(in srgb, var(--color-shade) 30%, transparent);
+  pointer-events: none;
+  transition:
+    left var(--mcmove),
+    opacity 200ms var(--ease-out);
+}
+/* Square corners (Phosphor): the knob is an upright block. */
+:root[data-look-square] .pop.mmenu.r27 .mknob {
+  width: 14px;
+  height: 22px;
+  margin: -11px 0 0 -7px;
+}
+.pop.mmenu.r27 .mcap.auto :is(.mcword, .mknob) {
+  opacity: 0;
+}
+.pop.mmenu.r27 .mcap.drag :is(.mcfill, .mcword, .mroll, .mknob) {
+  transition-duration: 90ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop.mmenu.r27 .mcap :is(.mcfill, .mcword, .mroll, .mknob, .mnotch),
+  .pop.mmenu.r27 .mtsel {
+    transition: none;
+  }
+  .pop.mmenu.r27 .mcap :is(.mcsheen, .mcdrift) {
+    animation: none;
+  }
+  .pop.mmenu.r27 .mcap .mcsheen {
+    opacity: 0;
+  }
+}
+:root[data-effects='off'] .pop.mmenu.r27 .mcap :is(.mcfill, .mcword, .mroll, .mknob, .mnotch),
+:root[data-effects='off'] .pop.mmenu.r27 .mtsel {
+  transition: none;
+}
+:root[data-effects='off'] .pop.mmenu.r27 .mcap :is(.mcsheen, .mcdrift) {
+  animation: none;
+}
+:root[data-effects='off'] .pop.mmenu.r27 .mcap .mcsheen {
+  opacity: 0;
+}
+/* The levels' names under it: each presses its level; the chosen one in the text's own colour. */
+.pop.mmenu.r27 .mticks {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-top: 4px;
+}
+/* Round 28 (way E): a soft pill slides under the chosen level's name (none on Auto). */
+.pop.mmenu.r27 .mtsel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radius-item);
+  background: var(--color-effort-track);
+  width: var(--tick-w, 0px);
+  transform: translateX(var(--tick-x, 0px));
+  transition:
+    transform 500ms var(--ease-settle),
+    width 500ms var(--ease-settle),
+    opacity 200ms var(--ease-out);
+  pointer-events: none;
+}
+.pop.mmenu.r27 .mtsel.auto {
+  opacity: 0;
+}
+.pop.mmenu.r27 .meff.r27 .msk.mtick {
+  position: relative;
+  height: 22px;
+  min-width: max-content;
+  padding: 0 4px;
+  border-radius: var(--radius-item);
+  background: none;
+  box-shadow: none;
+  color: var(--color-m2);
+  font-size: 11px;
+  font-weight: 500;
+}
+.pop.mmenu.r27 .meff.r27 .msk.mtick.on {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pop.mmenu.r27 .meff.r27 .msk.mtick:hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+}
+
+/* ---------- the key while the picker holds another choice: ringed (73) ---------- */
+:root .comp .mdl.agm.mheld.k,
+:root .mheld.k {
+  outline: 1.5px solid var(--color-acc);
+  outline-offset: -1.5px;
+}
+
+/* ---------- Lumen's own menu for the search's words ---------- */
+.pop.mmenu .pop.mcm {
+  position: absolute;
+  z-index: 3;
+  width: 172px;
+  min-width: 0;
+  max-width: none;
+  animation: none;
+}
+.pop.mmenu .pop.mcm .pi {
+  height: 28px;
+  font-size: 12.5px;
+}
+.pop.mmenu .pop.mcm .pi[aria-disabled='true'] {
+  opacity: 0.45;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pop.mmenu .pop.mcm .pi:not([aria-disabled='true']):hover {
+    background: var(--color-hov);
+  }
+}
+
+/* ---------- a phone and the Fold: the sheet ---------- */
+.pop.mmenu.r27.msheet > .mfind.r27 {
+  height: 44px;
+  margin: 0 -10px 8px;
+  padding: 0 12px 0 14px;
+}
+.pop.mmenu.r27.msheet > .mfind.r27 input {
+  font-size: 16px;
+}
+.pop.mmenu.r27.msheet .mclr {
+  width: 28px;
+  height: 28px;
+  margin-right: -4px;
+}
+.pop.mmenu.r27.msheet .meff.r27 {
+  margin: 4px -10px 0;
+  padding: 2px 14px 4px;
+}
+.pop.mmenu.r27.msheet .meff.r27 .msk.mauto {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.pop.mmenu.r27.msheet .mcap {
+  --mch: 30px;
+}
+.pop.mmenu.r27.msheet .mcword {
+  font-size: 13px;
+}
+.pop.mmenu.r27.msheet .meff.r27 .msk.mtick {
+  height: 44px;
+  font-size: 12.5px;
+}
+.pop.mmenu.r27.msheet .pi .msrc {
+  height: 20px;
+  font-size: 12px;
+}
+
+/* Reserve the selected weight so dragging across levels never shifts the labels. */
+.pop.mmenu.r27 .mtick > span {
+  display: block;
+}
+.pop.mmenu.r27 .mtick > span::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  visibility: hidden;
+  font-weight: 600;
+}
+.pop.mmenu.r27 .mticks.variable .mtick {
+  flex-basis: auto;
+}
+.pop.mmenu.r27 .meff.r27 .mticks.tight .msk.mtick {
+  padding-inline: 3px;
+  letter-spacing: -0.15px;
+}
+.pop.mmenu.r27.msheet .meff.r27 .mticks.tight .msk.mtick {
+  font-size: 11.5px;
+}
+.pop.mmenu.r27 .meff.r27 .mticks.wrap .msk.mtick {
+  min-width: min-content;
+  white-space: normal;
+  height: auto;
+  min-height: 22px;
+}
+.pop.mmenu.r27.msheet .meff.r27 .mticks.wrap .msk.mtick {
+  min-height: 44px;
+}
+.pop.mmenu.r27 .mticks.wrap .mtick > span {
+  width: min-content;
+  margin-inline: auto;
+}

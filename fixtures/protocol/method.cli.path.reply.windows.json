@@ -1,0 +1,6 @@
+{
+  "onPath": false,
+  "added": false,
+  "command": "~\\AppData\\Roaming\\LumenNext\\cli\\lumen.cmd",
+  "note": "Adds ~\\AppData\\Roaming\\LumenNext\\cli to your PATH."
+}

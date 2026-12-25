@@ -1,0 +1,649 @@
+/* Settings → Cloud and its sheet (docs/CLOUD.md). The cards are Tools' and Projects' (`.tlcard`, `.proj`, `.pn`,
+   `.pk`, `.pchip`); every value is a kit token or a size from UI-RULES.md. */
+.cldp .cllead {
+  padding: 0;
+  margin: 0 0 14px;
+  max-width: 62ch;
+}
+.cldp .clh {
+  margin-top: 0;
+}
+.cldp .clwhere {
+  font-size: 12px;
+  color: var(--m1);
+}
+/* A tall card (a line under it, a refusal) keeps its picture and its menu at its top. */
+.cldp .clrow {
+  align-items: flex-start;
+}
+.cldp .clrow .tlic {
+  margin-top: 2px;
+}
+.cldp .clline {
+  font-size: 12px;
+  color: var(--m1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-top: 2px;
+}
+.cldp .clbad {
+  color: var(--red);
+}
+.cldp .clst {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cldp .clst.ok {
+  color: var(--green);
+}
+.cldp .clst.bad {
+  color: var(--red);
+}
+.cldp .clst.busy {
+  color: var(--m1);
+}
+.cldp .cldot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.cldp .clwarn {
+  align-items: flex-start;
+}
+.cldp .clwarn .ic {
+  margin-top: 2px;
+  flex: none;
+}
+.cldp .clwarn .lk {
+  display: inline;
+}
+.cldp .cltokens {
+  padding: 2px 12px;
+}
+.cldp .cltrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.cldp .cltrow:last-child {
+  border-bottom: 0;
+}
+.cldp .cltw {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  align-items: baseline;
+  padding: 6px 0;
+}
+.cldp .cltw b {
+  font-weight: 600;
+}
+.cldp .cltw > span {
+  color: var(--m1);
+  font-size: 12.5px;
+}
+.cldp .cltw > .clbad {
+  flex-basis: 100%;
+  color: var(--red);
+}
+.cldp .cltrow .ic {
+  color: var(--m1);
+  flex: none;
+}
+.cldp .tlh {
+  margin-top: 18px;
+}
+
+/* The sheet: a header, a body that scrolls, and a foot that stays in view. Never taller than 86% of the window. */
+.dialog.cld {
+  /* Never wider than the window it is in, so it is never cut at either side. */
+  width: min(560px, calc(100% - 24px));
+  margin-left: calc(min(560px, calc(100% - 24px)) / -2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  max-height: min(calc(100dvh - 160px), 86dvh);
+}
+[data-layout='phone'] .dialog.cld,
+[data-layout='fold'] .dialog.cld {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 84px);
+}
+.cld .cldf {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.dialog.cld [role='heading'] {
+  padding: 16px 16px 0;
+  margin: 0 0 4px;
+  flex: none;
+}
+.cld .cldb {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 12px;
+}
+.cld .clfoot {
+  flex: none;
+  border-top: 1px solid var(--rule);
+  padding: 10px 16px 16px;
+  background: var(--color-pop);
+}
+.cld .clfoot .row {
+  margin-top: 10px;
+}
+.cld .clcost {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--m1);
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.cld .clcost .ic {
+  margin-top: 2px;
+  flex: none;
+}
+.cld .clcost .lk {
+  display: inline;
+}
+/* r17: every grid's columns may shrink below their words (`minmax(0, …)`; a bare `1fr` keeps a place's name whole and
+   ran the second column off a narrow sheet: Sam's picture 15). Providers take as many columns as fit, at least 150 px
+   each; places two, one under 360 px. */
+.cld .cl2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+}
+.cld .clsizes,
+.cld .clplaces {
+  display: grid;
+  gap: 6px;
+}
+.cld .clplaces {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(150px, calc(50% - 3px))), 1fr));
+}
+.cld .clsizes > *,
+.cld .clplaces > *,
+.cld .cl2 > * {
+  min-width: 0;
+}
+.cld .cldb {
+  overflow-x: hidden;
+}
+.cld .opt {
+  align-items: center;
+  min-height: 44px;
+}
+.cld .opt .r {
+  margin-top: 0;
+  flex: none;
+}
+.cld .clot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.cld .clot b {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--tx);
+}
+.cld .clot span {
+  font-size: 12px;
+  color: var(--m1);
+}
+.cld .clplace .clot b {
+  font-weight: 500;
+}
+.cld .clsug {
+  flex: none;
+}
+.cld .cltok {
+  display: flex;
+  gap: 8px;
+}
+.cld .cltok .field {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.cld .cltok .btn {
+  flex: none;
+}
+.cld .hint.bad {
+  color: var(--red);
+}
+.cld .clpage,
+.cld .clmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+.cld .clwait,
+.cld .clwhat {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.cld .clwhat .ic,
+.cld .clwait .ic {
+  margin-top: 2px;
+  flex: none;
+}
+.cld .clwhat {
+  margin-top: 12px;
+}
+/* A phone and the Fold's page: one column of places, fields and keys 44 px to a finger. */
+[data-layout='phone'] .dialog.cld .clplaces,
+[data-layout='fold'] .dialog.cld .clplaces {
+  grid-template-columns: 1fr;
+}
+[data-layout='phone'] .dialog.cld .clot b,
+[data-layout='fold'] .dialog.cld .clot b {
+  font-size: 15px;
+}
+[data-layout='phone'] .dialog.cld .clot span,
+[data-layout='fold'] .dialog.cld .clot span {
+  font-size: 13px;
+}
+[data-layout='phone'] .dialog.cld .cltok .btn,
+[data-layout='fold'] .dialog.cld .cltok .btn {
+  height: 44px;
+}
+.ph .sett .cldp .proj {
+  flex-wrap: nowrap;
+}
+.ph .sett .cldp .proj .pk {
+  width: auto;
+  justify-content: flex-end;
+}
+.ph .sett .cldp .clnone {
+  flex-wrap: wrap;
+}
+.ph .sett .cldp .clwhere {
+  font-size: 13px;
+  white-space: normal;
+}
+.cldp .clname {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* r12-settings: New Cloud Server as a page in Settings: the body scrolls, the foot stays at the page's foot on the
+   pane's own ground, both at a reading width. */
+.spage.cld .cldf {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 580px;
+  min-width: 0;
+}
+.spage.cld .cldb {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Round 24 (item 10b, Sam's picture): the box scrolls and clips on both axes, so the choice cards' edge, their
+     chosen ring and the focus outline need room inside it: 4 px each side, taken back by the margin so the cards
+     still line up with the page's heading and foot. */
+  padding: 0 4px 12px;
+  margin: 0 -4px;
+}
+.spage.cld .clfoot {
+  flex: none;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0 20px;
+  background: none;
+}
+.spage.cld .clfoot .row {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Seeing it set itself up (CLOUD.md): the status as a key (its tip says the step, how long, the last line), Try again
+   and Delete the server under a late or failed one, and the steps sheet. */
+.cldp .clstk {
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  font-size: inherit;
+}
+.cldp .clstk:hover {
+  background: var(--color-hov);
+}
+.cldp .clstk .ic:last-child {
+  margin-left: -1px;
+  opacity: 0.7;
+}
+.cldp .clkeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cld .vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.clsteps .clsb {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 12px;
+}
+.spage.clsteps .clsb {
+  padding: 0;
+}
+.clsteps .clheard {
+  margin: 0 0 8px;
+}
+.clsteps .clprob {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--color-red);
+  overflow-wrap: anywhere;
+}
+.clsteps .clsl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  border-radius: calc(8px * var(--radius-scale, 1));
+}
+.clsteps .clstep {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 13px;
+  min-width: 0;
+}
+.clsteps .clstep:last-child {
+  border-bottom: 0;
+}
+.clsteps .clsi {
+  flex: none;
+  width: 16px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-m1);
+}
+.clsteps .clstep.done .clsi {
+  color: var(--color-green);
+}
+.clsteps .clstep.failed .clsi,
+.clsteps .clstep.late .clsi {
+  color: var(--color-red);
+}
+.clsteps .clring {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--color-ctl);
+}
+.clsteps .clsn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.clsteps .clsn b {
+  font-weight: 600;
+}
+.clsteps .clstep.waiting .clsn b {
+  color: var(--color-m1);
+  font-weight: 500;
+}
+.clsteps .clsline {
+  font-size: 12px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.clsteps .clsline.clbad {
+  color: var(--color-red);
+}
+.clsteps .clst2 {
+  flex: none;
+  font-size: 12px;
+  color: var(--color-m1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.clsteps .cllog {
+  margin: 0;
+  padding: 10px 12px;
+  max-height: 240px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--color-tx);
+  background: var(--color-s1);
+  border: 1px solid var(--color-rule);
+  border-radius: calc(8px * var(--radius-scale, 1));
+}
+.clsteps .clsk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.clsteps .clsk .sp {
+  flex: 1;
+}
+[data-layout='phone'] .clsteps .clstep,
+[data-layout='fold'] .clsteps .clstep {
+  padding: 10px;
+}
+.clsteps .clver {
+  margin: -4px 0 8px;
+  font-size: 11.5px;
+}
+.clsteps .cllead {
+  padding: 0;
+  margin: 0 0 8px;
+}
+.clsteps .cllh {
+  margin: 18px 0 8px;
+}
+.cldp .clstk .ic {
+  color: currentColor;
+}
+/* The status's hover card: above the status, its own ground, wrapped (never across the card's words). */
+.clhov {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 10px;
+  border-radius: calc(8px * var(--radius-scale, 1));
+  background: var(--color-pop);
+  color: var(--color-tx);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 6px 20px -8px var(--color-scrim);
+  font-size: 12px;
+  line-height: 16px;
+}
+.clhov .clhl {
+  font-size: 11.5px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+/* r17: Azure's sign-in in the sheet (AzureSignIn.svelte). */
+.cld .claz-in {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cld .claz-who {
+  color: var(--tx);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cld .clsub[aria-disabled='true'] {
+  opacity: 1;
+  cursor: default;
+}
+.cld .clsub[aria-disabled='true'] b {
+  color: var(--m1);
+}
+.cld .clsub .claz-why {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cld .claz-price {
+  margin-top: 10px;
+}
+
+/* Round 22: her own machines (CLOUD.md, "Her own machines"): the list beside Lumen's own and the Set Up sheet. Colours
+   from the theme's tokens only; corners from the radius scale. */
+.cldp .clrefresh {
+  margin-left: auto;
+}
+.cldp .clmrow .clname {
+  max-width: 100%;
+}
+.cldp .clmrow .clsys {
+  max-width: 220px;
+}
+.cldp .clst.clnot {
+  color: var(--color-m1);
+}
+.cldp .clyours {
+  color: var(--color-m1);
+}
+.clmine .clmlinux {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.clmine .clways {
+  display: grid;
+  gap: 6px;
+}
+.clmine .clways > * {
+  min-width: 0;
+}
+.clmine .clways .clot span {
+  overflow-wrap: anywhere;
+}
+.clmine .clsshf {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.clmine .clfl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 0 1 140px;
+}
+.clmine .clfl.clgrow {
+  flex: 1 1 180px;
+}
+.clmine .clfl.clport {
+  flex: 0 0 72px;
+}
+.clmine .clfl .field {
+  width: 100%;
+  min-width: 0;
+}
+.clmine .clread {
+  margin-top: 10px;
+}
+.clmine .clkey {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: calc(8px * var(--radius-scale, 1));
+  background: var(--color-s1);
+}
+.clmine .clfp {
+  font-size: 12.5px;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.clmine .clkw {
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.clmine .clcmd {
+  margin: 6px 0 0;
+  max-height: 160px;
+  user-select: all;
+}
+.clmine .clcmdk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.clmine .clmst {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.clmine .clmw {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.clmine .clmw.ok {
+  color: var(--color-green);
+}
+.clmine .clmw.bad {
+  color: var(--color-red);
+}
+.clmine .clmw > :first-child {
+  flex: none;
+  margin-top: 1px;
+}
+.clmine .clmlog {
+  max-height: 140px;
+}

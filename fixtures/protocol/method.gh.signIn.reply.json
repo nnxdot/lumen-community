@@ -1,0 +1,9 @@
+{
+  "gh": "signed-out",
+  "signIn": {
+    "id": "g-1",
+    "state": "waiting",
+    "code": "AB12-CD34",
+    "url": "https://github.com/login/device"
+  }
+}

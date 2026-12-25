@@ -1,0 +1,29 @@
+{
+  "server": {
+    "id": "c_5t1n8e",
+    "provider": "hetzner",
+    "name": "web-1",
+    "size": {
+      "id": "cx22",
+      "cpus": 2,
+      "memoryGb": 4.0,
+      "diskGb": 0,
+      "monthly": {
+        "amount": 4.59,
+        "currency": "EUR"
+      }
+    },
+    "place": {
+      "id": "Falkenstein, DE",
+      "name": "Falkenstein, DE"
+    },
+    "askedAt": 1795000000000,
+    "runningAt": 1795000000000,
+    "stage": "setting-up",
+    "power": "on",
+    "existing": true,
+    "way": "command"
+  },
+  "command": "sh -c 'f=$(mktemp) && curl -fsSLo \"$f\" \"https://lumen.nnx.fyi/cloud/lumen-server.sh\" && echo \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  $f\" | sha256sum -c --quiet - && echo eyJ2IjoxfQ | $([ \"$(id -u)\" = 0 ] || echo sudo) sh \"$f\" --existing -; r=$?; rm -f \"$f\"; exit $r'",
+  "until": 1795086400000
+}

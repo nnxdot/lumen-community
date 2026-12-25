@@ -1,0 +1,276 @@
+/* Settings, Spending (round 23, lane alerts; lumen-next-drawings/r23-settings/index.html "spending", polish.html 13).
+   Colours are tokens only (each agent's its --color-ag-* through ui/comet.ts, set inline as a var()), corners the
+   radius tokens, spacing multiples of --spacing. Inside Settings' pane on a computer, a phone and a Fold. */
+.spp .sppw {
+  margin: 0;
+  padding: calc(var(--spacing) * 12);
+  color: var(--color-m1);
+  font-size: 12.5px;
+}
+.spp .spphero {
+  padding: calc(var(--spacing) * 14);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 12);
+}
+/* 13: the month's total large, the forecast beside it, a line of the month so far, and the range at the right. */
+.spp .spptop {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--spacing) * 20);
+  min-width: 0;
+}
+.spp .sppbig,
+.spp .sppfc {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  flex: none;
+}
+.spp .sppbig b {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 650;
+  color: var(--color-tx);
+  letter-spacing: -0.01em;
+}
+.spp .sppfc b {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-m1);
+}
+.spp .sppbig span,
+.spp .sppfc span {
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.spp .sppspark {
+  flex: 1 1 100px;
+  min-width: 60px;
+  height: 34px;
+}
+.spp .sppspark polyline {
+  fill: none;
+  stroke: var(--color-acc);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.spp .sppseg {
+  flex: none;
+  margin-left: auto;
+  align-self: center;
+}
+/* The days by agent: a bar a day, stacked in each agent's colour, today's ringed. */
+.spp .sppchart {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  height: 96px;
+  align-items: end;
+  padding-top: calc(var(--spacing) * 4);
+  border-bottom: 1px solid var(--color-rule);
+}
+.spp .sppd {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+.spp .sppst {
+  width: 100%;
+  min-height: 2px;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: var(--radius-3) var(--radius-3) 0 0;
+  overflow: hidden;
+}
+.spp .sppd.to {
+  align-items: flex-end;
+}
+.spp .sppd.to::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+}
+.spp .sppst i {
+  flex-basis: 0;
+  min-height: 1px;
+}
+.spp .sppd.today .sppst {
+  box-shadow: 0 0 0 1.5px var(--color-tx);
+}
+.spp .sppx {
+  position: relative;
+  height: 14px;
+  margin-top: calc(var(--spacing) * -6);
+  font-size: 11px;
+  color: var(--color-m2);
+}
+.spp .sppx span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.spp .sppx span.x1 {
+  transform: none;
+  right: 0;
+}
+/* r28 gate: x0 and x1, not start and end: phone.css's .ph .start (the first open's steps) padded the month's first
+   day a line down onto the legend on a phone. */
+.spp .sppx span.x0 {
+  transform: none;
+}
+/* Today: one bar across, split by agent. */
+.spp .sppday {
+  display: flex;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  gap: 2px;
+}
+.spp .sppday i {
+  flex-basis: 0;
+  min-width: 2px;
+}
+.spp .sppnone {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+/* Each agent's total over the range, in its colour. */
+.spp .sppleg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 6) calc(var(--spacing) * 16);
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.spp .sppleg > span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  min-width: 0;
+  max-width: 100%;
+}
+.spp .sppleg i {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-3);
+  flex: none;
+}
+.spp .sppleg b {
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.spp .sppopen {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--color-rule);
+  padding-top: calc(var(--spacing) * 10);
+  margin: 0 calc(var(--spacing) * -14) calc(var(--spacing) * -4);
+  padding-right: calc(var(--spacing) * 14);
+}
+/* The budgets: a row each, its bar under its name, in the accent, amber past 80%, red at the limit. */
+.spp .sppbr {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 12);
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 12);
+  border-top: 1px solid var(--color-rule);
+  min-width: 0;
+}
+.spp .sppb > .sppbr:first-child {
+  border-top: 0;
+}
+.spp .sppbi {
+  width: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--color-m1);
+}
+.spp .sppbt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+}
+.spp .sppbt > b {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.spp .sppbt > span:not(.spbbar) {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.spp .spbbar {
+  display: block;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+  overflow: hidden;
+  max-width: 360px;
+}
+.spp .spbbar b {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  background: var(--color-acc);
+}
+.spp .spbbar b.t-warn {
+  background: var(--color-amber);
+}
+.spp .spbbar b.t-over {
+  background: var(--color-red);
+}
+.spp .sppbt > span.t-warn {
+  color: var(--color-amber);
+  font-weight: 500;
+}
+.spp .sppbt > span.t-over {
+  color: var(--color-red);
+  font-weight: 500;
+}
+.spp .sppbr > .btn {
+  flex: none;
+}
+
+/* A short window, a phone and a Fold: the range goes under the figures, the line takes what is left. */
+@container (max-width: 560px) {
+  .spp .spptop {
+    flex-wrap: wrap;
+  }
+  .spp .sppseg {
+    order: 4;
+    margin-left: 0;
+    width: 100%;
+  }
+}
+.spp.touch .spptop {
+  flex-wrap: wrap;
+  row-gap: calc(var(--spacing) * 10);
+}
+.spp.touch .sppseg {
+  order: 4;
+  margin-left: 0;
+  width: 100%;
+  display: flex;
+}
+.spp.touch .sppseg > button {
+  flex: 1 1 0;
+}
+.spp.touch .sppbig b {
+  font-size: 30px;
+}
+.spp.touch .sppchart {
+  gap: calc(var(--spacing) * 2);
+}
+.spp.touch .sppbr {
+  padding: calc(var(--spacing) * 12);
+}

@@ -1,0 +1,155 @@
+/* Round 23 (lane shell, polish 7): Settings → Threads → Voice, the voice heard in place. Tokens only, so every look
+   (Phosphor's square corners and pixel icons included) covers it. */
+
+/* The voice's row: play, its waveform, its name over its language, Change at the right. */
+.vset .vplay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vset .vpk {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-send);
+  color: var(--color-send-tx);
+}
+@media (hover: hover) {
+  .vset .vpk:hover {
+    background: var(--color-send-hov);
+  }
+}
+.vset .vwave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  flex: none;
+}
+.vset .vwave i {
+  width: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-m2);
+  opacity: 0.55;
+}
+.vset .vwave i.lit {
+  background: var(--color-acc);
+  opacity: 1;
+}
+.vset .vnm {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.vset .vnm b {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.vset .vnm small {
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.vset .vchg {
+  flex: none;
+  gap: 6px;
+}
+
+/* Pace: Slower, the track with its three stops, Faster. */
+.vset .vpacerow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vset .vpace2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  width: min(300px, 60%);
+}
+.vset .vpw {
+  font-size: 11.5px;
+  color: var(--color-m2);
+  flex: none;
+}
+.vset .vtrack {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  cursor: pointer;
+  touch-action: none;
+}
+.vset .vtrack::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+}
+.vset .vfill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-acc);
+}
+.vset .vstop {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-m2);
+}
+.vset .vstop.past {
+  background: var(--color-acc);
+}
+.vset .vknob {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-knob-on, var(--color-acc));
+  box-shadow: 0 0 0 2px var(--color-acc);
+}
+.vset .vtrack:focus-visible {
+  outline: none;
+}
+.vset .vtrack:focus-visible .vknob {
+  box-shadow: 0 0 0 2px var(--color-acc), 0 0 0 5px var(--color-acc-ring);
+}
+
+/* A phone and the Fold: the row keeps play, the wave and the name; the wave gives way first where it is narrow. */
+.vset.touch .vplay {
+  gap: 10px;
+}
+.vset.touch .vpace2 {
+  width: auto;
+  flex: 1;
+}
+@container setpane (max-width: 379.5px) {
+  .vset .vwave {
+    display: none;
+  }
+}
+@media (max-width: 379.5px) {
+  .vset.touch .vwave {
+    display: none;
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "lumen-tls"
+description = "Lumen's one TLS crypto provider: ring, with the hybrid X25519MLKEM768 key exchange offered first (docs/CRYPTO.md)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustls.workspace = true
+# FIPS 203 ML-KEM-768 in pure Rust (RustCrypto): no C, assembler or CMake, so every target ring builds for builds it.
+ml-kem = { version = "=0.3.4", features = ["getrandom", "zeroize"] }
+
+[dev-dependencies]
+rcgen.workspace = true

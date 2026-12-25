@@ -1,0 +1,13 @@
+{
+  "defaultAgent": "claude",
+  "defaultModels": {
+    "claude": "opus",
+    "codex": "gpt-5.5"
+  },
+  "defaultEfforts": {
+    "claude": "high"
+  },
+  "defaultAccess": "acceptEdits",
+  "defaultWorktree": true,
+  "machineName": "Sam's PC"
+}

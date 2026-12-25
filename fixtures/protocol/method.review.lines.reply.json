@@ -1,0 +1,25 @@
+{
+  "lines": [
+    {
+      "kind": "hunk",
+      "text": "@@ -10,4 +10,7 @@ export async function upload(file) {"
+    },
+    {
+      "kind": "context",
+      "old": 10,
+      "new": 10,
+      "text": "  const timer = start();"
+    },
+    {
+      "kind": "del",
+      "old": 11,
+      "text": "  send(file);"
+    },
+    {
+      "kind": "add",
+      "new": 11,
+      "text": "  await send(file);"
+    }
+  ],
+  "total": 4
+}

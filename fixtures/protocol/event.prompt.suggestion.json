@@ -1,0 +1,9 @@
+{
+  "event": "prompt.suggestion",
+  "seq": 901,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "entryId": "e-a1",
+    "text": "Can you check that on mobile?"
+  }
+}

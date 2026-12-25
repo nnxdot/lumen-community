@@ -1,0 +1,7 @@
+/* Round 17 (lane compose, Sam's 16): Settings' help text under a card, and a page's lead, run the width of the card
+   above them, capped for reading at about 120 characters; 62ch broke them at half a wide window's card. */
+:root .sett .snote.out,
+:root .sphead .spt p,
+:root .cldp .cllead {
+  max-width: min(100%, 120ch);
+}

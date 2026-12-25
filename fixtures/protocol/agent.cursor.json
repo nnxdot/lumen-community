@@ -1,0 +1,28 @@
+{
+  "id": "cursor",
+  "name": "Cursor",
+  "mark": "CU",
+  "installed": true,
+  "version": "2026.11.05-1a2b3c",
+  "models": [
+    {
+      "id": "auto",
+      "name": "Auto"
+    },
+    {
+      "id": "composer-2",
+      "name": "Composer 2"
+    }
+  ],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "unasked",
+    "auto": "reviewed",
+    "fullAccess": "unasked"
+  },
+  "can": [
+    "files",
+    "plan",
+    "tools"
+  ]
+}

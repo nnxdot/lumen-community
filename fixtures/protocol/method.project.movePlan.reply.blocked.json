@@ -1,0 +1,9 @@
+{
+  "size": 2048,
+  "files": 3,
+  "threads": 1,
+  "stays": [],
+  "blocked": [
+    "A thread of it is working. Move it once it has finished."
+  ]
+}

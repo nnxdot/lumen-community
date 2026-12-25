@@ -1,0 +1,30 @@
+{
+  "event": "pending",
+  "seq": 902,
+  "data": {
+    "threadId": "t_1",
+    "pending": {
+      "type": "request",
+      "id": "q_7",
+      "threadId": "t_1",
+      "at": 1795000009000,
+      "tool": "computer",
+      "title": "Use Safari",
+      "reason": "Open the sign-in page and press Sign in.",
+      "scopes": [
+        "once",
+        "thread",
+        "computer"
+      ],
+      "computer": {
+        "app": "Safari",
+        "computer": "MacBook Air",
+        "level": "acceptEdits",
+        "more": true,
+        "alwaysAsk": true,
+        "why": "Open the sign-in page and press Sign in.",
+        "bot": "Lumi"
+      }
+    }
+  }
+}

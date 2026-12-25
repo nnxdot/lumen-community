@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "addresses": [
+    "192.168.1.20:47611"
+  ],
+  "devices": [
+    {
+      "id": "d-Hh7",
+      "name": "iPad",
+      "os": "ios",
+      "pairedAt": 1795000000000,
+      "online": false
+    }
+  ],
+  "tailscale": {
+    "on": true,
+    "use": true,
+    "name": "mac-mini.tail1234.ts.net",
+    "addresses": [
+      "100.101.7.9"
+    ],
+    "how": "app",
+    "at": 1795000000000
+  }
+}

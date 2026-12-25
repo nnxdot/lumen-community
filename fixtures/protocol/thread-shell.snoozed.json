@@ -1,0 +1,20 @@
+{
+  "id": "t-Cc3",
+  "machineId": "m-7Hq2LkP0aZ",
+  "title": "Later",
+  "agentId": "fake",
+  "access": "plan",
+  "createdAt": 1795000000000,
+  "updatedAt": 1795000000000,
+  "run": "idle",
+  "attention": {
+    "kind": "finished",
+    "at": 1795000000000,
+    "detail": "All 212 tests pass."
+  },
+  "unread": false,
+  "done": true,
+  "queued": 0,
+  "pinned": false,
+  "snoozedUntil": 1795003600000
+}

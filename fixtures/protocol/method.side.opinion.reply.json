@@ -1,0 +1,28 @@
+{
+  "side": {
+    "id": "t-Op2mW8",
+    "projectId": "p-Rk3vX9",
+    "machineId": "m-7Hq2LkP0aZ",
+    "title": "Second opinion",
+    "agentId": "codex",
+    "model": "gpt-5",
+    "access": "plan",
+    "createdAt": 1795000010000,
+    "updatedAt": 1795000012000,
+    "run": "working",
+    "attention": {
+      "kind": "working",
+      "at": 1795000013000,
+      "startedAt": 1795000013000
+    },
+    "unread": false,
+    "done": false,
+    "queued": 0,
+    "pinned": false,
+    "sideOf": {
+      "threadId": "t-Zp4mQ1",
+      "kind": "opinion",
+      "entryId": "e-Ag41"
+    }
+  }
+}

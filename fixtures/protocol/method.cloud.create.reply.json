@@ -1,0 +1,29 @@
+{
+  "server": {
+    "id": "c_7k2m9q",
+    "provider": "hetzner",
+    "name": "lumen-ab12cd",
+    "size": {
+      "id": "cx33",
+      "cpus": 4,
+      "memoryGb": 8.0,
+      "diskGb": 80,
+      "monthly": {
+        "amount": 8.09,
+        "currency": "EUR"
+      },
+      "places": [
+        "fsn1",
+        "nbg1",
+        "hel1"
+      ],
+      "suggested": true
+    },
+    "place": {
+      "id": "fsn1",
+      "name": "Falkenstein, DE"
+    },
+    "askedAt": 1795000000000,
+    "stage": "asked"
+  }
+}

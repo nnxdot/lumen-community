@@ -1,0 +1,18 @@
+{
+  "budgets": [
+    {
+      "usd": 0.0,
+      "spent": 1.75,
+      "level": "ok",
+      "unit": "tokens",
+      "tokens": 5000000,
+      "spentTokens": 1204000
+    },
+    {
+      "projectId": "p-Rk3vX9",
+      "usd": 20.0,
+      "spent": 21.5,
+      "level": "over"
+    }
+  ]
+}

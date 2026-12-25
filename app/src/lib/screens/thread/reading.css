@@ -1,0 +1,44 @@
+/* Keep the original controls, drag region and safe-area offset in both states. */
+:root .dh.dh26.reading-head,
+:root .ph .pnav.r14t.reading-head {
+  background: var(--color-g);
+  box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--color-tx) 18%, transparent);
+}
+:root .dh.dh26.reading-head { height: 46px; }
+:root .dh.dh26.reading-head .crumb.c26 .c26t > b.ell,
+:root .ph .pnav.r14t.reading-head :is(.ttl h1, .fwt .wl) {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 560;
+}
+:root .dh.dh26.reading-head .c26 > .c26i,
+:root .dh.dh26.reading-head .c26s > .cp,
+:root .ph .pnav.r14t.reading-head .fwho > :not(.fwt),
+:root .ph .pnav.r14t.reading-head.quiet-head .bst { display: none; }
+:root .dh.dh26.reading-head .c26t {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 7px;
+}
+:root .dh.dh26.reading-head .crumb.c26 .c26t > b.ell { flex: 0 1 auto; }
+:root .dh.dh26.reading-head .c26s { max-width: 48%; }
+:root .ph .pnav.r14t.reading-head {
+  padding-block: 0;
+  padding-inline: 12px;
+  margin-inline: 6px;
+  border-radius: var(--radius-soft);
+}
+:root .ph .pnav.r14t.reading-head .rb { min-width: 44px; height: 44px; }
+:root .ph .pnav.r14t.reading-head ~ .pdet.pconv:not(.far-note ~ .pdet) { top: calc(var(--sat) + 48px); }
+/* Match the original 46px native window bar when reading. */
+.det.wkeys-on:has(> .dh.dh26.reading-head) > .wkeys { top: 9px; }
+.det.wkeys-on:has(> .dh.dh26.reading-head) > .wkeys .winkey::after { top: -9px; bottom: -9px; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-effects=off]):not([data-look-motion=dissolve]) :is(.dh.dh26, .ph .pnav.r14t) {
+    transition: box-shadow 160ms ease, border-radius 160ms ease;
+  }
+  :root:not([data-effects=off]):not([data-look-motion=dissolve]) :is(.dh.dh26 .c26t > b.ell, .ph .pnav.r14t .ttl h1, .ph .pnav.r14t .fwt .wl) {
+    transition: font-size 160ms ease, color 160ms ease;
+  }
+}

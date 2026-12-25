@@ -1,0 +1,119 @@
+{
+  "at": 1796000000000,
+  "login": "sam",
+  "repos": [
+    {
+      "repo": "acme/relay",
+      "projectId": "p-relay",
+      "health": "failing",
+      "branch": "main"
+    },
+    {
+      "repo": "acme/site",
+      "projectId": "p-site",
+      "health": "passing",
+      "branch": "main"
+    },
+    {
+      "repo": "acme/old",
+      "health": "unknown",
+      "error": "Could not resolve to a Repository"
+    }
+  ],
+  "prs": [
+    {
+      "repo": "acme/relay",
+      "projectId": "p-relay",
+      "why": "agent",
+      "number": 48,
+      "title": "Retry the signer with backoff",
+      "state": "open",
+      "author": "sam",
+      "head": "codex/signer-backoff",
+      "base": "main",
+      "at": 1795990000000,
+      "url": "https://github.com/acme/relay/pull/48",
+      "checks": "failing",
+      "review": "required",
+      "comments": 0,
+      "add": 40,
+      "del": 2,
+      "threadId": "t-Zp4mQ1",
+      "failing": [
+        {
+          "name": "test / signer",
+          "state": "failing",
+          "workflow": "CI",
+          "url": "https://github.com/acme/relay/actions/runs/1"
+        }
+      ]
+    },
+    {
+      "repo": "other/lib",
+      "why": "asked",
+      "number": 5,
+      "title": "Read the config once",
+      "state": "draft",
+      "author": "ann",
+      "head": "",
+      "base": "",
+      "at": 1795900000000,
+      "url": "https://github.com/other/lib/pull/5",
+      "checks": "none",
+      "review": "none",
+      "comments": 1,
+      "add": 0,
+      "del": 0
+    }
+  ],
+  "issues": [
+    {
+      "repo": "acme/site",
+      "projectId": "p-site",
+      "number": 27,
+      "title": "Pricing toggle forgets yearly on refresh",
+      "open": true,
+      "author": "dee",
+      "at": 1795950000000,
+      "url": "https://github.com/acme/site/issues/27",
+      "comments": 2,
+      "labels": [
+        "bug"
+      ],
+      "threadId": "t-Zp4mQ1"
+    }
+  ],
+  "alerts": [
+    {
+      "repo": "acme/site",
+      "projectId": "p-site",
+      "kind": "dependabot",
+      "number": 7,
+      "title": "vite: path traversal in the dev server",
+      "level": "high",
+      "package": "vite",
+      "range": "< 7.0.6",
+      "fixedIn": "7.0.6",
+      "path": "package.json",
+      "url": "https://github.com/acme/site/security/dependabot/7",
+      "at": 1795900000000
+    },
+    {
+      "repo": "acme/relay",
+      "kind": "secret",
+      "number": 1,
+      "title": "Last.fm API Key",
+      "level": "none",
+      "url": "https://github.com/acme/relay/security/secret-scanning/1",
+      "at": 1795800000000,
+      "threadId": "t-Zp4mQ1"
+    }
+  ],
+  "gaps": [
+    {
+      "repo": "acme/relay",
+      "kind": "code",
+      "why": "scope"
+    }
+  ]
+}

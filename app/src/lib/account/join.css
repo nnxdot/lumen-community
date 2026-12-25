@@ -1,0 +1,220 @@
+/* Requests to join (docs/JOIN.md) and the new phone's pages. Rows, cards, keys and fields are the app's own; only the
+   join's own pieces are here, in the app's tokens. */
+.jreq .jrow {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+  font-size: 13px;
+}
+.jreq .jrow:first-child {
+  border-top: 0;
+}
+.jreq .jic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--color-askbg);
+  color: var(--color-ask);
+}
+.jreq .jbody {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.jreq .jbody > b {
+  font-weight: 600;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.jreq .jbody > small {
+  color: var(--m1);
+  font-size: 12.5px;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.jreq .jkeys {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.jreq .jform {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.jreq .jlab {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--tx);
+}
+/* The digits she types and the ones she reads: mono, spaced, one line. */
+.jreq .jdigits {
+  width: 168px;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+}
+.jreq .jtry {
+  color: var(--m2);
+  font-size: 12px;
+}
+.jreq .jfour {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--tx);
+  margin: 6px 0 2px;
+  user-select: all;
+}
+.jreq .dot.wait {
+  flex: none;
+}
+
+/* The new phone (Connect → Join with your account). Inside the Connect page's own column. */
+.jphone .jbig {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--tx);
+  text-align: center;
+  margin: 8px 0;
+  user-select: all;
+}
+.jphone .jnote {
+  color: var(--m1);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+.jphone .jwho {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.jphone .jfield {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+.jphone .jwait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m1);
+  font-size: 13px;
+}
+.jphone .jcode {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* History (CONNECT-29) and who has heard a removal (CONNECT-62). */
+.jhist .hrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  min-width: 0;
+}
+.jhist .hrow:first-child {
+  border-top: 0;
+}
+.jhist .hrow > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--m1);
+}
+.jhist .hbody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.jhist .hbody b {
+  font-weight: 500;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.jhist .hbody small {
+  color: var(--m1);
+  font-size: 12px;
+}
+.jhist .hbody small.notyet {
+  color: var(--amber);
+}
+.jhist .hwhen {
+  flex: none;
+  color: var(--m2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.jhist .hmore {
+  display: flex;
+  justify-content: center;
+  padding: 6px 12px 8px;
+  border-top: 1px solid var(--rule);
+}
+
+/* A small dot beside words that wait: grey, still (nothing moves while it waits). */
+.jreq .dot,
+.jphone .dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--m2);
+}
+.jphone .csteps {
+  margin-top: 14px;
+}
+/* The Fold's right page: the request card's sketch, its digits where the pairing card has its code. */
+.ph .cardpic.jpic .jpd {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--tx);
+  padding: 8px 10px;
+  border: 1px solid var(--ctl);
+  border-radius: 8px;
+}
+
+/* The four digits' page: a column that fills, so its keys sit at the foot as on every other page. */
+.jphone form.jfour {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  min-height: 0;
+}
+.jphone form.jfour .jnote {
+  text-align: left;
+}
+/* New Relay Address's line starts where the rows' words do, past their icon (18 px and the 14 px gap). */
+.dvp .dvrows .jnew .swt {
+  margin-left: 32px;
+}

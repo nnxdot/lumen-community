@@ -1,0 +1,94 @@
+{
+  "event": "pet",
+  "seq": 120,
+  "data": {
+    "pet": {
+      "pet": {
+        "format": "lumen-pet/1",
+        "id": "fox",
+        "name": "Fox",
+        "by": "agent",
+        "palette": {
+          "a": "#e8894a",
+          "s": "#c96d32",
+          "c": "#f7d9c4"
+        },
+        "moods": {
+          "ask": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "done": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "fail": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "sleep": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "watch": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ],
+          "work": [
+            "............",
+            "...aaaaaa...",
+            ".aaaaaaaaaa.",
+            ".aaaaaaaaaa.",
+            "aaakkaaakkaa",
+            "aaaaaaaaaaaa",
+            "aaaaakaaaaaa",
+            "asaaaaaaaasa",
+            ".ssssssssss.",
+            "..dddddddd.."
+          ]
+        }
+      },
+      "savedAt": 1796500000000
+    }
+  }
+}

@@ -1,0 +1,127 @@
+/* Settings, Notifications (docs/NOTIFY.md). The switch rows are the Devices screen's (devices.css .sw): the Viewed
+   box's 14 px with radius 3, the key and value row's 10 by 12 padding; the time fields are the 30 px field, 160 px wide (the crumb's project width: UI-RULES.md has no field width). */
+.nt .sw {
+  width: 100%;
+  text-align: left;
+  align-items: flex-start;
+  padding: 10px 12px;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+}
+.nt .card > .sw:first-child {
+  border-top: 0;
+}
+.nt .sw .bx {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ctl);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-acc-on);
+  flex: none;
+  margin-top: 2px;
+}
+.nt .sw .bx.on {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+.nt .sw .bx .ic {
+  stroke-width: 3.2;
+}
+.nt .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nt .swt b {
+  font-weight: 500;
+  color: var(--tx);
+  font-size: 13px;
+}
+.nt .swt span {
+  color: var(--m1);
+  font-size: 12.5px;
+}
+.nt .ntimes {
+  align-items: center;
+}
+.nt .sfield.ntimes .field {
+  flex: 0 1 160px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.nt .ntnote {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.nt .ntnote .ic {
+  flex: none;
+  margin-top: 2px;
+  color: var(--m1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nt .sw:hover {
+    background: var(--hov);
+  }
+}
+
+/* ---------- Round 23 (lane alerts): Notifications as redrawn ---------- */
+/* Polish 11: each alert row's mark, the Inbox's own (places.css .ir.r10 > .rc): a 26 px circle of the state's colour
+   at 15% under its icon in that colour. Before the switch, so the row reads mark, words, switch. */
+.nt.r23a .r23ak .sw {
+  align-items: center;
+}
+.nt.r23a .ntm {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  color: var(--color-m2);
+}
+.nt.r23a .ntm.rt-amber {
+  color: var(--color-amber);
+}
+.nt.r23a .ntm.rt-ask {
+  color: var(--color-ask);
+}
+.nt.r23a .ntm.rt-red {
+  color: var(--color-red);
+}
+.nt.r23a .ntm.rt-green {
+  color: var(--color-green);
+}
+.nt.r23a .ntwait {
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 12);
+  color: var(--color-m1);
+  font-size: 12.5px;
+  margin: 0;
+}
+.nt.r23a .qrow .qnow {
+  font-style: normal;
+  color: var(--color-acc-tx);
+  font-weight: 500;
+}
+.nt.r23a .r23aq > .qclock + .sw,
+.nt.r23a .r23aq > .ntsame + .sw {
+  border-top: 1px solid var(--color-rule);
+}
+.nt.r23a .ntsame {
+  margin: 0;
+  padding: 0 calc(var(--spacing) * 12) calc(var(--spacing) * 10);
+}
+/* The time fields fit their time in any theme's face (Phosphor's is a wide monospace). */
+.nt.r23a .qtimes .qt {
+  width: auto;
+  min-width: 112px;
+}
+.ph .nt.r23a .qtimes .qt {
+  width: auto;
+}

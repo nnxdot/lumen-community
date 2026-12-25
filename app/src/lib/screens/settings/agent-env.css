@@ -1,0 +1,222 @@
+/* r13-agents: an agent's own environment values (EnvRows.svelte, AgentEnvPart.svelte) and its sign-in by API key
+   (AgentKeyLine.svelte). Values from UI-RULES.md's scales; colours from the tokens. */
+.aenv {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.aenv .aevals {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aenv .aeval {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.1fr) auto 30px;
+  gap: 6px;
+  align-items: center;
+}
+.aenv .aeval .field {
+  margin-bottom: 0;
+  min-width: 0;
+  width: 100%;
+}
+.aenv .aeeq {
+  color: var(--m2);
+  font: 12.5px var(--font-mono);
+}
+.aenv .aeye {
+  flex: none;
+}
+.aenv .aeye[aria-pressed='true'] {
+  color: var(--color-tx);
+}
+.aenv .aeadd {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.aehint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--m2);
+}
+.aehint.bad {
+  color: var(--color-red);
+}
+/* A phone and the Fold: the value under its name, on a line of its own. */
+[data-layout='phone'] .aenv .aeval,
+[data-layout='fold'] .aenv .aeval {
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  row-gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+[data-layout='phone'] .aenv .aeeq,
+[data-layout='fold'] .aenv .aeeq {
+  display: none;
+}
+[data-layout='phone'] .aenv .aeval .field:nth-of-type(2),
+[data-layout='fold'] .aenv .aeval .field:nth-of-type(2) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+/* A narrow window on a computer (Settings at about 620 px): the same, by the rows' own width. */
+@container (max-width: 460px) {
+  .aenv .aeval {
+    grid-template-columns: minmax(0, 1fr) auto 30px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .aenv .aeeq {
+    display: none;
+  }
+  .aenv .aeval .field:nth-of-type(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+/* Under an agent's row: the names, a secret's with its lock, and Change. */
+.sett .arow .aekv dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sett .arow .aenames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+  flex: 1;
+}
+.sett .arow .aename {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+/* A long name ends in an ellipsis rather than breaking inside a word (its whole name is its title and on its page). */
+.sett .arow .aename .ell {
+  min-width: 0;
+}
+.sett .arow .aename.sec .ic {
+  color: var(--m2);
+  flex: none;
+}
+.sett .arow .aechg {
+  flex: none;
+  margin-left: auto;
+}
+.sett .arow .aekv .dim {
+  flex: 1;
+}
+/* The page of one agent's values: a page in Settings on a computer, else a dialog in the window's width. */
+.spage.aepage .aef {
+  max-width: 600px;
+}
+.dialog.aepage {
+  top: 72px;
+  width: 560px;
+  left: max(12px, calc(50% - 280px));
+  margin-left: 0;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+}
+.spage.aepage .aef,
+.dialog.aepage .aef {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.spage.aepage .aef > .row {
+  margin-top: 6px;
+}
+/* Signed in with an API key: under the agent's name, as its plan is. */
+.sett .arow > .akey {
+  margin: 0;
+  padding: 0 14px 2px 40px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  min-width: 0;
+}
+.sett .arow > .akey .ic {
+  color: var(--color-green);
+  flex: none;
+}
+.sett .arow > .akey .akw {
+  color: var(--tx);
+  flex: none;
+}
+.sett .arow > .akey .akn {
+  color: var(--m1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ph .sett .arow.phone > .akey {
+  padding: 0 14px 4px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.ph .sett .arow.phone > .akey .akn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* The form in Add an agent: the values under the other fields. */
+.aadlg .aaenv {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.aadlg .aaenv > .aah {
+  margin: 4px 0 0;
+}
+
+/* Prism shares the normal Settings page, with a spectrum behind its own mark. */
+.prism-page .sphead .spt {
+  display: grid;
+  grid-template-columns: 52px minmax(0,1fr);
+  align-items: center;
+  padding: 12px 0;
+  max-width: 680px;
+  position: relative;
+}
+.prism-page .spt::before, .prism-page .sp-dialog-heading [data-dialog-title]::before {
+  content: '';
+  display: block;
+  grid-row: span 2;
+  width: 42px;
+  height: 42px;
+  background: url('/agents/prism.svg') center / contain no-repeat;
+}
+.prism-page .sphead .spt p {margin: 0;}
+.prism-page .sp-dialog-heading [data-dialog-title] {display:flex; align-items:center; gap:9px;}
+.prism-page .sp-dialog-heading [data-dialog-title]::before {width:24px; height:24px;}
+.prism-page .sp-dialog-scroll > p {margin:0 0 8px; font-size:13px;}
+.spage.aepage.prism-page .aef {max-width:680px;}
+.prism-page .aef > .row {align-items:center; padding-top:6px;}
+.dialog.aepage.prism-page .aef > .row {margin-block:0; padding-block:6px 0;}
+@media(min-width:1000px) {
+  .prism-page .spt::after {
+    content:'';
+    position:absolute;
+    inset:1px 0 1px auto;
+    width: min(38%,240px);
+    pointer-events:none;
+    background:conic-gradient(from 72deg at left center, transparent 0deg, var(--color-tile-keys) 1deg 6deg, var(--color-tile-notifications) 6deg 12deg, var(--color-tile-agents) 12deg 18deg, var(--color-tile-devices) 18deg 24deg,var(--color-tile-projects) 24deg 30deg,transparent 31deg);
+    opacity:.22;
+    mask-image:radial-gradient(ellipse 51% 53% at 49% 50%,black 10%,transparent 100%);
+  }
+}

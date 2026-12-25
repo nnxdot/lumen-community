@@ -1,0 +1,1 @@
+{"projects": [{"id": "P-SHOP", "name": "Shop", "path": "@HOME@/code/shop"}, {"id": "P-CHATS", "name": "Chats", "path": "@HOME@/.lumen-server/chats", "isChats": true}], "settings": {}, "automations": []}

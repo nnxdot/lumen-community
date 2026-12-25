@@ -1,0 +1,2 @@
+{"type": "user", "uuid": "h-u1", "sessionId": "22222222-2222-4222-8222-222222222222", "cwd": "@HOME@", "timestamp": "2026-11-21T09:00:00Z", "message": {"role": "user", "content": [{"type": "text", "text": "What is my disk usage?"}]}}
+{"type": "assistant", "uuid": "h-a1", "sessionId": "22222222-2222-4222-8222-222222222222", "cwd": "@HOME@", "timestamp": "2026-11-21T09:00:05Z", "message": {"role": "assistant", "model": "claude-sonnet-5-5", "content": [{"type": "text", "text": "About half full."}]}}

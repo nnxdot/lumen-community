@@ -1,0 +1,39 @@
+{
+  "entries": [
+    {
+      "name": "src",
+      "kind": "folder"
+    },
+    {
+      "name": "docs",
+      "kind": "folder",
+      "link": true
+    },
+    {
+      "name": "vendor",
+      "kind": "link"
+    },
+    {
+      "name": "CLAUDE.md",
+      "kind": "file",
+      "size": 1840
+    },
+    {
+      "name": "package.json",
+      "kind": "file",
+      "size": 912
+    }
+  ],
+  "total": 5,
+  "root": "/home/dev/lumen",
+  "editors": [
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code"
+    },
+    {
+      "id": "zed",
+      "name": "Zed"
+    }
+  ]
+}

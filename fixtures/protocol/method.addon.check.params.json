@@ -1,0 +1,26 @@
+{
+  "manifest": {
+    "format": "lumen-addon/1",
+    "id": "deploys",
+    "name": "Deploys",
+    "version": "1.0.0",
+    "logic": "logic.js",
+    "parts": [
+      {
+        "kind": "pane",
+        "id": "status",
+        "title": "Deploys",
+        "entry": "pane.html"
+      }
+    ],
+    "permissions": {
+      "net": [
+        "api.vercel.com"
+      ]
+    }
+  },
+  "files": {
+    "pane.html": "PGgxPkRlcGxveXM8L2gxPg==",
+    "logic.js": "ZnVuY3Rpb24gZG9uZSgpe30="
+  }
+}

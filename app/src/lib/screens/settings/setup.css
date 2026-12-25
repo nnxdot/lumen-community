@@ -1,0 +1,553 @@
+/* Installing, updating and signing in agents (AGENTSETUP.md): the flow's dialog and sheet (AgentFlow.svelte) and the
+   keys and lines it adds to an agent's row (AgentFix.svelte). Every size is UI-RULES.md's; every colour a token. */
+
+/* ---------- the flow ---------- */
+.agflow .afl {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.agflow .afl.quiet,
+.agflow .afl.wait {
+  color: var(--color-m1);
+}
+.agflow .afl .ic {
+  flex: none;
+  color: var(--color-m2);
+}
+.agflow .afl small {
+  font-size: 12px;
+  color: var(--color-m2);
+  white-space: nowrap;
+}
+.agflow .afcmd {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 12px;
+}
+.agflow .afcl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-m1);
+}
+.agflow .afc,
+.agflow .aflink,
+.agflow .afcode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  min-height: 38px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-8);
+  background: var(--color-head);
+  min-width: 0;
+}
+.agflow .aflink .afurl {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding: 4px 0;
+}
+.agflow .aflook {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.agflow .afout .afbad {
+  display: block;
+  margin: 0 -10px;
+  padding: 0 10px 0 7px;
+  border-left: 3px solid var(--color-red);
+  background: var(--color-badline);
+  font-weight: 600;
+}
+.agflow .afc code,
+.agflow .aflink .mono {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.agflow .afc code.wrap {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: 5px 0;
+}
+.agflow .aflink {
+  margin-bottom: 12px;
+}
+.agflow .afcode {
+  margin-bottom: 12px;
+  justify-content: space-between;
+}
+.agflow .afcode .mono {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-tx);
+}
+.agflow .afsign {
+  margin-bottom: 4px;
+}
+.agflow .afpaste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.agflow .afpaste .afl {
+  margin: 0;
+  font-weight: 600;
+}
+.agflow .afpaste .afrow {
+  display: flex;
+  gap: 8px;
+}
+.agflow .afpaste .field,
+.agflow .afpath .field {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+}
+.agflow .afpaste small,
+.agflow .afpath small {
+  font-size: 12px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.agflow .afpath .field {
+  flex: none;
+}
+.agflow .afpath {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.agflow .afpath .afl {
+  margin: 0;
+  font-weight: 600;
+}
+.agflow .afways {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 12px;
+}
+.agflow .afway {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  background: var(--color-g);
+  text-align: start;
+  color: var(--color-tx);
+  font: inherit;
+}
+.agflow .afway.on {
+  border: 2px solid var(--color-acc);
+  padding: 8px 9px;
+}
+.agflow .afway .afr {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid var(--color-ctl);
+  background: var(--color-g);
+}
+.agflow .afway.on .afr {
+  border: 4px solid var(--color-acc);
+}
+.agflow .afway .aft {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.agflow .afway b {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.agflow .afway small {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .agflow .afway:not(.on):hover {
+    border-color: var(--color-ctl);
+  }
+}
+
+/* What happened. */
+.agflow .afend {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-10);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--color-line);
+  background: var(--color-head);
+  color: var(--color-tx);
+}
+.agflow .afend .ic {
+  flex: none;
+  margin-top: 1px;
+}
+.agflow .afend.done {
+  border-color: var(--color-greenline);
+  background: var(--color-greenbg);
+}
+.agflow .afend.done .ic {
+  color: var(--color-green);
+}
+.agflow .afend.failed {
+  border-color: var(--color-redline);
+  background: var(--color-redbg);
+}
+.agflow .afend.failed .ic {
+  color: var(--color-red);
+}
+.agflow .afend.stopped,
+.agflow .afend.warn {
+  border-color: var(--color-amberline);
+  background: var(--color-amberbg);
+}
+.agflow .afend.stopped .ic,
+.agflow .afend.warn .ic {
+  color: var(--color-amber);
+}
+.agflow .afend.info .ic {
+  color: var(--color-m2);
+}
+.agflow .afleft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: -4px 0 12px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.agflow .afleft code {
+  font-size: 12px;
+  padding: 1px 5px;
+  border: 1px solid var(--color-rule);
+  border-radius: 5px;
+  background: var(--color-s1);
+  color: var(--color-tx);
+}
+
+/* The steps, each with what it printed. */
+.agflow .afsteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-rule);
+}
+.agflow .afsteps li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.agflow .afsteps .afi {
+  padding-top: 1px;
+  color: var(--color-m2);
+}
+.agflow .afsteps li.done .afi {
+  color: var(--color-green);
+}
+.agflow .afsteps li.failed .afi {
+  color: var(--color-red);
+}
+.agflow .afsteps li.working .afi {
+  color: var(--color-acc-tx);
+}
+.agflow .afsteps .aft {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.agflow .afsteps b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.agflow .afsteps li.waiting b,
+.agflow .afsteps li.skipped b {
+  font-weight: 500;
+  color: var(--color-m1);
+}
+.agflow .afsteps code {
+  font-size: 12px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.agflow .afout {
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  max-height: min(200px, 30vh);
+  overflow: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-8);
+  background: var(--color-s1);
+  color: var(--color-tx);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+/* The keys stay in view while the steps scroll under them (a short window, long output). */
+.agflow .afkeys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 10px;
+  position: sticky;
+  bottom: 0;
+  background: var(--color-pop);
+}
+/* What scrolls below the keys (a sheet's bottom padding) is covered too. */
+.agflow .afkeys::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 40px;
+  background: var(--color-pop);
+}
+.agflow .afpath .afend {
+  margin: 4px 0 0;
+}
+.agflow .afkeys .sp {
+  flex: 1;
+}
+.agflow .afcopy {
+  font-size: 12.5px;
+}
+
+/* A phone and a Fold: the sheet's text at the phone's sizes, its keys 50 px pills that share the row. */
+.r9sheet.agflow .afl,
+.r9sheet.agflow .afend {
+  font-size: 14px;
+}
+.r9sheet.agflow .afsteps code {
+  font-size: 13px;
+}
+.r9sheet.agflow .afsteps b {
+  font-size: 14px;
+}
+.r9sheet.agflow .afpaste .field,
+.r9sheet.agflow .afpath .field {
+  font-size: 16px;
+  height: 44px;
+}
+.r9sheet.agflow .afpaste .btn {
+  height: 44px;
+  border-radius: var(--radius-pill);
+}
+.r9sheet.agflow .afkeys {
+  flex-wrap: wrap;
+}
+.r9sheet.agflow .afkeys .sp {
+  display: none;
+}
+.r9sheet.agflow .afkeys .btn {
+  flex: 1;
+  height: 50px;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+}
+.r9sheet.agflow .afkeys .afcopy {
+  flex-basis: 100%;
+  text-align: center;
+  min-height: 44px;
+}
+.r9sheet.agflow .afout {
+  max-height: 160px;
+}
+
+/* ---------- in an agent's row ---------- */
+.sett .arow .afix {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 3px 14px 11px 40px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.sett .arow .afix .afq {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  min-width: 0;
+}
+.sett .arow .afix .afq code {
+  font-size: 12px;
+  color: var(--color-tx);
+}
+.sett .arow .afix .lk {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.sett .arow .afwarn {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 3px 14px 6px 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-amberline);
+  border-radius: var(--radius-8);
+  background: var(--color-amberbg);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-amberlab);
+}
+.sett .arow .afwarn .ic {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-amber);
+}
+.sett .arow .afrun {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 14px 11px 40px;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-8);
+  background: var(--color-head);
+  min-width: 0;
+  font-size: 12.5px;
+}
+.sett .arow .afrun .ic {
+  flex: none;
+  color: var(--color-acc-tx);
+}
+.sett .arow .afrun b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sett .arow .afrun .afln {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-m1);
+  font-size: 12px;
+}
+.sett .arow .afrun.failed .ic {
+  color: var(--color-red);
+}
+.sett .arow .afrun.done .ic {
+  color: var(--color-green);
+}
+/* Update… on an installed agent's row: quiet, shown under the mouse and with the keyboard on the row. */
+.sett .arow .afmore {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-m1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sett .arow .afmore {
+    opacity: 0;
+  }
+  .sett .arow:hover .afmore,
+  .sett .arow:focus-within .afmore {
+    opacity: 1;
+  }
+}
+/* A phone: the keys as the phone's rows and pills. */
+.ph .sett .arow.phone .afix,
+.ph .sett .arow.phone .afwarn,
+.ph .sett .arow.phone .afrun {
+  margin-left: 14px;
+}
+.ph .sett .arow.phone .afix .btn {
+  flex: 1 1 100%;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+}
+.ph .sett .arow.phone .afix .afq {
+  flex: 1;
+  font-size: 13px;
+}
+.ph .sett .arow.phone .afwarn,
+.ph .sett .arow.phone .afrun {
+  font-size: 14px;
+}
+.ph .sett .arow.phone .afrun .afln {
+  font-size: 13px;
+}
+.ph .sett .arow.phone .afix .btn {
+  justify-content: center;
+}
+.ph .sett .arow.phone .afmorep {
+  border-top: 1px solid var(--color-rule);
+}
+.ph .sett .arow.phone .afup {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+  color: var(--color-tx);
+}
+.ph .sett .arow.phone .afup .ic {
+  flex: none;
+  margin-left: auto;
+}
+.ph .sett .arow.phone .afup .ic {
+  color: var(--color-m2);
+}
+.r9sheet.agflow .aflink {
+  flex-wrap: wrap;
+  padding: 8px 8px 8px 12px;
+}
+.r9sheet.agflow .aflink .afurl {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+.r9sheet.agflow .aflink .ib {
+  margin-left: auto;
+}
+.r9sheet.agflow .aflink .btn {
+  height: 40px;
+  border-radius: var(--radius-pill);
+  padding: 0 18px;
+}
+
+.agflow .af-intro, .agflow .af-method {
+  display:flex; gap:14px; align-items:center; font-size:13px; line-height:1.5;
+  margin-bottom:16px; overflow-wrap:anywhere;
+}
+.agflow .af-intro strong { font-size:15px; }
+.agflow .af-intro p { margin:3px 0 0; color:var(--color-m1); }
+.agflow .af-method { background:var(--color-acc-pale); border-radius:var(--radius-12); padding:12px 14px; gap:10px; }
+.agflow .af-method span { display:block; color:var(--color-m1); }
+.agflow .afcl { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--color-tx); }
+.agflow :is(.af-method,.afcl) .ic { flex:none; color:var(--color-acc-tx); }
+.agflow .afc { border-radius:var(--radius-12); min-height:44px; background:var(--color-raise); }

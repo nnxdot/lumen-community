@@ -1,0 +1,399 @@
+/* Round 23 settings, lane devices: this computer's card, the route (polish 9), the pairing card (polish 10) and the
+   device cards (polish 8). Colours from the theme's tokens only, corners from the radius tokens, spacing from the rows'
+   own; on a phone (.ph) the cards stack and the route keeps to one line. Loaded with the Devices pane. */
+
+/* ---------- This computer ---------- */
+.d23 .d23this .dvrow + .dvrow,
+.d23 .d23this .dvrow + .d23route,
+.d23 .d23this .dvaddr + .d23route,
+.d23 .d23this .dvnote + .d23route,
+.d23 .d23this .rlbox + .dvrow {
+  border-top: 1px solid var(--color-rule);
+}
+.d23 .d23this .dvaddr {
+  padding: 0 16px 10px 48px;
+}
+
+/* ---------- Polish 9: the route ---------- */
+.d23route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 4px;
+  min-width: 0;
+}
+.d23node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--color-m1);
+  flex: none;
+  max-width: 110px;
+  min-width: 0;
+}
+.d23node > .ell {
+  max-width: 100%;
+}
+.d23tile {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-10);
+  background: var(--color-s1);
+  color: var(--color-m1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.d23tile.acc {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.d23wire {
+  flex: 1;
+  min-width: 24px;
+  height: 0;
+  border-top: 2px dashed var(--color-acc);
+  position: relative;
+  margin-bottom: 18px;
+}
+.d23wire.wait {
+  border-top-color: var(--color-m2);
+}
+.d23wire.broken {
+  border-top-color: var(--color-red);
+  border-top-style: dotted;
+}
+.d23cut {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--color-redbg);
+  color: var(--color-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.d23pq.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  margin: 0 0 18px 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.d23 .d23rrow {
+  align-items: center;
+}
+.d23 .d23rrow .swt > .d23sealed {
+  color: var(--color-m2);
+}
+.d23 .d23rrow .swt > .d23why {
+  color: var(--color-red);
+}
+.d23 .d23rrow .d23menu {
+  gap: 6px;
+  max-width: 180px;
+}
+.pi .d23tick {
+  margin-left: auto;
+  color: var(--color-acc-tx);
+}
+
+/* ---------- Polish 10: the pairing card ---------- */
+.d23pair {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.d23qr {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex: none;
+  border-radius: var(--radius-8);
+  border: 1px solid var(--color-line);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.d23standin {
+  width: 92px;
+  height: 92px;
+  fill: var(--color-tx);
+  filter: blur(2.5px);
+  opacity: 0.55;
+  transition: opacity 0.2s var(--ease-out);
+}
+.d23standin.gone {
+  opacity: 0;
+}
+.d23real {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: d23sharp 0.2s var(--ease-out);
+}
+.d23real svg {
+  width: 104px;
+  height: 104px;
+}
+@keyframes d23sharp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .d23standin,
+  .d23real {
+    transition: none;
+    animation: none;
+  }
+}
+.d23pair.on .d23qr {
+  width: 128px;
+  height: 128px;
+}
+.d23pair.on .d23real svg {
+  width: 120px;
+  height: 120px;
+}
+.d23pw {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-m1);
+  line-height: 1.45;
+}
+.d23pw .d23pt {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+  margin-bottom: 4px;
+}
+.d23pw p {
+  margin: 0 0 6px;
+}
+.d23steps {
+  margin: 4px 0 10px;
+  padding-left: 18px;
+  font-size: 12.5px;
+}
+.d23steps li + li {
+  margin-top: 2px;
+}
+.d23pw .keys {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+}
+.d23pw .keys .lk {
+  margin: 0;
+}
+
+/* ---------- Polish 8: the device cards ---------- */
+.d23grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+}
+.d23dev {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 12px 14px;
+  min-width: 0;
+}
+.d23grid > .d23dev {
+  margin: 0;
+}
+.d23dev.me {
+  border-color: var(--color-acc);
+}
+.d23dh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 36px;
+}
+.d23dh > b {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--color-tx);
+}
+.d23pill.chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  max-width: 50%;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--color-s1);
+  color: var(--color-m1);
+}
+.d23pill.ok {
+  background: var(--color-greenbg);
+  color: var(--color-green);
+}
+.d23pill.me {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.d23pill.bad {
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+.d23pill.wait {
+  background: var(--color-amberbg);
+  color: var(--color-amber);
+}
+.d23pill .dot {
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  vertical-align: 0;
+}
+.d23dh .d23more {
+  flex: none;
+  margin-right: -4px;
+}
+.d23meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--color-m1);
+  padding-left: 46px;
+  min-width: 0;
+}
+.d23meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.d23meta .d23lock {
+  color: var(--color-acc-tx);
+}
+.d23meta .d23warn {
+  color: var(--color-amber);
+}
+.d23whyline {
+  margin: 0;
+  padding-left: 46px;
+  font-size: 12px;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.d23 .d23none {
+  margin-top: 8px;
+}
+
+/* ---------- Joining, guests ---------- */
+.d23 .d23join {
+  margin-top: 10px;
+}
+.d23 .d23jrow {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.d23 .d23join .jn {
+  padding: 0 16px 14px 48px;
+}
+.d23 .d23guests .dvrow + .dvrow {
+  border-top: 1px solid var(--color-rule);
+}
+
+/* ---------- A phone and a Fold ---------- */
+.ph .d23grid {
+  grid-template-columns: 1fr;
+}
+.ph .d23route {
+  gap: 6px;
+  padding: 12px 12px 2px;
+}
+.ph .d23node {
+  max-width: 76px;
+}
+.ph .d23pq.chip {
+  display: none;
+}
+.ph .d23pair {
+  padding: 14px;
+  gap: 14px;
+}
+.ph .d23qr {
+  width: 88px;
+  height: 88px;
+}
+.ph .d23standin {
+  width: 72px;
+  height: 72px;
+}
+.ph .d23pair.on {
+  flex-direction: column;
+  align-items: center;
+}
+.ph .d23pair.on .d23qr {
+  width: 176px;
+  height: 176px;
+}
+.ph .d23pair.on .d23real svg {
+  width: 168px;
+  height: 168px;
+}
+.ph .d23 .d23rrow {
+  flex-wrap: wrap;
+}
+.ph .d23 .d23rrow .dvk {
+  margin-left: 32px;
+}
+.ph .d23 .d23name .dvk {
+  margin-left: 0;
+}
+
+/* The rows of this computer's card: one gap, so switch rows and plain rows line their words up. */
+.sett .d23 .d23this .dvrow {
+  gap: 14px;
+}
+.d23steps {
+  list-style: decimal;
+}
+.d23 .d23rrow .swt > .mono {
+  font-size: 12px;
+  color: var(--color-tx);
+  max-width: 100%;
+}
+.ph .d23 .d23rrow .swt {
+  flex-basis: 100%;
+}

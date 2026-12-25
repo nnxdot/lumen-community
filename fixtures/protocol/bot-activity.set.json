@@ -1,0 +1,15 @@
+{
+  "id": "ba-12",
+  "botId": "b-Lm1",
+  "at": 1795000014000,
+  "tool": "set",
+  "outcome": "ok",
+  "jobThreadId": "t-Lb1",
+  "kind": "chat",
+  "what": "set",
+  "set": {
+    "field": "watch",
+    "from": "projects:p-lumen",
+    "to": "all"
+  }
+}

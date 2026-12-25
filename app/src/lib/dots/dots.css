@@ -1,0 +1,313 @@
+/* The dither background's layers (round 16, lane background; docs/reports/R16-BACKGROUND.md; the drawing Sam picked,
+   lumen-next-drawings/r15-dither/14-sidebar.png and -dark.png, made by r15-dither/source/shoot.mjs, concept
+   layer2side). Loaded with the painter (paint.ts), so only once a scene is chosen; nothing here applies until the
+   painter has an image and puts data-dots="quiet|clear" on the root.
+
+   The dots are the root's own background (paint.ts). Over them:
+   1. the panes are a veil: the list and the thread their own grounds at the strength's weight;
+   2. a second layer under every text: one card holding all the list's rows, a band under the list's top lines and one
+      under its foot, a band under the thread's top line, and the thread's card under the conversation and the message
+      box. The picture shows only in the space between and around them.
+   Quiet and Clear, light and dark, are the drawing's numbers: the thread's veil 80% / 70% (Quiet, light / dark) and
+   64% / 56% (Clear); the list's 4 points more; the second layer 60% / 62% (Quiet) and 66% (Clear). Corners follow the
+   theme's --radius-scale (0 under Phosphor). Menus, dialogs and the panes beside the thread stay opaque. */
+:root[data-dots='quiet'] {
+  --dots-v: 80%;
+  --dots-vl: 84%;
+  --dots-l: 60%;
+}
+:root[data-dots='clear'] {
+  --dots-v: 64%;
+  --dots-vl: 68%;
+  --dots-l: 66%;
+}
+:root[data-dots='quiet']:is([data-theme='dark'], [data-mode='dark']) {
+  --dots-v: 70%;
+  --dots-vl: 74%;
+  --dots-l: 62%;
+}
+:root[data-dots='clear']:is([data-theme='dark'], [data-mode='dark']) {
+  --dots-v: 56%;
+  --dots-vl: 60%;
+  --dots-l: 66%;
+}
+:root[data-dots] {
+  --dots-det: color-mix(in srgb, var(--color-ground-detail) var(--dots-v), transparent);
+  --dots-lst: color-mix(in srgb, var(--color-ground-list) var(--dots-vl), transparent);
+  --dots-card: color-mix(in srgb, var(--color-ground-detail) var(--dots-l), transparent);
+  --dots-card-l: color-mix(in srgb, var(--color-ground-list) var(--dots-l), transparent);
+  --dots-r: var(--radius-scale, 1);
+  background-color: var(--color-ground-detail);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  image-rendering: pixelated;
+}
+/* Round 17: Translucent shows the picture as it is (softly, paint.ts), smooth rather than in cells. */
+:root[data-dots][data-dots-style='translucent'] {
+  image-rendering: auto;
+}
+/* The root's pixelated look is for its own background only: everything in the page draws its pictures as before. */
+:root[data-dots] body {
+  background: transparent;
+  image-rendering: auto;
+}
+
+/* ---------- the computer ---------- */
+/* The pages that are not the list and the thread (Schedules, Spending, the Repository) keep the plain ground. */
+:root[data-dots] .win:not(:has(> .det)) {
+  background: var(--color-ground-detail);
+}
+:root[data-dots] .win > div:not([class]) {
+  background: var(--color-ground-detail);
+}
+/* 1. The veil. The material (window/material.svelte.ts) is hidden behind the dots, so its grounds give way here. */
+:root[data-dots] .win:not(.lspeek) > .lst {
+  position: relative;
+  isolation: isolate;
+  background: var(--dots-lst);
+}
+:root[data-dots] .win:not(.lspeek) > .det {
+  position: relative;
+  isolation: isolate;
+  background: var(--dots-det);
+}
+/* 2. The second layer. Each piece is a ::before drawn under its element's content (z-index -1 in the pane's own
+   stacking context), so nothing moves. The list's top band: the title row and the filter row as one. */
+:root[data-dots] .win:not(.lspeek) > .lst > :is(.pl-title, .pl-filt, .pl-foot) {
+  position: relative;
+}
+:root[data-dots] .win:not(.lspeek) > .lst > :is(.pl-title, .pl-filt, .pl-foot)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: var(--dots-card-l);
+  pointer-events: none;
+}
+:root[data-dots] .win:not(.lspeek) > .lst > .pl-title::before {
+  inset: 4px 8px 0;
+  border-radius: calc(14px * var(--dots-r)) calc(14px * var(--dots-r)) 0 0;
+}
+:root[data-dots] .win:not(.lspeek) > .lst > .pl-filt::before {
+  inset: 0 8px;
+  border-radius: 0 0 calc(14px * var(--dots-r)) calc(14px * var(--dots-r));
+}
+:root[data-dots] .win:not(.lspeek) > .lst > .pl-foot {
+  border-top-color: transparent;
+}
+:root[data-dots] .win:not(.lspeek) > .lst > .pl-foot::before {
+  inset: 2px 8px 4px;
+  border-radius: calc(14px * var(--dots-r));
+}
+/* The rows on one card (the rows' own grounds, where they had one, give way to it; the chosen row keeps its fill). */
+/* Whatever else the list shows in its place (its empty page, the first steps, inbox zero's line) is on a card too. */
+:root[data-dots] .win:not(.lspeek) > .lst .rows .vl,
+:root[data-dots] .win:not(.lspeek) > .lst .rows > :not(:has(.vl)) {
+  background: var(--dots-card-l);
+  border-radius: calc(18px * var(--dots-r));
+}
+/* The thread's top line on a band, and the thread's card from under it to 12 px above the window's foot. */
+:root[data-dots] .win:not(.lspeek) > .det > .dh {
+  anchor-name: --dots-dh;
+  border-bottom-color: transparent;
+}
+:root[data-dots] .win:not(.lspeek) > .det > .dh::before,
+:root[data-dots] .win:not(.lspeek) > .det::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: var(--dots-card);
+  pointer-events: none;
+}
+:root[data-dots] .win:not(.lspeek) > .det > .dh::before {
+  inset: 4px 12px 2px;
+  border-radius: calc(14px * var(--dots-r));
+}
+:root[data-dots] .win:not(.lspeek) > .det::after {
+  inset: 48px 12px 12px;
+  top: calc(anchor(--dots-dh bottom) + 2px);
+  border-radius: calc(20px * var(--dots-r));
+}
+/* Round 17: a page with no message box at its foot (Getting started, a thread chosen from nothing) scrolls its words
+   to the window's foot, so its card reaches the foot too: no word scrolls over the dots under it. */
+:root[data-dots] .win:not(.lspeek) > .det:not(:has(.cwrap))::after {
+  bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+/* The panes beside the conversation keep their own ground. */
+:root[data-dots] .win:not(.lspeek) > .det > :is(.pvw, .fsw, .sdw, .sbs, .term) {
+  background: var(--color-ground-detail);
+}
+
+/* ---------- the phone and the Fold ---------- */
+/* The same rule as the computer's: the page is the veil; its top lines on a band; the list's rows on one card; the
+   thread's conversation on its card. The rows' own grounds give way to the card. */
+:root[data-dots] .fd {
+  background: transparent;
+}
+:root[data-dots] .ph {
+  isolation: isolate;
+  background: var(--dots-det);
+}
+:root[data-dots] .fd .half.ph.l {
+  background: var(--dots-lst);
+}
+:root[data-dots] .fd .seam.fseam {
+  background: transparent;
+}
+:root[data-dots] .ph .pnav {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+:root[data-dots] .ph .pnav::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px 8px 2px;
+  background: var(--dots-card);
+  border-radius: calc(14px * var(--dots-r));
+  pointer-events: none;
+}
+:root[data-dots] .ph .plist .vl {
+  background: var(--dots-card);
+  border-radius: calc(18px * var(--dots-r));
+  /* The unread dots sit 7 px left of the rows: the card reaches past them. */
+  box-shadow: 0 0 0 8px var(--dots-card);
+}
+:root[data-dots] .ph :is(.plist, .flist) .pr:not(.sel):not(:active) {
+  background-color: transparent;
+}
+:root[data-dots] .ph .pdet.pconv::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 2px 8px 8px;
+  background: var(--dots-card);
+  border-radius: calc(20px * var(--dots-r));
+  pointer-events: none;
+}
+/* The Fold's list page: its bar and its tabs on one band, the rows on the card. */
+:root[data-dots] .fd .z14,
+:root[data-dots] .fd .flcol {
+  background: transparent;
+}
+:root[data-dots] .fd .z14::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px 8px 0;
+  background: var(--dots-card-l);
+  border-radius: calc(14px * var(--dots-r)) calc(14px * var(--dots-r)) 0 0;
+  pointer-events: none;
+}
+:root[data-dots] .fd .flcol > .ptabs {
+  background: linear-gradient(var(--dots-card-l) 0 0) 8px 0 / calc(100% - 16px) 100% no-repeat;
+}
+:root[data-dots] .fd .flist .vl {
+  background: var(--dots-card-l);
+  border-radius: calc(18px * var(--dots-r));
+  box-shadow: 0 0 0 8px var(--dots-card-l);
+}
+
+/* ---------- See-through (round 27, Sam's 70): the normal look on a light blur ----------
+   The drawing she picked (r27-notes/18-see-through-4.html, gen18.py, "1. A light blur"), in three layers: her picture,
+   one blur the size of the window over it (drawn into the root's image by paint.ts, so nothing here blurs), and
+   Lumen's normal look on top as it is with no picture. Today's Translucent washes (the veil and the second layer of
+   cards) are gone; the only changes to the normal look:
+   - the list's ground lets the blur through at 60% of its colour, the page's at 66% (dark 58% and 62%); Quiet keeps
+     ten points more of each;
+   - the line between them is a faint light line;
+   - grey words, and the coloured state words, one shade stronger (below), so every word holds 4.5:1 on the blur.
+   What is solid in the normal look (the chosen row, the message box, cards, pop-ups, menus) stays solid. */
+:root[data-dots][data-dots-style='translucent'] {
+  --dots-vl: 60%;
+  --dots-v: 66%;
+  --dots-rl: color-mix(in srgb, var(--color-raise) 50%, transparent);
+}
+:root[data-dots][data-dots-style='translucent']:is([data-theme='dark'], [data-mode='dark']) {
+  --dots-vl: 58%;
+  --dots-v: 62%;
+  --dots-rl: color-mix(in srgb, var(--color-tx) 7%, transparent);
+}
+:root[data-dots='quiet'][data-dots-style='translucent'] {
+  --dots-vl: 70%;
+  --dots-v: 76%;
+}
+:root[data-dots='quiet'][data-dots-style='translucent']:is([data-theme='dark'], [data-mode='dark']) {
+  --dots-vl: 68%;
+  --dots-v: 72%;
+}
+/* No second layer: no cards under the rows, the bands or the conversation. */
+:root[data-dots][data-dots-style='translucent'] .win:not(.lspeek) > .lst > :is(.pl-title, .pl-filt, .pl-foot)::before,
+:root[data-dots][data-dots-style='translucent'] .win:not(.lspeek) > .det > .dh::before,
+:root[data-dots][data-dots-style='translucent'] .win:not(.lspeek) > .det::after,
+:root[data-dots][data-dots-style='translucent'] .ph :is(.pnav, .pdet.pconv)::before,
+:root[data-dots][data-dots-style='translucent'] .fd .z14::before {
+  content: none;
+}
+:root[data-dots][data-dots-style='translucent'] .win:not(.lspeek) > .lst .rows .vl,
+:root[data-dots][data-dots-style='translucent'] .win:not(.lspeek) > .lst .rows > :not(:has(.vl)),
+:root[data-dots][data-dots-style='translucent'] :is(.ph .plist, .fd .flist) .vl {
+  background: none;
+  box-shadow: none;
+}
+:root[data-dots][data-dots-style='translucent'] .fd .flcol > .ptabs {
+  background: none;
+}
+/* The line between the list and the page. */
+:root[data-dots][data-dots-style='translucent'] .win:not(.lspeek) > .lst {
+  border-right-color: var(--dots-rl);
+}
+/* The open Fold's seam is the list's ground with its line down the middle (styles/comet.css): the ground as the list's,
+   the line the faint light one. */
+:root[data-dots][data-dots-style='translucent'] .fd .seam.fseam {
+  background: var(--dots-lst);
+}
+:root[data-dots][data-dots-style='translucent'] .fd .seam.fseam::before {
+  background: var(--dots-rl);
+}
+
+/* The words one shade stronger, from the theme's own colours, so every theme and the theme tool still work: the grey
+   (m2) takes the darker grey's (m1) colour, the darker grey goes a third of the way to the text (nearly half in dark),
+   and green, amber, red and blue a quarter of the way to it. The theme's colours are read on the root and the
+   stronger ones put on the body, under every screen, pop-up and sheet; the painter's probe on the root reads the
+   theme's own. (The drawing's numbers for Next: light m1 #3a3732, m2 #4b4741, green #145a36; dark m1 #d8d4ce, m2
+   #c2beb8, green #86d4a6.) */
+:root[data-dots][data-dots-style='translucent'] {
+  --dots-tx: var(--color-tx);
+  --dots-m1: var(--color-m1);
+  --dots-green: var(--color-green);
+  --dots-amber: var(--color-amber);
+  --dots-red: var(--color-red);
+  --dots-blue: var(--color-blue);
+  --dots-m1w: 35%;
+}
+:root[data-dots][data-dots-style='translucent']:is([data-theme='dark'], [data-mode='dark']) {
+  --dots-m1w: 48%;
+}
+:root[data-dots][data-dots-style='translucent'] body {
+  --color-m1: color-mix(in srgb, var(--dots-m1), var(--dots-tx) var(--dots-m1w));
+  --color-m2: var(--dots-m1);
+  --color-green: color-mix(in srgb, var(--dots-green), var(--dots-tx) 25%);
+  --color-amber: color-mix(in srgb, var(--dots-amber), var(--dots-tx) 25%);
+  --color-red: color-mix(in srgb, var(--dots-red), var(--dots-tx) 25%);
+  --color-blue: color-mix(in srgb, var(--dots-blue), var(--dots-tx) 25%);
+  --m1: var(--color-m1);
+  --m2: var(--color-m2);
+  --green: var(--color-green);
+  --amber: var(--color-amber);
+  --red: var(--color-red);
+  --blue: var(--color-blue);
+}
+/* An agent's name is drawn in its own colour (faces.ts, made to hold 4.6:1 on the plain grounds), not a token: on the
+   blur its painted colour is taken toward the text by as much as a grey that only just holds on the page needs
+   (--dots-nw, worked out with the stronger words in paint.ts). Its colour stays its own; the paint is mixed. */
+:root[data-dots][data-dots-style='translucent'] .an {
+  -webkit-text-fill-color: color-mix(in srgb, currentColor, var(--color-tx) var(--dots-nw, 40%));
+}
+
+/* Keep the selected tab's normal contrast when dots show through the list. */
+:root[data-dots-style='dots'] .pl-k.k.on,
+:root[data-dots-style='dots'] .fd .z14 .zk > .k.on {
+  background: color-mix(in srgb, var(--color-acc) var(--duo-on), var(--color-ground-list));
+}

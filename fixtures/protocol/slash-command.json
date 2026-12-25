@@ -1,0 +1,5 @@
+{
+  "name": "compact",
+  "description": "Clear the conversation but keep a summary",
+  "source": "agent"
+}

@@ -1,0 +1,8 @@
+{
+  "event": "preview.ws.message",
+  "seq": 41,
+  "data": {
+    "socketId": "pw_1",
+    "text": "{\"type\":\"update\"}"
+  }
+}

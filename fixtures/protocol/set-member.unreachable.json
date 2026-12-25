@@ -1,0 +1,19 @@
+{
+  "id": "s-Sv3",
+  "kind": "computer",
+  "name": "wysi-727",
+  "os": "linux",
+  "addedAt": 1794914000000,
+  "addedBy": "s-Pc7x",
+  "machine": "m-Sv3",
+  "online": false,
+  "link": "unreachable",
+  "since": 1794999000000,
+  "why": "nothing answers at 10.0.0.9:47611; the relay says it is not connected (asleep, off, or Lumen Next is closed)",
+  "reach": {
+    "addresses": [
+      "10.0.0.9:47611"
+    ],
+    "at": 1794990000000
+  }
+}

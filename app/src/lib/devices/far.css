@@ -1,0 +1,38 @@
+/* A row on a computer of the set that can't be reached now (SET.md). Greyed by its colours, which keep 4.5:1: never
+   by opacity. The thread's notice is in far-note.css, loaded with a thread. */
+.irw[data-far] .ir {
+  background: var(--s1);
+}
+
+.irw[data-far] .ir .t {
+  color: var(--m1);
+}
+
+/* A held engine (CONNECT-33): in a computer's sidebar, above Usage, in the usage card's box: always in view, so the
+   list above it scrolls a little sooner while something is held. */
+.held-line {
+  margin: 0 10px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--g);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--m1);
+  flex: none;
+}
+.held-line b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.held-line b .ic {
+  color: var(--amber);
+  flex: none;
+}

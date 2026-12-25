@@ -1,0 +1,12 @@
+{
+  "type": "notice",
+  "id": "e-n12",
+  "at": 1795000009500,
+  "notice": "bot-watch",
+  "bot": {
+    "botId": "b-Sc2",
+    "kind": "asked",
+    "text": "What failed last night?",
+    "fromBot": "b-Lm1"
+  }
+}

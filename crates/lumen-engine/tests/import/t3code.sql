@@ -1,0 +1,26 @@
+-- T3 Code's state, as its tables and columns are named (statev2.sqlite); made-up rows only.
+CREATE TABLE projection_projects(project_id TEXT PRIMARY KEY, title TEXT, workspace_root TEXT, created_at TEXT, updated_at TEXT, deleted_at TEXT);
+CREATE TABLE orchestration_v2_projection_threads(thread_id TEXT PRIMARY KEY, project_id TEXT, title TEXT, default_provider TEXT, runtime_mode TEXT, created_at TEXT, updated_at TEXT, archived_at TEXT, deleted_at TEXT, payload_json TEXT);
+CREATE TABLE orchestration_v2_projection_turn_items(turn_item_id TEXT PRIMARY KEY, thread_id TEXT, run_id TEXT, parent_item_id TEXT, ordinal INTEGER, type TEXT, status TEXT, updated_at TEXT, payload_json TEXT);
+CREATE TABLE orchestration_v2_projection_messages(message_id TEXT PRIMARY KEY, thread_id TEXT, role TEXT, created_at TEXT, payload_json TEXT);
+CREATE TABLE orchestration_v2_projection_provider_threads(provider_thread_id TEXT PRIMARY KEY, thread_id TEXT, provider TEXT, last_run_ordinal INTEGER, payload_json TEXT);
+INSERT INTO projection_projects VALUES('proj-1','shop','@HOME@/code/shop','2026-11-01T00:00:00.000Z','2026-11-01T00:00:00.000Z',NULL);
+INSERT INTO orchestration_v2_projection_threads VALUES('thr-1','proj-1','Coupon codes','claudeAgent','full-access','2026-11-25T12:00:00.000Z','2026-11-25T12:05:00.000Z',NULL,NULL,'{"modelSelection": {"instanceId": "claudeAgent", "model": "claude-opus-5-5"}, "worktreePath": null}');
+INSERT INTO orchestration_v2_projection_threads VALUES('thr-2','proj-1','Worktree fix','codex','auto','2026-11-26T12:00:00.000Z','2026-11-26T12:01:00.000Z',NULL,NULL,'{"modelSelection": {"instanceId": "codex", "model": "gpt-6"}, "worktreePath": "@HOME@/.t3/worktrees/shop/fix"}');
+INSERT INTO orchestration_v2_projection_threads VALUES('thr-3','proj-1','Deleted one','codex','auto','2026-11-26T12:00:00.000Z','2026-11-26T12:01:00.000Z',NULL,'2026-11-27T00:00:00.000Z','{}');
+INSERT INTO orchestration_v2_projection_threads VALUES('thr-4','proj-1','Old messages only','claudeAgent_2','auto','2026-11-10T12:00:00.000Z','2026-11-10T12:01:00.000Z',NULL,NULL,'{"modelSelection": {"instanceId": "claudeAgent_2"}}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('it-1','thr-1','run-1',NULL,1,'user_message','completed','2026-11-25T12:00:12.000Z','{"text": "Add coupon codes", "startedAt": "2026-11-25T12:00:00.000Z"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('it-2','thr-1','run-1',NULL,2,'reasoning','completed','2026-11-25T12:00:12.000Z','{"text": "thinking"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('it-3','thr-1','run-1',NULL,3,'assistant_message','completed','2026-11-25T12:00:12.000Z','{"text": "Adding a coupon field.", "startedAt": "2026-11-25T12:00:02.000Z"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('it-4','thr-1','run-1',NULL,4,'command_execution','completed','2026-11-25T12:00:12.000Z','{"input": "npm test", "output": "ok 12", "exitCode": 0, "startedAt": "2026-11-25T12:00:03.000Z", "completedAt": "2026-11-25T12:00:08.000Z"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('it-5','thr-1','run-1',NULL,5,'file_change','completed','2026-11-25T12:00:12.000Z','{"fileName": "src/coupon.js", "diffStr": "@@\n+export const x = 1;\n", "startedAt": "2026-11-25T12:00:09.000Z"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('it-6','thr-1','run-1',NULL,6,'dynamic_tool','failed','2026-11-25T12:00:12.000Z','{"toolName": "WebFetch", "input": {"url": "https://example.invalid/docs"}, "output": "could not reach", "startedAt": "2026-11-25T12:00:10.000Z", "completedAt": "2026-11-25T12:00:11.000Z"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('it-7','thr-1','run-1',NULL,7,'assistant_message','completed','2026-11-25T12:00:12.000Z','{"text": "Done: coupons work.", "startedAt": "2026-11-25T12:00:12.000Z"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('it-c','thr-1','run-1','it-4',8,'command_execution','completed','x','{"input": "child"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('w-1','thr-2','run-9',NULL,1,'user_message','completed','x','{"text": "Fix it in the worktree", "startedAt": "2026-11-26T12:00:00.000Z"}');
+INSERT INTO orchestration_v2_projection_turn_items VALUES('w-2','thr-2','run-9',NULL,2,'error','failed','x','{"failure": {"message": "Codex exited with code 1"}, "startedAt": "2026-11-26T12:00:30.000Z"}');
+INSERT INTO orchestration_v2_projection_provider_threads VALUES('pt-1','thr-1','claudeAgent',3,'{"nativeThreadRef": {"driver": "claudeAgent", "nativeId": "t3-claude-session", "strength": "strong"}}');
+INSERT INTO orchestration_v2_projection_provider_threads VALUES('pt-0','thr-1','claudeAgent',1,'{"nativeThreadRef": {"driver": "claudeAgent", "nativeId": "older-session", "strength": "strong"}}');
+INSERT INTO orchestration_v2_projection_provider_threads VALUES('pt-2','thr-2','codex',1,'{"nativeThreadRef": {"driver": "codex", "nativeId": "t3-codex-thread", "strength": "strong"}}');
+INSERT INTO orchestration_v2_projection_messages VALUES('m-1','thr-4','user','2026-11-10T12:00:00.000Z','{"text": "Hello from long ago"}');
+INSERT INTO orchestration_v2_projection_messages VALUES('m-2','thr-4','assistant','2026-11-10T12:00:05.000Z','{"text": "Hello back."}');

@@ -1,0 +1,64 @@
+/* AGENTS-B.md: the note beside an access level an agent cannot be held to, a reply's spend, and an agent card's
+   levels and limits. */
+.anote {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 6px 0 0;
+  max-width: 62ch;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.anote svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-amber);
+}
+.anote.inmenu {
+  margin: 4px 0 2px;
+  padding: 6px 10px 4px;
+  border-top: 1px solid var(--color-rule);
+  max-width: 34ch;
+}
+.spent {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--color-m1);
+  font-variant-numeric: tabular-nums;
+}
+.acan {
+  margin: 0;
+  padding: 0 12px 10px;
+}
+.acan dt {
+  font-size: 12px;
+  color: var(--color-m1);
+  margin: 0 0 4px;
+}
+.acan dd {
+  margin: 0 0 8px;
+}
+.acan .lvn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: flex-start;
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  color: var(--color-tx);
+}
+.acan .lvn > :first-child {
+  flex: none;
+  min-width: 92px;
+}
+.acan .lvn > span:last-child {
+  flex: 1 1 24ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.acan .lks {
+  font-size: 12.5px;
+  color: var(--color-tx);
+}

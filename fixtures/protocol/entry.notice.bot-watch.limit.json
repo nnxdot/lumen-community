@@ -1,0 +1,13 @@
+{
+  "type": "notice",
+  "id": "e-n11",
+  "at": 1795000009000,
+  "notice": "bot-watch",
+  "bot": {
+    "botId": "b-Lm1",
+    "kind": "limit",
+    "agentId": "claude",
+    "window": "5h",
+    "pct": 82
+  }
+}

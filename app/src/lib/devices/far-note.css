@@ -1,0 +1,110 @@
+/* Round 9 (reports/R9-FIRSTRUN.md): a thread whose computer can't be reached, its notice and the line under its
+   box. Loaded with a thread (state/lazy.svelte.ts), so a computer's first page does not carry it. */
+/* Round 9 (polish10-computer p4): the notice in a thread's head, in words: since when, what can still be done, and a
+   key to Devices. Sizes as the list's rows: a 30 px picture box, 13 px words, a 30 px key. */
+.far-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--s1);
+  color: var(--m1);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.far-note .fic {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-8);
+  border: 1px solid var(--line);
+  background: var(--g);
+  color: var(--m1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* The machine's offline dot, at the box's corner. */
+.far-note .fic i {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+  box-shadow: 0 0 0 2px var(--s1);
+}
+.far-note .fw {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.far-note .fw b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.far-note .btn {
+  flex: none;
+}
+/* On a phone and a Fold: the words beside the picture, the key under them at the words' edge. */
+.ph .far-note {
+  padding: 10px 16px 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  row-gap: 8px;
+}
+.ph .far-note .fw {
+  flex-basis: calc(100% - 42px);
+}
+.ph .far-note .btn {
+  margin-left: 42px;
+}
+
+/* The line under a thread's box while Send is off (the composer's `off`). */
+.far-send {
+  max-width: 640px;
+  margin: 7px auto 0;
+  padding: 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--m1);
+}
+.far-send::before {
+  content: '';
+  flex: none;
+  align-self: flex-start;
+  margin-top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+}
+
+/* A phone's and a Fold's thread: the notice sits under the bar, and the conversation under it. */
+.ph .far-note {
+  position: absolute;
+  top: calc(var(--sat) + 54px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  border-top: 1px solid var(--rule);
+}
+.ph .far-note ~ .pdet {
+  top: calc(var(--sat) + 54px + var(--far-h, 0px));
+}
+/* The open Fold's right page: its bar is 6 px taller. */
+.fd .r .far-note {
+  top: calc(var(--sat) + 60px);
+}
+.fd .r .far-note ~ .pdet {
+  top: calc(var(--sat) + 60px + var(--far-h, 0px));
+}

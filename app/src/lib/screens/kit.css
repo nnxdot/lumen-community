@@ -1,0 +1,148 @@
+/* The polish kit's gallery (?kit=1, R4-KIT.md): loaded with it, never with the first page. */
+.kit {
+  height: 100dvh;
+  overflow: auto;
+  padding: 22px 28px 60px;
+  background: var(--color-g);
+  color: var(--color-tx);
+  scrollbar-width: auto;
+}
+.kit h1 {
+  font-size: 20px;
+  font-weight: 650;
+  margin: 0;
+}
+.kit h2 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-m2);
+  margin: 0 0 8px;
+}
+.kit h3 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-m2);
+  margin: 10px 0 6px;
+}
+.kit .sub {
+  margin: 4px 0 18px;
+  color: var(--color-m1);
+}
+.kit section {
+  border-top: 1px solid var(--color-rule);
+  padding: 14px 0;
+}
+.kit .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.kit .lines {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.kit .cap {
+  color: var(--color-m1);
+  font-size: 12.5px;
+}
+.kit .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.kit .tabs {
+  display: inline-flex;
+  gap: 6px;
+}
+.kit .tabs > button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+}
+.kit .chip {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  display: inline-flex;
+  align-items: center;
+}
+.kit .grounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px;
+}
+.kit .grounds span {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+}
+.kit .grounds i {
+  font-style: normal;
+  color: var(--color-m1);
+}
+.kit .grounds em {
+  font-style: normal;
+  color: var(--color-m2);
+}
+.kit .meter .bar {
+  width: 220px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.kit .meter .bar b {
+  display: block;
+  height: 100%;
+}
+.kit .meter span:first-child {
+  width: 70px;
+  font-weight: 600;
+  font-size: 11px;
+}
+.kit .ad {
+  color: var(--color-green);
+}
+.kit .rm {
+  color: var(--color-red);
+}
+.kit .code div {
+  font: 12px/20px var(--font-mono);
+  padding: 0 12px;
+}
+.kit .cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.kit .tc {
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.kit .liftc {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+  background: var(--color-g);
+}
+.kit .icons {
+  gap: 14px;
+}
+.kit .ik {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 92px;
+  color: var(--color-tx);
+}
+.kit .ik small {
+  font-size: 11px;
+  color: var(--color-m2);
+}

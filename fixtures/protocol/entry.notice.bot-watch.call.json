@@ -1,0 +1,12 @@
+{
+  "type": "notice",
+  "id": "e-n30",
+  "at": 1795000072000,
+  "notice": "bot-watch",
+  "bot": {
+    "botId": "b-Lm1",
+    "kind": "call",
+    "since": 1795000000000,
+    "seconds": 72
+  }
+}

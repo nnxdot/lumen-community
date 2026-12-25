@@ -1,0 +1,10 @@
+{
+  "id": "s-4",
+  "kind": "edit",
+  "state": "ok",
+  "startedAt": 1795000007000,
+  "ms": 30,
+  "path": "src/upload.ts",
+  "add": 4,
+  "del": 1
+}

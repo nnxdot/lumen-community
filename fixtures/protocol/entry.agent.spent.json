@@ -1,0 +1,35 @@
+{
+  "type": "agent",
+  "id": "e-ag1",
+  "at": 1795000000500,
+  "agentId": "antigravity",
+  "model": "claude-opus-5-5",
+  "state": "done",
+  "text": "Looking at it.\n\nDone.",
+  "steps": [
+    {
+      "id": "agy-step-1",
+      "kind": "read",
+      "state": "ok",
+      "startedAt": 1795000000600,
+      "ms": 20,
+      "path": "src/a.rs"
+    },
+    {
+      "id": "agy-step-5",
+      "kind": "run",
+      "state": "denied",
+      "startedAt": 1795000000900,
+      "ms": 4,
+      "command": "rm -rf build",
+      "cwd": "/Users/dev/Code/app",
+      "detail": "Not allowed at this level"
+    }
+  ],
+  "workedMs": 4100,
+  "spent": {
+    "input": 1200,
+    "output": 340,
+    "cacheRead": 800
+  }
+}

@@ -1,0 +1,427 @@
+/* Phosphor's pieces (round 16, lane phosphor; old Lumen's Docs/phosphor.md), keyed only on what lane theme's engine
+   puts on <html> for a theme: data-look-icons, data-look-material, data-look-motion, data-look-rules,
+   data-look-title-case, data-mode / data-theme, and the custom properties --radius-scale and --font-title. Without
+   those attributes nothing here applies, so today's look is unchanged. Every colour is a token. Loaded last
+   (app.css), so it wins at the same weight; !important only where a component's own scoped rule would win. */
+@import './masks.css';
+
+/* ---------- the pixel face (fonts.title "Silkscreen"): shipped with the app, fetched only when text uses it ---------- */
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../fonts/silkscreen.ttf') format('truetype');
+}
+
+/* ---------- the body face: fonts.body (lane theme's --font-body) is what the app's own --font-sans reads ---------- */
+:root[data-look-title-case] {
+  --font-sans: var(--font-body, 'Figtree', system-ui, sans-serif);
+}
+
+/* ---------- square corners: shape.radius 0 (lane theme sets --radius-scale: 0) ----------
+   Lane theme scales the radius tokens; components that set a radius of their own are squared here too. */
+@container style(--radius-scale: 0) {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+}
+
+/* ---------- pixel icons: data-look-icons="pixel" (ui/Icon.svelte draws the glyphs) ---------- */
+.ic.px {
+  fill: currentColor;
+  stroke: none;
+  overflow: visible;
+}
+/* Until the glyphs have come (once, a few ms after the attribute is first set), the smooth icons do not show. */
+:root[data-look-icons='pixel']:not([data-phos-px]) .ic.sol,
+:root[data-look-icons='pixel']:not([data-phos-px]) .ic.lu {
+  visibility: hidden;
+}
+/* The few marks drawn in place rather than by Icon: square, in whole pixels. */
+:root[data-look-icons='pixel'] :is(.ebars rect) {
+  rx: 0;
+}
+:root[data-look-icons='pixel'] :is(.md-box, .rv-box) svg path,
+:root[data-look-icons='pixel'] .md-callh svg {
+  shape-rendering: crispEdges;
+}
+
+/* ---------- the title face: titles, tabs, section heads and speaker tags (fonts.title, titleCase) ---------- */
+:root[data-look-title-case] :is(.pl-n, .z14 .zl, .pl-chip, .vi > .gh > span:first-child, .who .an, .r10st, .r10lab > span, .srt, .sht h3, .sett h4.hd, .ph h1.lt, .ph .pnav.s14n h1.mid, .ph .ptabs > button, .tabbar .tcap > button, .ph .sheet h5, .dialog h2) {
+  font-family: var(--font-title, inherit);
+}
+/* titleCase "upper" is the pixel face's own setting (old Lumen's Type.pixel and pixelTitle): capitals, a little apart,
+   at the sizes the face was drawn for. */
+:root[data-look-title-case='upper'] :is(.pl-n, .z14 .zl, .pl-chip, .vi > .gh > span:first-child, .who .an, .r10st, .r10lab > span, .srt, .sht h3, .sett h4.hd, .ph h1.lt, .ph .pnav.s14n h1.mid, .ph .ptabs > button, .tabbar .tcap > button, .ph .sheet h5, .dialog h2) {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 400 !important;
+}
+:root[data-look-title-case='upper'] :is(.pl-chip, .vi > .gh > span:first-child, .who .an, .r10st, .r10lab > span, .ph .ptabs > button, .ph .sheet h5) {
+  font-size: 10px !important;
+}
+:root[data-look-title-case='upper'] :is(.pl-n, .z14 .zl, .sett h4.hd, .ph .pnav.s14n h1.mid) {
+  font-size: 12px !important;
+}
+:root[data-look-title-case='upper'] :is(.srt, .sht h3, .dialog h2) {
+  font-size: 16px !important;
+  letter-spacing: 0.04em;
+}
+:root[data-look-title-case='upper'] .ph h1.lt {
+  font-size: 24px !important;
+  letter-spacing: 0.02em;
+}
+:root[data-look-title-case='upper'] .tabbar .tcap > button {
+  font-size: 8px !important;
+}
+:root[data-look-title-case='upper'] .who .an {
+  color: var(--color-acc-tx);
+}
+:root[data-look-title-case='upper'] .vi > .gh > span:first-child {
+  color: var(--color-m2);
+}
+/* The person's own message carries its speaker tag, as an agent's does (YOU over it, at the far edge). */
+:root[data-look-title-case='upper'] .msg.me::before {
+  content: var(--phos-you, 'You') / '';
+  display: block;
+  text-align: end;
+  margin: 0 0 6px;
+  font: 400 10px/14px var(--font-title, inherit);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-m1);
+}
+
+/* ---------- 1-px rules and no shadows: rules "hairline" ---------- */
+:root[data-look-rules='hairline'] {
+  --shadow-pop: 0 0 0 1px var(--color-line);
+  --shadow-menu: 0 0 0 1px var(--color-line);
+  --shadow-toast: 0 0 0 1px var(--color-line);
+  --shadow-writing: 0 0 #0000;
+  --shadow-row: 0 0 #0000;
+  --shadow-usage: 0 0 #0000;
+  --shadow-lift: 0 0 0 1px var(--color-line);
+  --shadow-raise: 0 0 0 1px var(--color-line);
+  --shadow-raise-bar: 0 0 0 1px var(--color-line);
+  --shadow-dialog: 0 0 0 1px var(--color-line);
+  --shadow-new: 0 0 0 1px var(--color-line);
+}
+:root[data-look-rules='hairline'] *,
+:root[data-look-rules='hairline'] *::before,
+:root[data-look-rules='hairline'] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+/* What floats is ruled, not shadowed. */
+:root[data-look-rules='hairline'] :is(.pop, .dialog, .toast, .ph .sheet, .sheet, .tip) {
+  box-shadow: 0 0 0 1px var(--color-line) !important;
+}
+/* The panes and their bars, ruled. */
+:root[data-look-rules='hairline'] .lst {
+  box-shadow: inset -1px 0 0 var(--color-line);
+}
+:root[data-look-rules='hairline'] :is(.lst .lh, .lst .pl-filt, .det > .dh) {
+  box-shadow: inset 0 -1px 0 var(--color-line);
+}
+:root[data-look-rules='hairline'] .lst .pl-foot {
+  box-shadow: inset 0 1px 0 var(--color-line);
+}
+/* A list's rows, a rule between each (inside its own box, so no row moves). */
+:root[data-look-rules='hairline'] .vl > .vi:has(> .irw, > .prw) {
+  box-shadow: inset 0 -1px 0 var(--color-rule);
+}
+/* Segmented choices: text tabs, the chosen one inverse. */
+:root[data-look-rules='hairline'] :is(.pl-chip, .ph .ptabs > button, .seg3 > button) {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--color-line) !important;
+  color: var(--color-m1) !important;
+}
+:root[data-look-rules='hairline'] :is(.pl-chip.on, .ph .ptabs > button.on, .seg3 > button.on) {
+  background: var(--color-tx) !important;
+  box-shadow: none !important;
+  color: var(--color-g) !important;
+}
+/* A count on the chosen tab is the tab's own ink, on no pill of its own. */
+:root[data-look-rules='hairline'] :is(.pl-chip.on, .ph .ptabs > button.on, .seg3 > button.on) :is(.pl-cn, .cpill, .cnt) {
+  background: transparent !important;
+  color: inherit !important;
+}
+/* Keys are ruled; the one to press is the accent's (its tokens: send, ink-key). */
+:root[data-look-rules='hairline'] :is(.cwrap .chip, .cwrap .mdl, .cwrap .effk, .btn.out) {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--color-line) !important;
+}
+/* A request's keys: Allow is the accent's; its menu key and Deny are ruled (Deny in its red). */
+:root[data-look-rules='hairline'] .r10split > button:not(.r10allow) {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--color-line) !important;
+}
+:root[data-look-rules='hairline'] .r10deny {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--color-red) !important;
+}
+/* Groups of keys in a bar are ruled, not filled. */
+:root[data-look-rules='hairline'] .tkeys {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--color-line) !important;
+}
+/* The person's message stands on the ground under its speaker tag, as an agent's does. */
+:root[data-look-rules='hairline'] .msg.me > .bub {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* A row's state icon stands alone, with no tile behind it. */
+:root[data-look-rules='hairline'] :is(.ir, .pr) > .rc {
+  background: transparent !important;
+}
+/* A status tag is a solid block of its state's colour (the thread's top line). */
+:root[data-look-rules='hairline'] .r10st {
+  color: var(--color-g) !important;
+}
+:root[data-look-rules='hairline'] .r10st.amber { background: var(--color-amber) !important; }
+:root[data-look-rules='hairline'] .r10st.red { background: var(--color-red) !important; }
+:root[data-look-rules='hairline'] .r10st.green { background: var(--color-green) !important; }
+:root[data-look-rules='hairline'] .r10st.blue { background: var(--color-blue) !important; }
+:root[data-look-rules='hairline'] .r10st.grey { background: var(--color-m2) !important; }
+/* A keycap: ruled, with old Lumen's ledge along its foot (inside its box). */
+:root[data-look-rules='hairline'] .kc {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--color-line), inset 0 -2px 0 var(--color-line) !important;
+}
+
+/* ---------- the oil: material "oil" ---------- */
+/* Old Lumen's seven inks (Theme.kt's Oil theme and Oil.kt): the ground, deep water, its three film colours (blue, cyan,
+   pink), the accent and the ink. Ground, accent and ink are the theme's own, so the oil follows any theme that asks
+   for it; the film's are old Lumen's, light's as old Lumen's paperSquare gave them on paper. */
+:root[data-look-material='oil'] {
+  --oil-0: var(--color-g);
+  --oil-1: #192567;
+  --oil-2: #1e5bff;
+  --oil-3: #25d3ff;
+  --oil-4: #ff3d8b;
+  --oil-5: var(--color-acc);
+  --oil-6: var(--color-tx);
+  /* How much accent the selection's squares carry: as much as leaves the faintest text (m2) at 4.5:1 on a square. */
+  --phos-sel-ink: color-mix(in srgb, var(--color-acc) 14%, var(--color-sel));
+  --phos-hov-ink: color-mix(in srgb, var(--color-acc) 9%, var(--color-hov));
+}
+:root[data-look-material='oil']:not([data-theme='dark']) {
+  --oil-1: #c8cce9;
+  --oil-2: #6173da;
+  --oil-3: #11768f;
+  --oil-4: #c52e6b;
+  --phos-sel-ink: color-mix(in srgb, var(--color-acc) 17%, var(--color-sel));
+  --phos-hov-ink: color-mix(in srgb, var(--color-acc) 11%, var(--color-hov));
+}
+/* Selection and hover: the accent dithers in from the row's left edge (ditherFade), the chosen row with a 3-px edge in
+   the accent. Under the row's text, behind its own ground. */
+:root[data-look-material='oil'] :is(.ir, .pr) {
+  position: relative;
+  isolation: isolate;
+}
+:root[data-look-material='oil'] :is(.ir.sel, .pr.sel)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--phos-hov-ink);
+  -webkit-mask: var(--phos-fade) 0 0 / 160px 8px repeat-y;
+  mask: var(--phos-fade) 0 0 / 160px 8px repeat-y;
+}
+/* Hover only where a pointer hovers (a finger's tap leaves no sticky hover). */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-look-material='oil'] :is(.ir:hover, .pr:hover)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--phos-hov-ink);
+    -webkit-mask: var(--phos-fade) 0 0 / 160px 8px repeat-y;
+    mask: var(--phos-fade) 0 0 / 160px 8px repeat-y;
+  }
+}
+:root[data-look-material='oil'] :is(.ir.sel, .pr.sel)::before {
+  background: var(--phos-sel-ink);
+}
+:root[data-look-material='oil'] :is(.ir.sel, .pr.sel) {
+  box-shadow: inset 3px 0 0 var(--color-acc) !important;
+}
+/* A working row trails a thin strip of the oil along its foot; it drifts only while the row works, and not at all
+   under reduced motion. The picture is drawn once for the inks (phosphor/oil.ts). */
+/* Round 17: clipped, not hidden. A row that hides its overflow is a scroll box, and the strip's 1,024 px past its edge
+   made it scroll that far (the live check read every working row as cut, and refused Phosphor wherever one worked). */
+/* Round 25 (lane fix, Sam): only where Settings → Appearance → Working threads says "Line under the row"
+   (work-mark.svelte.ts); then it is the row's one line (the beam's line is not drawn over it) and the picture has no
+   comet. By default a working row shows the glow round its picture alone. Still under Effects: Off as under reduced
+   motion. */
+/* Round 26 (lane look, item 42): the strip is Phosphor's use of the working line's hooks: it is drawn in the line
+   itself (ui/Beam.svelte's line, hook .wkl), 4 px and square from Phosphor's own work.line (builtin/phosphor.json),
+   the oil's picture in place of the light that slides, the full width of the row, clipped by the line's box. */
+:root[data-look-material='oil'][data-work-mark='line'] :is(.ir, .pr):has(.stl > .shim) {
+  overflow: clip;
+}
+:root[data-look-material='oil'] .bmr.bm-line {
+  left: 0;
+  right: 0;
+  background: none;
+}
+:root[data-look-material='oil'] .bmr.bm-line .bmm {
+  display: none;
+}
+:root[data-look-material='oil'] .bmr.bm-line .bml {
+  inset: 0 auto 0 0;
+  width: calc(100% + 1024px);
+  opacity: 1;
+  background: var(--phos-oil-strip, none) 0 0 / 1024px 100% repeat-x;
+  image-rendering: pixelated;
+  animation: phos-drift 24s steps(256) infinite;
+}
+:root[data-look-material='oil'][data-effects='off'] .bmr.bm-line .bml {
+  opacity: 1 !important;
+  animation: none !important;
+}
+@keyframes phos-drift {
+  to {
+    transform: translateX(-1024px);
+  }
+}
+/* Bars and limits: a dithered ramp, dense where used and thinning at its end, over an even dither of the rule. */
+:root[data-look-material='oil'] :is(.pl-bar, .bar, .meter) {
+  background-color: transparent !important;
+  background-image: repeating-conic-gradient(var(--color-line) 0 25%, transparent 0 50%) !important;
+  background-size: 4px 4px !important;
+}
+:root[data-look-material='oil'] :is(.pl-bar, .bar, .meter) > b {
+  -webkit-mask: linear-gradient(#000 0 0) left / calc(100% - 24px) 100% no-repeat, var(--phos-ramp) right / 24px 8px repeat-y;
+  mask: linear-gradient(#000 0 0) left / calc(100% - 24px) 100% no-repeat, var(--phos-ramp) right / 24px 8px repeat-y;
+}
+/* Toggles: a pixel knob on a dithered track, in the accent when on. */
+:root[data-look-material='oil'] [role='switch'] > .bx {
+  position: relative;
+  width: 34px !important;
+  height: 18px !important;
+  flex: none;
+  background: transparent !important;
+  border: 1px solid var(--color-ctl) !important;
+  box-shadow: none !important;
+}
+:root[data-look-material='oil'] [role='switch'] > .bx > * {
+  display: none;
+}
+:root[data-look-material='oil'] [role='switch'] > .bx::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 1px !important;
+  background: var(--color-m2) !important;
+  -webkit-mask: var(--phos-even) 0 0 / 4px 4px;
+  mask: var(--phos-even) 0 0 / 4px 4px;
+}
+:root[data-look-material='oil'] [role='switch'] > .bx::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin: 0 !important;
+  background: var(--color-m1) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: transform 120ms steps(3) !important;
+}
+:root[data-look-material='oil'] [role='switch'][aria-checked='true'] > .bx {
+  border-color: var(--color-acc) !important;
+}
+:root[data-look-material='oil'] [role='switch'][aria-checked='true'] > .bx::before {
+  background: var(--color-acc) !important;
+}
+:root[data-look-material='oil'] [role='switch'][aria-checked='true'] > .bx::after {
+  background: var(--color-tx) !important;
+  transform: translateX(16px) !important;
+}
+/* Empty pages: a round drop of the oil over their words (PixelDrop). */
+:root[data-look-material='oil'] .lst .empty::before {
+  content: '';
+  display: block;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  margin: 0 0 10px;
+  background: var(--phos-oil-drop, none) 0 0 / 52px 52px no-repeat;
+  image-rendering: pixelated;
+}
+
+/* The inbox's own empty page: its icon's tile is the drop, the icon on a square of the ground in its middle. */
+:root[data-look-material='oil'] .zero > .zi {
+  width: 52px !important;
+  height: 52px !important;
+  background: linear-gradient(var(--color-g), var(--color-g)) center / 28px 28px no-repeat, var(--phos-oil-drop, none) 0 0 / 52px 52px no-repeat !important;
+  image-rendering: pixelated;
+  color: var(--color-tx) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- motion "dissolve": screens, sheets and menus dissolve in through the Bayer pattern, nothing else ---------- */
+:root[data-look-motion='dissolve'] :is(.pop[data-state='open'], .dialog[data-state='open'], .spage, .toast, .ph .toast, .arrive, .rl-new, .zero.in > *, .z9.in *),
+.phos-dis {
+  animation: phos-dissolve 200ms linear both !important;
+  -webkit-mask-size: 12px 12px;
+  mask-size: 12px 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-look-motion='dissolve'] :is(.pop[data-state='open'], .dialog[data-state='open'], .spage, .toast, .ph .toast, .arrive, .rl-new, .zero.in > *, .z9.in *),
+  .phos-dis {
+    animation: none !important;
+  }
+  :root[data-look-material='oil'] .bmr.bm-line .bml {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  :root[data-look-material='oil'] [role='switch'] > .bx::after {
+    transition: none;
+  }
+}
+
+/* ---------- the agents' mascots ---------- */
+/* Round 18 (lane marks): the mascots, their inks and the bot face are Phosphor's set of agent marks
+   (marks/phosphor.json), drawn as any theme's set is: ui/AgentIcon.svelte, and the sheet marks/draw.svelte.ts writes
+   (each mark's ink in each mode as --mk-<key>). */
+
+/* ---------- round 18: the context ring round a square key ---------- */
+/* Sam: "Phosphor's send key is a square inside a circle". Where corners are square (data-look-square, Phosphor's), the
+   ring round Send or Stop (compose/ContextGauge.svelte) is a square too, 2 px out from the key's edge, filled clockwise
+   from the top's middle as the round one is, in whole pixels with square ends. Round corners keep the round ring. */
+.cring .cgq {
+  display: none;
+}
+:root[data-look-square] .cring {
+  border-radius: 0;
+}
+:root[data-look-square] .cring circle {
+  display: none;
+}
+:root[data-look-square] .cring .cgq {
+  display: inline;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: butt;
+  shape-rendering: crispEdges;
+}
+
+/* ---------- round 18 (lane marks): nothing cut on a phone ---------- */
+/* Make it yours' keys (and the Theme row's) on a phone are a third of the card each; under Phosphor's mono face
+   "JetBrains Mono" is 105 px of words in a 115-px key with 6 px a side, so it ran 2 px past it at 412 px (more at
+   360). The key keeps 4 px a side and its words go to a second line before they are ever cut. Any look with a wide
+   face gains the same; Next's words fit as they did. */
+.ph .sett :is(.lk-seg, .throw) .seg3 > button {
+  padding-inline: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}

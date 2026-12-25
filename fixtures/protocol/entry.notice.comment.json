@@ -1,0 +1,11 @@
+{
+  "type": "notice",
+  "id": "e-c1",
+  "at": 1764000040000,
+  "notice": "comment",
+  "comment": {
+    "text": "Could it keep the old flag too?",
+    "from": "Sam's phone",
+    "guest": true
+  }
+}

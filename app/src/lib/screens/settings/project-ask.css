@@ -1,0 +1,43 @@
+/* Round 16, lane projicon: a project's call that waits or did not go through, on its card and in its popover. */
+.pjask {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-m1);
+  min-width: 0;
+}
+.pjask.bad {
+  color: var(--color-red);
+}
+.pjask .pjat > .ic {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.pjask .pjat {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pjask .pjagain {
+  color: var(--color-tx);
+}
+.pjask .pjx {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--color-m2);
+}
+.pjask.in-pop {
+  margin: 2px 4px 8px;
+  padding: 0 4px 8px;
+  border-bottom: 1px solid var(--color-line);
+}
+/* The mark whose call failed: a ring in the failure's colour, beside the words. */
+.sett .pcard .ib.sw.pjfail {
+  box-shadow: 0 0 0 2px var(--color-red);
+}

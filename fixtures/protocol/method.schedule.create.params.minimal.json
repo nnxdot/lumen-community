@@ -1,0 +1,10 @@
+{
+  "name": "Once",
+  "agentId": "fake",
+  "access": "fullAccess",
+  "text": "hello",
+  "when": {
+    "kind": "once",
+    "at": 1795424400000
+  }
+}

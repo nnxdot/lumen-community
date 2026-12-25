@@ -1,0 +1,30 @@
+/* Round 27 (lane updates, Sam's 58 and 63; drawing r27-notes/3-foot-updates, approved): the list's foot. The keys at
+   its right are one group that never shrinks, 6 px apart: the update key or "What changed", Boat's key, the
+   machines key and Settings. Before, "What changed" could shrink to a sliver (`flex: 0 1 auto; min-width: 0`) and the
+   update key was drawn over it, and over Boat's key. The usage marks give way instead: ListFoot shows as many as the
+   room left holds, the rest in "+n". Under 440 px the machines key keeps its mark alone (its dot, tip and name say the
+   rest). Tokens only; the keys keep their own theme hooks (.pl-use, .pl-mach, .pl-set, .pl-upk, .bt-key). */
+.pl-foot.ft27 .pl-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-width: 0;
+}
+.pl-foot.ft27 .pl-am {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.pl-foot.ft27 .pl-am:empty {
+  display: none;
+}
+/* The foot's own family: 28 px high, as Settings. */
+.pl-foot.ft27:not(.pl-ffoot) :is(.pl-use.k, .pl-mach.k) {
+  height: 28px;
+}
+@container plfoot (max-width: 440px) {
+  .pl-foot.ft27 .pl-mw {
+    display: none;
+  }
+}

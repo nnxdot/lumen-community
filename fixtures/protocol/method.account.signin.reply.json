@@ -1,0 +1,11 @@
+{
+  "service": "ws://127.0.0.1:47640",
+  "signingIn": {
+    "userCode": "WDJB-MJHT",
+    "verifyAt": "https://github.com/login/device",
+    "expiresAt": 1764000900000
+  },
+  "listed": false,
+  "computers": [],
+  "asks": []
+}

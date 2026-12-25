@@ -1,0 +1,149 @@
+/* Round 14, lane desk (docs/reports/R14-DESK.md): Settings as a bigger floating window and its plain side list
+   (Sam's 6 and 17; lumen-next-drawings/r14-major/n-sbig.png, r14-app-polish/x-settings.png). Loaded with Settings'
+   pop-up (SettingsDialog.svelte). settings.css comes as a file of its own whose place among the stylesheets is not
+   fixed, so these name the root as well and win whatever order they load in. */
+
+/* 17: still a window over the app, but nearly the whole window: 32 px from each side, 16 px corners. Past 1,664 px
+   wide it stops growing, so a row's words and its control stay within reach on a very wide screen. */
+:root .sdlg {
+  width: min(calc(100vw - 64px), 1600px);
+  height: calc(100vh - 64px);
+  border-radius: 16px;
+}
+@media (max-height: 519.5px) {
+  :root .sdlg {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+}
+
+/* A 250 px list, so the page itself has the room; under 900 px wide it keeps its old 214. */
+:root .srail {
+  width: 250px;
+}
+@media (max-width: 899.5px) {
+  :root .srail {
+    width: 214px;
+  }
+}
+
+/* 6: a plain icon in the second grey, not a coloured tile; the chosen section's in the text colour. */
+.sni .sico {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--color-m1);
+}
+.sni.on .sico {
+  color: var(--color-tx);
+}
+/* Search's rows under a section line up under its words (the icon's 22 px, the gap's 10 and the row's 8). */
+:root .sfr {
+  padding-left: 40px;
+}
+
+/* 6: one soft fill on the chosen section: no outline, no shadow. The fill is the chosen-row token (lane warm names it
+   --color-chosen; before that join it is --color-raise, the base's own chosen-section fill). */
+:root .sni.on {
+  background: var(--color-chosen, var(--color-raise));
+  box-shadow: none;
+}
+
+/* 6: the focus ring on a section only when the keyboard put it there. Opening Settings gives the chosen section the
+   keyboard by script; WebKit (the Mac's window) counts that as a keyboard's focus even after a click, and drew the
+   hard blue box round the section she had clicked. `data-input="key"` is on the root only while a key was the last
+   thing done (ui/input.ts), so Tab, the arrows and the keys that open Settings still show where the keyboard is. */
+:root:not([data-input='key']) .snav .k:focus-visible {
+  outline: none;
+}
+
+/* 17 in a narrow window: with 32 px a side the pane is 16 px narrower than it was, and at the narrowest window (a 620
+   to 640 px one: a pane of about 340) the theme's three pictures were left a few pixels short of "Match the system".
+   Where the pane is under 380 px, their row's padding and gaps tighten so each name keeps its room. */
+@container setpane (max-width: 379.5px) {
+  #set-pane div.thpics {
+    gap: 6px;
+    padding: 10px;
+  }
+}
+
+/* Round 23 (lane shell, drawing "nav"): the list in four groups, each group's name over it in the second grey; the
+   first sits close under Search, the rest leave a small gap above. */
+:root .snav .sgrp {
+  margin: 12px 8px 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-m2);
+  flex: none;
+}
+:root .snav .sgrp:first-child {
+  margin-top: 2px;
+}
+
+/* Round 23 (polish 23): Search's results as one list, each a setting with the pane and section it is in under it, the
+   typed words marked as New thread's search marks them; the one Enter opens has the chosen row's fill and the keycap. */
+:root .snav .sresn {
+  margin: 2px 8px 6px;
+  font-size: 11.5px;
+  color: var(--color-m2);
+}
+:root .sres {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 8px;
+  border-radius: var(--radius-8);
+  color: var(--color-tx);
+  text-align: left;
+}
+:root .sres .sico {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--color-m1);
+}
+:root .sres .srt2 {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+:root .sres .srt2 b {
+  font-weight: 500;
+  font-size: 13px;
+}
+:root .sres .srt2 small {
+  font-size: 11.5px;
+  color: var(--color-m2);
+}
+:root .sres.lit {
+  background: var(--color-chosen, var(--color-raise));
+}
+:root .sres .kc,
+:root .sres .kbd {
+  flex: none;
+}
+:root .sres mark {
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+  border-radius: var(--radius-3);
+  padding: 0 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .sres.k:hover {
+    background: var(--color-hov);
+  }
+  :root .sres.k.lit:hover {
+    background: var(--color-chosen, var(--color-raise));
+  }
+}

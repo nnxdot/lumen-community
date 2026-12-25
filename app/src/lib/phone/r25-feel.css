@@ -1,0 +1,37 @@
+/* Round 25, lane feel (docs/reports/R25-FEEL.md), item 6: on a phone and the Fold, nothing of the conversation shows
+   under the message box. The box floats max(30px, the home bar) above the page's foot (the Fold's right page 36px) and
+   the conversation scrolls the whole page behind it, so its words ran through the strip under the box (round 24's
+   pictures, reply-phone10-bottom.png). That strip is now the page's own ground, as it already was with the keyboard
+   open (phone.css), and the room under the last row is the box's height plus that strip (it was always 30px, a few
+   pixels short on the Fold and wherever the home bar is taller). */
+.ph {
+  --pcomp-b: max(30px, var(--sab));
+}
+.fd .ph.r {
+  --pcomp-b: max(36px, var(--sab));
+}
+.ph:not([data-kb='open']) .pcomp::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: 50%;
+  bottom: calc(-1 * var(--pcomp-b));
+  background: var(--color-g);
+  z-index: -1;
+  pointer-events: none;
+}
+.ph:not([data-kb='open']) .pconv .db.conv .in {
+  padding-bottom: calc(var(--pcomp-h, 100px) + var(--pcomp-b));
+}
+/* Only the composer takes space. The jump button floats at its upper
+   corner, leaving the rest of the conversation visible beside it. */
+.ph .pconv > .db.conv.docked {
+  height: calc(100% - var(--pcomp-h, 100px) - var(--pcomp-b) - var(--kb));
+}
+.ph[data-kb='open'] .pconv > .db.conv.docked {
+  height: calc(100% - var(--pcomp-h, 100px) - 12px - var(--kb));
+}
+.ph .pconv > .db.conv.docked > .in {
+  padding-bottom: 0;
+}

@@ -1,0 +1,12 @@
+{
+  "event": "addon.usage",
+  "seq": 903,
+  "data": {
+    "addonId": "openrouter",
+    "partId": "credit",
+    "used": 4.2,
+    "limit": 10.0,
+    "unit": "USD",
+    "resetsAt": 1767225600000
+  }
+}

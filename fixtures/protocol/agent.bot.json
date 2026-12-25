@@ -1,0 +1,15 @@
+{
+  "id": "acp:lumi",
+  "name": "Lumi",
+  "mark": "LM",
+  "installed": true,
+  "models": [],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "asks",
+    "fullAccess": "asks"
+  },
+  "can": [],
+  "bot": true
+}

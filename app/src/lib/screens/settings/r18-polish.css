@@ -1,0 +1,13 @@
+/* Round 18, lane polish (Sam's item 13): an agent's two "Starts on" keys on a computer say "Default" and "High" as the
+   phone does, so each has its label beside it ("Model", "Effort"), quiet as "Starts on" is. */
+.sett .arow .am .srow.inl > .sl {
+  display: inline;
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--color-m2);
+  margin-left: 4px;
+}
+.sett .arow .am .srow.inl > .sl small {
+  display: none;
+}

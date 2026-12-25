@@ -1,0 +1,52 @@
+/* Round 15 (lane phone, 4): the open Fold's strip never slides and never cuts a key (FoldStrip.svelte). The place shown
+   keeps its whole width; where its name does not fit it is an icon key on its fill, its count a badge; the places
+   that still do not fit wait in More places. */
+.fd .z14 .zk {
+  position: relative;
+  overflow: hidden;
+}
+.fd .z14 .zk > .k.on {
+  flex: none;
+}
+.fd .z14 .zk.bare > .k.on {
+  padding: 0;
+  min-width: 40px;
+  font-size: 0;
+}
+.fd .z14 .zk > .zm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 650 15px var(--font-sans);
+}
+.fd .z14 .zk > .zm .zl {
+  overflow: visible;
+}
+/* More places: its rows as the phone's sheets draw theirs, each with its count at the end. */
+.ph .sheet .z15r .z15c {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  font: 600 11px/18px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-needtx);
+  background: var(--color-needbg);
+}
+.ph .sheet .z15r .z15c.chg {
+  color: var(--color-chgtx);
+  background: var(--color-chgbg);
+}
+.ph .sheet .z15r .z15c.bot {
+  color: var(--color-g);
+  background: var(--color-bot);
+}

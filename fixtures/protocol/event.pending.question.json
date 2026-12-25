@@ -1,0 +1,26 @@
+{
+  "event": "pending",
+  "seq": 516,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "pending": {
+      "type": "question",
+      "id": "q-7",
+      "threadId": "t-Zp4mQ1",
+      "at": 1795000009500,
+      "text": "Which test runner should I use?",
+      "choices": [
+        {
+          "id": "c-1",
+          "title": "Vitest",
+          "detail": "Already in the repo"
+        },
+        {
+          "id": "c-2",
+          "title": "Jest"
+        }
+      ],
+      "allowText": true
+    }
+  }
+}

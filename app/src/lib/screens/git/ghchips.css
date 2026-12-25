@@ -1,0 +1,56 @@
+/* Round 17 (github): a GitHub link in a message as a chip: the kind's icon in the state's colour (open green, merged
+   purple, closed red, draft grey; a repository in the link's own ink), then the link's words, then the title where the
+   message gives none. Its colours: the app's tokens, and GitHub's purple from ghlook.css (both 4.5:1 or more). */
+.md a.ghchip {
+  display: inline;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+  padding: 0 6px 0 4px;
+  border: 1px solid var(--rule);
+  border-radius: calc(6px * var(--radius-scale, 1));
+  background: var(--sel);
+  text-decoration: none;
+  line-height: 1.5;
+  vertical-align: baseline;
+  --ghc: var(--m1);
+}
+.md a.ghchip::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  background: var(--ghc);
+  -webkit-mask: var(--ghi) center / contain no-repeat;
+  mask: var(--ghi) center / contain no-repeat;
+}
+.md a.ghchip[data-ght]::after {
+  content: ' ' attr(data-ght);
+  color: var(--m1);
+  font-weight: 400;
+}
+.md a.ghchip[data-ghs='open'] {
+  --ghc: var(--color-green);
+}
+.md a.ghchip[data-ghs='merged'],
+.md a.ghchip[data-ghk='issue'][data-ghs='closed'] {
+  --ghc: var(--gh-merged);
+}
+.md a.ghchip[data-ghk='pr'][data-ghs='closed'] {
+  --ghc: var(--color-red);
+}
+/* The kinds' icons (Lucide's shapes, as the app's own icons, drawn as masks in the state's colour). */
+.md a.ghchip[data-ghk='pr'] {
+  --ghi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Cpath d='M13 6h3a2 2 0 0 1 2 2v7M6 9v12'/%3E%3C/svg%3E");
+}
+.md a.ghchip[data-ghk='pr'][data-ghs='merged'] {
+  --ghi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Cpath d='M6 21V9a9 9 0 0 0 9 9'/%3E%3C/svg%3E");
+}
+.md a.ghchip[data-ghk='issue'] {
+  --ghi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='black'/%3E%3C/svg%3E");
+}
+.md a.ghchip[data-ghk='repo'] {
+  --ghi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E");
+}

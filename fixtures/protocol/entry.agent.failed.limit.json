@@ -1,0 +1,16 @@
+{
+  "type": "agent",
+  "id": "e-a4",
+  "at": 1795000000500,
+  "agentId": "claude",
+  "state": "failed",
+  "text": "",
+  "steps": [],
+  "workedMs": 900,
+  "failure": {
+    "message": "Claude AI usage limit reached|1795018000",
+    "exitCode": 1
+  },
+  "failureKind": "limit",
+  "resetsAt": 1795018000000
+}

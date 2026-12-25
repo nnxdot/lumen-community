@@ -1,0 +1,12 @@
+{
+  "id": "lumen-2026-11-20-1730-kept.lumenbackup",
+  "at": 1794936600000,
+  "bytes": 4194304,
+  "why": "kept",
+  "counts": {
+    "projects": 3,
+    "threads": 28,
+    "messages": 1010
+  },
+  "version": "0.1.0"
+}

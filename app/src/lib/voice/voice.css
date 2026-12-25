@@ -1,0 +1,1536 @@
+/* Voice (round 9, lane voice): the mic key and its light in a message box, Read aloud, a call with a bot (its screen
+   and its bar), the call's line in a bot's chat, and Settings' Voice. Loaded with voice's parts (slots.svelte.ts).
+   Tokens only; motion by transform and opacity, and only while something is heard or said. */
+
+/* ---------- dictation in a message box ---------- */
+.vdk.touch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.vdon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.vdx {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-m1);
+  /* Round 26 (lane look, item 39): a key in the dictation bar has no disc at rest. */
+  background: transparent;
+}
+.vdstop {
+  height: 28px;
+  padding: 0 10px 0 9px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--color-acc-pale);
+  box-shadow: inset 0 0 0 1px var(--color-acc-ring);
+  color: var(--color-acc-tx);
+  font: 600 12.5px/1 var(--font-sans);
+  white-space: nowrap;
+}
+.vdk.on {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+/* A touch screen: the pill above the box (the look of the pill back to the end, UI-RULES.md 45). */
+.comp:has(.vdstrip) {
+  position: relative;
+}
+.vdstrip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  translate: -50% 0;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-pop);
+  box-shadow: var(--shadow-pop);
+  color: var(--color-acc-tx);
+  font: 600 14px/1 var(--font-sans);
+  white-space: nowrap;
+  z-index: 2;
+  animation: vcbar 200ms var(--ease-out);
+}
+.vdstrip .vdx {
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+}
+/* Its hit box is 44 px for a finger. */
+.vdstrip .vdx::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+.vdstrip .vdx {
+  position: relative;
+}
+/* The light: shown whenever it listens. */
+.vlight {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-acc);
+  flex: none;
+  animation: vlight 1.4s ease-in-out infinite;
+}
+@keyframes vlight {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .vdx:hover {
+    background: var(--color-key-soft);
+    color: var(--color-tx);
+  }
+  .vdstop:hover {
+    box-shadow: inset 0 0 0 1px var(--color-acc);
+  }
+}
+
+/* ---------- Round 27 (lane motion, item 84; drawing 16-dictation.html, A): the key grows into the pill ---------- */
+/* One key that moves (DictateKey.svelte). Starting: it widens from 28 px into the pill in 340 ms on the drawing's
+   curve, the mic shrinks into the light, the bars rise one after another, the word comes up; the X slides in beside it.
+   Stopping folds it back in 240 ms, gathering speed. Its width is the light, the bars and its longer word (--vd-w). */
+.vdg {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+:root .vdg .vdx {
+  width: 0;
+  margin-right: 0;
+  opacity: 0;
+  transform: scale(0.5);
+  overflow: hidden;
+  flex: none;
+  transition:
+    width 200ms var(--ease-in),
+    margin-right 200ms var(--ease-in),
+    opacity 120ms ease,
+    transform 180ms ease;
+}
+:root .vdg.on .vdx {
+  width: 28px;
+  margin-right: 2px;
+  opacity: 1;
+  transform: none;
+  transition:
+    width 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin-right 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms ease 100ms,
+    transform 300ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 80ms;
+}
+:root .vdg .vdp {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  font: 600 12.5px/1 var(--font-sans);
+  white-space: nowrap;
+  transition:
+    width 240ms var(--ease-in),
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease;
+}
+:root .vdg.on .vdp {
+  width: var(--vd-w, 118px);
+  background: var(--color-acc-pale);
+  box-shadow: inset 0 0 0 1px var(--color-acc-ring);
+  color: var(--color-acc-tx);
+  transition:
+    width 340ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease;
+}
+.vdg .vdmic {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 150ms ease;
+}
+.vdg.on .vdmic {
+  transform: scale(0.3);
+  opacity: 0;
+}
+.vdg .vlight {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  transform: scale(0);
+  animation: none;
+  transition: transform 200ms ease;
+}
+.vdg.on .vlight {
+  transform: scale(1);
+  transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1.4) 80ms;
+}
+.vdg.rec .vlight {
+  animation: vlight 1.4s ease-in-out 400ms infinite;
+}
+.vdg .vlev {
+  position: absolute;
+  left: 24px;
+  top: 7px;
+  height: 14px;
+  gap: 2px;
+}
+.vdg .vlev i {
+  width: 2.5px;
+  height: 14px;
+  scale: 1 0;
+  transition:
+    transform 90ms linear,
+    scale 120ms ease;
+}
+.vdg.on .vlev i {
+  scale: 1 1;
+}
+.vdg.on .vlev i:nth-child(1) {
+  transition-delay: 0s, 80ms;
+}
+.vdg.on .vlev i:nth-child(2) {
+  transition-delay: 0s, 110ms;
+}
+.vdg.on .vlev i:nth-child(3) {
+  transition-delay: 0s, 140ms;
+}
+.vdg.on .vlev i:nth-child(4) {
+  transition-delay: 0s, 170ms;
+}
+.vdg.on .vlev i:nth-child(5) {
+  transition-delay: 0s, 200ms;
+}
+.vdg .vdword {
+  position: absolute;
+  left: 50px;
+  top: 0;
+  height: 28px;
+}
+.vdg .vdword > span,
+.vd27 .vdword > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 28px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 140ms ease,
+    transform 200ms ease;
+}
+.vdg.on:not(.rec) .vd1,
+.vd27:not(.rec) .vd1 {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms ease 120ms,
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms;
+  animation: vd-shim 1s linear 320ms infinite;
+}
+.vdg.rec .vd1,
+.vd27.rec .vd1 {
+  transform: translateY(-6px);
+}
+.vdg.rec .vd2,
+.vd27.rec .vd2 {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms ease,
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes vd-shim {
+  50% {
+    opacity: 0.5;
+  }
+}
+/* What it says, for a screen reader only (the words drawn are the moving pair). */
+.vdsr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The phone's strip: the key fills with the accent; the strip grows up out of the box (DictateKey.svelte's grow and
+   fold), its words swap as on a computer. */
+.vdk.touch {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+.vd27.vdstrip {
+  animation: none;
+}
+.vd27 .vdword {
+  position: relative;
+  display: inline-block;
+  height: 36px;
+  min-width: 5.5em;
+}
+.vd27 .vdword > span {
+  line-height: 36px;
+}
+.vd27 .vlev i {
+  animation: vd-rise 160ms ease both;
+}
+.vd27 .vlev i:nth-child(2) {
+  animation-delay: 30ms;
+}
+.vd27 .vlev i:nth-child(3) {
+  animation-delay: 60ms;
+}
+.vd27 .vlev i:nth-child(4) {
+  animation-delay: 90ms;
+}
+.vd27 .vlev i:nth-child(5) {
+  animation-delay: 120ms;
+}
+.vd27 .vlev i:nth-child(6) {
+  animation-delay: 150ms;
+}
+.vd27 .vlev i:nth-child(7) {
+  animation-delay: 180ms;
+}
+@keyframes vd-rise {
+  from {
+    scale: 1 0;
+  }
+}
+/* The words she says, fading in over the box (veil.ts): drawn in the box's ground, then gone. */
+.vdveil {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  border-style: solid;
+  border-color: transparent;
+  color: transparent;
+  background: none;
+  z-index: 1;
+}
+.vdveil > span {
+  color: var(--vd-ground);
+  -webkit-text-stroke: 2px var(--vd-ground);
+  animation: vd-veil 260ms ease-out both;
+}
+@keyframes vd-veil {
+  to {
+    opacity: 0;
+  }
+}
+/* Reduce motion and Effects off: each change is a short fade, nothing grows or rises. */
+@media (prefers-reduced-motion: reduce) {
+  :root .vdg *,
+  :root .vdg .vdx,
+  :root .vdg .vdp,
+  .vd27 * {
+    transition-duration: 100ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}
+:root[data-effects='off'] .vdg *,
+:root[data-effects='off'] .vdg .vdx,
+:root[data-effects='off'] .vdg .vdp,
+:root[data-effects='off'] .vd27 * {
+  transition-duration: 100ms !important;
+  transition-delay: 0s !important;
+  animation: none !important;
+}
+
+/* The level, as bars. */
+.vlev {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+  flex: none;
+}
+.vlev i {
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: center;
+  transition: transform 90ms linear;
+}
+.vlev.tall {
+  height: 34px;
+  gap: 4px;
+  color: var(--color-acc);
+  margin-top: 12px;
+}
+.vlev.tall i {
+  width: 3px;
+  height: 34px;
+  border-radius: 2px;
+}
+
+/* ---------- Read aloud ---------- */
+.mbk.vread.on,
+.lk.vread.on {
+  color: var(--color-acc-tx);
+}
+
+/* ---------- a call ---------- */
+.vcall {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-g);
+  color: var(--color-tx);
+  padding-top: var(--sat, env(safe-area-inset-top, 0px));
+  outline: none;
+  animation: vrise 400ms var(--ease-drawer);
+  touch-action: manipulation;
+}
+.vcall.dragging {
+  animation: none;
+}
+.vcall:not(.dragging) {
+  transition: transform 300ms var(--ease-drawer);
+}
+/* A Fold: the call is the right page; the left keeps its list. */
+.vcall.fold {
+  left: var(--vleft, 50%);
+  width: var(--vwidth, 50%);
+  right: auto;
+}
+@keyframes vrise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+/* A computer: a pop-up over the app. */
+.vcall:not(.touch) {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 400px;
+  height: min(700px, calc(100vh - 64px));
+  translate: -50% -50%;
+  border-radius: var(--radius-14);
+  background: var(--color-pop);
+  box-shadow: var(--shadow-pop);
+  animation: vpop 150ms var(--ease-out);
+  padding-top: 0;
+}
+@keyframes vpop {
+  from {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+}
+.vscrim {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: var(--color-scrim);
+}
+.vcall .vscrim {
+  position: absolute;
+  z-index: 2;
+  border-radius: inherit;
+}
+.vtop {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  min-height: 56px;
+}
+.vround {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-pfill);
+  color: var(--color-tx);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vcall:not(.touch) .vtop {
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  padding: 10px 12px;
+}
+.vcall:not(.touch) .vround {
+  width: 34px;
+  height: 34px;
+  background: var(--color-key-soft);
+}
+.vwho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 2px;
+}
+.vname {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 15.5px;
+}
+.vname b {
+  font-weight: 700;
+  min-width: 0;
+}
+.vsub {
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.vmid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 20px 8px;
+}
+.vface {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: max(22px, 6vh) 0 40px;
+  flex: none;
+  transition: transform 240ms var(--ease-out);
+}
+/* A request on screen: the face makes room for it. */
+.vcall.asking .vface {
+  width: 96px;
+  height: 96px;
+  margin: 18px 0 30px;
+}
+.vcall.asking .vpic {
+  font-size: 36px;
+}
+.vcall.asking .vsaid {
+  margin-top: 16px;
+}
+.vcall.asking .vwords {
+  font-size: 19px;
+}
+.vcall:not(.touch) .vface {
+  width: 112px;
+  height: 112px;
+  margin: 34px 0 36px;
+}
+.vpic {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--face-ink);
+  font: 700 46px/1 var(--font-sans);
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--color-face-line);
+}
+.vcall:not(.touch) .vpic {
+  font-size: 40px;
+}
+/* Rings round the face while it speaks: flat, opaque, breathing by transform. */
+.vring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-botbg);
+  transform: scale(1);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.vring.r1 {
+  background: color-mix(in oklab, var(--color-botbg), var(--color-bot) 14%);
+}
+.vface.speaking .vring {
+  opacity: 1;
+}
+.vface.speaking .vring.r1 {
+  animation: vbreathe1 1.8s ease-in-out infinite;
+}
+.vface.speaking .vring.r2 {
+  animation: vbreathe2 1.8s ease-in-out infinite;
+}
+@keyframes vbreathe1 {
+  0%,
+  100% {
+    transform: scale(1.16);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+@keyframes vbreathe2 {
+  0%,
+  100% {
+    transform: scale(1.34);
+  }
+  50% {
+    transform: scale(1.42);
+  }
+}
+.vstate {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+}
+.vstate.speak {
+  color: var(--color-bot);
+}
+.vstate.mute {
+  color: var(--color-m1);
+}
+.verr {
+  margin: 10px 0 0;
+  max-width: 340px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-amber);
+}
+.vsaid {
+  margin-top: 26px;
+  max-width: 560px;
+  text-align: center;
+}
+.vlab {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-m2);
+  margin-bottom: 6px;
+}
+.vwords {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.32;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.vcall:not(.touch) .vwords {
+  font-size: 19px;
+}
+.vwords .tocome {
+  color: var(--color-m2);
+}
+.vsaid.past .vwords {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-m1);
+  line-height: 1.45;
+}
+.vnote {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--color-m1);
+  text-align: center;
+  max-width: 340px;
+}
+/* A request: tinted as a waiting request is everywhere (UI-RULES.md, "Tinted cards"). */
+.vask {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 22px;
+  border: 1px solid var(--color-amberline);
+  background: var(--color-amberbg);
+  border-radius: var(--radius-12);
+  padding: 12px 14px 14px;
+  text-align: left;
+}
+.vah {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.vai {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-amber);
+  background: var(--color-g);
+  flex: none;
+}
+.vat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+.vat b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.vat span {
+  font-size: 13px;
+  color: var(--color-amberlab);
+}
+.vcmd {
+  margin-top: 10px;
+  background: var(--color-g);
+  border: 1px solid var(--color-amberline);
+  border-radius: var(--radius-8);
+  padding: 10px 12px;
+}
+.vcmd code {
+  font: 13px/1.45 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.vkeys2 {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.vkeys2 .deny {
+  flex: 1;
+}
+.vkeys2 .allow {
+  flex: 1.6;
+}
+.vcall.touch .vkeys2 .btn {
+  height: 52px;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  justify-content: center;
+}
+.vcall:not(.touch) .vkeys2 .btn {
+  justify-content: center;
+}
+.vask .vnote {
+  text-align: left;
+}
+.vyou {
+  padding: 4px 24px 18px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+}
+.vyou.hidden {
+  display: none;
+}
+.vwords.mine {
+  max-width: 560px;
+}
+.vhint {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-m2);
+}
+.vtype {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+.vtype .field {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: 20px;
+  padding: 0 16px;
+  font-size: 16px;
+}
+.vcall:not(.touch) .vtype .field {
+  height: 36px;
+  font-size: 13.5px;
+  border-radius: var(--radius-12);
+}
+.vtype .send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-send);
+  color: var(--color-send-tx);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.vtype .send[aria-disabled='true'] {
+  background: var(--color-s2);
+  color: var(--color-m1);
+}
+.vkeys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 16px max(24px, var(--sab, env(safe-area-inset-bottom, 0px)));
+}
+.vcall:not(.touch) .vkeys {
+  padding: 8px 16px 20px;
+}
+.vk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-m1);
+  user-select: none;
+}
+.vbig {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--color-pfill);
+  color: var(--color-tx);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  transition: transform 160ms var(--ease-out);
+}
+.vcall:not(.touch) .vbig {
+  width: 52px;
+  height: 52px;
+  background: var(--color-key-soft);
+  box-shadow: none;
+}
+.vbig.on {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  box-shadow: none;
+}
+.vbig.end,
+.vcall:not(.touch) .vbig.end {
+  background: var(--color-fill-red);
+  color: var(--color-on-fill);
+  box-shadow: none;
+}
+.vcall:not(.touch) .vbig.on {
+  background: var(--color-acc);
+}
+.vbig[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.vbig:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vround:hover,
+  .vbig:not(.on, .end):hover {
+    background: var(--color-key-soft-hov);
+  }
+  .vbig.end:hover {
+    background: var(--color-key-red-hov, var(--color-fill-red));
+  }
+}
+/* ⋯: the chat, and the bot's voice on this device. */
+.vmore {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-height: 60%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-pop);
+  border-radius: 24px;
+  box-shadow: var(--shadow-toast);
+  padding: 8px;
+  animation: vrise 240ms var(--ease-drawer);
+}
+.vcall:not(.touch) .vmore {
+  left: auto;
+  right: 12px;
+  top: 52px;
+  bottom: auto;
+  width: 260px;
+  border-radius: var(--radius-10);
+  padding: 4px;
+  box-shadow: var(--shadow-menu);
+  animation: vpop 150ms var(--ease-out);
+}
+.vml {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.vmh {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-m2);
+  padding: 10px 12px 4px;
+}
+.vmi {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border-radius: var(--radius-12);
+  font-size: 15.5px;
+  color: var(--color-tx);
+  text-align: left;
+}
+.vcall:not(.touch) .vmi {
+  min-height: 30px;
+  font-size: 13px;
+  border-radius: var(--radius-7);
+  padding: 0 8px;
+}
+.vtick {
+  width: 16px;
+  display: inline-flex;
+  color: var(--color-acc-tx);
+  flex: none;
+}
+.vlang {
+  margin-left: auto;
+  color: var(--color-m2);
+  font-size: 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vmi:hover {
+    background: var(--color-hov);
+  }
+}
+
+/* ---------- the call made small ---------- */
+.vcbar {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: var(--color-pop);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-toast);
+  animation: vcbar 200ms var(--ease-out);
+}
+@keyframes vcbar {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+.vbarmain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border-radius: var(--radius-pill);
+}
+.vbf {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--face-ink);
+  font: 700 15px/1 var(--font-sans);
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--color-face-line);
+}
+.vbt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.vbn {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 15px;
+}
+.vbn b {
+  font-weight: 600;
+  min-width: 0;
+}
+.vbn .num {
+  color: var(--color-m1);
+  font-size: 14px;
+}
+.vbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-acc-tx);
+}
+.vbs.speak {
+  color: var(--color-bot);
+}
+.vbs.mute {
+  color: var(--color-m1);
+}
+.vbk {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-pfill);
+  color: var(--color-tx);
+}
+.vbk.on {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.vbk.end {
+  background: var(--color-fill-red);
+  color: var(--color-on-fill);
+}
+/* A computer: at the foot of the sidebar, smaller. */
+.vcbar:not(.touch) {
+  padding: 6px;
+  gap: 6px;
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-row);
+}
+.vcbar:not(.touch) .vbarmain {
+  gap: 8px;
+  border-radius: var(--radius-8);
+}
+.vcbar:not(.touch) .vbf {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+.vcbar:not(.touch) .vbn {
+  font-size: 13px;
+}
+.vcbar:not(.touch) .vbn .num,
+.vcbar:not(.touch) .vbs {
+  font-size: 12px;
+}
+.vcbar:not(.touch) .vbk {
+  width: 28px;
+  height: 28px;
+  background: var(--color-key-soft);
+}
+.vcbar:not(.touch) .vbk.end {
+  background: var(--color-fill-red);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vbarmain:hover .vbn b {
+    text-decoration: underline;
+  }
+  .vbk:not(.on, .end):hover {
+    background: var(--color-key-soft-hov);
+  }
+}
+
+/* ---------- a call in a bot's chat ---------- */
+.vcentry {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 10px auto;
+  width: fit-content;
+  min-width: 240px;
+  max-width: min(440px, 100%);
+}
+.vceh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-12);
+  background: var(--color-g);
+  text-align: left;
+}
+.vceh:disabled {
+  cursor: default;
+}
+.vcei {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-botbg);
+  color: var(--color-bot);
+  flex: none;
+}
+.vcet {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.vcet b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.vcet span {
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.vcentry .vcec {
+  color: var(--color-m2);
+}
+.vcel {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  width: 100%;
+  border-left: 2px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vcel li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.vcel li b {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-m2);
+}
+.vcel li.me b {
+  color: var(--color-acc-tx);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vceh:not(:disabled):hover {
+    background: var(--color-hov);
+  }
+}
+
+/* ---------- Settings, and a bot's voice ---------- */
+.vsr {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: default;
+}
+.vsr .swt {
+  flex: 1;
+  min-width: 0;
+}
+.vsi {
+  width: 28px;
+  height: 28px;
+  margin-top: -2px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-s1);
+  color: var(--color-m1);
+  flex: none;
+}
+.vsi.ok {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.vget {
+  flex: none;
+  align-self: center;
+}
+.vhearrow .ic {
+  color: var(--color-m1);
+}
+.vbotvoice .srow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.vbotvoice .vhearbot {
+  flex: none;
+}
+.vbotvoice .field.pickf {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.vbotvoice .sl {
+  flex: none;
+  width: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vcall,
+  .vmore,
+  .vcbar {
+    animation: vfade 150ms linear;
+  }
+  .vface.speaking .vring.r1,
+  .vface.speaking .vring.r2,
+  .vlight {
+    animation: none;
+  }
+  .vface.speaking .vring.r1 {
+    transform: scale(1.19);
+  }
+  .vface.speaking .vring.r2 {
+    transform: scale(1.38);
+  }
+  .vlev i,
+  .vcall:not(.dragging) {
+    transition: none;
+  }
+}
+:root[data-effects='off'] .vface.speaking .vring.r1 {
+  animation: none;
+  transform: scale(1.19);
+}
+:root[data-effects='off'] .vface.speaking .vring.r2 {
+  animation: none;
+  transform: scale(1.38);
+}
+:root[data-effects='off'] .vlight {
+  animation: none;
+}
+@keyframes vfade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The sidebar's foot on a computer: in the flow, above the usage card. */
+.vcbar.inline {
+  position: static;
+  margin: 0 10px 8px;
+  animation: none;
+}
+.vcall:not(.touch).asking .vface {
+  width: 80px;
+  height: 80px;
+  margin: 18px 0 26px;
+}
+.vcall:not(.touch).asking .vpic {
+  font-size: 30px;
+}
+.vcall:not(.touch).asking .vwords {
+  font-size: 17px;
+}
+
+/* Long names and places: one line each, cut at the end (UI-RULES.md 13). */
+.vwho {
+  max-width: 100%;
+}
+.vname {
+  justify-content: center;
+}
+.vname b,
+.vsub,
+.vstate span,
+.vlab {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vsub {
+  max-width: 100%;
+}
+.vstate {
+  max-width: 100%;
+  min-width: 0;
+}
+.vstate span {
+  min-width: 0;
+}
+.vlab {
+  max-width: 100%;
+}
+.vsaid {
+  max-width: min(560px, 100%);
+}
+/* With a request on screen, what it says keeps three lines (all of it is in the chat), so the card's keys stay in
+   view; the command itself is always whole. */
+.vcall.asking .vsaid .vwords {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Settings' status rows read as the switch rows beside them: the name over its words. */
+.vset .vsr .swt,
+.vset .vhearrow .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+.vset .vsr .swt b,
+.vset .vhearrow .swt b {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.vset .vsr .swt span,
+.vset .vhearrow .swt span {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.vset.touch .vsr .swt b,
+.vset.touch .vhearrow .swt b {
+  font-size: 15.5px;
+}
+.vset.touch .vsr .swt span,
+.vset.touch .vhearrow .swt span {
+  font-size: 13px;
+}
+.vset .vhearrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+/* A phone: Download speech under its words, not squeezing them. */
+.vset.touch .vsr {
+  flex-wrap: wrap;
+}
+.vset.touch .vget {
+  margin-left: 40px;
+  height: 44px;
+}
+.vset.touch .vsr .swt {
+  flex-basis: calc(100% - 40px);
+}
+/* Voice and Pace: the label at the left, the choice at its right, one width. */
+.vset .vpick {
+  gap: 12px;
+}
+.vset .vpick > .field.pickf,
+.vset .vpick > .vpace {
+  flex: 0 1 340px;
+  width: auto;
+  min-width: 0;
+  margin-left: auto;
+  /* Round 13 (lane phone, 5): the row is Settings' grid, where a select is as wide as its longest choice: a phone's
+     own voices ("English (United Kingdom) · en-GB") ran it off the card's right edge. It ends at its cell. */
+  max-width: 100%;
+}
+.vset.touch .vpick > .field.pickf,
+.vset.touch .vpick > .vpace {
+  flex: 0 1 262px;
+}
+.vset.touch .vpick > .field.pickf {
+  height: 40px;
+  font-size: 16px;
+}
+.vset.touch .vpace .k {
+  padding: 0 4px;
+}
+
+/* ---------- r23-dictionary: Settings → Voice → Dictionary ---------- */
+.vdhd {
+  margin-top: 18px;
+}
+.vdict {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.vdtop {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vdtop b {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.vdtop span,
+.vdhelp,
+.vdnone,
+.vdfoot {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  margin: 0;
+}
+.vdform {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.vdf {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 1 200px;
+  min-width: 0;
+}
+.vdf.vdsounds {
+  flex: 1 1 260px;
+}
+.vdl {
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.vdf .field {
+  border-radius: var(--radius-8);
+}
+.vdkeys {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.vdkeys .btn {
+  height: 30px;
+}
+.vdhelp {
+  margin-top: -4px;
+}
+.vdlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+}
+.vdrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.vdrow.on {
+  background: var(--color-hov);
+  margin: 0 -14px;
+  padding: 4px 14px;
+}
+.vdw {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.vdw b {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-tx);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vdw span {
+  font-size: 12px;
+  color: var(--color-m1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vdrow .ib {
+  flex: none;
+  color: var(--color-m1);
+}
+/* A phone: the fields one above the other, the keys a finger's size. */
+.vdict.touch .vdform {
+  flex-direction: column;
+  align-items: stretch;
+}
+.vdict.touch {
+  padding: 14px 16px;
+}
+.vdict.touch .vdf {
+  flex: none;
+}
+.vdict.touch .vdf .vdhelp {
+  margin-top: 0;
+}
+.vdict.touch .vdrow.on {
+  margin: 0 -16px;
+  padding: 4px 16px;
+}
+.vdict.touch .vdf .field {
+  height: 44px;
+  font-size: 16px;
+}
+.vdict.touch .vdkeys .btn {
+  height: 44px;
+  flex: 1;
+  justify-content: center;
+}
+.vdict.touch .vdtop b,
+.vdict.touch .vdw b {
+  font-size: 15.5px;
+}
+.vdict.touch .vdtop span,
+.vdict.touch .vdw span,
+.vdict.touch .vdhelp,
+.vdict.touch .vdfoot,
+.vdict.touch .vdnone {
+  font-size: 13px;
+}
+.vdict.touch .vdrow {
+  min-height: 52px;
+}
+.vdict.touch .vdrow .ib {
+  width: 44px;
+  height: 44px;
+}

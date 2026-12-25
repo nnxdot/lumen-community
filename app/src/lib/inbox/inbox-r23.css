@@ -1,0 +1,191 @@
+/* Round 23 (lane inbox, docs/reports/R23-INBOX.md): Sam's picks 1, 3, 4, 6, 9, 10 and 12 of the Inbox polish drawing
+   (lumen-next-drawings/r23-settings/inbox-polish.html), on a computer (InboxRow) and a phone or Fold (PRow). Colours
+   are theme tokens only, radii radius tokens, spacing multiples of --spacing (1 px, scaled by a theme's density). Rows carry `.r23`
+   so these rules follow the older ones whatever order the stylesheets load in. */
+
+/* ---------- 4: the agent's mark beside the time, the right edge one column ---------- */
+.lst .ir.r10.r23 > .a,
+.ph .pr.r14.r23 > .a {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+}
+.lst .ir.r10.r23 > .a .ragt,
+.ph .pr.r14.r23 > .a .ragt {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ph .pr.r14.r23 > .a .ragt {
+  width: 17px;
+  height: 17px;
+}
+/* With nothing at the right of the second line, the line takes the row's width. */
+.lst .ir.r10.r23:not(:has(> .m)) > .s {
+  grid-column: 3 / 5;
+}
+.ph .pr.r14.r23 > .s {
+  grid-column: 2 / 4;
+}
+
+/* ---------- 10: a working row says what the agent does, in the accent's text colour, and for how long ---------- */
+.ir.r10.r23 .stl.wk,
+.ph .pr.r14.r23 .stl.wk {
+  color: var(--thread-working, var(--color-acc-tx));
+}
+.ir.r10.r23 .rla,
+.ph .pr.r14.r23 .rla {
+  color: var(--m2);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+/* ---------- 3: a reply she hasn't opened: the point and a bold title (the point in the accent's blue token) ---------- */
+.lst .ir.r10.r23 > .u,
+.ph .pr.r14.r23 > .u {
+  background: var(--color-blue);
+}
+
+/* ---------- 9: Compact, one line a thread: title, last line, time and the agent's mark ---------- */
+.lst .ir.r10.r23.cpt {
+  grid-template-columns: 8px fit-content(45%) minmax(0, 1fr) auto;
+  grid-template-rows: auto;
+  align-items: baseline;
+  column-gap: calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 12) calc(var(--spacing) * 6) calc(var(--spacing) * 4);
+  border-radius: var(--radius-8);
+}
+.lst .ir.r10.r23.cpt > .u {
+  grid-row: 1;
+  grid-column: 1;
+}
+.lst .ir.r10.r23.cpt > .t {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+}
+.lst .ir.r10.r23.cpt > .s {
+  grid-row: 1;
+  grid-column: 3;
+  min-width: 0;
+}
+.lst .ir.r10.r23.cpt > .a {
+  grid-row: 1;
+  grid-column: 4;
+}
+.lst .ir.r10.r23.cpt > .m {
+  display: none;
+}
+.irw:has(> .ir.r23.cpt) > .qa {
+  top: calc(var(--spacing) * 2);
+}
+.ph .pr.r14.r23.cpt {
+  grid-template-columns: fit-content(46%) minmax(0, 1fr) auto;
+  grid-template-rows: auto;
+  align-items: baseline;
+  column-gap: calc(var(--spacing) * 10);
+  min-height: 44px;
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 4);
+}
+.ph .pr.r14.r23.cpt > .t {
+  grid-row: 1;
+  grid-column: 1;
+  min-width: 0;
+  font-size: 15px;
+}
+.ph .pr.r14.r23.cpt > .s {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+}
+.ph .pr.r14.r23.cpt > .a {
+  grid-row: 1;
+  grid-column: 3;
+}
+
+/* ---------- 12: the Pinned group's heading, and a short swipe right that pins ---------- */
+.gh.r23pin > .ic {
+  /* After the label in the markup (Phosphor styles a heading's first span), before it on screen. */
+  order: -1;
+  color: var(--m2);
+  flex: none;
+}
+.ph .swbg .sp {
+  /* Over Done's place, shown only in the pin's band; phone.css loads after this file, hence .right in the rules below. */
+  position: absolute;
+  left: calc(var(--spacing) * 22);
+  top: 0;
+  bottom: 0;
+}
+.ph .swbg.right.pin {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.ph .swbg.right.pin .sd {
+  opacity: 0;
+}
+.ph .swbg.right.pin .sp {
+  opacity: 1;
+}
+/* The phone's density rows in the More sheet: the help after the word, the chosen one ticked. */
+.ph .mrow .mrh {
+  color: var(--m2);
+  font-size: 13px;
+  flex: 1;
+  text-align: right;
+}
+.ph .mrow .tick {
+  color: var(--color-acc-tx);
+  flex: none;
+}
+
+/* The unread point in a compact row sits on the line's middle, not its baseline. */
+.lst .ir.r10.r23.cpt > .u {
+  align-self: center;
+}
+/* A working row's time stays in view: the command or file gives way first. */
+.ir.r10.r23 .rl:has(> .rla),
+.ph .pr.r14.r23 .rl:has(> .rla) {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: bottom;
+}
+.ir.r10.r23 .rl:has(> .rla) > :not(.rla):not(.stl),
+.ph .pr.r14.r23 .rl:has(> .rla) > :not(.rla):not(.stl) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ir.r10.r23 .rl:has(> .rla) > :is(.rla, .stl),
+.ph .pr.r14.r23 .rl:has(> .rla) > :is(.rla, .stl) {
+  flex: none;
+}
+
+.irw.drop-files .ir {
+  outline: 2px solid var(--color-acc);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--color-acc) 13%, var(--color-s1));
+}
+
+.ph .pr.r14.r23.sel:not(.cpt) > .t > .ell:first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ph .pr.r14.r23 .waiting-status { display:none; }
+@media (max-width: 380px) {
+  .ph .pr.r14.r23 .waiting-time { display:none; }
+  .ph .pr.r14.r23 .waiting-status {
+    display:block;
+    float:right;
+    margin-inline-start:6px;
+    color:var(--color-m1);
+    font-size:12px;
+  }
+}

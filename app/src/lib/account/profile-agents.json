@@ -1,0 +1,22 @@
+{
+  "codex": ["Codex", "#3685df"],
+  "claude": ["Claude Code", "#dc7852"],
+  "opencode": ["OpenCode", "#9672d8"],
+  "antigravity": ["Antigravity", "#27ac85"],
+  "devin": ["Devin", "#1fa4c4"],
+  "cursor": ["Cursor", "#78869e"],
+  "pi": ["Pi", "#df658a"],
+  "gemini": ["Gemini", "#6877ed"],
+  "qwen": ["Qwen Code", "#8064f0"],
+  "goose": ["Goose", "#c59635"],
+  "copilot": ["GitHub Copilot", "#6989cb"],
+  "kimi": ["Kimi", "#139dc7"],
+  "auggie": ["Auggie", "#68a058"],
+  "kiro": ["Kiro", "#bd6acc"],
+  "muse": ["Muse", "#e18449"],
+  "vibe": ["Mistral Vibe", "#e55837"],
+  "openhands": ["OpenHands", "#30997a"],
+  "acp": ["ACP", "#7390ab"],
+  "bot": ["Bots", "#af75c1"],
+  "other": ["Other", "#8a929d"]
+}

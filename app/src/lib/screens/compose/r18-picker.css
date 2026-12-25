@@ -1,0 +1,171 @@
+/* Round 18 (lane picker, Sam: "you made the effort selector worse … on mobile it doesn't even let you see more than 3
+   models because of the effort selector"). The agent's and model's one menu (ModelMenu.svelte): the agents and models
+   scroll in a part of their own and get every line the menu has; effort is one short segmented row at the foot,
+   always in view, two lines at most (its heading and its keys). On a phone and the Fold the menu is a sheet from the
+   bottom that takes most of the height. */
+.pop.mmenu.r18 {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pop.mmenu.r18 .mscroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: -4px;
+  padding: 4px;
+}
+.pop.mmenu.r18 .meff {
+  flex: none;
+  border-top: 1px solid var(--line);
+  margin: 4px -4px -4px;
+  padding: 2px 8px 8px;
+}
+.pop.mmenu.r18 .meff .pgh {
+  padding: 6px 2px 5px;
+}
+.pop.mmenu.r18 .meff .meff-none {
+  padding: 8px 2px 2px;
+  margin: 0;
+}
+/* The agents as a grid of keys, two or three to a line, so they leave the lines to the models (they took six full
+   rows). What a row said beside the name ("62% left", "Not signed in") stays in its words for a screen reader and in
+   its tip; an agent that can't be chosen is dimmed, as before. */
+.pop.mmenu.r18 .magents {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 2px;
+}
+.pop.mmenu.r18 .magents > .pi {
+  gap: 7px;
+  min-width: 0;
+}
+.pop.mmenu.r18 .magents > .pi :is(.sp, .mq, .nleft, .tick) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pop.mmenu.r18 .magents > .pi[aria-checked='true'] {
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+/* The levels side by side, one key each, the chosen one filled and in the accent's ink. */
+.pop.mmenu.r18 .mseg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--color-s1);
+}
+.pop.mmenu.r18 .msk {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-m1);
+  font: 500 12px var(--font-sans);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pop.mmenu.r18 .msk:hover {
+    background: var(--color-hov);
+    color: var(--color-tx);
+  }
+}
+.pop.mmenu.r18 .msk[aria-checked='true'] {
+  background: var(--color-pop);
+  color: var(--color-acc-tx);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pop.mmenu.r18 .msk:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+/* ---------- a phone and the Fold: a sheet from the bottom ---------- */
+.mscrim {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: var(--color-scrim-phone);
+}
+:root .pop.mmenu.r18.msheet {
+  position: fixed;
+  z-index: 30;
+  left: max(0px, calc((100vw - 600px) / 2));
+  right: max(0px, calc((100vw - 600px) / 2));
+  bottom: 0;
+  top: auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 56px);
+  padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  transform-origin: bottom center;
+}
+/* The Fold propped like a laptop: the sheet rises only as far as the crease, on the lower half (as phone/Sheets). */
+:root[data-posture='table'] .pop.mmenu.r18.msheet {
+  max-height: calc(100dvh - var(--fold-y, 0px) - 12px);
+}
+.pop.mmenu.r18.msheet[data-state='open'] {
+  animation: msheet-rise 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.pop.mmenu.r18.msheet.still[data-state='open'] {
+  animation: none;
+}
+@keyframes msheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop.mmenu.r18.msheet[data-state='open'] {
+    animation: none;
+  }
+}
+.pop.mmenu.r18.msheet .grab {
+  display: block;
+  flex: none;
+  width: 38px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ctl);
+  margin: 2px auto 8px;
+}
+.pop.mmenu.r18.msheet .mscroll {
+  margin: 0 -10px;
+  padding: 0 10px 4px;
+}
+.pop.mmenu.r18.msheet .meff {
+  margin: 4px -10px 0;
+  padding: 2px 12px 2px;
+}
+/* A finger's keys: 44 px. */
+.pop.mmenu.r18.msheet .msk {
+  height: 44px;
+  font-size: 14px;
+}
+.pop.mmenu.r18.msheet .mseg {
+  border-radius: 12px;
+}
+.pop.mmenu.r18.msheet .msk {
+  border-radius: 10px;
+}
+/* A sheet is wider: each agent's key a little wider too, so "Claude Code" is whole on the Fold. */
+.pop.mmenu.r18.msheet .magents {
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+}

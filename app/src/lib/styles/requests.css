@@ -1,0 +1,424 @@
+/* ---------- requests, failures, reviews and the command menu (polish lane D; Next/docs/reports/R4-REQUESTS.md) ----------
+   Values noted by Sam on 2026-11-24 (POLISH.md 4, 13, 14, 21, 24, 27, 29, 30, 31, 32, 34, 42, 46, 47, 49, 56). Every
+   colour is a kit token, so the dark theme's pass can colour it again. The phone's own rules are in phone.css. */
+
+/* 4: a request's card is amber while it waits: its ground, border, icon and labels. */
+.card.t-amber {
+  background: var(--color-amberbg);
+  border-color: var(--color-amberline);
+}
+.card.t-amber .cmd {
+  border-color: var(--color-amberline);
+}
+.card.t-amber .cmd > .ic,
+.card.t-amber .cmd .ib {
+  color: var(--color-amber);
+}
+.card.t-amber .kv dt {
+  color: var(--color-amberlab);
+}
+/* 4: a failure's card is red: its head on the red ground with a red icon; the log stays white so the failed lines
+   stand out on it (34). The exit badge sits on white so it still reads on the red. */
+.card.t-red {
+  border-color: var(--color-redline);
+}
+.card.t-red .cmd {
+  background: var(--color-redbg);
+  border-color: var(--color-redline);
+}
+.card.t-red .cmd > .ic {
+  color: var(--color-red);
+}
+.card.t-red .cmd .ex {
+  background: var(--color-g);
+}
+
+/* 34: a failed line in a log: a 3 px red left edge, the light red ground, weight 600. The log's side padding moves
+   into its lines so the edge meets the card's. */
+.log {
+  padding-left: 0;
+  padding-right: 0;
+}
+.log > div {
+  padding: 0 12px;
+}
+.log > .bad {
+  background: var(--color-badline);
+  box-shadow: inset 3px 0 0 var(--color-red);
+  font-weight: 600;
+}
+
+/* 13: a question wears blue while it waits. */
+.qq.qbox {
+  background: var(--color-askbg);
+  border: 1px solid var(--color-askline);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+/* 4 and 13 in a thread: the card that asks wears its state's colour. */
+.askc.t-amber {
+  background: var(--color-amberbg);
+  border-color: var(--color-amberline);
+}
+.askc.t-amber .cmd {
+  border-color: var(--color-amberline);
+}
+.askc.t-blue {
+  background: var(--color-askbg);
+  border-color: var(--color-askline);
+}
+.askc.t-blue .ah .ic {
+  color: var(--color-ask);
+}
+.askc.t-green {
+  background: var(--color-greenbg);
+  border-color: var(--color-greenline);
+}
+.askc.t-green .ah .ic {
+  color: var(--color-green);
+}
+.askc.t-red {
+  background: var(--color-redbg);
+  border-color: var(--color-redline);
+}
+
+/* 24: your answer stays on the card in green, with a tick; a denial keeps the quiet outlined card. */
+.after.ok {
+  background: var(--color-greenbg);
+  border-color: var(--color-greenline);
+  color: var(--color-revtx);
+}
+.after.ok .nx {
+  color: var(--color-m1);
+}
+.after > .ic.okc {
+  width: 15px;
+  height: 15px;
+  color: var(--color-green);
+  flex: none;
+}
+.after.no > .ic {
+  color: var(--color-m2);
+}
+
+/* 29: how far an answer reaches, three bars at its option's top right. */
+.opt.reachy {
+  position: relative;
+  padding-right: 30px;
+}
+.opt.reachy.on {
+  padding-right: 29px;
+}
+.sreach {
+  position: absolute;
+  right: 12px;
+  top: 13px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.opt.on .sreach {
+  right: 11px;
+  top: 12px;
+}
+.sreach i {
+  display: block;
+  width: 3px;
+  border-radius: 1.5px;
+  background: var(--color-ctl);
+}
+.sreach i:nth-child(1) {
+  height: 5px;
+}
+.sreach i:nth-child(2) {
+  height: 8.5px;
+}
+.sreach i:nth-child(3) {
+  height: 12px;
+}
+.sreach.r1 i.f {
+  background: var(--color-meter-ok);
+}
+.sreach.r2 i.f {
+  background: var(--color-amber);
+}
+.sreach.r3 i.f {
+  background: var(--color-red);
+}
+
+/* 30: Deny is red (Allow's green is .btn.pri.allow in inbox.css); their letter keys tinted the same, in a key and in
+   the list's footer. */
+.btn.out.deny {
+  color: var(--color-red);
+  border-color: var(--color-denyline);
+}
+.btn.out.deny .kbd,
+.lfoot .kd .kbd {
+  background: var(--color-redbg);
+  color: var(--color-red);
+  border-color: var(--color-redline);
+}
+.lfoot .ka .kbd {
+  background: var(--color-greenbg);
+  color: var(--color-green);
+  border-color: var(--color-greenline);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.out.deny:not([aria-disabled='true']):hover {
+    background: var(--color-redbg);
+  }
+}
+
+/* 42: the agent's reason as the agent speaking. */
+.says {
+  margin: 0 0 14px;
+  background: var(--color-saysbg);
+  border-left: 3px solid var(--color-saysedge);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+}
+.says-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-saystx);
+  margin-bottom: 4px;
+}
+.says-t {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--color-tx);
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* 46: the steps' totals at the right of their heading. */
+h4.hd.hs {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+h4.hd.hs .ell {
+  min-width: 0;
+}
+h4.hd.hs .hsum {
+  margin-left: auto;
+  flex: none;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-m2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 32: where you are in the queue, and the machine's dot. */
+.dfoot .qpos {
+  gap: 8px;
+}
+.dfoot .qd {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+.qd i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-ctl);
+}
+.qd i.on {
+  background: var(--color-amber);
+}
+.mdot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+  margin-right: 1px;
+}
+.mdot.on {
+  background: var(--color-dot-on);
+}
+
+/* 21: the command menu names what it acts on, and its keys say what they do in colour. */
+.menu .mg.mgi {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 10px 6px;
+}
+.menu .mgi b {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.menu .mgi b.unt {
+  color: var(--color-m2);
+}
+.menu .mgi .stl {
+  margin: 0;
+  flex: none;
+}
+.menu .mi .ic.tn-ok {
+  color: var(--color-green);
+}
+.menu .mi .ic.tn-no {
+  color: var(--color-red);
+}
+.menu .mi .ic.tn-wait {
+  color: var(--color-amber);
+}
+
+/* 14: how far through a review, and what each file is. */
+.vprog {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.vbar {
+  display: inline-block;
+  width: 90px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-s2);
+  overflow: hidden;
+  flex: none;
+  vertical-align: middle;
+}
+.vbar b {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-meter-ok);
+}
+.fst {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font: 700 10.5px/1 var(--font-sans);
+}
+.fst.st-added {
+  color: var(--color-green);
+  background: var(--color-greenbg);
+}
+.fst.st-modified {
+  color: var(--color-amber);
+  background: var(--color-amberbg);
+}
+.fst.st-deleted {
+  color: var(--color-red);
+  background: var(--color-redbg);
+}
+.fst.st-renamed {
+  color: var(--color-ask);
+  background: var(--color-askbg);
+}
+.df .h .dsq,
+.fl .dsq {
+  margin-left: 0;
+}
+
+/* 27: a review's summary opens with its numbers. */
+.rstats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  margin: 0 0 18px;
+  padding: 2px 0 18px;
+  border-bottom: 1px solid var(--color-rule);
+}
+.rstats > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.rstats dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--color-tx);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rstats dt {
+  font-size: 11.5px;
+  color: var(--color-m1);
+}
+.rstats .g dd {
+  color: var(--color-green);
+}
+.rstats .r dd {
+  color: var(--color-red);
+}
+
+/* 31: the words that changed in a changed line. */
+.ln code mark.wd {
+  color: inherit;
+  border-radius: 3px;
+  padding: 1px 0;
+}
+.ln.del code mark.wd {
+  background: var(--color-wdel);
+}
+.ln.add code mark.wd {
+  background: var(--color-wadd);
+}
+/* Code in colour (3) inside a changed word: the mark's stronger tint takes the colours under 4.5:1, so there each is
+   mixed 55% with the ink (app.css), keeping its hue. */
+.ln code mark.wd .sy-kw {
+  color: var(--color-syn-kw-mk);
+}
+.ln code mark.wd .sy-str {
+  color: var(--color-syn-str-mk);
+}
+.ln code mark.wd .sy-num {
+  color: var(--color-syn-num-mk);
+}
+.ln code mark.wd .sy-call {
+  color: var(--color-syn-call-mk);
+}
+.ln code mark.wd .sy-type {
+  color: var(--color-syn-type-mk);
+}
+
+/* 49: a review's tabs with their icons, the chosen one's icon in the accent; 56: the underline that slides to a tab
+   clicked with the pointer (the chosen tab's own underline hides while it moves). */
+.seg2 {
+  position: relative;
+}
+.seg2 > [role='tab'] > .ic.ti {
+  color: var(--color-m2);
+}
+.seg2 > [role='tab'].on > .ic.ti {
+  color: var(--color-acc-tx);
+}
+.seg2.sliding > [role='tab'].on {
+  border-color: transparent;
+}
+.seg-ul {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-acc);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.seg2.sliding > .seg-ul {
+  display: block;
+}

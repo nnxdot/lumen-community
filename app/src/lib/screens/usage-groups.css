@@ -1,0 +1,27 @@
+/* r18-agyuse: a group of models that shares its limits (Antigravity's `agy usage`: "Gemini Models", "Claude and GPT
+   models"), in the usage view and the Limits page: its name, the models in it in a quiet line that wraps, then its
+   windows as every agent's. */
+.ugh {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 8px 0 1px;
+  min-width: 0;
+}
+.ugh:first-child,
+.sln + .ugh,
+.uvn + .ugh {
+  margin-top: 2px;
+}
+.ugh > b {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.ugm {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--color-m2);
+  overflow-wrap: anywhere;
+}

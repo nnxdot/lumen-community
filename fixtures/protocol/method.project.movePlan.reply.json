@@ -1,0 +1,20 @@
+{
+  "size": 48213504,
+  "files": 14,
+  "git": {
+    "branch": "feature/tide",
+    "head": "9f3c2a1b7d4e5f60718293a4b5c6d7e8f9012345",
+    "changed": 3,
+    "untracked": 2,
+    "stashes": 1,
+    "branches": 4,
+    "unpushed": [
+      "feature/tide",
+      "spike"
+    ]
+  },
+  "threads": 12,
+  "stays": [
+    "Files git ignores, like node_modules and .env, stay on Sams-Mac-Mini."
+  ]
+}

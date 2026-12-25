@@ -1,0 +1,11 @@
+{
+  "id": "al-5mS7",
+  "threadId": "t-Zp4mQ1",
+  "kind": "failure",
+  "at": 1795000009000,
+  "title": "Fix the flaky upload test",
+  "agentId": "codex",
+  "projectId": "p-Rk3vX9",
+  "detail": "Error: Cannot find module 'vite'",
+  "exitCode": 1
+}

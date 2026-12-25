@@ -1,0 +1,4 @@
+<resources>
+    <!-- Round 19 (addons-phone): the app's one target in Android's share sheet. -->
+    <string name="share_target">Lumen</string>
+</resources>

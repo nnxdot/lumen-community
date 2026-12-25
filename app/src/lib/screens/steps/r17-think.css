@@ -1,0 +1,44 @@
+/* Round 17 (lane compose, Sam's 21): a thought opened to its whole thinking, under its row, in the reply's own words'
+   size a step quieter, its paragraphs kept; long thinking scrolls inside it rather than pushing the turn away. */
+.tl.qs .e > .thk {
+  grid-column: 2 / -1;
+  margin: 2px 0 8px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--color-line);
+  font: 400 13px/1.55 var(--font-sans);
+  color: var(--color-m1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 420px;
+  overflow-y: auto;
+}
+/* Its row stays one row as the others: the key whole (its focus ring not clipped). r18-stream: the row is only the
+   key now (a title or "Thought for 12s", at most 40 characters); where even that can't fit it wraps at a word rather
+   than being cut. */
+.tl.qs .e > .w:has(.thb) {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+/* r18-stream: the opened thinking in paragraphs, the agent's own title lines bold. */
+.tl.qs .e > .thk {
+  white-space: normal;
+  overscroll-behavior: contain;
+}
+.tl.qs .e > .thk > p {
+  margin: 0 0 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tl.qs .e > .thk > p:last-child {
+  margin-bottom: 0;
+}
+.tl.qs .e > .thk > p.tht {
+  font-weight: 600;
+  color: var(--color-tx);
+  margin-bottom: 2px;
+}
+.tl.qs .e > .thk:focus-visible {
+  outline: 2px solid var(--color-acc);
+  outline-offset: 2px;
+}

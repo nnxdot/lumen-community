@@ -1,0 +1,6 @@
+{
+  "kind": "failure",
+  "at": 1795000009000,
+  "detail": "Error: Cannot find module 'vite'",
+  "exitCode": 1
+}

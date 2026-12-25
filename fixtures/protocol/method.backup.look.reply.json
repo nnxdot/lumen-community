@@ -1,0 +1,21 @@
+{
+  "backup": {
+    "id": "lumen-2026-11-20-1730.lumenbackup",
+    "at": 1794936600000,
+    "bytes": 4194304,
+    "why": "hand",
+    "counts": {
+      "projects": 3,
+      "threads": 28,
+      "messages": 1010
+    },
+    "version": "0.1.0"
+  },
+  "now": {
+    "projects": 4,
+    "threads": 31,
+    "messages": 1204
+  },
+  "keptAs": "lumen-2026-11-25-1402-before-restore.lumenbackup",
+  "working": 0
+}

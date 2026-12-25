@@ -1,0 +1,50 @@
+{
+  "runs": [
+    {
+      "id": "sr-a5",
+      "scheduleId": "sc-n1",
+      "dueAt": 1795683600000,
+      "at": 1795683600000,
+      "state": "working",
+      "why": "now",
+      "threadId": "t-W1"
+    },
+    {
+      "id": "sr-a4",
+      "scheduleId": "sc-n1",
+      "dueAt": 1795597200000,
+      "at": 1795608000000,
+      "state": "missed",
+      "endedAt": 1795608000000
+    },
+    {
+      "id": "sr-a3",
+      "scheduleId": "sc-n1",
+      "dueAt": 1795514400000,
+      "at": 1795514400000,
+      "state": "skipped",
+      "why": "overlap",
+      "count": 3,
+      "endedAt": 1795514400000
+    },
+    {
+      "id": "sr-a2",
+      "scheduleId": "sc-n1",
+      "dueAt": 1795510800000,
+      "at": 1795510800000,
+      "state": "failed",
+      "threadId": "t-Q2",
+      "detail": "npm test exited with 1",
+      "endedAt": 1795510860000
+    },
+    {
+      "id": "sr-a1",
+      "scheduleId": "sc-n1",
+      "dueAt": 1795424400000,
+      "at": 1795424400000,
+      "state": "done",
+      "threadId": "t-Zp4mQ1",
+      "endedAt": 1795424460000
+    }
+  ]
+}

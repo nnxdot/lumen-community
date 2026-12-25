@@ -1,0 +1,18 @@
+{
+  "id": "ba-11",
+  "botId": "b-Lm1",
+  "at": 1795000013000,
+  "tool": "saw",
+  "outcome": "ok",
+  "jobThreadId": "t-Lb1",
+  "kind": "chat",
+  "threadId": "t-4",
+  "what": "saw",
+  "note": {
+    "botId": "b-Lm1",
+    "kind": "finished",
+    "threadId": "t-4",
+    "title": "Tidy the upload test",
+    "agentId": "claude"
+  }
+}

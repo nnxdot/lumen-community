@@ -1,0 +1,59 @@
+{
+  "provider": "hetzner",
+  "sizes": [
+    {
+      "id": "cx23",
+      "cpus": 2,
+      "memoryGb": 4.0,
+      "diskGb": 40,
+      "monthly": {
+        "amount": 4.99,
+        "currency": "EUR"
+      },
+      "places": [
+        "fsn1",
+        "nbg1",
+        "hel1"
+      ]
+    },
+    {
+      "id": "cx33",
+      "cpus": 4,
+      "memoryGb": 8.0,
+      "diskGb": 80,
+      "monthly": {
+        "amount": 8.09,
+        "currency": "EUR"
+      },
+      "places": [
+        "fsn1",
+        "nbg1",
+        "hel1"
+      ],
+      "suggested": true
+    },
+    {
+      "id": "cx53",
+      "cpus": 16,
+      "memoryGb": 32.0,
+      "diskGb": 320,
+      "places": [
+        "fsn1"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "fsn1",
+      "name": "Falkenstein, DE"
+    },
+    {
+      "id": "nbg1",
+      "name": "Nuremberg, DE"
+    },
+    {
+      "id": "hel1",
+      "name": "Helsinki, FI"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "pet": {
+    "pet": {
+      "format": "lumen-pet/1",
+      "id": "my-cat",
+      "name": "My cat",
+      "by": "person",
+      "sheet": {
+        "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "frameW": 74,
+        "frameH": 80,
+        "frames": [
+          2,
+          4,
+          6,
+          3,
+          8,
+          1
+        ]
+      }
+    },
+    "savedAt": 1796500100000
+  }
+}

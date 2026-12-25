@@ -1,0 +1,9 @@
+{
+  "event": "entry.text",
+  "seq": 511,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "entryId": "e-a1",
+    "append": "I made it wait for the promise.\n\n```ts\nawait send(file);\n```"
+  }
+}

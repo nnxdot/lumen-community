@@ -1,0 +1,11 @@
+{
+  "event": "addon.say",
+  "seq": 905,
+  "data": {
+    "addonId": "deploys",
+    "partId": "status",
+    "data": {
+      "state": "building"
+    }
+  }
+}

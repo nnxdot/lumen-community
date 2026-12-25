@@ -1,0 +1,56 @@
+{
+  "Version": "1.90.6-t0123456789-g0123456789",
+  "TUN": true,
+  "BackendState": "Running",
+  "HaveNodeKey": true,
+  "AuthURL": "",
+  "TailscaleIPs": ["100.101.7.9", "fd7a:115c:a1e0::6c01:709"],
+  "Self": {
+    "ID": "nTEST0CNTRL",
+    "PublicKey": "nodekey:0000000000000000000000000000000000000000000000000000000000000000",
+    "HostName": "Sams-Mac-mini",
+    "DNSName": "sams-mac-mini.tail1234.ts.net.",
+    "OS": "macOS",
+    "UserID": 1,
+    "TailscaleIPs": ["100.101.7.9", "fd7a:115c:a1e0::6c01:709"],
+    "Addrs": ["192.168.1.20:41641"],
+    "CurAddr": "",
+    "Relay": "fra",
+    "Online": true,
+    "ExitNode": false,
+    "ExitNodeOption": false,
+    "Active": false,
+    "CapMap": {"https": null}
+  },
+  "ExitNodeStatus": {
+    "ID": "nTEST1CNTRL",
+    "Online": true,
+    "TailscaleIPs": ["100.88.1.2/32", "fd7a:115c:a1e0::5801:102/128"]
+  },
+  "Health": [],
+  "MagicDNSSuffix": "tail1234.ts.net",
+  "CurrentTailnet": {"Name": "example.github", "MagicDNSSuffix": "tail1234.ts.net", "MagicDNSEnabled": true},
+  "Peer": {
+    "nodekey:1111111111111111111111111111111111111111111111111111111111111111": {
+      "ID": "nTEST1CNTRL",
+      "HostName": "amsterdam-box",
+      "DNSName": "amsterdam-box.tail1234.ts.net.",
+      "OS": "linux",
+      "TailscaleIPs": ["100.88.1.2", "fd7a:115c:a1e0::5801:102"],
+      "Online": true,
+      "ExitNode": true,
+      "ExitNodeOption": true
+    },
+    "nodekey:2222222222222222222222222222222222222222222222222222222222222222": {
+      "ID": "nTEST2CNTRL",
+      "HostName": "workpc",
+      "DNSName": "workpc.tail1234.ts.net.",
+      "OS": "windows",
+      "TailscaleIPs": ["100.77.3.4", "fd7a:115c:a1e0::4d01:304"],
+      "Online": true,
+      "ExitNode": false,
+      "ExitNodeOption": false
+    }
+  },
+  "User": {"1": {"ID": 1, "LoginName": "someone@example.com", "DisplayName": "Someone"}}
+}

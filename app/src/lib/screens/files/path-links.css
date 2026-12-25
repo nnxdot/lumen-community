@@ -1,0 +1,8 @@
+/* Round 16, lane ghlinks: a path a reply names, once it is there: a link in the reply's own link style (inbox.css's
+   `.md a`), in a code span or a whole line of a code block too, where it keeps the code's colour. */
+.md .plink.pcode {
+  text-decoration-color: var(--ctl);
+}
+.md pre.mdpaths .plink {
+  color: inherit;
+}

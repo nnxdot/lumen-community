@@ -1,0 +1,67 @@
+/* Round 18, lane shell. The phone's and the open Fold's New key as the computer's (places.css .pl-new, round 17):
+   the accent, its own + in two 1.75-px strokes, round by the theme's radius (square under Phosphor), no shadow and
+   no border; small to the eye, 44 px or more to a finger. Beside it on the Fold, Settings as an icon key like Search. */
+:root .fd .z14 > .znew.k {
+  width: 30px;
+  height: 30px;
+  margin-left: 0;
+  border-radius: calc(999px * var(--radius-scale, 1));
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+/* Search, Settings and New 30 px wide to the eye, so the place shown keeps its name on an 884-px Fold with
+   Settings added (the strip's own plan drops the name first where room is short); 44 px to a finger each. */
+:root .fd .z14 > .zb.k {
+  width: 30px;
+  height: 32px;
+}
+:root .fd .z14 > .zb.k::after,
+:root .fd .z14 > .znew.k::after {
+  inset: -7px;
+}
+:root .fd .z14 > .zset.k[aria-current='page'] {
+  background: var(--sel);
+  color: var(--tx);
+}
+:root .ph .tabbar > .new.k {
+  width: 44px;
+  height: 44px;
+  margin: 7px 0;
+  border: 0;
+  border-radius: calc(999px * var(--radius-scale, 1));
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  box-shadow: none;
+}
+.pnplus {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .fd .z14 > .znew.k:hover,
+  :root .ph .tabbar > .new.k:hover {
+    background: var(--color-acc-hov);
+  }
+}
+:root .fd .z14 > .znew.k:focus-visible,
+:root .ph .tabbar > .new.k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-effects='off']):not([data-look-motion='dissolve']) .ph .tabbar {
+    transition: transform 220ms var(--ease-out);
+  }
+  :root:not([data-effects='off']):not([data-look-motion='dissolve']) .ph .tabbar.tucked {
+    transform: translateY(calc(100% + max(24px, var(--sab)) + 18px));
+    pointer-events: none;
+  }
+  .ph .tabbar:has(:focus-visible) { transition: none !important; }
+}
+@media (max-width: 360px) {
+  .ph .tabbar { left: max(6px, env(safe-area-inset-left)); right: max(6px, env(safe-area-inset-right)); gap: 5px; }
+  .ph .tcap { padding-inline: 2px; }
+}

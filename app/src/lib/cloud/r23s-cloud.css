@@ -1,0 +1,134 @@
+/* Round 23 settings, lane devices: Cloud as drawn (r23-settings/index.html "Cloud", polish 18). Your machines as cards
+   (provider, name, power switch, the … menu; state, size, place; provider or its key, and the cost a month), then the
+   providers, each with its key. Colours from the theme's tokens, corners from the radius tokens. */
+.cl23 .clh {
+  gap: 8px;
+}
+.cl23 .clh .clrefresh {
+  margin-left: auto;
+}
+.cl23grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.cl23grid > .cl23card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 12px 14px;
+  min-width: 0;
+}
+.cl23hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 30px;
+}
+.cl23hd > .clname {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.cl23hd .clmenu {
+  flex: none;
+  margin-right: -4px;
+}
+/* The power switch: Settings' own switch (settings.css), alone in its key. */
+.cl23 .cl23pow {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 5px 2px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.cl23 .cl23pow[aria-disabled='true'] {
+  cursor: default;
+}
+.cl23meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--color-m1);
+  padding-left: 40px;
+  min-width: 0;
+}
+.cl23card > .clline {
+  padding-left: 40px;
+  font-size: 12px;
+}
+.cl23foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 40px;
+  min-height: 26px;
+  font-size: 12px;
+  margin-top: auto;
+}
+.cl23left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+  color: var(--color-m2);
+}
+.cl23cost {
+  font-weight: 600;
+  color: var(--color-tx);
+  white-space: nowrap;
+}
+.cl23card.off .cl23cost {
+  color: var(--color-m1);
+}
+.cl23 .cl23prv .cltrow {
+  gap: 12px;
+}
+.ph .cl23grid {
+  grid-template-columns: 1fr;
+}
+.ph .cl23 .cl23prv .cltrow {
+  flex-wrap: wrap;
+}
+.ph .cl23 .cl23prv .cltrow > .btn {
+  margin-left: 36px;
+}
+.cl23hd > .clname {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cl23foot > .btn,
+.cl23foot > .cl23cost {
+  margin-left: auto;
+  flex: none;
+}
+.cl23hd > .pchip {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cldp.cl23 .cl23hd > .clname {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cldp.cl23 .cl23grid > .cl23card {
+  display: flex;
+  flex-direction: column;
+}
+.cldp.cl23 .cl23card > * {
+  min-width: 0;
+  max-width: 100%;
+}

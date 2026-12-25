@@ -1,0 +1,25 @@
+{
+  "id": "sc-k2",
+  "name": "Tidy branches",
+  "agentId": "fake",
+  "access": "plan",
+  "worktree": false,
+  "text": "List branches merged into main",
+  "when": {
+    "kind": "cron",
+    "line": "0 */6 * * *"
+  },
+  "thread": "keep",
+  "keptThreadId": "t-K9",
+  "overlap": "queue",
+  "catchUp": 0,
+  "dayMost": 4,
+  "on": false,
+  "offWhy": "failures",
+  "by": "person",
+  "createdAt": 1795392000000,
+  "updatedAt": 1795400000000,
+  "waiting": true,
+  "failures": 3,
+  "look": "paused"
+}

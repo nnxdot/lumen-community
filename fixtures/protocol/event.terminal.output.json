@@ -1,0 +1,10 @@
+{
+  "event": "terminal.output",
+  "seq": 513,
+  "data": {
+    "threadId": "t_4Hn7c2Qa",
+    "terminalId": "tm_8Kq2xLw0",
+    "data": "hello\r\n",
+    "offset": 58
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "antigravity",
+  "name": "Antigravity",
+  "mark": "AG",
+  "installed": true,
+  "version": "1.4.2",
+  "models": [
+    {
+      "id": "Gemini 3.1 Pro (High)",
+      "name": "Gemini 3.1 Pro (High)"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5"
+    }
+  ],
+  "efforts": [
+    "low",
+    "high"
+  ],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "unknown",
+    "auto": "unknown",
+    "fullAccess": "unasked"
+  },
+  "can": [
+    "files",
+    "effort"
+  ],
+  "accessNotes": {
+    "acceptEdits": "Antigravity runs here with nobody to answer it: whether a command it would ask about is refused or run, Lumen can't tell.",
+    "auto": "Antigravity's auto mode runs here with nobody to answer it: whether what it would ask about is refused or run, Lumen can't tell."
+  }
+}

@@ -1,0 +1,89 @@
+:root [data-channel="discord"] .discord-style {
+  background: var(--b47-paper);
+  border: var(--b47-hair);
+  border-radius: var(--b47-round);
+  color: var(--b47-ink);
+}
+:root [data-channel="discord"] .discord-style .head {
+  background: var(--b47-wash);
+  border-radius: var(--b47-round);
+  padding: 11px 14px;
+  font-size: 14px;
+}
+:root [data-channel="discord"] .discord-style .head[aria-expanded="true"] {
+  border-bottom: 1px solid var(--b47-rim);
+  border-radius: var(--b47-round) var(--b47-round) 0 0;
+}
+:root [data-channel="discord"] .discord-style .options {
+  gap: 12px;
+  padding: 14px;
+}
+:root [data-channel="discord"] .discord-style .presets {
+  gap: 6px;
+}
+:root [data-channel="discord"] .discord-style .presets button {
+  min-height: 35px;
+  border: var(--b47-hair);
+  font-size: 13px;
+}
+:root [data-channel="discord"] .discord-style .choices {
+  background: var(--b47-soft);
+  border-radius: var(--radius-12);
+  padding: 3px;
+  border: var(--b47-hair);
+  max-width: 290px;
+}
+:root [data-channel="discord"] .discord-style .choices button {
+  min-height: 30px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+:root [data-channel="discord"] .discord-style .options button[aria-pressed="true"] {
+  color: var(--b47-brand);
+  background: var(--b47-tint);
+  border: 1px solid var(--b47-rim);
+  font-weight: 650;
+}
+:root [data-channel="discord"] .discord-style .options button[aria-pressed="false"]:hover {
+  background: var(--color-hov);
+}
+:root [data-channel="discord"] .discord-style .setting:has(.chn-sw) {
+  border-top: var(--b47-hair);
+  padding-top: 12px;
+}
+:root [data-channel="discord"] .discord-style textarea {
+  background: var(--b47-soft);
+  padding: 10px 12px;
+}
+:root [data-channel="discord"] .discord-style small {
+  color: var(--b47-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+:root [data-channel="discord"] .discord-style .end {
+  gap: 6px;
+}
+:root [data-channel="discord"] .discord-style .end .btn {
+  min-width: 74px;
+}
+@container (max-width:380px) {
+  :root [data-channel="discord"] .discord-style .setting:has(.choices) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  :root [data-channel="discord"] .discord-style .choices {
+    max-width: none;
+  }
+  :root [data-channel="discord"] .discord-style .choices button {
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+  :root [data-channel="discord"] .discord-style .options {
+    padding: 10px;
+    gap: 10px;
+  }
+}
+:root [data-channel="discord"] .discord-style .options :is(.choices, .presets) button {
+  text-align: center;
+}

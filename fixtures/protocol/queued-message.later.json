@@ -1,0 +1,15 @@
+{
+  "id": "u-2",
+  "at": 1795000008000,
+  "text": "Check the nightly build.",
+  "sendAt": 1795003600000,
+  "attachments": [
+    {
+      "id": "a-Lm3",
+      "name": "build.log",
+      "mime": "text/plain",
+      "size": 9120,
+      "kind": "file"
+    }
+  ]
+}

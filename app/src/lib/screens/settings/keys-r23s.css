@@ -1,0 +1,53 @@
+/* Round 23 settings (lane rest), Keys as drawn (r23-settings index.html "keys", polish 20): a search over the keys, and
+   each key a raised cap: a face on the card's ground with a heavier edge below, from the theme's tokens (a look that
+   squares its corners, as Phosphor does, squares the caps). */
+.sett .kfind {
+  max-width: 340px;
+  margin: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 14);
+}
+.sett .kcaps {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.sett kbd.kcap {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--color-raise-line, var(--color-line));
+  border-bottom: 2px solid var(--color-line);
+  border-radius: var(--radius-4);
+  background: var(--color-raise);
+  color: var(--color-tx);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sett kbd.kcap.wide {
+  padding: 0 7px;
+}
+.sett .kgroup .keysl {
+  grid-template-columns: 172px minmax(0, 1fr);
+}
+.sett .kgroup .keysl dt {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.sett .kempty {
+  margin-top: 0;
+}
+.ph .sett .kfind {
+  max-width: none;
+}
+.ph .sett .kgroup .keysl {
+  grid-template-columns: 136px minmax(0, 1fr);
+}
+.ph .sett .kgroup .keysl dt {
+  flex-wrap: wrap;
+  white-space: normal;
+}

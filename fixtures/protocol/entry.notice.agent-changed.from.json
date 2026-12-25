@@ -1,0 +1,10 @@
+{
+  "type": "notice",
+  "id": "e-n21",
+  "at": 1795000002100,
+  "notice": "agent-changed",
+  "agentId": "codex",
+  "fromAgentId": "claude",
+  "fromModel": "opus",
+  "model": "gpt-5.6-sol"
+}

@@ -1,0 +1,159 @@
+/* Round 23 settings (lane rest), Settings → Tools as drawn (r23-settings index.html "tools", polish 17): what threads
+   may do as one card of rows, then her servers as one list, each row with its picture, its state line, what it runs,
+   the agents that get it, its switch and its menu. Tokens only (docs/THEMES.md). */
+.tlp .tlmay {
+  padding: 0;
+  overflow: visible;
+}
+.tlp .tlm {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+}
+.tlp .tlmay > .tlm:first-child {
+  border-top: 0;
+}
+.tlp .tlm .bx {
+  justify-self: end;
+}
+.tlp .tlbots {
+  justify-self: end;
+}
+.tlp .tlmay + .snote,
+.tlp .tllist + .snote {
+  margin-top: calc(var(--spacing) * 8);
+}
+
+/* Her servers: one card, a row each. */
+.tlp .tllist {
+  padding: 0;
+}
+.tlp .tlsrv {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 12);
+  padding: calc(var(--spacing) * 12) calc(var(--spacing) * 14);
+  min-width: 0;
+}
+.tlp .tlsrv + .tlsrv {
+  border-top: 1px solid var(--color-line);
+}
+.tlp .tlsrv .pn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.tlp .tlsrv .pn b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.tlp .tlsrv.off .pn b,
+.tlp .tlsrv.off .tlcmd {
+  color: var(--color-m2);
+}
+.tlp .tlsrv .tlic img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.tlp .tlst {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.tlp .tlsrv[data-state='failed'] .tlst {
+  color: var(--color-red);
+}
+.tlp .tldot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-m2);
+}
+.tlp .tldot.ok {
+  background: var(--color-green);
+}
+.tlp .tldot.bad {
+  background: var(--color-red);
+}
+.tlp .tldot.wait {
+  background: var(--color-amber);
+}
+.tlp .tlcmd {
+  font-size: 11.5px;
+  color: var(--color-m2);
+}
+.tlp .tlsec {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: calc(var(--spacing) * 8);
+  font-family: var(--font-sans);
+}
+.tlp .tlsrv .pk {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 8);
+  flex: none;
+}
+.tlp .tlwho {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.tlp .tlag {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-4);
+  background: var(--color-s1);
+}
+.tlp .tlmore2 {
+  width: auto;
+  padding: 0 4px;
+  font-size: 11px;
+  color: var(--color-m1);
+}
+/* A phone and a Fold: the server's state stays (it is the news); what it runs wraps under it, the keys on the row. */
+.ph .sett .tlp .tlsrv {
+  align-items: flex-start;
+  padding: calc(var(--spacing) * 12);
+}
+.ph .sett .tlp .tlsrv .pk {
+  align-self: center;
+  gap: calc(var(--spacing) * 4);
+}
+.ph .sett .tlp .tlst {
+  font-size: 13px;
+}
+.ph .sett .tlp .tlst .ell {
+  white-space: normal;
+}
+.tlp .tlm .sl {
+  color: var(--color-tx);
+}
+.tlp .tlact2 {
+  display: flex;
+  margin: calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2);
+}
+.ph .sett .tlp .tlst {
+  align-items: flex-start;
+}
+.ph .sett .tlp .tldot {
+  margin-top: 6px;
+}

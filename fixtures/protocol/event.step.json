@@ -1,0 +1,17 @@
+{
+  "event": "step",
+  "seq": 512,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "entryId": "e-a1",
+    "step": {
+      "id": "s-3",
+      "kind": "run",
+      "state": "running",
+      "startedAt": 1795000002000,
+      "command": "npm test -- upload",
+      "cwd": "C:\\Users\\dev\\code\\lumen",
+      "output": []
+    }
+  }
+}

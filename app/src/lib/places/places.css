@@ -1,0 +1,851 @@
+/* Round 10 (lane r10-list): the computer's window without a sidebar. The list's title row with the places, the filter
+   row with the project picker, the rows, the foot, and the list's pop-ups. Every size, gap, radius and colour is
+   from the locked pictures (lumen-next-drawings/locked-2026-11-26/, drawn at 1,200 by 750) through the app's tokens;
+   UI-RULES.md section 5 has them as numbers. A computer only: nothing here reaches a phone's or a Fold's page. */
+
+/* ---------- tokens of its own ---------- */
+:root {
+  /* What works: the ring of a working row and its count (teal in both themes, whatever the accent). */
+  --color-work: #18796b;
+}
+:root[data-theme='dark'] {
+  --color-work: #3fb6a4;
+}
+
+/* ---------- the window: two columns ---------- */
+/* The list is 428 px from the narrowest computer window (1,040) to 1,599, 480 from 1,600 and 520 from 2,000: in
+   whole steps, so the thread keeps at least 612 px and every page that lines up with the list (Schedules, the
+   Repository, the panes that read --list-w) moves with it. */
+.win {
+  --list-w: 428px;
+}
+@media (min-width: 1600px) {
+  .win {
+    --list-w: 480px;
+  }
+}
+@media (min-width: 2000px) {
+  .win {
+    --list-w: 520px;
+  }
+}
+.win .lst .rows {
+  padding: 0 8px;
+}
+
+/* ---------- the title row ---------- */
+.win.noside .lh.pl-title {
+  gap: 2px;
+  padding: 0 10px 0 calc(12px + var(--inset-left));
+  flex: none;
+}
+/* On a Mac the window's buttons end at 66 px: the strip starts at 84, 6 px into the room the shell gives them. */
+.win[data-os='mac'] .lh.pl-title {
+  padding-left: calc(6px + var(--inset-left));
+}
+.pl-sp {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+}
+.pl-strip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  outline: none;
+}
+.pl-k.k {
+  position: relative;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--m1);
+  flex: none;
+}
+.pl-k.k.on {
+  padding: 0 9px 0 8px;
+  margin: 0 2px;
+  gap: 5px;
+  background: color-mix(in srgb, var(--color-tx) 10%, transparent);
+  color: var(--color-tx);
+  font: 650 13.5px/1 var(--font-sans);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.pl-k.k .pl-n {
+  min-width: 0;
+}
+.pl-k.k .pl-c {
+  font: 650 12.5px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.pl-k.k .pl-c.need {
+  color: var(--color-amber);
+}
+.pl-k.k .pl-c.chg {
+  color: var(--color-green);
+}
+/* A count on a place that is not on screen: a small filled badge at the icon's corner. */
+.pl-k.k .pl-b {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font: 650 10px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px var(--color-ground-list);
+}
+.pl-k.k .pl-b.need {
+  background: var(--color-needbg);
+  color: var(--color-needtx);
+}
+.pl-k.k .pl-b.chg {
+  background: var(--color-chgbg);
+  color: var(--color-chgtx);
+}
+:root[data-theme='dark'] .pl-k.k .pl-b.need {
+  background: var(--color-amber);
+  color: var(--color-ground-list);
+}
+:root[data-theme='dark'] .pl-k.k .pl-b.chg {
+  background: var(--color-green);
+  color: var(--color-ground-list);
+}
+.pl-search {
+  flex: none;
+}
+.pl-new.k {
+  width: 30px;
+  height: 28px;
+  margin-left: 2px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  flex: none;
+}
+
+/* ---------- the filter row ---------- */
+.pl-filt {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 10px 0 12px;
+  margin-bottom: 6px;
+  flex: none;
+  min-width: 0;
+}
+.pl-chips {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  outline: none;
+}
+.pl-chip.k,
+span.pl-chip {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 12.5px/1 var(--font-sans);
+  color: var(--m1);
+  white-space: nowrap;
+  flex: none;
+}
+.pl-chip.k.on,
+span.pl-chip.on {
+  background: color-mix(in srgb, var(--color-tx) 10%, transparent);
+  color: var(--color-tx);
+  font-weight: 650;
+}
+.pl-chip.k.pl-clear {
+  max-width: 150px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.pl-chip.k .ic {
+  flex: none;
+}
+.pl-chip.k.pl-morek .ic {
+  color: var(--m2);
+  margin-left: -2px;
+}
+.pl-cn {
+  font: 650 12px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--m2);
+}
+.pl-cn.ct-need,
+.pl-cn.ct-waiting {
+  color: var(--color-amber);
+}
+.pl-cn.ct-chg {
+  color: var(--color-blue);
+}
+.pl-cn.ct-working {
+  color: var(--color-work);
+}
+.pl-cn.ct-ready {
+  color: var(--color-green);
+}
+.pl-cn.ct-failed {
+  color: var(--color-red);
+}
+.pl-pick.k {
+  flex: none;
+  height: 26px;
+  padding: 0 6px 0 6px;
+  margin-right: 6px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m2);
+  font: 500 12.5px/1 var(--font-sans);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.pl-pick.k .pl-stack {
+  display: inline-flex;
+  padding-right: 5px;
+}
+.pl-pick.k .pl-stack .pji {
+  margin-right: -5px;
+  box-shadow: 0 0 0 2px var(--color-ground-list);
+}
+.pl-pick.k .pl-pn {
+  color: var(--color-tx);
+  max-width: 130px;
+}
+.pl-pick.k > .ic {
+  flex: none;
+}
+.pl-fkey.ib {
+  flex: none;
+}
+.pl-k.k.on:focus-visible,
+.pl-chip.k:focus-visible,
+.pl-pick.k:focus-visible,
+.pl-new.k:focus-visible,
+.pl-use.k:focus-visible,
+.pl-mach.k:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+
+/* ---------- the rows (InboxRow): two lines, 56 px ---------- */
+.lst .ir.r10 {
+  display: grid;
+  grid-template-columns: 8px 26px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  row-gap: 2px;
+  align-items: center;
+  padding: 9px 12px 10px 4px;
+  border-radius: 10px;
+  box-shadow: none;
+  background: none;
+}
+/* 65: the chosen row is the raised card, no colour (styles/shell.css). */
+.lst .ir.r10.sel {
+  background: var(--color-raise);
+  box-shadow: var(--sel-card);
+}
+.lst .ir.r10.pk9,
+.lst .ir.r10.pk9.sel {
+  background: var(--color-acc-pale);
+}
+.ir.r10 > .u {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  justify-self: center;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-blue);
+}
+.ir.r10 > .rc {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  color: var(--m2);
+}
+.ir.r10 > .rc.rt-amber {
+  color: var(--color-amber);
+}
+.ir.r10 > .rc.rt-ask {
+  color: var(--color-ask);
+}
+.ir.r10 > .rc.rt-green {
+  color: var(--color-green);
+}
+.ir.r10 > .rc.rt-red {
+  color: var(--color-red);
+}
+.ir.r10 > .rc.rt-work {
+  color: var(--color-work);
+}
+/* A working row's mark is the agent comet round the circle (ui/Comet.svelte, styles/comet.css; round 14, it took the
+   oil's ring). When the row stops working by itself (54) the still comet fades out over the new mark in 300 ms. */
+.ir.r10 > .rc > * {
+  grid-area: 1 / 1;
+}
+.ir.r10.sw > .rc > svg {
+  animation: rl-bd 0.2s var(--ease-out) 0.1s backwards;
+}
+.rc .ridle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.lst .ir.r10 > .t {
+  grid-row: 1;
+  grid-column: 3;
+  font: 500 13.5px/1.35 var(--font-sans);
+  color: var(--m1);
+  min-width: 0;
+  gap: 6px;
+}
+.lst .ir.r10.un > .t,
+.lst .ir.r10.sel > .t {
+  color: var(--color-tx);
+}
+.lst .ir.r10.un > .t {
+  font-weight: 650;
+}
+.lst .ir.r10 > .a {
+  grid-row: 1;
+  grid-column: 4;
+  justify-self: end;
+  font: 400 12px/1.35 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--m2);
+  padding: 0;
+  white-space: nowrap;
+}
+.lst .ir.r10 > .a.wt {
+  color: var(--color-amber);
+  font-weight: 400;
+}
+.lst .ir.r10 > .s {
+  grid-row: 2;
+  grid-column: 3;
+  grid-column-end: auto;
+  font: 400 12.5px/1.35 var(--font-sans);
+  color: var(--m2);
+  margin: 0;
+  min-width: 0;
+}
+/* The state's word, coloured, with no chip: the label the phone draws as a chip (StateLabel) is a word here. */
+.ir.r10 .stl {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  margin-right: 6px;
+  font: 600 12.5px/1.35 var(--font-sans);
+  vertical-align: baseline;
+}
+.ir.r10 .stl.grey {
+  color: var(--m1);
+}
+.ir.r10 .stl.blue {
+  color: var(--color-ask);
+}
+.ir.r10 .s .mono {
+  font-size: 11.5px;
+}
+.lst .ir.r10 > .m {
+  grid-row: 2;
+  grid-column: 4;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 11.5px/1.35 var(--font-sans);
+  color: var(--m2);
+  margin: 0;
+  min-width: 0;
+  max-width: 180px;
+}
+.ir.r10 .m > * {
+  flex: none;
+}
+.ir.r10 .m .rpn {
+  flex: 0 1 auto;
+  max-width: 84px;
+}
+.ir.r10 .m .tg9 {
+  flex: 0 6 auto;
+  max-width: 90px;
+}
+.ir.r10 .ragt {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+}
+/* An agent's mark stays plain on either list: Codex's white tile gets a hairline on the light ground. */
+:root:not([data-theme='dark']) .ir.r10 img.agi[src$='/codex.svg'],
+:root:not([data-theme='dark']) .pl-foot img.agi[src$='/codex.svg'],
+:root:not([data-theme='dark']) .pl-pop img.agi[src$='/codex.svg'] {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+/* The quick actions sit over the time, on the first line. */
+.irw > .qa {
+  top: 7px;
+}
+
+/* ---------- the list's headings: a word, a count and a hairline to the edge ---------- */
+.lst .rows .gh {
+  padding: 16px 14px 6px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1.3 var(--font-sans);
+  color: var(--m2);
+}
+.lst .rows .gh::after {
+  content: '';
+  flex: 1;
+  min-width: 16px;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-tx) 8%, transparent);
+}
+.lst .rows .gh.gp > .ell {
+  color: var(--m1);
+  font-size: 13px;
+  font-weight: 500;
+  flex: 0 1 auto;
+}
+.lst .rows .gh .gn {
+  flex: none;
+  margin-left: -2px;
+}
+
+/* ---------- the foot ---------- */
+.pl-foot {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 10px;
+  border-top: 1px solid var(--rule);
+  flex: none;
+  min-width: 0;
+}
+.pl-use.k {
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.pl-u {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pl-bar {
+  position: relative;
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-tx) 14%, transparent);
+}
+.pl-bar b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+}
+.pl-more {
+  font: 500 11.5px/1 var(--font-sans);
+  color: var(--m2);
+  margin-left: -4px;
+}
+.pl-upd {
+  display: contents;
+}
+.pl-foot .updline {
+  /* r27 (lane updates): never squeezed under the update key. */
+  flex: none;
+  min-width: 0;
+  display: inline-flex;
+}
+/* The update's key (UpdateLine): its icon alone, 28 px, its words kept for a screen reader and in its tip. */
+.pl-foot .upk9.btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+.pl-foot .upk9 .ell {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pl-mach.k {
+  height: 26px;
+  padding: 0 8px 0 7px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 12px/1 var(--font-sans);
+  color: var(--m1);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.pl-mi {
+  position: relative;
+  display: grid;
+}
+.pl-mi em {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  box-shadow: 0 0 0 2px var(--color-ground-list);
+}
+.pl-mi em.warn {
+  background: var(--color-amber);
+}
+.pl-foot .pl-set {
+  flex: none;
+}
+/* Build 17: at the list's least on Windows (382) four marks in the usage key, an update's key and "1 offline" are
+   wider than the row and pushed Settings under the list's edge. The machines key's words give way first: its amber
+   dot, its tip and its name for a screen reader still say it. */
+.pl-foot:not(.pl-ffoot) {
+  container: plfoot / inline-size;
+}
+@container plfoot (max-width: 420px) {
+  .pl-use:has(> :nth-child(4)) ~ .pl-mach .pl-mw {
+    display: none;
+  }
+}
+.pl-use.k.on,
+.pl-mach.k.on,
+.pl-pick.k.on,
+.pl-foot .pl-set.on {
+  background: color-mix(in srgb, var(--color-tx) 10%, transparent);
+}
+
+/* ---------- pages that are not a list: the title row and the foot at the list's place ---------- */
+.pl-wide {
+  display: flex;
+  flex: none;
+  min-width: 0;
+}
+.pl-wide > .pl-title {
+  width: var(--list-w);
+  flex: none;
+}
+.pl-wide:first-child {
+  border-bottom: 1px solid var(--rule);
+}
+.pl-wfoot {
+  border-top: 1px solid var(--rule);
+}
+.pl-wfoot .pl-wcol {
+  width: var(--list-w);
+  flex: none;
+}
+.pl-wfoot .pl-foot {
+  border-top: 0;
+}
+/* The Repository's own head under the title row needs no room for a Mac's buttons. */
+.win.noside .lh.glh {
+  padding-left: 16px;
+}
+
+/* ---------- the pop-ups ---------- */
+.pl-pop {
+  position: fixed;
+  z-index: 36;
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 12px;
+  font: 400 13.5px/1.3 var(--font-sans);
+  color: var(--color-tx);
+  overflow: hidden;
+}
+.pl-pop .pl-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pl-r.k {
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  color: var(--color-tx);
+  outline: none;
+}
+.pl-r.k.on {
+  background: var(--color-s2);
+}
+.pl-r.k:focus-visible {
+  background: var(--color-hov);
+  box-shadow: inset 0 0 0 2px var(--color-blue);
+}
+.pl-r.k > .ic {
+  color: var(--m1);
+  flex: none;
+}
+.pl-ck {
+  width: 18px;
+  display: grid;
+  place-items: center;
+  color: var(--m1);
+  flex: none;
+}
+.pl-nm {
+  flex: 1;
+  min-width: 0;
+}
+.pl-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--m2);
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+.pl-ring {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--color-work);
+  flex: none;
+}
+.pl-muted {
+  color: var(--m1);
+}
+.pl-sep {
+  height: 1px;
+  background: var(--color-line);
+  margin: 5px 3px;
+  flex: none;
+}
+.pl-rw {
+  position: relative;
+}
+.pl-rw .pl-dots.k {
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: none;
+  place-items: center;
+  color: var(--m1);
+  background: var(--color-pop);
+}
+.pl-none {
+  margin: 0;
+  padding: 8px 9px;
+  font-size: 12.5px;
+  color: var(--m2);
+}
+.pl-find {
+  height: 30px;
+  border-radius: 8px;
+  background: var(--color-s2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  color: var(--m2);
+  font-size: 13px;
+  margin-bottom: 4px;
+  flex: none;
+}
+.pl-find input {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-tx);
+}
+.pl-find:focus-within {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.pl-fn {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.pl-gh {
+  display: flex;
+  padding: 9px 9px 3px;
+  font-size: 12px;
+  color: var(--m2);
+}
+.pl-gh .pl-gn {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.pl-mlist .pl-r.k {
+  height: 29px;
+  font-size: 13px;
+}
+.pl-r.k.off .pl-nm {
+  color: var(--m2);
+}
+.pl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  flex: none;
+}
+.pl-dot.off {
+  background: var(--color-dot-off);
+}
+.pl-mo {
+  font-size: 11px;
+}
+.pl-more6.k {
+  width: 100%;
+  text-align: left;
+  padding: 5px 9px 3px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--m2);
+  outline: none;
+}
+.pl-more6.k:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-blue);
+}
+.pl-pop .pl-add {
+  padding: 6px;
+}
+.pl-usepop.pl-pop {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+/* The card keeps its own look (radius 14, its lift) and takes the pop-ups' shadow over the list. */
+.pl-usepop .usage.ucard {
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  background: var(--color-pop);
+  box-shadow: var(--shadow-lift), var(--shadow-pop);
+  padding: 12px 14px;
+}
+.pl-pjmenu .pl-dots.k .ic {
+  width: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pl-k.k:not(.on):hover,
+  .pl-chip.k:not(.on):hover,
+  .pl-pick.k:hover,
+  .pl-use.k:hover,
+  .pl-mach.k:hover,
+  .pl-r.k:hover,
+  .pl-more6.k:hover {
+    background: var(--hov);
+  }
+  .pl-new.k:hover {
+    background: var(--color-acc-hov);
+  }
+  .pl-rw:hover .pl-dots.k,
+  .pl-rw:focus-within .pl-dots.k {
+    display: grid;
+  }
+  .pl-rw:hover .pl-st {
+    visibility: hidden;
+  }
+  .pl-dots.k:hover {
+    background: var(--color-s2);
+  }
+}
+
+/* The update's key keeps its tones: a build put back in amber, an update done in green. */
+.pl-foot .upk9.warn .ic {
+  color: var(--color-amber);
+}
+.pl-foot .upk9.go .ic {
+  color: var(--color-green);
+}
+
+/* The window's own keys on a page with no thread's bar (Host.svelte): the bars there keep their room, as the thread's. */
+.win.wkeys-page {
+  --inset-right: 140px;
+}
+
+/* Round 17 (lane compose, Sam's 17): New thread as a key of the strip's own size and shape (28 px, round as the
+   places' keys are under every theme's roundness), in the accent, with a clean + of its own. */
+:root .pl-title .pl-new.k {
+  width: 28px;
+  height: 28px;
+  border-radius: calc(14px * var(--radius-scale, 1));
+}
+.pl-new .pl-plus {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* Preserve room for the native window controls. Size to the actual sidebar, including when resized. */
+.win .lh.pl-title { container: places / inline-size; }
+.pl-strip .pl-k:not(.on) .pl-n { display: none; }
+/* Use one horizontal row. Retain keyboard and tooltip labels when space is tight. */
+@container places (min-width: 540px) {
+  .pl-title .pl-strip { gap: 2px; }
+  .pl-title .pl-strip .pl-k.k { padding-inline: 7px; gap: 5px; height: 30px; font-size: 12px; }
+  .pl-title .pl-strip .pl-k.k .pl-n { display: block; }
+}

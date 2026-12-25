@@ -1,0 +1,104 @@
+/* The inline editor and project note use the same illustrated strip as the recap. */
+.thread-note {
+  container: note / inline-size;
+  color: var(--color-tx);
+  background: linear-gradient(105deg, color-mix(in srgb, var(--color-acc) 10%, transparent), transparent 68%), var(--color-raise);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-12);
+  min-width: 0;
+  text-align: start;
+}
+.thread-note .note-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.thread-note .note-art {
+  flex: none;
+  width: 40px;
+  color: var(--color-acc-tx);
+}
+.thread-note .note-label {
+  min-width: 0;
+  flex: 1;
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--color-m1);
+}
+.thread-note .note-label strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 19px;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.thread-note .note-meta, .thread-note .note-actions, .thread-note .note-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.thread-note .note-meta { margin-top: 1px; }
+.thread-note .note-meta > * { min-width: 0; }
+.thread-note .note-tools {
+  gap: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-acc) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-acc) 18%, transparent);
+}
+.thread-note .note-tools .btn {
+  position: relative;
+  color: var(--color-acc-tx);
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: inherit;
+  padding-inline: 13px;
+  height: 32px;
+  background: transparent;
+  box-shadow: none;
+}
+.thread-note .note-tools .btn + .btn::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  height: 50%;
+  width: 1px;
+  background: currentColor;
+  opacity: .24;
+}
+.thread-note .note-tools .btn:is(:hover,:active):enabled {
+  background: color-mix(in srgb, var(--color-acc) 12%, transparent);
+}
+.thread-note .btn.note-close {
+  width: 32px;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-m1);
+}
+.thread-note .btn.note-close .ic { width: 17px; height: 17px; }
+.thread-note .btn.note-close:hover { background: var(--color-hov); }
+@media (pointer: coarse) {
+  .thread-note .note-tools .btn, .thread-note .btn.note-close {
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 13px;
+  }
+}
+@container note (max-width: 485px) {
+  .thread-note .note-head { gap: 7px; padding: 7px 8px 7px 10px; }
+  .thread-note .note-art { width: 33px; }
+  .thread-note .note-actions { gap: 1px; }
+  .thread-note .note-tools .btn { padding-inline: 10px; }
+}
+@container note (max-width: 325px) {
+  .thread-note .note-art, .thread-note .note-tools .ic { display: none; }
+  .thread-note .note-head { padding-inline-start: 13px; }
+  .thread-note .note-tools .btn { padding-inline: 8px; }
+}
+@container note (max-width: 266px) {
+  .thread-note .note-head { flex-wrap: wrap; }
+  .thread-note .note-label { flex-basis: 65%; }
+  .thread-note .note-actions { margin-inline-start: auto; }
+}

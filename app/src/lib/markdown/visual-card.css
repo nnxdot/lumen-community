@@ -1,0 +1,1235 @@
+/* Round 15, lane visuals (part 3): the frame of every visual in a reply (VisualCard.svelte), as drawn in
+   lumen-next-drawings/r15-visuals/pass3. Solar's look (UI-RULES.md section 4): a card's fill alone, no border, 18 px
+   corners, its head on --color-raise-bar; keys are round soft discs (the ink at 7%, 12% under a mouse), a chosen
+   segment on --color-chosen, a tag the accent at 16% under --color-acc-tx. No new token: colours are the app's, or a
+   mix of them. Loaded with the card, never in the first script. */
+
+.vc {
+  --vc-soft: color-mix(in srgb, var(--color-tx) 7%, transparent);
+  --vc-soft-hov: color-mix(in srgb, var(--color-tx) 12%, transparent);
+  --vc-rule: color-mix(in srgb, var(--color-line) 50%, transparent);
+  /* The first of two series (Solar's duotone): the accent, paler. */
+  --vc-before: color-mix(in srgb, var(--color-acc) 34%, var(--color-raise));
+  position: relative;
+  margin: 10px 0 16px;
+  min-width: 0;
+  border-radius: 18px;
+  background: var(--color-raise);
+  color: var(--color-tx);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+:root[data-theme='dark'] .vc {
+  --vc-before: color-mix(in srgb, var(--color-acc) 42%, var(--color-m2));
+}
+.vc-h {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 7px 8px 7px 14px;
+  box-sizing: border-box;
+  background: var(--color-raise-bar);
+  border-bottom: 1px solid var(--vc-rule);
+}
+.vc-ki {
+  display: flex;
+  flex: none;
+  color: var(--color-acc-tx);
+}
+.vc-tm {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.vc-t {
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.vc-m {
+  font-size: 12px;
+  color: var(--color-m1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  flex: 0 100 auto;
+}
+.vc-sp {
+  flex: 1;
+  min-width: 0;
+}
+.vc-k {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--color-m1);
+  background: var(--vc-soft);
+  cursor: pointer;
+}
+.vc-k:hover {
+  background: var(--vc-soft-hov);
+  color: var(--color-tx);
+}
+.vc-k[aria-pressed='true'],
+.vc-k.on {
+  background: color-mix(in srgb, var(--color-acc) 18%, transparent);
+  color: var(--color-acc-tx);
+}
+.vc-k:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.vc-k:focus-visible,
+.vc-seg button:focus-visible,
+.vc-lk:focus-visible,
+.vc-chip:focus-visible {
+  outline: 2px solid var(--color-acc);
+  outline-offset: 2px;
+}
+.vc-seg {
+  flex: none;
+  display: flex;
+  padding: 2px;
+  height: 30px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--vc-soft);
+}
+.vc-seg button {
+  border: 0;
+  margin: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  font-size: 12.5px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--color-m1);
+  cursor: pointer;
+}
+.vc-seg button[aria-pressed='true'] {
+  background: var(--color-chosen);
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.vc-pct {
+  flex: none;
+  min-width: 40px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-m1);
+  font-variant-numeric: tabular-nums;
+}
+.vc-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-acc) 16%, transparent);
+  color: var(--color-acc-tx);
+  white-space: nowrap;
+}
+.vc-b {
+  position: relative;
+  padding: 14px 16px 12px;
+  min-width: 0;
+}
+.vc-b.flush {
+  padding: 0;
+}
+.vc-f {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  padding: 0 16px 14px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--color-m1);
+}
+.vc-b.flush + .vc-f {
+  padding-top: 12px;
+}
+.vc-f .vc-cap {
+  margin-left: auto;
+  text-align: right;
+}
+.vc-f .vc-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Round 23, lane cardcpu: a card slowed to save power, and its Full speed key: quiet, in the foot's own colours. */
+.vc-f .vc-slow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+.vc-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.vc-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.vc-leg > span {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.vc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-tx) 6%, transparent);
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  cursor: pointer;
+  max-width: 100%;
+}
+.vc-chip[aria-pressed='false'] {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.vc-lk {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--color-acc-tx);
+  cursor: pointer;
+}
+.vc-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-raise) 86%, transparent);
+  font-size: 12.5px;
+  color: var(--color-m1);
+  pointer-events: none;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vc-pop {
+  position: absolute;
+  z-index: 2;
+  min-width: 150px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--color-pop);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-shade) 10%, transparent), 0 0 0 1px var(--color-raise-line);
+  font-size: 12.5px;
+  line-height: 18px;
+  pointer-events: none;
+}
+:root[data-theme='dark'] .vc-pop {
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shade) 45%, transparent), 0 0 0 1px var(--color-line);
+}
+.vc-pop .vc-ph {
+  font-weight: 600;
+}
+.vc-pop .vc-pr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--color-m1);
+}
+.vc-pop .vc-pr b {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--color-tx);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.vc-pop .vc-pg {
+  margin-top: 6px;
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.vc-off {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.vc-off .vc-ki {
+  color: var(--color-amber);
+}
+.vc-wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-m1);
+}
+.vc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Touch: bigger keys (44 px to hit), bigger words. */
+.vc.vc-ph .vc-h {
+  min-height: 52px;
+  padding: 8px 8px 8px 14px;
+}
+.vc.vc-ph .vc-t {
+  font-size: 15px;
+}
+.vc.vc-ph .vc-m {
+  font-size: 13px;
+}
+.vc.vc-ph .vc-k {
+  width: 36px;
+  height: 36px;
+  position: relative;
+}
+.vc.vc-ph .vc-k::after,
+.vc.vc-ph .vc-seg button::after,
+.vc.vc-ph .vc-chip::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.vc.vc-ph .vc-seg {
+  height: 36px;
+}
+.vc.vc-ph .vc-seg button {
+  font-size: 14px;
+  padding: 0 13px;
+  position: relative;
+}
+.vc.vc-ph .vc-seg button::after {
+  inset: -6px 0;
+}
+.vc.vc-ph .vc-f {
+  font-size: 14px;
+}
+.vc.vc-ph .vc-chip {
+  height: 32px;
+  font-size: 14px;
+  position: relative;
+}
+
+/* Large: a pop-up over the window on a computer, the whole screen on a phone and the Fold. */
+.vc-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--color-scrim);
+}
+.vc.vc-full {
+  position: fixed;
+  z-index: 61;
+  inset: 32px;
+  margin: 0 auto;
+  max-width: 1280px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shade) 22%, transparent), 0 0 0 1px var(--color-raise-line);
+}
+.vc.vc-full.vc-ph {
+  inset: 0;
+  max-width: none;
+  border-radius: 0;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.vc.vc-full .vc-b {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.vc.vc-full .vc-b > * {
+  flex: 1 1 auto;
+}
+
+/* ---------- part 4: a chart ---------- */
+.vch {
+  position: relative;
+  min-width: 0;
+}
+.vch-plot {
+  position: relative;
+  border-radius: 10px;
+  touch-action: pan-y;
+}
+.vch-plot:focus-visible {
+  outline: 2px solid var(--color-acc);
+  outline-offset: 2px;
+}
+.vch-plot svg {
+  display: block;
+  overflow: visible;
+}
+.vch-grid {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}
+.vch-grid.zero {
+  stroke: var(--color-line);
+}
+.vch-ax {
+  font-size: 12px;
+  fill: var(--color-m2);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.vch-lab {
+  font-size: 12.5px;
+  fill: var(--color-m1);
+}
+.vch-v {
+  font-size: 12px;
+  fill: var(--color-m2);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.vch-v.strong {
+  font-weight: 600;
+  fill: var(--color-tx);
+}
+.vch-band {
+  fill: color-mix(in srgb, var(--color-tx) 5%, transparent);
+}
+.vch-ln {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.vch-area {
+  fill-opacity: 0.14;
+}
+.vch-guide {
+  stroke: var(--color-m2);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.vch-on {
+  stroke: var(--color-raise);
+  stroke-width: 2;
+}
+.vc .mdt {
+  margin: 0;
+  max-height: 420px;
+  overflow: auto;
+}
+.vc.vc-full .mdt {
+  max-height: none;
+}
+.vc-f:empty {
+  display: none;
+}
+.vc .rvis {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+.vc .rv-pls li {
+  position: relative;
+  padding-right: 44px;
+}
+.vc .rv-pls .rv-go {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ---------- part 5: a diagram ---------- */
+.vdgm {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: default;
+  border-radius: 0 0 18px 18px;
+  min-height: 120px;
+}
+.vdgm.moving {
+  touch-action: none;
+  cursor: grab;
+}
+.vdgm.moving:active {
+  cursor: grabbing;
+}
+.vdgm:focus-visible {
+  outline: 2px solid var(--color-acc);
+  outline-offset: -2px;
+}
+.vdg-in {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.vdg-in svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.vdg-w {
+  fill: none;
+  stroke: var(--color-m2);
+  stroke-width: 1.4;
+}
+.vdg-w.dash {
+  stroke-dasharray: 5 4;
+}
+.vdg-hd {
+  fill: var(--color-m2);
+  stroke: var(--color-m2);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.vdg-hd.hollow {
+  fill: var(--color-raise);
+}
+.vdg-dm {
+  fill: color-mix(in srgb, var(--color-tx) 6%, var(--color-raise));
+  stroke: none;
+}
+.vdg-dm.start {
+  fill: var(--color-acc-pale);
+}
+.vdg-st {
+  fill: var(--color-tx);
+}
+.vdg-en {
+  fill: none;
+  stroke: var(--color-tx);
+  stroke-width: 1.5;
+}
+.vdg-nd {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-tx) 6%, var(--color-raise));
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-tx);
+  text-align: center;
+}
+.vdg-nd .vdg-t {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.vdg-nd.vdg-round,
+.vdg-nd.vdg-circle {
+  border-radius: 999px;
+}
+.vdg-nd.vdg-diamond {
+  background: none;
+  padding: 0 30px;
+}
+.vdg-nd.start {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+.vdg-nd.vdg-diamond.start {
+  background: none;
+}
+.vdg-nd.last {
+  background: var(--color-greenbg);
+  color: var(--color-green);
+  font-weight: 600;
+}
+.vdg-nd.rows {
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 0;
+  border-radius: 12px;
+  text-align: left;
+  overflow: hidden;
+}
+.vdg-nd.rows .vdg-t {
+  flex: none;
+  padding: 7px 12px;
+  font-weight: 600;
+  text-align: center;
+  background: color-mix(in srgb, var(--color-tx) 5%, transparent);
+}
+.vdg-nd.rows.last,
+.vdg-nd.rows.start {
+  background: color-mix(in srgb, var(--color-tx) 6%, var(--color-raise));
+  color: var(--color-tx);
+}
+.vdg-ls {
+  display: flex;
+  flex-direction: column;
+  padding: 3px 12px 6px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  line-height: 17px;
+  font-weight: 400;
+  color: var(--color-m1);
+}
+.vdg-ls span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vdg-el {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0 9px;
+  height: 22px;
+  line-height: 22px;
+  border-radius: 999px;
+  background: var(--color-raise-bar);
+  box-shadow: 0 0 0 1px var(--vc-rule);
+  font-size: 12px;
+  color: var(--color-m1);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vdg-src {
+  margin: 0;
+  padding: 14px 16px;
+  max-height: 480px;
+  overflow: auto;
+}
+.vc.vc-full .vdg-src {
+  max-height: none;
+}
+
+/* a sequence diagram */
+.vsq {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 12px 8px 8px;
+}
+.vsq-in {
+  position: relative;
+  margin: 0 auto;
+}
+.vsq-in svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.vsq-life {
+  stroke: var(--color-line);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.vsq-m {
+  fill: none;
+  stroke: var(--color-m1);
+  stroke-width: 1.4;
+}
+.vsq-m.dash {
+  stroke-dasharray: 5 4;
+}
+.vsq-hd {
+  fill: var(--color-m1);
+}
+.vsq-op {
+  fill: none;
+  stroke: var(--color-m1);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.vsq-fr {
+  fill: color-mix(in srgb, var(--color-tx) 3%, transparent);
+  stroke: var(--vc-rule);
+}
+.vsq-sp {
+  stroke: var(--color-line);
+  stroke-dasharray: 4 4;
+}
+.vsq-a {
+  position: absolute;
+  top: 0;
+  height: 36px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  font-size: 13px;
+  font-weight: 600;
+}
+.vsq-a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vsq-a i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vsq-t {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--color-tx);
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vsq-t.self {
+  transform: none;
+}
+.vsq-n {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--color-amberbg, color-mix(in srgb, var(--color-amber) 14%, var(--color-raise)));
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.vsq-tag {
+  position: absolute;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-m1);
+}
+.vsq-tag b {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-acc) 16%, transparent);
+  color: var(--color-acc-tx);
+  font-weight: 600;
+  text-transform: lowercase;
+}
+.vsq-tag.else {
+  font-style: italic;
+}
+
+/* a Gantt chart */
+.vgt {
+  position: relative;
+  padding: 10px 12px 8px;
+  max-height: 520px;
+  overflow: auto;
+}
+.vgt.full {
+  max-height: none;
+}
+.vgt svg {
+  display: block;
+}
+.vgt-grid {
+  stroke: var(--color-rule);
+}
+.vgt-ax {
+  font-size: 11.5px;
+  fill: var(--color-m2);
+  font-family: inherit;
+}
+.vgt-sec {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--color-m1);
+  font-family: inherit;
+}
+.vgt-bar {
+  fill: var(--color-acc);
+}
+.vgt-bar.done {
+  fill: var(--vc-before);
+}
+.vgt-bar.crit {
+  fill: var(--color-red);
+}
+.vgt-bar.active {
+  fill: var(--color-acc);
+  stroke: var(--color-acc-tx);
+  stroke-width: 1.5;
+}
+.vgt-ms {
+  fill: var(--color-acc-tx);
+}
+.vgt-in {
+  position: relative;
+}
+.vgt-n {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--color-tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- part 6: pictures ---------- */
+.vgl {
+  display: grid;
+  gap: 8px;
+}
+.vgl-one {
+  display: block;
+}
+/* Use the rendered picture as the intrinsic width. A gallery tile normally
+   contains its inline size, which would hide this measurement from the card. */
+.vc.k-gallery:not(.vc-full):has(.vgl-one .rpic img) {
+  width: fit-content;
+  min-width: min(100%, 210px);
+  max-width: 100%;
+}
+.vgl-one .vgl-c {
+  container-type: normal;
+}
+.vc.k-gallery:has(.vgl-one) .vc-f {
+  contain: inline-size;
+}
+.vgl-one .rpic {
+  margin-inline: auto;
+}
+.vc-full .vgl-one .vgl-c {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.vc-full .vgl-one .rpic {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 100%;
+  cursor: zoom-in;
+}
+.vc-full .vgl-one .rpic img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 160px);
+  object-fit: contain;
+}
+.vgl-two {
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 220px;
+}
+.vgl-mosaic {
+  grid-template-columns: 2fr 1.2fr;
+  grid-template-rows: 160px 160px;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+.vgl-mosaic .vgl-c:first-child,
+.vgl-mosaic .vgl-c:nth-child(n + 4) {
+  grid-row: span 2;
+}
+.vgl-stack {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 190px;
+  grid-auto-rows: 150px;
+}
+.vgl-stack .vgl-c:first-child {
+  grid-column: span 2;
+}
+.vgl.big.vgl-mosaic {
+  grid-template-rows: 1fr 1fr;
+  height: 100%;
+  min-height: 420px;
+}
+.vgl.big.vgl-two {
+  grid-auto-rows: minmax(320px, 1fr);
+}
+.vgl-c {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.vgl-c > .rpic.tile,
+.vgl-c > .rpic-off.tile,
+.vgl-c > .rpic-wait.tile {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+.md .vgl .rpic.tile,
+.vgl .rpic.tile {
+  border: 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-tx) 5%, var(--color-raise));
+}
+.md .vgl .rpic.tile img,
+.vgl .rpic.tile img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: top center;
+}
+.vgl .rpic-off.tile,
+.vgl .rpic-wait.tile {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.vgl-n {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 70px);
+  padding: 0 10px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 999px;
+  background: var(--color-raise);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.vgl-more {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-raise);
+  color: var(--color-tx);
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rpic-web .lk + .lk {
+  margin-left: 4px;
+}
+
+/* ---------- part 7: a 3D model ---------- */
+.vmd {
+  position: relative;
+  min-height: 120px;
+}
+.vmd.big {
+  flex: 1;
+  min-height: 240px;
+}
+.vmd-c {
+  display: block;
+  line-height: 0;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 0;
+}
+.vmd-c:active {
+  cursor: grabbing;
+}
+/* Round 18 (lane thread): on a touch screen, a finger that goes up or down over a model in the thread scrolls the
+   thread (the model held every finger, so a phone's thread stuck under each one); sideways turns it, two fingers move
+   and zoom it. Large, it takes every finger again. */
+.vc-ph .vmd:not(.big) .vmd-c {
+  touch-action: pan-y;
+}
+.vmd.big .vmd-c {
+  position: absolute;
+  inset: 0;
+}
+.vmd-c:focus-visible {
+  outline: 2px solid var(--color-acc);
+  outline-offset: -2px;
+}
+.vmd-c canvas {
+  display: block;
+}
+.vmd-ax {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  overflow: visible;
+  pointer-events: none;
+}
+.vmd-ax line {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.vmd-ax text {
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: middle;
+  font-family: inherit;
+}
+.vmd-ax .x {
+  stroke: var(--color-red);
+  fill: var(--color-red);
+}
+.vmd-ax .y {
+  stroke: var(--color-green);
+  fill: var(--color-green);
+}
+.vmd-ax .z {
+  stroke: var(--color-blue);
+  fill: var(--color-blue);
+}
+.vmd-ax text.x,
+.vmd-ax text.y,
+.vmd-ax text.z {
+  stroke: none;
+}
+.vmd-tools {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vmd-tools .vc-k {
+  background: color-mix(in srgb, var(--color-raise) 80%, var(--color-tx) 8%);
+}
+.vmd-off {
+  padding: 16px;
+}
+
+/* ---------- part 8: an HTML card ---------- */
+.vhc {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--color-page);
+  color-scheme: light;
+}
+.vc.vc-full .vhc {
+  height: 100%;
+  min-height: 300px;
+}
+
+/* Round 15 (join): a card on a touch screen is .vc-ph, never .ph: the phone shell's root is .ph (height: 100dvh,
+   position: fixed), and that rule made every phone card a screen tall. */
+/* A narrow head (a phone, the Fold's page): the line about it goes first, so the title stays whole. */
+@container (max-width: 440px) {
+  .vc-m {
+    display: none;
+  }
+}
+/* A gallery's narrow tile shows its picture alone (its name is its key's). */
+.vgl-c {
+  container-type: inline-size;
+}
+@container (max-width: 160px) {
+  .vgl-n {
+    display: none;
+  }
+}
+.vch.big {
+  flex: 1;
+  min-height: 300px;
+}
+.vc.vc-full .rvis {
+  display: flex;
+  flex-direction: column;
+}
+.vch.big .vch-plot {
+  position: absolute;
+  inset: 0;
+}
+
+/* A place near the plate's right edge has its name on its left. */
+.vc .rvis .rv-pin.rv-end {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 4px), -50%);
+}
+
+/* A card may be narrower than the device (side chat, split pane or Fold).
+   Give the title its own line before the controls squeeze it away. */
+.vc-h, .vc-f { flex-shrink: 0; }
+.vc-h { flex-wrap: wrap; }
+.vc-t { white-space: normal; overflow-wrap: anywhere; }
+.vc-tm { flex: 1 1 110px; }
+.vc-f, .vc-leg, .vc-leg > span, .vc-chip { min-width: 0; overflow-wrap: anywhere; }
+.vc-f > * { max-width: 100%; }
+.vc-f .vc-chip { height: auto; min-height: 26px; white-space: normal; }
+.vc-full .vc-f { max-height: 25%; overflow: auto; }
+.vc-full .vc-h { max-height: 30%; overflow: auto; }
+@container (max-width: 420px) {
+  .vc-h .vc-tm { flex-basis: calc(100% - 30px); }
+}
+.vc-pop {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(150px, 90%);
+  max-width: min(280px, 100% - 8px);
+  max-height: calc(100% - 14px);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.vc-pop .vc-pr b { min-width: 0; }
+.vch-plot .vch-lab {
+  position: absolute;
+  box-sizing: border-box;
+  padding-inline: 3px;
+  color: var(--color-m1);
+  text-align: center;
+  line-height: 16px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  pointer-events: none;
+}
+.vch-plot .vch-lab.long { -webkit-line-clamp: 3; }
+.vch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(48%);
+  align-items: baseline;
+  gap: 5px 12px;
+  padding: 7px 8px;
+  border-radius: var(--radius-10);
+  color: var(--color-tx);
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.vch-row.active { background: var(--vc-soft); }
+.vch-row-value { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vch-track { grid-column: 1 / -1; background: var(--vc-soft); height: 7px; border-radius: var(--radius-pill); }
+.vch-track i { display: block; height: 100%; background: var(--color-acc); border-radius: inherit; }
+.vc .mdt :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
+.vc .rvis { overflow-wrap: anywhere; min-width: 0; }
+.vc .rv-pie { flex-wrap: wrap; justify-content: center; }
+.vc .rv-pie .rv-leg.rv-col { flex: 1 1 min(180px, 100%); }
+.vc .rv-pie svg { max-width: 100%; }
+.vc .rv-met .rv-dl { max-width: 100%; }
+.vc .rv-chk .rv-t, .vc .rv-leg > span, .vc .rv-pr .rv-t { min-width: 0; }
+.vc .rv-pls li .rv-t { flex-basis: 120px; }
+.vc .rv-pin b { box-sizing: border-box; }
+.vc .rv-plate { flex-shrink: 0; }
+.vc-full .rvis { gap: 10px; }
+.vc-full .rvis > :not(.vch, .mdt) { flex-shrink: 0; }
+.vsq-n { overflow: auto; }
+.vsq-tag { right: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vgt-in { min-width: 300px; }
+.vgt-sec { position: absolute; left: 4px; right: 4px; line-height: 26px; color: var(--color-m1); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.vdg-el { box-sizing: border-box; }
+
+/* Shared actions stay in the flow, including when moved to a full-screen dialog. */
+.vc .vc-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 14px; font-size:13px; overflow-wrap:anywhere; }
+.vc .vc-tools button, .vc button.vc-action {
+  color:var(--color-acc-tx); background:var(--vc-soft); border-radius:var(--radius-pill);
+  padding:7px 12px; cursor:pointer; font-size:13px; font-weight:600; line-height:1.35; max-width:100%; overflow-wrap:anywhere;
+}
+.vc .vc-tools .vc-k { padding:0; }
+.vc .vc-tools button:hover,.vc button.vc-action:hover {background:var(--vc-soft-hov)}
+.vc .vc-tools [aria-pressed=true],.vc button.vc-action[aria-pressed=true] { background:var(--color-acc-pale); }
+.vc .vc-tools .iv-reply {background:var(--color-acc);color:var(--color-acc-on)}
+.vc .vc-tools .iv-reply:hover {background:var(--color-acc-hov)}
+.vc-ph .vc-tools button,.vc-ph button.vc-action { min-height:44px; }
+.vc .vc-f:has(.vc-tools) { max-height:28%; overflow:auto; }
+.vc .vc-f .vc-tools {padding:0}
+.vc .vdg-nd {cursor:pointer}
+.vc .vdg-nd.vc-path { box-shadow:inset 0 0 0 2px var(--color-acc); }
+.vc .vdg-nd[aria-pressed=true] {background:var(--color-acc);color:var(--color-acc-on)}
+.vc .vc-dim {opacity:.2}
+.vc .rvis .rv-chk label {display:flex;gap:8px;align-items:center;cursor:pointer;min-height:30px;overflow-wrap:anywhere}
+.vc .rvis .rv-chk input {accent-color:var(--color-acc);width:18px;height:18px;flex:none}
+.vc .rvis .rv-met .rv-dl.neutral {color:var(--color-m1);background:var(--vc-soft)}
+.vc .rvis .mdt :is(th,td):first-child {position:sticky;left:0;background:var(--color-raise);z-index:1;max-width:38cqw;overflow-wrap:anywhere;white-space:normal}
+.vc .rvis .mdt th[aria-sort] {color:var(--color-acc-tx)}
+.vc .rvis .mdt tr:has([aria-pressed=true]) td {background:var(--color-acc-pale)}
+.vc-full.vc-ph .vc-h {touch-action:pan-x}
+@media (prefers-reduced-motion:no-preference) {
+  .vc :is(.vc-action,.vc-k,.vc-seg button,.vdg-nd,.iv-lane,.iv-map button,.iv-preview,.iv-sample,.iv-flow path,.iv-twin img,.iv-track i,.iv-rail i,.vdg-in g,.sector) {
+    transition:background-color 140ms ease,opacity 140ms ease,box-shadow 140ms ease,transform 160ms ease,width 140ms ease,margin-left 140ms ease,border-radius 140ms ease;
+  }
+}
+.md .vc .vc-b > .rvis {background:transparent;border:0;margin:0;padding:0}
+.vc .rvis .rv-pie .rv-leg.rv-col {flex:1 1 200px;min-width:min(100%,185px)}
+.vc .rvis .rv-pie .rv-leg.rv-col>span{width:100%;font-size:13px;min-height:28px}
+.vc .rv-pie .rv-leg .num{max-width:58%;text-align:end}
+.vc .rv-pie .sector[aria-pressed=false]{opacity:.8}
+.vc .vc-meter{display:grid;width:100%;gap:4px;margin-top:6px}
+.vc .vc-meter i{height:6px;border-radius:var(--radius-pill);background:var(--color-m2)}
+.vc .vc-meter i+i{background:var(--color-acc)}
+.vc .rvis .rv-mets {grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.vc .rvis .rv-met small{font-size:12px;color:var(--color-m1)}
+.vc .rvis .vc-tools{padding:0 0 6px}
+.vc .rvis .mdt :is(th,td) {padding:8px 6px}
+.vc .vc-h:not(:has(.vc-seg,.vc-chip,.vc-pct)) .vc-tm {flex-basis:88px}
+.vc .rvis .vc-seg{align-self:flex-start}

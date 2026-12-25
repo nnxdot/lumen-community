@@ -1,0 +1,16 @@
+{
+  "format": "lumen-addon/1",
+  "id": "deploy-status",
+  "name": "Deploy status",
+  "version": "1.0.0",
+  "description": "A pane of your latest deploys on Vercel or Netlify, read with a token that stays on your computer. Nothing is fetched until you grant its host.",
+  "author": "Lumen",
+  "licence": "MIT",
+  "credits": [],
+  "icon": "icon:s-cloud",
+  "logic": "logic.js",
+  "parts": [
+    { "kind": "pane", "id": "deploys", "on": ["all"], "title": "Deploys", "entry": "pane.html", "icon": "icon:s-cloud", "scope": "global" }
+  ],
+  "permissions": { "net": ["api.vercel.com", "api.netlify.com"], "secrets": ["DEPLOY_TOKEN"] }
+}

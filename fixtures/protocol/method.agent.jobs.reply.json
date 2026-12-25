@@ -1,0 +1,61 @@
+{
+  "jobs": [
+    {
+      "id": "aj_7Hq2mP",
+      "agentId": "claude",
+      "kind": "install",
+      "state": "working",
+      "startedAt": 1764068400000,
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Download and run Claude Code's installer",
+          "command": "curl -fsSL https://claude.ai/install.sh | bash",
+          "state": "working",
+          "output": [
+            "Setting up Claude Code...",
+            "Downloading 2.1.40 for linux-x64"
+          ]
+        },
+        {
+          "id": "look",
+          "title": "Look for Claude Code",
+          "state": "waiting"
+        }
+      ]
+    },
+    {
+      "id": "aj_9Lx1",
+      "agentId": "codex",
+      "kind": "install",
+      "state": "failed",
+      "startedAt": 1764068400000,
+      "endedAt": 1764068431000,
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Install Codex with npm",
+          "command": "npm install -g @openai/codex",
+          "state": "failed",
+          "output": [
+            "npm error code EACCES",
+            "npm error path /usr/local/lib/node_modules"
+          ],
+          "exitCode": 243
+        },
+        {
+          "id": "look",
+          "title": "Look for Codex",
+          "state": "skipped"
+        },
+        {
+          "id": "undo",
+          "title": "Take out what it left",
+          "command": "npm uninstall -g @openai/codex",
+          "state": "done"
+        }
+      ],
+      "words": "The installer stopped with an error (exit code 243). Nothing was left behind."
+    }
+  ]
+}

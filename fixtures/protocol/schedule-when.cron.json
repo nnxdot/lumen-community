@@ -1,0 +1,4 @@
+{
+  "kind": "cron",
+  "line": "*/15 9-17 * * mon-fri"
+}

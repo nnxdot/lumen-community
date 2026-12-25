@@ -1,0 +1,10 @@
+{
+  "event": "addon.badge",
+  "seq": 902,
+  "data": {
+    "addonId": "deploys",
+    "threadId": "t_1",
+    "text": "Deployed",
+    "tone": "ok"
+  }
+}

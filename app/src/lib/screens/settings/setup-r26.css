@@ -1,0 +1,29 @@
+/* Round 26 (Sam's 18: "a big box with a poorly padded and aligned Open its website / Close"). The flow's keys stay
+   in view at its foot (setup.css), on the ground of what they sit in. Inside Settings on a computer the flow is a
+   page (SetPage), whose ground is the pane's, so the keys' row was a band of the dialogs' colour, with 40 px more of it
+   under it: a wide empty box with the keys in its top corner. On a page the row has the page's ground and nothing
+   under it; in a dialog or a sheet, the dialog's, as before. Its words say what to do, as text, with no box. */
+.spage.agflow .afkeys {
+  background: var(--color-g);
+  margin-top: 16px;
+  padding: 12px 0 2px;
+}
+.spage.agflow .afkeys::after {
+  content: none;
+}
+.spage.agflow .spbody > .in {
+  max-width: 640px;
+}
+.agflow .afsay {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 62ch;
+}
+.agflow .afkeys .btn[aria-busy='true'] {
+  pointer-events: none;
+}
+.r9sheet.agflow .afsay {
+  font-size: 15px;
+}

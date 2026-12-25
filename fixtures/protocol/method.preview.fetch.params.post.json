@@ -1,0 +1,12 @@
+{
+  "forwardId": "pf_1",
+  "method": "POST",
+  "path": "/api/save",
+  "headers": [
+    [
+      "Content-Type",
+      "application/json"
+    ]
+  ],
+  "body": "eyJhIjoxfQ"
+}

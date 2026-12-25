@@ -1,0 +1,40 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "own-windows",
+  "description": "Round 9 (THREAD-47, PLATFORM-09): a thread or a side chat (round 16: or a GitHub link's page) in a window of its own, on a computer, with the main window's frame. Its page talks to the engine through the app's own commands (window_engine_listen, window_engine_request: a connection of its own); it may move its window by its top bar (and maximize it with a double-click there), use the window's own keys on Windows and Linux, pick files to attach (paths only), hear the app's events, tell the main window an answer to put in a thread's message box, and open links in the browser. Nothing else of the main window's.",
+  "platforms": [
+    "macOS",
+    "windows",
+    "linux"
+  ],
+  "windows": [
+    "thread-*",
+    "side-*",
+    "gh-*",
+    "computer-ring",
+    "computer-pill"
+  ],
+  "permissions": [
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-close",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:event:allow-emit-to",
+    "dialog:allow-open",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://*"
+        },
+        {
+          "url": "http://*"
+        }
+      ]
+    }
+  ]
+}

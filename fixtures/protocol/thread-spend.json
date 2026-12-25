@@ -1,0 +1,49 @@
+{
+  "threadId": "t-Zp4mQ1",
+  "all": {
+    "usd": 12.5,
+    "replies": 20,
+    "priced": 20,
+    "input": 260000,
+    "output": 70000,
+    "cacheRead": 5100000,
+    "cacheWrite": 380000
+  },
+  "today": {
+    "usd": 1.25,
+    "replies": 2,
+    "priced": 2,
+    "input": 20000,
+    "output": 6000,
+    "cacheRead": 400000,
+    "cacheWrite": 30000
+  },
+  "month": {
+    "usd": 9.75,
+    "replies": 14,
+    "priced": 14,
+    "input": 200000,
+    "output": 50000,
+    "cacheRead": 4000000,
+    "cacheWrite": 300000
+  },
+  "models": [
+    {
+      "key": "claude-opus-5-5",
+      "usd": 12.5,
+      "replies": 20,
+      "priced": 20,
+      "input": 260000,
+      "output": 70000,
+      "cacheRead": 5100000,
+      "cacheWrite": 380000
+    }
+  ],
+  "first": 1794222400000,
+  "estimate": {
+    "usd": 0.62,
+    "samples": 5,
+    "from": "thread"
+  },
+  "session": "0b6f6c3e-8d0f-4a0c-9d3e-2f6f1b7c9a10"
+}

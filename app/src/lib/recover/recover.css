@@ -1,0 +1,56 @@
+/* Round 16 (recover): the notice a part shows in its own place when it couldn't be drawn (Recover.svelte). */
+.rcv {
+  margin: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  border: 1px dashed var(--color-ctl);
+  border-radius: 10px;
+  color: var(--color-m1);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.rcv.small {
+  margin: 6px 0;
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+.rcvt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.rcvt b {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.rcvk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.rcvk .lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+/* A part that fills its place (the conversation, the thread, the list): the notice centred in that room. */
+.rcvfill {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.rcvfill .rcv {
+  margin: 0;
+  width: 100%;
+  max-width: 560px;
+}

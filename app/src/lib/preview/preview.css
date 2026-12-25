@@ -1,0 +1,744 @@
+/* The Preview pane (PREVIEW.md): the computer's pane beside the thread, and the page on a phone and a Fold. Loaded with
+   them, the first time a preview is opened. Every value is from UI-RULES.md: the pane's bar is a top bar (46 px), its
+   keys icon buttons (28 px), the address a field (30 px, radius 8, 12 px mono; 16 px on a phone, where iOS zooms into
+   less), the sizes a .seg3; the line under the bar 40 px with 12.5 px words; a card's radius 12; on a phone the keys
+   are round buttons (40 px) and the side padding 12 px. Round 9 (pA, p6): the edge is a quiet 1 px rule with a grip,
+   Phone and Tablet are drawn in a device's frame, a page that is not there says so in the middle. */
+
+/* Round 12 (lane r12-shell): the thread list no longer steps aside while the pane is open (list-side.svelte.ts). */
+
+/* ---------- a computer ---------- */
+.det:has(> .pvw) {
+  position: relative;
+  padding-right: var(--pvw, 480px);
+}
+.pvw {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--pvw, 480px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-left: 1px solid var(--rule);
+  background: var(--g);
+  z-index: 2;
+  container-type: inline-size;
+}
+/* The edge: a quiet rule, a 9 px band to drag, and a grip in its middle (pA). */
+.pvw .pvgrip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -5px;
+  width: 9px;
+  cursor: col-resize;
+  z-index: 3;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pvknob {
+  width: 4px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--ctl);
+  transition: background-color 150ms var(--ease-out);
+}
+.pvw.dragging .pvknob {
+  background: var(--m2);
+}
+/* From the keyboard the app's one ring goes round the grip, not down the whole edge. */
+.pvw .pvgrip:focus-visible {
+  outline: none;
+}
+.pvw .pvgrip:focus-visible .pvknob {
+  background: var(--m2);
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvw .pvgrip:hover .pvknob {
+    background: var(--m2);
+  }
+}
+/* A frame takes the pointer from a drag that crosses it. */
+.pvw.dragging iframe {
+  pointer-events: none;
+}
+.pvbar {
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--rule);
+  user-select: none;
+}
+/* Windows and Linux: the window's own keys sit at the top right; the bar keeps room for them. */
+.det.wkeys-on .pvbar {
+  padding-right: var(--inset-right, 140px);
+}
+.pvbar .ib:disabled,
+.pvbar .ib[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.pvbar .ib.on {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.pvform {
+  flex: 1;
+  min-width: 96px;
+  margin: 0 6px;
+  position: relative;
+}
+.pvform .pvglobe {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  color: var(--m2);
+  pointer-events: none;
+}
+.pvurl {
+  display: block;
+  width: 100%;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0 10px 0 31px;
+  font: 12px/1 var(--font-mono);
+  color: var(--tx);
+  background: var(--s1);
+  text-overflow: ellipsis;
+}
+.pvurl::placeholder {
+  color: var(--m2);
+}
+.pvurl:focus {
+  border-color: var(--color-typing);
+  background: var(--g);
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvbar .ib:not(:disabled):not([aria-disabled='true']):not(.on):hover {
+    background: var(--hov);
+  }
+  .pvurl:not(:focus):hover {
+    background: var(--hov);
+  }
+}
+
+/* The line under the bar (pA): live, whose server, the size, and Fit, Phone or Tablet. */
+.pvline {
+  height: 40px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12.5px;
+  color: var(--m1);
+  white-space: nowrap;
+  min-width: 0;
+}
+.pvline .sp {
+  flex: 1;
+  min-width: 0;
+}
+.pvst {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--m1);
+}
+.pvst i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+}
+.pvst.on {
+  color: var(--green);
+  font-weight: 600;
+}
+.pvst.on i {
+  background: var(--color-dot-on);
+}
+.pvwho {
+  min-width: 0;
+  flex: 0 1 auto;
+  margin-left: -4px;
+}
+.pvdims {
+  flex: none;
+  font-size: 12px;
+  color: var(--m2);
+}
+.pvsize {
+  flex: none;
+}
+.pvcon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  min-width: 28px;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  color: var(--m1);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pvcon[aria-pressed='true'] {
+  background: var(--sel);
+  color: var(--tx);
+}
+.pvcon.bad {
+  background: var(--redbg);
+  color: var(--red);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pvcon:not(.bad):not([aria-pressed='true']):hover {
+    background: var(--hov);
+  }
+}
+/* A narrow pane keeps the status: the sizes go first. */
+@container (max-width: 400px) {
+  .pvsize {
+    display: none;
+  }
+}
+
+/* The element picker is on (PANELS-29): a line that says how to use it, in the question's blue. */
+.pvhint {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 8px 4px 14px;
+  font-size: 12.5px;
+  color: var(--color-ask);
+  background: var(--color-askbg);
+  border-bottom: 1px solid var(--color-askline);
+}
+.pvhint span {
+  flex: 1;
+  min-width: 0;
+}
+.pvprob {
+  flex: none;
+  margin: 0;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--red);
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+/* The page, or why there is none. */
+.pvbody {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--g);
+}
+.pvbody.sized {
+  background: var(--s1);
+}
+.pvdev {
+  position: absolute;
+  inset: 0;
+}
+.pvstage {
+  width: 100%;
+  height: 100%;
+  background: var(--color-page);
+  overflow: hidden;
+}
+/* Phone and Tablet: the page in a device's frame, centred, scaled down to fit (pA). */
+.pvdev.dev {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  padding: 10px;
+  border-radius: 48px;
+  background: var(--color-key);
+  transform-origin: center;
+}
+.pvdev.dev .pvstage {
+  border-radius: 38px;
+}
+.pvdev.dev.tab {
+  border-radius: 28px;
+}
+.pvdev.dev.tab .pvstage {
+  border-radius: 18px;
+}
+.pvstage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--color-page);
+}
+.pvload {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--m1);
+  background: var(--g);
+  box-shadow: 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+/* What there is instead of a page, in the middle (p6). */
+.pvstate {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  text-align: center;
+}
+.pvstate > * {
+  max-width: 360px;
+}
+.pvmark {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--s1);
+  color: var(--m1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.pvmark i {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+  box-shadow: 0 0 0 2px var(--g);
+}
+.pvmark.bad i {
+  background: var(--red);
+}
+.pvstate h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.pvstate p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--m1);
+  overflow-wrap: anywhere;
+}
+.pvnot {
+  width: 100%;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pvstate .pvnoth {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--m2);
+}
+.pvaddr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  background: var(--g);
+  color: var(--m1);
+  text-align: left;
+}
+.pvaddr .ell {
+  flex: 1;
+  min-width: 0;
+  font: 500 13px/18px var(--font-mono);
+  color: var(--tx);
+}
+.pvaddr .btn {
+  flex: none;
+}
+
+/* The console (PANELS-30): a drawer at the foot of the pane. */
+.pvcons {
+  flex: none;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+  background: var(--g);
+  min-height: 0;
+}
+.pvch {
+  flex: none;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.pvch b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.pvch .sp {
+  flex: 1;
+}
+.pvcn {
+  display: inline-block;
+  min-width: 17px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
+  color: var(--red);
+  background: var(--redbg);
+}
+.pvcl {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 0 8px;
+  font: 12px/18px var(--font-mono);
+  user-select: text;
+  overscroll-behavior: contain;
+}
+.pvce {
+  margin: 0;
+  padding: 10px 14px;
+  font: 12.5px/1.45 var(--font-sans, inherit);
+  color: var(--m2);
+}
+.pvcr {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 3px 14px;
+  color: var(--tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pvcr .ic {
+  flex: none;
+  margin-top: 2.5px;
+  color: var(--m2);
+}
+.pvcr span {
+  min-width: 0;
+}
+.pvcr.lv-error {
+  background: var(--color-badline);
+  box-shadow: inset 3px 0 0 var(--red);
+  color: var(--red);
+}
+.pvcr.lv-error .ic {
+  color: var(--red);
+}
+.pvcr.lv-warn {
+  color: var(--amber);
+}
+.pvcr.lv-warn .ic {
+  color: var(--amber);
+}
+.pvcm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 14px;
+  font: 11.5px/16px var(--font-sans, inherit);
+  color: var(--m2);
+}
+.pvcm::before,
+.pvcm::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ---------- a phone and a Fold ---------- */
+.ph .pvpage {
+  position: absolute;
+  top: calc(var(--sat) + 54px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: max(24px, var(--sab));
+  background: var(--g);
+  border-top: 1px solid var(--rule);
+}
+.fd .r .pvpage {
+  top: calc(var(--sat) + 60px);
+}
+.ph[data-kb='open'] .pvpage {
+  bottom: var(--kb);
+  padding-bottom: 8px;
+}
+.ph .pvline {
+  height: 40px;
+  padding: 0 8px 0 16px;
+  font-size: 14px;
+}
+.ph .pvcon {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+  position: relative;
+}
+.ph .pvcon::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.ph .pvhint {
+  min-height: 44px;
+  padding: 4px 8px 4px 16px;
+  font-size: 14px;
+}
+.ph .pvstate {
+  padding: 24px 20px;
+}
+.ph .pvstate h3 {
+  font-size: 15.5px;
+}
+.ph .pvstate p {
+  font-size: 15px;
+}
+.ph .pvstate .btn:not(.sm) {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  border-radius: 22px;
+}
+.ph .pvaddr {
+  min-height: 52px;
+  padding: 8px 8px 8px 14px;
+}
+.ph .pvaddr .ell {
+  font-size: 14px;
+}
+.ph .pvprob {
+  padding: 8px 20px;
+  font-size: 14px;
+}
+.pvpbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 0;
+  border-top: 1px solid var(--rule);
+}
+.ph .pvpbar .rb:disabled {
+  opacity: 0.45;
+}
+.ph .pvpbar .pvform {
+  margin: 0 2px;
+}
+.ph .pvpbar .pvurl {
+  height: 40px;
+  border-radius: 20px;
+  padding: 0 14px;
+  font-size: 16px;
+  font-family: var(--font-mono);
+}
+/* More and the console as sheets. */
+.pvsheet .mrow[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.pvsheet .mrow .pvcn {
+  margin-left: auto;
+}
+.pvsheet .pvauto {
+  height: auto;
+  min-height: 50px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  align-items: center;
+}
+.pvat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.pvat small {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--m1);
+  white-space: normal;
+}
+.pvsnote {
+  margin: 4px 4px 8px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.pvcons.insheet {
+  height: min(56vh, 440px);
+  border-top: 0;
+  background: transparent;
+}
+.pvcons.insheet .pvch {
+  height: 48px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.pvcons.insheet .pvch b {
+  font-size: 15.5px;
+}
+.pvcons.insheet .pvcl {
+  font-size: 13px;
+  line-height: 19px;
+}
+.pvcons.insheet .pvcr {
+  padding: 4px 6px;
+}
+
+/* ---------- Round 26 (lane head, item 38; drawing r26-notes/8-bars-usage.html): the Preview bar ---------- */
+/* Back, forward and reload together (back and forward dim when there is nowhere to go), the address as a field on the
+   raised ground with a line and its dot, the size switch, open in the browser, More and a plain close. */
+.pvbar.pv26 .pvform {
+  margin: 0 6px;
+  min-width: 120px;
+}
+/* Build 17: a bar short of room (beside the window's keys on Windows and Linux) still lets the address give way, as
+   r11-bar.css says; the 120 above outweighed it, and the pane's last key sat under the window's Minimize. */
+.pvbar.pv26 .pvform.tight {
+  min-width: 64px;
+}
+.pvform.pv26f .pvurl {
+  height: 30px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-raise);
+  padding: 0 12px 0 25px;
+  font: 12.5px/1 var(--font-mono);
+}
+.pvform.pv26f:not(:has(> .pvdot)) .pvurl {
+  padding-left: 12px;
+}
+.pvform.pv26f .pvdot {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-dot-off);
+  z-index: 1;
+}
+.pvform.pv26f .pvdot.ok {
+  background: var(--color-dot-on);
+}
+.pvform.pv26f .pvdot.wait {
+  background: var(--color-amber);
+}
+.pvform.pv26f .pvdot.bad {
+  background: var(--color-red);
+}
+/* The parts are drawn over the field while it is not being typed in: the host in the text colour, the port quieter. */
+.pvform.pv26f .pvparts {
+  position: absolute;
+  inset: 1px 13px 1px 26px;
+  display: block;
+  font: 12.5px/28px var(--font-mono);
+  color: var(--color-tx);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  unicode-bidi: plaintext;
+}
+.pvform.pv26f:not(:has(> .pvdot)) .pvparts {
+  left: 13px;
+}
+.pvform.pv26f .pvparts .pva-p {
+  color: var(--color-m2);
+}
+.pvform.pv26f.parted:not(:focus-within) .pvurl {
+  color: transparent;
+}
+.pvform.pv26f:focus-within .pvparts {
+  display: none;
+}
+/* The size switch: phone, tablet (the phone's glyph on its side, a size larger) and the pane's own width. */
+.pvbar .pvsz {
+  flex: none;
+  margin: 0 4px 0 2px;
+}
+.pvbar .pvsz > button {
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+.pvsz [data-sz='tablet'] .ic,
+.pvszi[data-sz='tablet'] > .ic:first-child {
+  transform: rotate(90deg) scale(1.15);
+}
+/* A phone's page: the same field at a finger's size (its 16 px, so iOS does not zoom). */
+.ph .pvpbar .pvform.pv26f .pvurl {
+  height: 40px;
+  padding: 0 14px 0 28px;
+  font-size: 16px;
+}
+.ph .pvpbar .pvform.pv26f:not(:has(> .pvdot)) .pvurl {
+  padding-left: 14px;
+}
+.ph .pvpbar .pvform.pv26f .pvdot {
+  left: 14px;
+}
+.ph .pvpbar .pvform.pv26f .pvparts {
+  inset: 1px 15px 1px 29px;
+  font-size: 16px;
+  line-height: 38px;
+}
+.ph .pvpbar .pvform.pv26f:not(:has(> .pvdot)) .pvparts {
+  left: 15px;
+}

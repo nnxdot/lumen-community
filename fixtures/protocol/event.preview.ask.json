@@ -1,0 +1,9 @@
+{
+  "event": "preview.ask",
+  "seq": 52,
+  "data": {
+    "threadId": "t_1",
+    "askId": "pa_1",
+    "what": "console"
+  }
+}

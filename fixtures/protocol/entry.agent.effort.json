@@ -1,0 +1,12 @@
+{
+  "type": "agent",
+  "id": "e-a2",
+  "at": 1795000000500,
+  "agentId": "codex",
+  "model": "gpt-5-6-sol",
+  "effort": "high",
+  "state": "done",
+  "text": "The cap now comes after the jitter.",
+  "steps": [],
+  "workedMs": 252000
+}

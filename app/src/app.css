@@ -1,0 +1,264 @@
+@import 'tailwindcss';
+/* Tailwind makes a utility from any word in the sources that names one; "transition" (in theme/format.ts's words) made
+   .transition, whose property list (filter, backdrop-filter, display, box-shadow…) breaks UI-RULES.md's motion rule
+   (transform, opacity and colours only). Lumen's motion is its own CSS; no element uses the utility. */
+@source not inline('transition');
+
+/* The locked Inbox style's tokens (Next/docs/UI-RULES.md). The default theme is cleared, so no colour, size,
+   radius or shadow outside the rules exists. Spacing is 1 px, so a utility's number is the rule's pixels. */
+@theme {
+  --*: initial;
+  --spacing: 1px;
+
+  --color-g: #fbfaf7;
+  --color-side: #eeebe4;
+  --color-s1: #eae6df;
+  --color-s2: #e6e2da;
+  --color-hov: #e8e5de;
+  --color-sel: var(--color-acc-pale);
+  --color-rule: #e4dfd6;
+  --color-line: #d6d0c5;
+  --color-ctl: #c0b9b0;
+  --color-tx: #1a1917;
+  --color-m1: #4b4741;
+  --color-m2: #67625a;
+  --color-amber: #8f4c00;
+  --color-amberbg: #ffedcc;
+  --color-red: #c4242a;
+  --color-redbg: #ffedea;
+  --color-green: #1a6f43;
+  --color-greenbg: #e4f6ea;
+  --color-blue: #2459b8;
+  --color-key: #1f1e1c;
+  --color-keyhov: #000000;
+  --color-head: #f2f0ea;
+  --color-dot-on: #2f9e5b;
+  --color-dot-off: #c0bcb4;
+  --color-bar: #3a3a38;
+  --color-dadd: #e9f7ee;
+  --color-ddel: #fdeeed;
+  --color-dhunk: #f3f6fb;
+  --color-dhunktx: #5a6b86;
+  --color-code: #2b2b2a;
+  --color-revtx: #0b4a2a;
+  --color-addsel: #1e6b44;
+  --color-typing: #a3a39e;
+  --color-scrim: rgba(38, 30, 20, 0.1);
+
+  /* Noted by Sam on 2026-11-24 (POLISH.md; UI-RULES.md section 2, "Added for the polish"). */
+  /* Questions and Plan: the blue pair, and its border. */
+  --color-ask: #2459b8;
+  --color-askbg: #e8f0fd;
+  --color-askline: #c9dbf8;
+  /* The tints' borders, and the amber card's labels (4). */
+  --color-amberline: #eccb8c;
+  --color-greenline: #bfe5cd;
+  --color-redline: #f1c9c4;
+  --color-amberlab: #7a5310;
+  /* Code in colour (3): the terminal's own colours. A comment is --color-m2 in italic. */
+  --color-syn-kw: #6d52a8;
+  --color-syn-str: #a35c00;
+  --color-syn-num: #be185d;
+  --color-syn-call: #2459b8;
+  --color-syn-type: #0e7490;
+  /* The changed words of a changed line (31), a failed log line (34), Deny's border (30), a toast's tick (28). */
+  --color-wdel: #f4b8b3;
+  --color-wadd: #a9e2bd;
+  /* Code in colour inside a changed word (3 with 31): each code colour mixed 55% with the ink, its hue kept, at 4.5:1 or
+     more on --color-wdel and --color-wadd. */
+  --color-syn-kw-mk: #493a69;
+  --color-syn-str-mk: #663f0c;
+  --color-syn-num-mk: #751a3f;
+  --color-syn-call-mk: #203e71;
+  --color-syn-type-mk: #144c5b;
+  --color-badline: rgba(196, 36, 42, 0.09);
+  --color-denyline: #eeb9b4;
+  /* A request's green Allow under a mouse (30; lane D): the green made darker, as the accent's hover is. */
+  --color-allowhov: #1e6b44;
+  --color-toasttick: #4cc38a;
+  /* The meter (5): green at 50% left or more, amber from 20%, red under 20%. */
+  --color-meter-ok: #2f9e5b;
+  --color-meter-mid: #a35c00;
+  --color-meter-low: #c4242a;
+  /* Coloured counts (11): needs you, and changed. */
+  --color-needbg: #ffd591;
+  --color-needtx: #5c3300;
+  --color-chgbg: #bfe5cd;
+  --color-chgtx: #12512f;
+  /* Access levels (8): each level's word on its tint (its colour alone is --color-ask, amber, green, red). */
+  --color-lv-plan: #1c478f;
+  --color-lv-edit: #7a4500;
+  --color-lv-auto: #17603c;
+  --color-lv-full: #9d1c21;
+  /* A step's kind (10): read is --color-ask, edited this purple, wrote green, ran ink. */
+  --color-edited: #6d52a8;
+  /* The bot label (way A). */
+  --color-bot: #5b4496;
+  --color-botbg: #ece7f6;
+  /* The agent speaking (42). */
+  --color-saysbg: #f5f3fd;
+  --color-saysedge: #6e56cf;
+  --color-saystx: #5746af;
+  /* A thread with no project: its prompt tile, a pale ground and a muted mark (round 29, Sam's 124: the dark one was
+     "really dark ugly and weird"). A theme that sets noproj and no noproj-mark keeps a white mark (theme/compile.ts). */
+  --color-noproj: #ebe7e0;
+  --color-noproj-mark: #857f75;
+
+  /* The accent (12). Teal by default; :root[data-accent] below for the others. acc: main keys, the selected tab and
+     option (Send and your own bubble have their own tokens since round 14: --color-send, --color-mine, in dark.css).
+     acc-hov: under a mouse. acc-on: text on it. acc-ring: the composer's ring (44) and a pale fill. acc-tx: the accent
+     as text on the paper or its tints. */
+  --color-acc: #0c6f61;
+  --color-acc-hov: #09584d;
+  --color-acc-on: #ffffff;
+  --color-acc-ring: #d5e4df;
+  --color-acc-pale: #d9ebe5;
+  --color-acc-tx: #0c6f61;
+  /* The three grounds (6): sidebar, list, detail. Round 14: the Warm paper finish (Sam, 2026-11-30;
+     r14-composer/fx-fc-light.png), warm off-whites with warm-brown edges and shadows, every grey from
+     tools/accents.mjs; the same in every accent. */
+  --color-ground-side: #e7e4dd;
+  --color-ground-list: #eeebe4;
+  --color-ground-detail: #fbfaf7;
+
+  /* THEMES.md: a theme's body font (lib/theme/theme.css); Figtree when none says. */
+  --font-sans: var(--font-body, 'Figtree', system-ui, sans-serif);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-12_5: 12.5px;
+  --text-13: 13px;
+  --text-13_5: 13.5px;
+  --text-14: 14px;
+  --text-14_5: 14.5px;
+  --text-15: 15px;
+  --text-20: 20px;
+
+  --radius-3: calc(3px * var(--radius-scale, 1));
+  --radius-4: calc(4px * var(--radius-scale, 1));
+  --radius-6: calc(6px * var(--radius-scale, 1));
+  --radius-7: calc(7px * var(--radius-scale, 1));
+  --radius-8: calc(8px * var(--radius-scale, 1));
+  --radius-9: calc(9px * var(--radius-scale, 1));
+  --radius-10: calc(10px * var(--radius-scale, 1));
+  --radius-12: calc(12px * var(--radius-scale, 1));
+  /* A lifted card, the composer and the usage card (51). */
+  --radius-14: calc(14px * var(--radius-scale, 1));
+  /* Round 26 (lane pop, Sam's 23): a dialog's corners. */
+  --radius-16: calc(16px * var(--radius-scale, 1));
+  --radius-pill: calc(999px * var(--radius-scale, 1));
+
+  /* Round 26 (lane pop, Sam's 23, drawing 9-popups): what floats has four layers, all in the shadow's ink
+     (--color-shade): a 1 px edge, a contact shadow, a near one and a far one. --shadow-pop is a menu's and a small
+     pop-up's, --shadow-menu a dialog's and the command menu's (deeper), --shadow-toast a toast's. */
+  --shadow-pop: 0 0 0 1px color-mix(in srgb, var(--color-shade) 10%, transparent), 0 2px 4px color-mix(in srgb, var(--color-shade) 8%, transparent), 0 10px 24px -6px color-mix(in srgb, var(--color-shade) 24%, transparent), 0 28px 48px -24px color-mix(in srgb, var(--color-shade) 22%, transparent);
+  --shadow-menu: 0 0 0 1px color-mix(in srgb, var(--color-shade) 10%, transparent), 0 2px 4px color-mix(in srgb, var(--color-shade) 10%, transparent), 0 14px 28px -8px color-mix(in srgb, var(--color-shade) 26%, transparent), 0 36px 60px -24px color-mix(in srgb, var(--color-shade) 34%, transparent);
+  --shadow-toast: 0 0 0 1px color-mix(in srgb, var(--color-shade) 10%, transparent), 0 2px 4px color-mix(in srgb, var(--color-shade) 10%, transparent), 0 10px 24px -6px color-mix(in srgb, var(--color-shade) 26%, transparent), 0 28px 48px -24px color-mix(in srgb, var(--color-shade) 24%, transparent);
+  /* A phone's and a Fold's sheet: the same layers cast upward. */
+  --shadow-sheet: 0 0 0 1px color-mix(in srgb, var(--color-shade) 8%, transparent), 0 -2px 4px color-mix(in srgb, var(--color-shade) 6%, transparent), 0 -12px 32px -8px color-mix(in srgb, var(--color-shade) 20%, transparent), 0 -32px 64px -24px color-mix(in srgb, var(--color-shade) 24%, transparent);
+  --shadow-writing: 0 4px 14px rgba(60, 45, 25, 0.07);
+  /* Shadows at rest (noted 2026-11-24): the row you are on (6), the usage card (6), a lifted card (51). */
+  --shadow-row: 0 0 0 1px var(--color-line), 0 2px 6px rgba(60, 45, 25, 0.08);
+  --shadow-usage: 0 1px 3px rgba(60, 45, 25, 0.06);
+  --shadow-lift: 0 0 0 1px rgba(60, 45, 25, 0.08), 0 1px 2px rgba(60, 45, 25, 0.05), 0 6px 16px rgba(60, 45, 25, 0.06);
+
+  /* Lumen's mark (ui/Mark.svelte, round 14): one flat ink, Warm paper's ink on light grounds. tools/mark.mjs draws
+     the icons with the same ink and paper. */
+  --color-mark: #1f1e1c;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Round 26 (lane pop): a pop-up's way out, gathering speed as it goes back toward its key. */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* Round 28 (lane themes, item 107): a move that overshoots a little and settles (the effort capsule's counter). */
+  --ease-settle: cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+/* The other accents (12), each checked at 4.5:1 (checks/contrast.mjs, tests/kit.test.ts). Since round 14's Warm paper
+   the greys and grounds are the same warm paper in every accent (they were tinted toward it, polish 50); an accent
+   colours only its own marks. The values come from tools/accents.mjs. static/accent.js sets data-accent before the
+   first paint. */
+:root[data-accent='blue'] {
+  --color-acc: #2459b8; --color-acc-hov: #0e44a1; --color-acc-ring: #d9e0ed; --color-acc-pale: #e1e7ef; --color-acc-tx: #2459b8;
+}
+:root[data-accent='plum'] {
+  --color-acc: #7a3e8e; --color-acc-hov: #652979; --color-acc-ring: #e6dce6; --color-acc-pale: #ece3ea; --color-acc-tx: #7a3e8e;
+}
+:root[data-accent='orange'] {
+  --color-acc: #b8501f; --color-acc-hov: #a03a00; --color-acc-ring: #f0dfd4; --color-acc-pale: #f3e6dd; --color-acc-tx: #a9420b;
+}
+:root[data-accent='ink'] {
+  --color-acc: #1d1d1c; --color-acc-hov: #000000; --color-acc-ring: #d7d7d4; --color-acc-pale: #e0dfdd; --color-acc-tx: #1d1d1c;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url('./lib/fonts/figtree-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url('./lib/fonts/figtree-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: block;
+  src: url('./lib/fonts/JetBrainsMono.woff2') format('woff2');
+}
+
+@import './lib/styles/inbox.css';
+@import './lib/styles/lists.css';
+@import './lib/styles/requests.css';
+/* Round 9, lane cards: plans, an edit's change, several questions, a secret, failures that name the fix. */
+@import './lib/styles/cards.css';
+/* The shell's feel and the lifted cards (polish lane B): after inbox.css, so it wins at the same weight. */
+@import './lib/styles/shell.css';
+/* What can be selected, and what can't (the owner's fault 1): last, so it wins at the same weight. */
+@import './lib/styles/select.css';
+/* A thread's motion (round 5, lane p3): the line down the steps, a reply's words arriving, status dots and pills. */
+@import './lib/styles/thread-motion.css';
+@import './lib/motion/next.css';
+@import './lib/motion/build39.css';
+@import './lib/styles/usage.css';
+/* The conversation's text size, code size, typeface and ligatures (round 9, Settings). */
+@import './lib/styles/text-look.css';
+/* 66: the keys as one set (round 5, lane p6): after everything else, so the family wins at the same weight. */
+@import './lib/styles/keys.css';
+/* Round 9, lane inbox: archive, tags, folders, picking several, inbox zero said once, the update key, the held row. */
+@import './lib/styles/r9-inbox.css';
+/* Round 10, lane r10-thread: the thread's column, the request in the chat, the message box and the one key cap. */
+@import './lib/styles/r10-thread.css';
+/* Round 10, the join: where the two halves meet (the rows' fills). */
+@import './lib/styles/r10-join.css';
+@import './lib/styles/r11-bar.css';
+/* r12-settings: a real dialog centred on a scrim over the whole window, with one entrance. */
+@import './lib/styles/r12-dialogs.css';
+/* 26: the dark theme (round 8): last, so its tokens and its few rules win at the same weight. */
+@import './lib/styles/dark.css';
+/* Round 12, lane mica: the window's material behind the list, only with data-material="on" (after dark.css, so its
+   tokens follow each theme). */
+@import './lib/styles/material.css';
+/* Round 13, lane desk: a pop-up's frame never draws the browser's own focus ring. */
+@import './lib/styles/r13-desk.css';
+/* Round 14, lane r14-thread: the thread bar's keys, the message box's floating toolbar and context ring, one-click
+   questions. */
+@import './lib/styles/r14-thread.css';
+@import './lib/styles/r14-solar.css';
+@import './lib/styles/comet.css';
+/* Round 15, lane desk: several projects in the picker (5), the thread's top line gives the project its room (7). */
+@import './lib/styles/r15-desk.css';
+@import './lib/styles/assistant/index.css';
+/* Round 16, lane theme: what a theme sets beyond its colours (THEMES.md). */
+@import './lib/theme/theme.css';
+/* Round 16, lane phosphor: the Phosphor theme's pieces, keyed on the look's attributes on <html> (nothing without them). */
+@import './lib/phosphor/phosphor.css';

@@ -1,0 +1,634 @@
+/* Round 19, lane addons-manage: Settings → Add-ons, an add-on's page, the install page and the install card. Only the
+   app's tokens: colours by token, corners by the radius tokens (which follow a theme's --radius-scale and Phosphor's
+   square corners), the body face from the theme. Hover only for a mouse. */
+
+.adm .hdr.adm-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.adm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.adm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.adm-row.off .pn > b {
+  color: var(--m1);
+}
+.adm-open {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: start;
+  background: transparent;
+  color: inherit;
+  border-radius: var(--radius-8);
+  margin: -4px;
+  padding: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .adm-open:hover {
+    background: var(--hov);
+  }
+}
+.adm .pn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.adm .pn > b {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--tx);
+}
+.adm .pn > span:not(.pchips) {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.adm .pn > .adm-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.adm-ic {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-8);
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.adm .pchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+.adm .pchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--radius-6);
+  background: var(--s1);
+  color: var(--m1);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.adm .pchip.adm-held {
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+}
+.adm .pchip.adm-origin[data-origin='imported'] {
+  background: var(--color-askbg);
+  color: var(--color-ask);
+}
+.adm .adm-sw {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  position: relative;
+}
+.adm .adm-sw .bx {
+  margin: 0;
+}
+/* A finger's 44 px round the small switch (UI-RULES rule 11). */
+.adm .adm-sw::after {
+  content: '';
+  position: absolute;
+  inset: -7px -2px;
+}
+.adm-added {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--color-green);
+  white-space: nowrap;
+}
+.adm-exh {
+  margin-top: 6px;
+}
+.adm-none .pn > span {
+  white-space: normal;
+}
+.adm-guest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.adm-problems {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-10);
+  background: var(--color-redbg);
+  color: var(--color-red);
+  font-size: 13px;
+  border: 1px solid var(--color-redline);
+}
+.adm-problems p {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.adm-problems ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- an add-on's page ---------- */
+.adm-pg .adm-desc {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--tx);
+}
+.adm-pg .adm-note {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.adm-pg .adm-note > .ic {
+  flex: none;
+  margin-top: 2px;
+}
+.adm-held-box {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-12);
+  background: var(--color-amberbg);
+  border: 1px solid var(--color-amberline);
+  font-size: 13px;
+  color: var(--tx);
+}
+.adm-held-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-amberlab);
+}
+.adm-held-h > .ic {
+  color: var(--color-amber);
+}
+.adm-held-box p {
+  margin: 6px 0 8px;
+}
+.adm-adds {
+  margin: 0 0 10px;
+  padding-inline-start: 18px;
+  overflow-wrap: anywhere;
+}
+.adm-keys,
+.adm-foot {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.adm-foot {
+  margin: 16px 0 8px;
+}
+.adm-dev[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.adm-pl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.adm-pl li {
+  overflow-wrap: anywhere;
+  color: var(--tx);
+}
+.adm-pl li.adm-poff > span:first-child {
+  color: var(--m1);
+}
+.adm-why {
+  display: block;
+  font-size: 12px;
+  color: var(--m2);
+}
+.adm-logic {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 10px 12px 2px;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.adm-logic > .ic {
+  flex: none;
+  margin-top: 1px;
+}
+.adm-credits ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.adm-lic {
+  margin-inline-start: 6px;
+  font-size: 12px;
+  color: var(--m2);
+}
+
+/* ---------- secrets: masked, set only ---------- */
+.adm-sline {
+  padding-top: 10px !important;
+}
+.adm-secret .adm-sf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.adm-secret .field {
+  flex: 1;
+  min-width: 0;
+}
+.adm-sstate {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--m2);
+  white-space: nowrap;
+  min-width: 52px;
+}
+.adm-sstate.set {
+  color: var(--color-green);
+}
+
+/* ---------- permissions in words ---------- */
+.adp {
+  margin: 0;
+  padding: 4px 12px 8px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.adp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+.adp-row:first-child {
+  border-top: 0;
+}
+.adp-row > .ic {
+  flex: none;
+  margin-top: 2px;
+}
+.adp-row > .ic.adp-ok {
+  color: var(--color-green);
+}
+.adp-row > .ic.adp-off {
+  color: var(--m2);
+}
+.adp-t {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.adp-t > b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.adp-t > span {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--m1);
+}
+.adp-t > b + span + b {
+  margin-top: 6px;
+}
+.adp-key {
+  flex: none;
+}
+.adp-h {
+  margin: 8px 12px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.adp-none {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.adp-tick {
+  flex: none;
+  margin-top: 1px;
+  background: transparent;
+  padding: 0;
+  position: relative;
+}
+/* A finger's 44 px around the drawn box (UI-RULES rule 11). */
+.adp-tick::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+
+/* ---------- the install body (card and page) ---------- */
+.adi {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.adi-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 0;
+  min-width: 0;
+}
+.adi-h .pn {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.adi-h .pn > b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.adi-h .pn > span {
+  font-size: 12px;
+  color: var(--m2);
+}
+.adi-d {
+  margin: 8px 12px 0;
+  font-size: 13.5px;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+/* Round 19 (addfix, item 10): a host's own `p` rule (the settings dialog's, the thread's request block) took the
+   margin away and the words sat on the card's edge. Inset as the card's own padding, under the name: the head's 12 px,
+   the icon's 30 and the gap's 10. */
+.adi > p.adi-d {
+  margin: 6px 0 0;
+  padding: 0 12px 0 52px;
+}
+.adi-parts {
+  margin: 10px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+}
+.adi-dg {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 10px;
+}
+.adi-dg dt {
+  color: var(--m2);
+}
+.adi-dg dd {
+  margin: 0;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.adm-pick {
+  margin: 0;
+  padding: 0 12px 12px;
+  font-size: 12px;
+  color: var(--m2);
+}
+.adm-instcard {
+  overflow: hidden;
+}
+
+/* The card in a thread: the request's block, on the sidebar's ground. */
+.adm-blk {
+  padding-bottom: 2px;
+}
+.adm-ckeys .adm-nothing {
+  font-size: 12px;
+  color: var(--m2);
+  margin-inline-start: 6px;
+}
+.adm-card .r10lab > .ic {
+  color: var(--color-amber);
+}
+
+/* A phone and a Fold: everything stacks; keys are a finger's. */
+.ph .adi-dg,
+.adm-card-ph .adi-dg {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.ph .adm-secret {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ph .adm-secret .field {
+  font-size: 16px;
+}
+.adm-card-ph .r10key {
+  height: 44px;
+}
+
+/* ---------- pass 2 ---------- */
+/* The tick boxes, drawn here so they look the same in a thread and in Settings. */
+.adp-tick .bx {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-4);
+  box-shadow: inset 0 0 0 1.5px var(--ctl);
+  background: var(--g);
+  color: var(--color-acc-on);
+}
+.adp-tick .bx.on {
+  background: var(--color-acc);
+  box-shadow: none;
+}
+.adp-tick .bx .ic {
+  display: block;
+}
+/* What it adds: the device at the left, its parts beside it, all from the start. */
+.adm-parts .adm-dg {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  text-align: start;
+}
+.adm-parts .adm-dg:first-child {
+  border-top: 0;
+}
+.adm-dl {
+  color: var(--m2);
+}
+.adm-none-here {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.adm-adds li {
+  list-style: disc;
+  margin: 0 0 4px;
+}
+.adm-adds li > b {
+  font-weight: 600;
+}
+.adm-adds li > span {
+  display: block;
+  color: var(--m1);
+  font-size: 12.5px;
+}
+.adm-held-box .adp-h {
+  margin: 0 0 4px;
+}
+.adm-keys,
+.adm-foot {
+  justify-content: flex-start;
+}
+.adm-ckeys {
+  gap: 8px;
+}
+/* On a phone and a Fold the keys keep their words whole and the line goes under them. */
+.adm-card-ph .adm-ckeys .r10key {
+  flex: none;
+  padding: 0 16px;
+}
+.adm-card-ph .adm-ckeys .adm-nothing {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+}
+.ph .adm-parts .adm-dg {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.adp-t2 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.adp-subs {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.adp-subs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.adp-subs .mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+/* Pass 3: the rows sit closer, as Tools' do; the Remove question's tick reads as a row. */
+.adm-list > .card {
+  margin: 0;
+}
+.adm-droplooks {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 4px 0 6px;
+  padding: 10px 0;
+  text-align: start;
+  background: transparent;
+  color: inherit;
+}
+.adm-droplooks .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.adm-droplooks .swt > b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.adm-droplooks .swt > span {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.adm-droplooks .adp-tick {
+  margin-top: 1px;
+}
+
+.adm-jump { display:flex; flex-wrap:wrap; gap:8px; margin-block:4px 14px; }
+.adm-pg .hd[tabindex] { scroll-margin-block-start:12px; }
+.adm-page .spbody.scrolls { min-height:0; overflow-y:auto; overscroll-behavior-y:contain; }
+.adm-page .adm-pg { min-width:0; overflow-wrap:anywhere; }
+.adm-page .lx-input { max-width:100%; }
+.adm-dlg .adm-pg .btn { min-height:44px; }
+.adm-dlg .adm-dg { grid-template-columns:minmax(0, 1fr); gap:4px; }
+
+/* The settings row otherwise gives the label most of the width, leaving
+   little space between the reveal and save buttons for the actual input. */
+.adm-page .adm-secrets { container: addon-secrets / inline-size; }
+.adm-page .adm-secret .adm-sf { flex: 2 1 320px; }
+@container addon-secrets (max-width: 540px) {
+  .adm-page .adm-secrets .adm-secret.srow {
+    display:grid; grid-template-columns:minmax(0, 1fr); height:auto; gap:6px; padding:12px;
+  }
+  .adm-page .adm-secret .sl { width:100%; white-space:normal; overflow-wrap:anywhere; }
+  .adm-page .adm-secret .adm-sf {
+    display:grid; grid-template-columns:minmax(0,1fr) 44px auto; width:100%; gap:6px;
+  }
+  .adm-page .adm-sf .adm-sstate { grid-column:1 / -1; }
+  .adm-page .adm-sf input.field { width:100%; min-height:44px; }
+  .adm-page .adm-sf button.ib { width:44px; height:44px; }
+}
+@container addon-secrets (max-width: 345px) {
+  .adm-page .adm-secret .adm-sf { grid-template-columns:minmax(0,1fr) 44px; }
+  .adm-page .adm-sf .adm-ssave { grid-column:1 / -1; justify-self:stretch; justify-content:center; text-align:center; }
+}

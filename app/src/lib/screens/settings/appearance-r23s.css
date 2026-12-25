@@ -1,0 +1,311 @@
+/* Round 23, settings, lane look: the Appearance pane's own parts (Appearance.svelte, EffectsRow.svelte,
+   TextRows.svelte; the drawings r23-settings index.html "Appearance" and polish.html 1 to 4). Every colour a token,
+   every corner a radius token, so each look (Phosphor's square corners included) carries it. */
+
+/* ---------- Accent (polish 2): swatches, then a key, a switch and a link in the accent ---------- */
+.sett .apx .ap-acc {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sett .apx .ap-accctl {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.sett .apx .accs {
+  display: flex;
+  gap: 4px;
+}
+.sett .apx .acc {
+  width: 30px;
+  height: 30px;
+}
+.sett .apx .acc .dotc {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  color: var(--color-acc-on);
+}
+.sett .apx .acc .dotc.on {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+.sett .apx .ap-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px;
+  border-radius: var(--radius-10);
+  background: var(--color-g);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+.sett .apx .ap-skey {
+  pointer-events: none;
+}
+.sett .apx .ap-sw {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-acc);
+}
+.sett .apx .ap-sw > span {
+  position: absolute;
+  top: 2px;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-knob-on);
+}
+.sett .apx .ap-slink {
+  color: var(--color-acc-tx);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* A phone: the label and the chosen one's name, then the swatches, then the sample under them. */
+.ph .sett .apx .ap-acc .sl small {
+  display: none;
+}
+.ph .sett .apx .ap-accctl {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+}
+.ph .sett .apx .accs {
+  gap: 6px;
+}
+.ph .sett .apx .acc {
+  width: 44px;
+  height: 44px;
+}
+.ph .sett .apx .acc .dotc {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- Motion (polish 3): three small previews of the working ring ---------- */
+.sett .apx .ap-fx {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sett .apx .ap-tiles {
+  display: flex;
+  gap: 8px;
+}
+.sett .apx .ap-tile {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 58px;
+  padding: 2px 0;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--color-m1);
+  cursor: pointer;
+  border-radius: var(--radius-8);
+}
+.sett .apx .ap-tile.on {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.sett .apx .ap-tile:focus-visible {
+  outline: 2px solid var(--color-acc-ring);
+  outline-offset: 2px;
+}
+.sett .apx .ap-tim {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 38px;
+  border-radius: var(--radius-8);
+  background: var(--color-s1);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+.sett .apx .ap-tile.on .ap-tim {
+  outline: 2px solid var(--color-acc);
+  outline-offset: 2px;
+}
+/* The ring: a circle of the rule's colour; Calm carries a quarter arc of the accent turning slowly, Full a half arc
+   turning at the comet's pace. Off holds still with no arc. Only `transform` moves. */
+.sett .apx .ap-ring {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--color-line);
+}
+.sett .apx .ap-ring.calm {
+  border-top-color: var(--color-acc);
+}
+.sett .apx .ap-ring.full {
+  border-top-color: var(--color-acc);
+  border-right-color: var(--color-acc);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sett .apx .ap-tiles:not(.still) .ap-ring.calm {
+    animation: ap-turn 2.4s linear infinite;
+  }
+  .sett .apx .ap-tiles:not(.still) .ap-ring.full {
+    animation: ap-turn 1.2s linear infinite;
+  }
+}
+@keyframes ap-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.ph .sett .apx .ap-fx .ap-tiles {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ph .sett .apx .ap-tile {
+  width: auto;
+  min-height: 44px;
+  font-size: 13px;
+}
+.ph .sett .apx .ap-tim {
+  width: 100%;
+  height: 48px;
+}
+
+/* ---------- Text (polish 4): a slider with four stops between a small and a large A ---------- */
+.sett .apx .ap-tx {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sett .apx .ap-slide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sett .apx .ap-a {
+  flex: none;
+  color: var(--color-m1);
+  line-height: 1;
+}
+.sett .apx .ap-a.sm {
+  font-size: 11px;
+}
+.sett .apx .ap-a.lg {
+  font-size: 17px;
+}
+.sett .apx .ap-val {
+  width: 56px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  white-space: nowrap;
+}
+.sett .apx .ap-track {
+  position: relative;
+  display: block;
+  width: 180px;
+  height: 24px;
+}
+.sett .apx .ap-range {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+.sett .apx .ap-range:focus-visible {
+  outline: 2px solid var(--color-acc-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-4);
+}
+/* The track is the box's own line (under the stops), so the input draws only its thumb over both. */
+.sett .apx .ap-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--color-acc) 0 var(--p, 0%), var(--color-ctl) var(--p, 0%) 100%);
+}
+.sett .apx .ap-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+.sett .apx .ap-range::-moz-range-track {
+  height: 4px;
+  background: transparent;
+}
+.sett .apx .ap-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-knob-on);
+  box-shadow: 0 0 0 2px var(--color-acc);
+}
+.sett .apx .ap-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-knob-on);
+  box-shadow: 0 0 0 2px var(--color-acc);
+}
+/* The four stops, as small marks on the track (the thumb sits over the chosen one). */
+.sett .apx .ap-stops {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 50%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.sett .apx .ap-stops i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-m2);
+}
+.sett .apx .ap-stops i.on {
+  background: var(--color-acc);
+}
+.sett .apx.txcard .txsample .md pre {
+  margin: 8px 0 0;
+}
+/* A phone: the label and the chosen size's name, then the slider at the card's width, a finger's height. */
+.ph .sett .apx .ap-tx .ap-slide {
+  grid-column: 1 / -1;
+}
+.ph .sett .apx .ap-track {
+  flex: 1 1 auto;
+  width: auto;
+  height: 44px;
+}
+.ph .sett .apx .ap-range::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+}
+.ph .sett .apx .ap-stops {
+  left: 8px;
+  right: 8px;
+}

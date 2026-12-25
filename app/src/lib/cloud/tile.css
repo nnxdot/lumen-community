@@ -1,0 +1,4 @@
+/* Settings' rail: Cloud's tile, in Devices' colour (a computer of hers, beside her devices). Loaded with Settings. */
+.stile.t-cloud {
+  background: var(--color-tile-devices);
+}

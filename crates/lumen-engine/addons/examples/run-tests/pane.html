@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Run tests</title>
+<style>
+  /* The kit draws the fields, keys and code in the theme that is on; this only lays them out. */
+  body { margin: 0; padding: calc(var(--spacing, 4px) * 3); }
+  h1 { margin: 0 0 4px; }
+  .sub { color: var(--color-m1); margin: 0 0 12px; overflow-wrap: anywhere; }
+  label.field { display: block; margin-bottom: 4px; }
+  input#cmd { width: 100%; box-sizing: border-box; font-family: var(--font-mono); }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .row .grow { flex: 1; display: flex; gap: 6px; align-items: center; }
+  .row .grow input { margin: 0; flex: none; }
+  .last { margin-top: 16px; }
+  .last h2 { display: flex; gap: 6px; align-items: center; margin: 0 0 6px; }
+  .ok { color: var(--color-green); }
+  .bad { color: var(--color-red); }
+  pre { max-height: 240px; overflow: auto; }
+  .help { color: var(--color-m2); }
+</style>
+</head>
+<body>
+<h1>Run tests</h1>
+<p class="sub" id="where">Open a thread in a project to set its tests.</p>
+<form id="f" hidden>
+  <label class="field" for="cmd">Test command for this project</label>
+  <input type="text" id="cmd" placeholder="npm test" autocomplete="off" spellcheck="false">
+  <div class="row">
+    <label class="grow"><input type="checkbox" id="off"> Don't run after each turn</label>
+    <button type="submit" class="secondary">Save</button>
+    <button type="button" id="now"><lumen-icon name="play"></lumen-icon>Run now</button>
+  </div>
+  <p class="help">Each run asks you first, the way an agent's command does, at this project's access level.</p>
+</form>
+<p id="say" role="status"></p>
+<div class="last" id="last" hidden>
+  <h2 id="lastHead"></h2>
+  <pre><code id="lastOut"></code></pre>
+</div>
+<script>
+  let here = null;
+  const $ = (id) => document.getElementById(id);
+  function showLast(last) {
+    $("last").hidden = !last;
+    if (!last) return;
+    const head = $("lastHead");
+    head.className = last.ok ? "ok" : "bad";
+    const icon = document.createElement("lumen-icon");
+    icon.setAttribute("name", last.ok ? "circle-check" : "circle-x");
+    head.replaceChildren(icon, document.createTextNode(""));
+    head.lastChild.textContent = (last.ok ? "Passed" : "Failed, exit " + last.exitCode) + " · " + last.cmd + " · " + new Date(last.at).toLocaleTimeString();
+    $("lastOut").textContent = last.output || "(no output)";
+  }
+  async function load() {
+    try {
+      const t = await lumen.thread.current();
+      here = t && t.projectId ? { projectId: t.projectId, threadId: t.id } : null;
+      $("f").hidden = !here;
+      $("where").textContent = here ? "In " + (t.projectName || "this thread's project") : "Open a thread in a project to set its tests.";
+      if (!here) return;
+      const s = await lumen.call("settings", here);
+      $("cmd").value = s.cmd || "";
+      $("off").checked = !!s.off;
+      showLast(s.last);
+    } catch (e) { $("say").textContent = String(e && e.message ? e.message : e); }
+  }
+  $("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { await lumen.call("save", { ...here, cmd: $("cmd").value, off: $("off").checked }); $("say").textContent = "Saved."; }
+    catch (err) { $("say").textContent = String(err && err.message ? err.message : err); }
+  });
+  $("now").addEventListener("click", async () => {
+    $("say").textContent = "Running… (it asks you first)";
+    try {
+      const r = await lumen.call("runNow", here);
+      $("say").textContent = r.why;
+    } catch (err) { $("say").textContent = String(err && err.message ? err.message : err); }
+  });
+  lumen.on("say", (d) => {
+    if (!d || !here || d.threadId !== here.threadId) return;
+    $("say").textContent = d.why || "";
+    if (d.last) showLast(d.last);
+  });
+  lumen.on("thread", load);
+  load();
+</script>
+</body>
+</html>

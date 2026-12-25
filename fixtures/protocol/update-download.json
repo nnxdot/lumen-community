@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "build": 8,
+  "notes": "The composer keeps a draft per thread.",
+  "url": "https://updates.example/app/8/Lumen-Next_0.1.0_amd64.AppImage",
+  "sha256": "9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f",
+  "size": 91234567,
+  "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZQ==",
+  "format": "appimage"
+}

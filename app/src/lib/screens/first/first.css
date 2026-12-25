@@ -1,0 +1,160 @@
+/* The first open (screens/first), loaded with it: the list's quiet word, and the one guide beside it (round 9). Sizes
+   from the list's empty state, the card and the key and value rows. */
+/* 69: Lumen's mark at 40 px above the first open's title. */
+.fmark {
+  margin-bottom: 12px;
+}
+.agents .ag b {
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 0;
+}
+.agents .ag .vs {
+  color: var(--m1);
+  min-width: 0;
+}
+.agents .ag.off b {
+  color: var(--m1);
+}
+.agents .cmd {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.agents .ag .vs {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.agents .ag .stl {
+  margin-right: 0;
+  flex: none;
+}
+
+/* Round 9 (polish10-computer p8): one guide. The list says only what will show there, in the middle of its column;
+   the guide is three numbered steps in one card, each with what it needs, a done one ticked and quiet. */
+.fquiet {
+  min-height: 100%;
+  justify-content: center;
+  padding-bottom: 80px;
+}
+.fquiet span:last-child {
+  max-width: 300px;
+}
+.guide {
+  list-style: none;
+  margin: 6px 0 22px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.guide > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 0 14px;
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--rule);
+}
+.guide > li:first-child {
+  border-top: 0;
+}
+.guide .n {
+  width: 22px;
+  height: 22px;
+  margin-top: -1px;
+  border-radius: 50%;
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  font: 600 12px/22px var(--font-sans);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.guide li.done .n {
+  background: var(--greenbg);
+  color: var(--green);
+}
+.guide .w {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.guide .w > b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.guide li.done .w > b {
+  color: var(--m1);
+}
+.guide .gt {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--m1);
+  overflow-wrap: anywhere;
+}
+.guide .gt .lk {
+  font-size: 13px;
+}
+.guide .gk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 10px;
+}
+.guide .gk .or {
+  color: var(--m2);
+  font-size: 12.5px;
+}
+.guide .gk .dn {
+  color: var(--m2);
+  font-size: 12.5px;
+}
+.guide .agents {
+  margin: 10px 0 0;
+}
+.guide .agents .cmd {
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.guide .agents .cmd .then {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--m2);
+}
+.guide .agents .cmd .lk {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+.guide .agents .fl {
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.guide .agents .cmd .thn {
+  white-space: nowrap;
+}
+/* A phone and a Fold's page: the command and its copy key on one line, what to do with it under them; the two keys
+   of step 3 each a whole line, at a finger's height, and no "or" between lines. */
+.ph .guide > li {
+  padding: 16px 14px 18px;
+  gap: 0 12px;
+}
+.ph .guide .agents .cmd .thn {
+  order: 3;
+  flex-basis: 100%;
+  white-space: normal;
+}
+.ph .guide .gk .btn {
+  flex: 1 1 100%;
+  height: 44px;
+  justify-content: center;
+}
+.ph .guide .gk .or {
+  display: none;
+}

@@ -1,0 +1,40 @@
+{
+  "id": "b-Sc2",
+  "name": "Scout",
+  "face": {
+    "color": "#2563eb",
+    "initials": "SC",
+    "picture": "a-Pk9"
+  },
+  "agentId": "codex",
+  "model": "gpt-5.5",
+  "effort": "high",
+  "brief": "",
+  "access": "acceptEdits",
+  "caps": {
+    "hour": 5,
+    "day": 20
+  },
+  "on": false,
+  "watch": {
+    "scope": "threads",
+    "threadIds": [
+      "t-Zp4mQ1"
+    ],
+    "needs": true,
+    "fails": false,
+    "finishes": true
+  },
+  "threadId": "t-Sc9",
+  "earlier": [
+    "t-Sc8",
+    "t-Sc7"
+  ],
+  "createdAt": 1795000001000,
+  "order": 1,
+  "run": "waiting",
+  "runsHour": 0,
+  "runsDay": 0,
+  "pendingId": "q-7",
+  "unread": true
+}

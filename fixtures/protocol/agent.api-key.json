@@ -1,0 +1,47 @@
+{
+  "id": "pi",
+  "name": "Pi",
+  "mark": "PI",
+  "installed": true,
+  "version": "0.71.0",
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4-5",
+      "name": "Claude Sonnet 4.5",
+      "provider": "Anthropic",
+      "paid": "api"
+    },
+    {
+      "id": "ollama/llama3",
+      "name": "llama3",
+      "provider": "Ollama",
+      "efforts": []
+    }
+  ],
+  "efforts": [
+    "off",
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh"
+  ],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "unasked",
+    "fullAccess": "unasked"
+  },
+  "can": [
+    "steer",
+    "files",
+    "fork",
+    "effort"
+  ],
+  "accessNotes": {
+    "auto": "Pi never asks before it runs a command and has no judge of its own: here it runs commands without asking, as at Full access."
+  },
+  "apiKey": {
+    "name": "ANTHROPIC_API_KEY"
+  }
+}

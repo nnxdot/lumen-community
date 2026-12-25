@@ -1,0 +1,22 @@
+/* Round 18, lane open (docs/reports/R18-OPEN.md): a visual's place while its renderer loads (VisWait.svelte), and the
+   wrapper that keeps each visual's size (display: contents, so it changes nothing in the reply's layout). Quiet: the
+   card's own fill, no motion, no words. */
+.md .visw,
+.md .visw-i {
+  display: contents;
+}
+.md .vis-wait {
+  display: block;
+  border-radius: 18px;
+  background: var(--color-raise);
+}
+.md .vis-wait.vis-math {
+  background: transparent;
+}
+.md .vis-wait-i {
+  color: transparent;
+}
+/* Round 18 (steady): inline math waiting at its drawn width (parts.svelte.ts keepWidth). */
+.md .vis-wait-w {
+  display: inline-block;
+}

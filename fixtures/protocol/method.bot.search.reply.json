@@ -1,0 +1,17 @@
+{
+  "hits": [
+    {
+      "botId": "b-Lm1",
+      "threadId": "t-Lb1",
+      "entryId": "e-u1",
+      "at": 1795000001000,
+      "snippet": "Watch the relay tests and tell me when they pass."
+    },
+    {
+      "botId": "b-Lm1",
+      "file": "notes/relay.md",
+      "at": 1795000000000,
+      "snippet": "The relay tests take about four minutes on build-box."
+    }
+  ]
+}

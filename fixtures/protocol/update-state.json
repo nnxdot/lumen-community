@@ -1,0 +1,16 @@
+{
+  "setUp": true,
+  "carrier": "app",
+  "version": "0.1.0",
+  "build": 7,
+  "auto": true,
+  "first": false,
+  "phase": "ready",
+  "offer": {
+    "version": "0.1.0",
+    "build": 8,
+    "notes": "The composer keeps a draft per thread.",
+    "size": 91234567
+  },
+  "checkedAt": 1795000000000
+}

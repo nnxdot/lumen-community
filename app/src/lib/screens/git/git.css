@@ -1,0 +1,1242 @@
+/* The Repository place (docs/GITHUB.md): a computer's two columns, a Fold's pages and a phone's, the rows, the item
+   pages, the conflict resolver and GitHub's sign-in. Loaded with the place. Every value from UI-RULES.md's scales;
+   colours from the tokens. */
+
+/* ---------- a computer: the lists and the item, in the place of the list and the detail ---------- */
+.gplace {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: var(--list-w) minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+  background: var(--g);
+}
+.gcol {
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--color-ground-list);
+}
+.gright {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--color-ground-detail);
+}
+.glh .lhh {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.glh .pji {
+  margin: 0 2px 0 2px;
+}
+.gpn,
+.gbr {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gpn {
+  flex: 0 1 auto;
+}
+.gbr {
+  flex: 0 1000 auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--m2);
+}
+.gtabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.gtabs > .k {
+  flex: none;
+  white-space: nowrap;
+}
+.gtabs .c {
+  margin-left: 5px;
+  color: inherit;
+  opacity: 0.8;
+  font-size: 12px;
+}
+.gl {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 6px 16px;
+  overscroll-behavior: contain;
+}
+.gseg {
+  padding: 2px 4px 8px;
+  display: flex;
+}
+.gseg .seg3 {
+  flex: none;
+}
+
+/* ---------- a row ---------- */
+.grow {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  row-gap: 1px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 9px;
+  text-align: left;
+  color: var(--tx);
+  margin-bottom: 2px;
+  min-width: 0;
+}
+.grow.k:active {
+  transform: none;
+}
+.grow.on {
+  background: var(--g);
+  box-shadow: var(--shadow-row);
+}
+.gic {
+  grid-row: 1 / span 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--s1);
+  color: var(--m1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gic.cur {
+  color: var(--color-acc-tx);
+  background: var(--color-acc-pale);
+}
+.gic.pr-open,
+.gic.iss-open {
+  color: var(--color-green);
+  background: var(--color-greenbg);
+}
+.gt {
+  font-size: 13.5px;
+  font-weight: 500;
+  min-width: 0;
+  line-height: 18px;
+}
+.gt .mono {
+  font-size: 13px;
+}
+.gs {
+  grid-column: 2;
+  font-size: 12.5px;
+  color: var(--m1);
+  min-width: 0;
+  line-height: 17px;
+}
+.gs .mono {
+  font-size: 12px;
+}
+.gx {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m2);
+  font-size: 12px;
+}
+.gab {
+  font-family: var(--font-mono);
+  gap: 6px;
+}
+.gcm {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--m2);
+  font-size: 12px;
+}
+.gck {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--m2);
+}
+.gck.ck-passing {
+  color: var(--color-green);
+}
+.gck.ck-failing {
+  color: var(--color-red);
+}
+.gck.ck-pending {
+  color: var(--color-amber);
+}
+.gh.ghk {
+  width: 100%;
+  text-align: left;
+}
+.gh.gsh {
+  margin-top: 8px;
+}
+.gh .sp {
+  flex: 1;
+}
+.gh .lk {
+  font-size: 12px;
+}
+.gempty {
+  color: var(--m2);
+  font-size: 13px;
+  padding: 16px 12px;
+  margin: 0;
+  line-height: 1.45;
+}
+.gempty.sm {
+  padding: 6px 12px 10px;
+  font-size: 12.5px;
+}
+.gnote {
+  color: var(--m1);
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 6px 0 10px;
+  padding: 0 4px;
+}
+.gl .gnote {
+  padding: 0 10px;
+}
+.gmore {
+  display: block;
+  margin: 8px auto;
+  font-size: 12.5px;
+}
+
+/* ---------- history: the graph beside each commit ---------- */
+.grow.hrow {
+  grid-template-columns: auto minmax(0, 1fr);
+  height: 52px;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  column-gap: 8px;
+}
+.grow.hrow .gg {
+  grid-row: 1 / span 2;
+  align-self: stretch;
+}
+.hrow .gt {
+  align-self: end;
+}
+.hrow .gs {
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.hrow .gs .grefs {
+  flex-wrap: nowrap;
+  margin-right: 6px;
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+}
+.hrow .gs .gmetat {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gg {
+  display: block;
+  overflow: hidden;
+}
+.gg path {
+  fill: none;
+  stroke: var(--ctl);
+  stroke-width: 1.5;
+}
+.gg path.main {
+  stroke: var(--color-acc);
+  stroke-width: 2;
+}
+.gg circle {
+  fill: var(--g);
+  stroke: var(--m1);
+  stroke-width: 1.5;
+}
+.gg circle.main {
+  fill: var(--color-acc);
+  stroke: var(--color-acc);
+}
+.grow.on .gg circle:not(.main) {
+  fill: var(--g);
+}
+.grefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+.grefs.big {
+  margin: 0 0 12px;
+}
+.gref {
+  font: 600 11px/17px var(--font-sans);
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--s2);
+  color: var(--m1);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.gref.head {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+
+/* ---------- a stopped merge's banner over the lists ---------- */
+.gbanner {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: calc(100% - 4px);
+  margin: 2px 2px 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--color-amberbg);
+  border: 1px solid var(--color-amberline);
+  color: var(--color-amberlab);
+  text-align: left;
+  font-size: 12.5px;
+}
+.gbanner.k:active {
+  transform: none;
+}
+.gbanner .ic {
+  color: var(--color-amber);
+}
+.gbt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 17px;
+}
+.gbt b {
+  font-weight: 600;
+  color: var(--tx);
+}
+.gbk {
+  font-weight: 600;
+  color: var(--color-amber);
+  white-space: nowrap;
+}
+
+/* ---------- an item's page ---------- */
+.gdh .crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--m1);
+  min-width: 0;
+}
+.gdh .crumb > span:last-child {
+  color: var(--tx);
+}
+.gd {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.gright .gd {
+  padding: 22px 28px 40px;
+}
+.gpage {
+  max-width: 760px;
+  min-width: 0;
+}
+.gtitle {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.gtitle.mono {
+  font-size: 18px;
+  font-weight: 600;
+}
+.gnum {
+  color: var(--m2);
+  font-weight: 400;
+}
+.gmeta {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: 12.5px;
+  color: var(--m1);
+  margin: 4px 0 14px;
+  min-width: 0;
+  line-height: 18px;
+}
+.gmeta .mono {
+  font-size: 12px;
+}
+.gmeta > .mono {
+  margin-right: 6px;
+}
+.gmeta {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.gmeta .ell {
+  min-width: 0;
+  white-space: normal;
+}
+.gmeta .stl .ic {
+  margin-right: 3px;
+  vertical-align: -1px;
+}
+.gdesc,
+.gbody {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gkeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  align-items: center;
+}
+.gkeys .sp {
+  flex: 1;
+}
+.gkeys.end {
+  margin: 10px 0 0;
+}
+.gstat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 12.5px;
+  margin: -4px 0 14px;
+}
+.gstat .stl {
+  margin-right: 0;
+}
+.gstat .stl .ic {
+  margin-right: 3px;
+  vertical-align: -1px;
+}
+.gmg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--m1);
+}
+.gmg.bad {
+  color: var(--color-red);
+}
+.gfig {
+  display: flex;
+  gap: 34px;
+  margin: 4px 0 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.gfig div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.gfig dd {
+  margin: 0;
+  font: 600 22px/28px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.gfig dt {
+  font-size: 11.5px;
+  color: var(--m1);
+}
+.gpage .hd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m2);
+  margin: 18px 0 8px;
+}
+.gpage .hd .sp {
+  flex: 1;
+}
+.gpage .hd .ad {
+  color: var(--color-green);
+}
+.gpage .hd .rm {
+  color: var(--color-red);
+}
+.greadme,
+.gbodymd {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.gbodymd {
+  margin: 0 0 16px;
+}
+.gcard,
+.gfiles,
+.gchecks {
+  margin: 0 0 16px;
+}
+.gchecks .kvr .gck {
+  flex: none;
+}
+.gchecks .kvr b {
+  font-weight: 500;
+}
+.gdiffs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gdl .ln > span:first-child,
+.gdl .ln > span:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
+.gnote2 {
+  margin: 4px 12px 6px 106px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.45;
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-sans);
+}
+.gdiffs > .gnote2 {
+  margin-left: 12px;
+}
+.gptab {
+  margin: 4px 0 16px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.gptab .k {
+  white-space: nowrap;
+}
+.gptab .c {
+  margin-left: 5px;
+  color: var(--m2);
+  font-size: 12px;
+}
+
+/* the conversation */
+.gtl {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gte {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--g);
+  min-width: 0;
+}
+.gtw {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  background: var(--color-head);
+  border-radius: 12px 12px 0 0;
+  min-width: 0;
+}
+.gte:not(:has(.gtb)) .gtw {
+  border-radius: 12px;
+}
+.gtw b {
+  font-weight: 600;
+  min-width: 0;
+}
+.gtw .stl {
+  margin-right: 0;
+}
+.gtw .tm,
+.gtc .tm {
+  margin-left: auto;
+  color: var(--m2);
+  font-size: 12px;
+  flex: none;
+}
+.gtv {
+  color: var(--m1);
+}
+.gface {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--s2);
+  color: var(--m1);
+  font: 700 9px/20px var(--font-sans);
+  text-align: center;
+  flex: none;
+}
+.gte .gtb {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.gtc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--m1);
+  padding: 0 12px;
+  min-width: 0;
+}
+.gtc b {
+  font-weight: 500;
+  color: var(--tx);
+}
+.gtc .mono {
+  font-size: 12px;
+}
+.gti {
+  color: var(--m2);
+  display: inline-flex;
+  flex: none;
+}
+.gbox {
+  margin: 6px 0 0;
+}
+.gbox textarea,
+.gfield textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 8px 10px;
+}
+
+/* the conflict resolver */
+.gcf {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 0 0 14px;
+  overflow: hidden;
+  background: var(--g);
+}
+.gcfh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--color-head);
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  min-width: 0;
+}
+.gcfh .sp {
+  flex: 1;
+}
+.gcfh .tm {
+  color: var(--m2);
+  font-size: 12px;
+  flex: none;
+}
+.gcf > .gnote,
+.gcf > .gkeys {
+  padding: 0 12px;
+}
+.gcf > .gnote {
+  margin-top: 10px;
+}
+.gcf > .gkeys {
+  margin: 10px 0 12px;
+}
+.gsame {
+  margin: 0;
+  padding: 6px 12px;
+  font: 12px/18px var(--font-mono);
+  color: var(--m2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gcx {
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.gcxh {
+  font-size: 12px;
+  color: var(--m1);
+  margin-bottom: 6px;
+}
+.gcxh b {
+  font-weight: 600;
+}
+.gsides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.gcf.touch .gsides {
+  grid-template-columns: minmax(0, 1fr);
+}
+.gside {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--g);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gside.on {
+  border: 2px solid var(--color-acc);
+  padding: 7px 9px;
+}
+.gside.k:active {
+  transform: scale(0.985);
+}
+.gsl {
+  font: 600 11px/17px var(--font-sans);
+  color: var(--m1);
+}
+.gside pre {
+  margin: 0;
+  font: 12px/18px var(--font-mono);
+  color: var(--color-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gpick {
+  margin-top: 8px;
+}
+.gcf > .gkeys.end {
+  margin: 10px 0 12px;
+}
+
+/* GitHub's sign-in and the problems of a GitHub list */
+.gprob {
+  margin: 6px 6px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--g);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--m1);
+  line-height: 1.45;
+}
+.gprob p {
+  margin: 0;
+}
+.gprob:has(.gsign) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.gsign {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--g);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.gsign.settings {
+  border: 0;
+  padding: 12px 14px;
+  background: none;
+}
+.gsign p {
+  margin: 0;
+  color: var(--m1);
+}
+.gsh {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--tx);
+}
+.gsok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gsok .ok {
+  color: var(--color-green);
+  flex: none;
+}
+.gcode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--ctl);
+  border-radius: 10px;
+  background: var(--s1);
+}
+.gcode .mono {
+  color: var(--tx);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 28px;
+  user-select: all;
+}
+.gskeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gsmall {
+  font-size: 12px;
+  color: var(--m2);
+  margin: 0;
+  line-height: 1.45;
+}
+.gsmall .mono {
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.gsbad {
+  color: var(--color-red) !important;
+}
+
+/* the dialogs' fields */
+.gfield {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0 8px;
+}
+.gfield > span {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.gfield input {
+  width: 100%;
+}
+.gcheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 6px 0 2px;
+}
+.gsw2 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 8px;
+}
+.gswitch {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  padding: 2px 0;
+}
+.gswitch.k:active {
+  transform: none;
+}
+.gswitch > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gswitch b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.gswitch small {
+  font-size: 12px;
+  color: var(--m1);
+  line-height: 1.4;
+}
+.gswitch.gone {
+  margin: 6px 0 2px;
+}
+.gtick {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: 1.5px solid var(--ctl);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-acc-on);
+  background: var(--g);
+}
+.gtick.on {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+.gtick .ic {
+  stroke-width: 3.2;
+}
+.gmseg {
+  margin: 6px 0 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .grow:not(.on):hover {
+    background: var(--hov);
+  }
+  .gside:not(.on):hover {
+    border-color: var(--ctl);
+  }
+  .gbanner:hover {
+    border-color: var(--color-amber);
+  }
+}
+
+/* ---------- a phone, and a Fold's pages ---------- */
+.ph .gptabs {
+  margin: 4px 0 0;
+}
+.ph .gl.plist {
+  top: calc(var(--sat) + 104px);
+  padding: 4px 12px calc(24px + var(--sab, 0px));
+}
+.ph .gseg {
+  padding: 6px 0 8px;
+}
+.ph .gseg .seg3 .k {
+  min-height: 34px;
+}
+.ph .grow {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 11px 4px;
+  border-radius: 12px;
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ph .grow.on {
+  background: var(--sel);
+  box-shadow: none;
+}
+.ph .gic {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+.ph .gt {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 21px;
+}
+.ph .gs {
+  font-size: 14px;
+  line-height: 19px;
+}
+.ph .grow.hrow {
+  grid-template-columns: auto minmax(0, 1fr);
+  height: 64px;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  border-radius: 0;
+}
+.ph .gphk {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 4px 0 10px;
+}
+.ph .gphk .btn,
+.ph .gd .btn {
+  height: 44px;
+  font-size: 15px;
+  border-radius: 22px;
+  padding: 0 16px;
+}
+.ph .gbanner {
+  font-size: 14px;
+  padding: 11px 14px;
+  margin: 4px 0 10px;
+  width: 100%;
+}
+.ph .gh {
+  padding: 14px 4px 6px;
+  font-size: 13px;
+}
+.ph .gh.ghk {
+  min-height: 44px;
+}
+.ph .gd.pdet {
+  padding: 8px 20px calc(40px + var(--sab, 0px));
+}
+.ph .gtitle {
+  font-size: 22px;
+  line-height: 28px;
+}
+.ph .gmeta,
+.ph .gstat {
+  font-size: 14px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.ph .gmeta .ell {
+  white-space: normal;
+}
+.ph .gfig {
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.ph .gdesc,
+.ph .gbody,
+.ph .greadme,
+.ph .gbodymd,
+.ph .gte .gtb {
+  font-size: 15px;
+}
+.ph .gbox textarea {
+  font-size: 16px;
+}
+.ph .gtw,
+.ph .gtc {
+  font-size: 14px;
+}
+.ph .gnote2 {
+  margin-left: 12px;
+}
+.ph .gcode .mono {
+  font-size: 26px;
+}
+.ph .gside {
+  padding: 10px 12px;
+}
+.ph .gside.on {
+  padding: 9px 11px;
+}
+.ph .gsign {
+  font-size: 15px;
+}
+.fd .gfoldt,
+.ph .gfoldt {
+  text-align: left;
+}
+.ph .gpg {
+  position: absolute;
+  inset: 0;
+}
+.fd .gfold {
+  display: contents;
+}
+.glast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--m1);
+  margin: 0 0 16px;
+  min-width: 0;
+}
+.glast .ell {
+  min-width: 0;
+  color: var(--tx);
+}
+.glast .tm {
+  margin-left: auto;
+  flex: none;
+  color: var(--m2);
+  font-size: 12px;
+}
+.grbsp {
+  width: 40px;
+  flex: none;
+}
+.glist {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 0 0 16px;
+  overflow: hidden;
+  background: var(--g);
+}
+.glr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  min-height: 36px;
+  font-size: 12.5px;
+  min-width: 0;
+}
+.glr + .glr {
+  border-top: 1px solid var(--rule);
+}
+.glr > .ic {
+  color: var(--m2);
+  flex: none;
+}
+.glr .gcn {
+  flex: 1;
+  min-width: 0;
+}
+.glr .gcn b {
+  font-weight: 500;
+}
+.glr .tm {
+  color: var(--m2);
+  font-size: 12px;
+}
+.glr .gcs {
+  flex: none;
+}
+.ph .glr {
+  min-height: 44px;
+  font-size: 14px;
+}
+/* A finger's sizes: keys 44 px, segments with a hit box of 44 px round their 34 px drawing. */
+.ph .gsign .btn {
+  height: 44px;
+  font-size: 15px;
+  border-radius: 22px;
+  padding: 0 16px;
+}
+.ph .gsh {
+  font-size: 15.5px;
+}
+.ph .gcode .ib {
+  width: 44px;
+  height: 44px;
+}
+.ph .gd .seg3 .k,
+.ph .gl .seg3 .k {
+  min-height: 34px;
+  position: relative;
+}
+.ph .gd .seg3 .k::after,
+.ph .gl .seg3 .k::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+.gpage .gnote {
+  padding: 0;
+}
+.glsp {
+  width: 28px;
+  flex: none;
+}
+
+/* Round 26 (lane review, Sam's 57): a commit's or a pull request's long lines scroll sideways together, as the
+   review's do (review.css, .dx): the rows as wide as the longest (a grid's one column), the numbers and the sign held
+   at the left on their line's ground; a hunk's head, a note and the lines left stay the width of the view. */
+.gdl {
+  --dxbg: var(--color-ground-detail);
+  display: grid;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  container-type: inline-size;
+  scrollbar-width: thin;
+}
+.ph .gdl {
+  --dxbg: var(--color-g);
+}
+.gdl > .ln:not(.hunk) {
+  min-width: max-content;
+}
+.gdl > .ln:not(.hunk) code {
+  overflow: visible;
+  text-overflow: clip;
+  padding-right: 12px;
+}
+.gdl > .ln.hunk,
+.gdl > .nolines {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  width: 100cqw;
+}
+.gdl > .gnote2 {
+  --gm: 106px;
+  position: sticky;
+  left: var(--gm);
+  z-index: 2;
+  width: calc(100cqw - var(--gm) - 12px);
+}
+.ph .gdl > .gnote2 {
+  --gm: 12px;
+}
+.gdl > .ln:not(.hunk) > :nth-child(-n + 3) {
+  position: sticky;
+  z-index: 1;
+  background: var(--dxbg);
+}
+.gdl > .ln:not(.hunk) > :nth-child(1) {
+  left: 0;
+}
+.gdl > .ln {
+  --c1: 46px;
+  --c2: 46px;
+}
+.ph .gdl > .ln {
+  --c1: 0px;
+  --c2: 58px;
+}
+.ph .gdl > .ln.del {
+  --c1: 58px;
+  --c2: 0px;
+}
+.gdl > .ln:not(.hunk) > :nth-child(2) {
+  left: var(--c1);
+}
+.gdl > .ln:not(.hunk) > :nth-child(3) {
+  left: calc(var(--c1) + var(--c2));
+}
+.gdl > .ln.add > :nth-child(-n + 3) {
+  background: linear-gradient(var(--color-dadd), var(--color-dadd)), var(--dxbg);
+}
+.gdl > .ln.del > :nth-child(-n + 3) {
+  background: linear-gradient(var(--color-ddel), var(--color-ddel)), var(--dxbg);
+}

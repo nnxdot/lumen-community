@@ -1,0 +1,155 @@
+/* Settings → Account (docs/ACCOUNT.md). Only the account's own pieces: rows, cards, buttons and switches are
+   Settings' own (settings.css). Colours are the app's tokens. */
+.sett .acct .awhat {
+  margin-top: 0;
+  line-height: 1.5;
+}
+.sett .acct .aprob {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--tx);
+}
+.sett .acct .aprob svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--amber);
+}
+/* The code to type at the provider: large, spaced, one line, selectable. */
+.sett .acct .acode {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 12px 10px;
+}
+.sett .acct .acode .code {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--tx);
+  user-select: all;
+}
+.sett .acct .wait {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.sett .acct .who {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tx);
+  font-weight: 600;
+}
+.sett .acct .srow:has(.who) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sett .acct .sl small {
+  display: block;
+  color: var(--m1);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+/* A computer as found, and a request for a code: the words, then their keys. */
+.sett .acct .acomp,
+.sett .acct .aask {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+  font-size: 13px;
+}
+.sett .acct .acomp:first-child,
+.sett .acct .aask:first-child {
+  border-top: 0;
+}
+.sett .acct .aat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.sett .acct .aat b {
+  font-weight: 600;
+  color: var(--tx);
+}
+.sett .acct .aat small {
+  color: var(--m1);
+  font-size: 12px;
+}
+.sett .acct .acomp.locked .aat b {
+  color: var(--m2);
+}
+.sett .acct .akeys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.sett .acct .acodes {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--tx);
+}
+.sett .acct .cpill.ok {
+  color: var(--green);
+  background: var(--greenbg);
+}
+.sett .acct .afoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  align-items: center;
+}
+.sett .acct .afoot .sp {
+  flex: 1;
+}
+/* A phone: a request's keys go under its words. */
+@media (max-width: 560px) {
+  .sett .acct .aask {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sett .acct .aask .akeys {
+    justify-content: flex-end;
+  }
+}
+/* A line of words in a card: what it is, then a smaller line under it. */
+.sett .acct .aline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  min-width: 0;
+  font-size: 13px;
+}
+.sett .acct .aline b {
+  font-weight: 500;
+  color: var(--tx);
+}
+.sett .acct .aline small {
+  color: var(--m1);
+  font-size: 12px;
+}
+.sett .acct .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sett .acct .swt b {
+  font-weight: 500;
+  color: var(--tx);
+  font-size: 13px;
+}
+.sett .acct .swt span {
+  color: var(--m1);
+  font-size: 12.5px;
+}

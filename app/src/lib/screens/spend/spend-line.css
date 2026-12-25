@@ -1,0 +1,67 @@
+/* The line over the message box (lane spend; THREAD-24, and why turns wait at a spent budget): loaded with it
+   (state/lazy.svelte.ts SendCostPart), not with the thread. */
+
+/* ---------- the line over the message box (THREAD-24), drawn above the box as the fresh strip is ---------- */
+.bmh:has(> .scost) {
+  display: flex;
+  flex-direction: column;
+}
+.bmh > .scost {
+  order: -1;
+  flex: none;
+}
+.bmh:has(> .scost) > .comp,
+.bmh:has(> .scost) > .chint {
+  width: 100%;
+}
+.scost {
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto 6px;
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--m1);
+  box-sizing: border-box;
+}
+.scost.scstop {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px 10px 8px 12px;
+  border: 1px solid var(--color-amberline);
+  border-radius: 12px;
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+  font-size: 12.5px;
+  line-height: 17px;
+}
+.scost.scstop .ic {
+  flex: none;
+  margin-top: 1px;
+}
+.scost.scstop span {
+  flex: 1;
+  min-width: 0;
+}
+.scost.scstop .lk {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-amberlab);
+}
+.ph .scost.scstop {
+  font-size: 14px;
+  line-height: 19px;
+  margin-bottom: 8px;
+}
+.ph .scost.scstop .lk {
+  font-size: 14px;
+  position: relative;
+}
+.ph .scost.scstop .lk::after {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
+

@@ -1,0 +1,25 @@
+{
+  "examples": [
+    {
+      "id": "standup",
+      "name": "Standup",
+      "version": "1.0.0",
+      "description": "Writes today's standup.",
+      "author": "Lumen",
+      "licence": "MIT",
+      "parts": [
+        {
+          "kind": "command",
+          "id": "standup",
+          "name": "standup",
+          "handler": "standup",
+          "active": true
+        }
+      ],
+      "asked": {
+        "threads": "read"
+      },
+      "installed": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "use": {
+    "on": false,
+    "never": [
+      {
+        "name": "Passwords",
+        "bundleId": "com.apple.Passwords"
+      }
+    ]
+  },
+  "perms": {
+    "accessibility": "notNeeded",
+    "screen": "notNeeded"
+  },
+  "driver": {
+    "present": false,
+    "running": false
+  }
+}

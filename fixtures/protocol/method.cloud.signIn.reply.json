@@ -1,0 +1,3 @@
+{
+  "address": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=c5b97259-c658-43bb-8456-00768623f53c&response_type=code&redirect_uri=http%3A%2F%2Flocalhost%3A53117"
+}

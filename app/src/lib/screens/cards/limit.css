@@ -1,0 +1,34 @@
+/* Item 99 (her pick B): the limit's row (LimitLine.svelte). Round 28 (item 100 B): the row's parts are the end card's
+   (endcard/endcard.css); what stays here is Move to's menu. Theme tokens only. */
+
+/* Move to's menu: each agent with what it has left. */
+.pop.limpop {
+  min-width: 260px;
+  max-width: min(320px, calc(100vw - 16px));
+}
+.pop.limpop .limhd {
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 10) calc(var(--spacing) * 2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-m2);
+}
+.pop.limpop .limleft {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-m2);
+}
+.pop.limpop .limleft.mtx-ok {
+  color: var(--color-green);
+}
+.pop.limpop .limleft.mtx-mid {
+  color: var(--color-amber);
+}
+.pop.limpop .limleft.mtx-low {
+  color: var(--color-red);
+}
+.pop.limpop .limnone {
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 10);
+  color: var(--color-m1);
+  font-size: 12.5px;
+}

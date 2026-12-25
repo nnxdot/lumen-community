@@ -1,0 +1,75 @@
+{
+  "bots": [
+    {
+      "id": "b-Lm1",
+      "name": "Lumi",
+      "face": {
+        "color": "#7c3aed",
+        "initials": "L"
+      },
+      "agentId": "claude",
+      "brief": "You are Lumi, my helper in Lumen. Keep it short.",
+      "access": "plan",
+      "caps": {
+        "hour": 10,
+        "day": 60
+      },
+      "on": true,
+      "watch": {
+        "scope": "all",
+        "needs": true,
+        "fails": true,
+        "finishes": false,
+        "limitPct": 80
+      },
+      "threadId": "t-Lb1",
+      "lumi": true,
+      "createdAt": 1795000000000,
+      "order": 0,
+      "run": "idle",
+      "runsHour": 1,
+      "runsDay": 4
+    },
+    {
+      "id": "b-Sc2",
+      "name": "Scout",
+      "face": {
+        "color": "#2563eb",
+        "initials": "SC",
+        "picture": "a-Pk9"
+      },
+      "agentId": "codex",
+      "model": "gpt-5.5",
+      "effort": "high",
+      "brief": "",
+      "access": "acceptEdits",
+      "caps": {
+        "hour": 5,
+        "day": 20
+      },
+      "on": false,
+      "watch": {
+        "scope": "threads",
+        "threadIds": [
+          "t-Zp4mQ1"
+        ],
+        "needs": true,
+        "fails": false,
+        "finishes": true
+      },
+      "threadId": "t-Sc9",
+      "earlier": [
+        "t-Sc8",
+        "t-Sc7"
+      ],
+      "createdAt": 1795000001000,
+      "order": 1,
+      "run": "waiting",
+      "runsHour": 0,
+      "runsDay": 0,
+      "pendingId": "q-7",
+      "unread": true
+    }
+  ],
+  "paused": false
+}

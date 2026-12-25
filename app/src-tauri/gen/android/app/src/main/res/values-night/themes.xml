@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The system is dark: the app's theme is dark too, so the web view tells the page prefers-color-scheme: dark
+         (Match the system, polish 26) and the window before the page draws is the dark theme's ground. The page puts
+         the person's own choice on the bars and the window as soon as it starts (MainActivity.paintBars). -->
+    <style name="Theme.lumen_next" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/lumen_dark_ground</item>
+    </style>
+</resources>

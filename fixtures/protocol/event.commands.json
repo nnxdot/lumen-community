@@ -1,0 +1,18 @@
+{
+  "event": "commands",
+  "seq": 523,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "commands": [
+      {
+        "name": "compact",
+        "description": "Clear the conversation but keep a summary",
+        "source": "agent"
+      },
+      {
+        "name": "fork",
+        "source": "lumen"
+      }
+    ]
+  }
+}

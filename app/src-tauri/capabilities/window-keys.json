@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "window-keys",
+  "description": "On Windows and Linux, where the window has no system title bar: the window's own keys at the top right of the detail column's bar (minimize, maximize or restore, close) and the maximized state they show. Close asks the window to close, as the system's key would; the shell decides what closing does. Moving the window by its bars and double-clicking them are in main.json.",
+  "platforms": [
+    "windows",
+    "linux"
+  ],
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-close"
+  ]
+}

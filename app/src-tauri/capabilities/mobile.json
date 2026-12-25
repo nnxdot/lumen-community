@@ -1,0 +1,38 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "mobile",
+  "description": "On a phone: the app's own commands, the camera for reading a pairing code, links opened in the browser, and the shell's lumen://open event (a tapped notice, NOTIFY.md). No folder picker, no window controls.",
+  "platforms": [
+    "android",
+    "iOS"
+  ],
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "barcode-scanner:allow-scan",
+    "barcode-scanner:allow-cancel",
+    "barcode-scanner:allow-check-permissions",
+    "barcode-scanner:allow-request-permissions",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://*"
+        },
+        {
+          "url": "http://*"
+        },
+        {
+          "url": "geo:*"
+        },
+        {
+          "url": "https://github.com/login/device*",
+          "app": "inAppBrowser"
+        }
+      ]
+    }
+  ]
+}

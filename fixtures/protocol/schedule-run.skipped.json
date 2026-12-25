@@ -1,0 +1,10 @@
+{
+  "id": "sr-a3",
+  "scheduleId": "sc-n1",
+  "dueAt": 1795514400000,
+  "at": 1795514400000,
+  "state": "skipped",
+  "why": "overlap",
+  "count": 3,
+  "endedAt": 1795514400000
+}

@@ -1,0 +1,114 @@
+{
+  "ready": "yes",
+  "relay": true,
+  "providers": [
+    {
+      "provider": "hetzner",
+      "token": true
+    },
+    {
+      "provider": "digitalocean",
+      "token": false
+    }
+  ],
+  "servers": [
+    {
+      "id": "c_7k2m9q",
+      "provider": "hetzner",
+      "name": "lumen-ab12cd",
+      "size": {
+        "id": "cx33",
+        "cpus": 4,
+        "memoryGb": 8.0,
+        "diskGb": 80,
+        "monthly": {
+          "amount": 8.09,
+          "currency": "EUR"
+        },
+        "places": [
+          "fsn1",
+          "nbg1",
+          "hel1"
+        ],
+        "suggested": true
+      },
+      "place": {
+        "id": "fsn1",
+        "name": "Falkenstein, DE"
+      },
+      "askedAt": 1795000000000,
+      "runningAt": 1795000050000,
+      "joinedAt": 1795000300000,
+      "stage": "joined",
+      "power": "on",
+      "member": "s_9f3k",
+      "machineId": "m_4hq2"
+    },
+    {
+      "id": "c_2p8w1x",
+      "provider": "digitalocean",
+      "name": "lumen-qq7r3t",
+      "size": {
+        "id": "s-2vcpu-4gb",
+        "cpus": 2,
+        "memoryGb": 4.0,
+        "diskGb": 80,
+        "monthly": {
+          "amount": 24.0,
+          "currency": "USD"
+        },
+        "places": [
+          "fra1",
+          "ams3"
+        ]
+      },
+      "place": {
+        "id": "fra1",
+        "name": "Frankfurt 1"
+      },
+      "askedAt": 1795000400000,
+      "stage": "setting-up",
+      "power": "on",
+      "runningAt": 1795000460000,
+      "busy": "off"
+    },
+    {
+      "id": "c_5n0z4r",
+      "provider": "hetzner",
+      "name": "lumen-zz0000",
+      "size": {
+        "id": "cx33",
+        "cpus": 4,
+        "memoryGb": 8.0,
+        "diskGb": 80,
+        "monthly": {
+          "amount": 8.09,
+          "currency": "EUR"
+        },
+        "places": [
+          "fsn1",
+          "nbg1",
+          "hel1"
+        ],
+        "suggested": true
+      },
+      "place": {
+        "id": "fsn1",
+        "name": "Falkenstein, DE"
+      },
+      "askedAt": 1795000000000,
+      "stage": "failed",
+      "problem": "It hasn't joined in 30 minutes. Delete it, and try again."
+    }
+  ],
+  "others": [
+    {
+      "provider": "hetzner",
+      "providerId": "60412237",
+      "name": "lumen-old111",
+      "size": "cx23",
+      "place": "Nuremberg, DE",
+      "createdAt": 1794000000000
+    }
+  ]
+}

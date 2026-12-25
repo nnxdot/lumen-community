@@ -1,0 +1,57 @@
+{
+  "entries": [
+    {
+      "id": "rmv-statement-id-base64url-aaaaaaaaaaaaaaaaaaa",
+      "at": 1764000300000,
+      "kind": "remove",
+      "member": {
+        "id": "s-Old7Phone2",
+        "name": "Old phone",
+        "kind": "device"
+      },
+      "by": {
+        "id": "s-Mac3Q",
+        "name": "Sam's Mac",
+        "kind": "computer"
+      },
+      "heard": {
+        "yes": [
+          "s-Mac3Q"
+        ],
+        "notYet": [
+          "s-Cake9PC"
+        ]
+      }
+    },
+    {
+      "id": "add-statement-id-base64url-aaaaaaaaaaaaaaaaaaa",
+      "at": 1764000200000,
+      "kind": "add",
+      "member": {
+        "id": "s-Kq2Vt8Lm4Xz9",
+        "name": "Pixel 9",
+        "kind": "device"
+      },
+      "by": {
+        "id": "s-Fold4u2Wq9",
+        "name": "Sam's Fold",
+        "kind": "device"
+      }
+    },
+    {
+      "id": "name-statement-id-base64url-aaaaaaaaaaaaaaaaaa",
+      "at": 1764000100000,
+      "kind": "name",
+      "member": {
+        "id": "s-Cake9PC",
+        "name": "workpc",
+        "kind": "computer"
+      },
+      "by": {
+        "id": "s-Cake9PC",
+        "name": "workpc",
+        "kind": "computer"
+      }
+    }
+  ]
+}

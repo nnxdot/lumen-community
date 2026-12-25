@@ -1,0 +1,18 @@
+{
+  "threadId": "t-Zp4mQ1",
+  "comments": [
+    {
+      "path": "src/upload.ts",
+      "line": 11,
+      "side": "new",
+      "text": "Why await here?"
+    },
+    {
+      "path": "src/upload.ts",
+      "line": 11,
+      "side": "old",
+      "text": "This was the race."
+    }
+  ],
+  "note": "Otherwise good."
+}

@@ -1,0 +1,24 @@
+/* THEMES.md: what a theme sets that is not a colour, read from the root (lib/theme/look.ts puts it there; a theme's
+   own values come in its stylesheet, `<style id="lumen-look">`, which wins over these defaults). The contract the
+   phosphor and background lanes read: data-mode, data-look-icons, -material, -motion, -rules, -title-case, -density;
+   --radius-scale, --font-body, --font-mono (Tailwind's own token), --font-title. */
+:root {
+  --radius-scale: 1;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-title: var(--font-body);
+}
+/* Density: every spacing utility is a multiple of --spacing (app.css), so the whole app tightens or opens up by it. */
+:root[data-look-density='compact'] {
+  --spacing: 0.875px;
+}
+:root[data-look-density='roomy'] {
+  --spacing: 1.125px;
+}
+/* shape.radius 0: square corners everywhere, the corners written in pixels in a stylesheet too (the radius tokens
+   follow --radius-scale for anything between). */
+/* (The reset key keeps its own corners: reset.css.) */
+:root[data-look-square] *:not(.lumen-reset-key, .lumen-reset-float),
+:root[data-look-square] *::before,
+:root[data-look-square] *::after {
+  border-radius: 0 !important;
+}

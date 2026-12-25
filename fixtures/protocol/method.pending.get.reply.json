@@ -1,0 +1,17 @@
+{
+  "pending": {
+    "type": "request",
+    "id": "q-8sKw2",
+    "threadId": "t-Zp4mQ1",
+    "at": 1795000009000,
+    "tool": "run",
+    "command": "rm -rf build && npm run build",
+    "cwd": "C:\\Users\\dev\\code\\lumen",
+    "reason": "Rebuild from clean to check the fix",
+    "scopes": [
+      "once",
+      "thread",
+      "project"
+    ]
+  }
+}

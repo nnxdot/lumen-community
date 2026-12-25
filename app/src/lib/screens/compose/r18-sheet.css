@@ -1,0 +1,23 @@
+/* Round 18 (lane sheet, polish ideas 7 and 8). The model menu (ModelMenu.svelte): one heading per kind of plan, the
+   maker as a quiet word at the row's right instead of a heading of its own, so a row is one line: 44 px to a finger
+   (compose.css, phone.css), 30 px on a computer, with no heading between most of them. */
+.pop.mmenu .pi .mmk {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+/* The kind of plan's heading reads as the list's one heading: a little more room above it than a row's. */
+.pop.mmenu .pgh.mpaid {
+  padding-top: 12px;
+}
+.pop.mmenu [data-mscroll] > .pgh.mpaid:first-child,
+.pop.mmenu .mfind + .pgh.mpaid {
+  padding-top: 6px;
+}
+/* Effort's Auto: the model's own effort, the first segment (marked as any level is). */
+.pop.mmenu.r18 .msk[data-auto] {
+  flex: 1 1 0;
+}

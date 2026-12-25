@@ -1,0 +1,7 @@
+{
+  "paths": [
+    "src/upload.ts",
+    "src/upload.test.ts",
+    "docs/uploads.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "notify",
+  "description": "Where the notification plugin runs (not a Mac, docs/NOTIFY.md): the one thing its own page script asks, whether notices are allowed. The shell shows notices from Rust; the page sends none.",
+  "platforms": [
+    "windows",
+    "linux",
+    "android"
+  ],
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "notification:allow-is-permission-granted"
+  ]
+}

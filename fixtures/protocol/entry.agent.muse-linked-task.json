@@ -1,0 +1,34 @@
+{
+  "type": "agent",
+  "id": "e-mu1",
+  "at": 1795000000500,
+  "agentId": "muse",
+  "state": "done",
+  "text": "Fixed.",
+  "steps": [
+    {
+      "id": "task-task-9",
+      "kind": "agent",
+      "state": "ok",
+      "startedAt": 1795000000700,
+      "ms": 900,
+      "title": "Check the docs"
+    },
+    {
+      "id": "task-9_k1",
+      "kind": "read",
+      "state": "ok",
+      "startedAt": 1795000000800,
+      "ms": 10,
+      "path": "README.md",
+      "parent": "task-task-9"
+    }
+  ],
+  "workedMs": 2000,
+  "spent": {
+    "input": 1000,
+    "output": 150,
+    "cacheRead": 300,
+    "costUsd": 0.0125
+  }
+}

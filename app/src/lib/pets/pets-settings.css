@@ -1,0 +1,141 @@
+/* Round 24, lane pets: Settings → Appearance → Composer pet, and the Import and Draw sheets. Tokens only; the tiles
+   are Motion's own (`.ap-tile`, appearance-r23s.css), so the pets read as one row of the same card. */
+.sett .apx .petrow {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 10px;
+}
+.sett .apx .pet-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  min-width: 0;
+}
+.sett .apx .pet-tile .ap-tn {
+  max-width: 58px;
+}
+.sett .apx .pet-none {
+  display: grid;
+  place-items: center;
+  color: var(--color-m2);
+}
+.sett .apx .pet-own {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.sett .apx .pet-own .btn {
+  max-width: 100%;
+  min-width: 0;
+}
+.sett .apx .pet-note,
+.petimp .pet-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.sett .apx .petside {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ph .sett .apx .pet-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ph .sett .apx .pet-tile {
+  width: auto;
+  min-height: 44px;
+  font-size: 13px;
+}
+.ph .sett .apx .pet-tile .ap-tn {
+  max-width: 100%;
+}
+.ph .sett .apx .pet-tile .ap-tim {
+  width: 100%;
+  height: 52px;
+}
+.ph .sett .apx .pet-own .btn {
+  min-height: 44px;
+}
+
+/* The sheets. */
+.petimp {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.petimp .pet-help {
+  margin: 0;
+  color: var(--color-m1);
+}
+.petimp .pet-keys,
+.petimp .pet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.petimp .pet-foot {
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+.petimp .pet-err {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-red);
+  overflow-wrap: anywhere;
+}
+.petimp .pet-layout {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.petimp .pet-moods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.petimp .pet-mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  min-width: 0;
+  border-radius: var(--radius-8);
+  background: var(--color-s1);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+.petimp .pet-ml {
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.petimp .pet-step {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  color: var(--color-m2);
+}
+.petimp .pet-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.petimp .pet-name .field {
+  width: 100%;
+  min-width: 0;
+}
+.petimp .pet-words textarea {
+  resize: vertical;
+  font: inherit;
+}
+/* "Drawn by" lines up with the fields above it. */
+.petimp .srow.pkrow {
+  padding-inline: 0;
+  border-top: 0;
+}

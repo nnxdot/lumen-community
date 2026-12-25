@@ -1,0 +1,14 @@
+{
+  "type": "notice",
+  "id": "e-n10",
+  "at": 1795000008000,
+  "notice": "bot-watch",
+  "bot": {
+    "botId": "b-Lm1",
+    "kind": "needs",
+    "threadId": "t-Zp4mQ1",
+    "title": "Fix the flaky upload test",
+    "text": "rm -rf build && npm run build",
+    "agentId": "claude"
+  }
+}

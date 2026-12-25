@@ -1,0 +1,11 @@
+{
+  "agentId": "claude",
+  "readable": true,
+  "windows": [
+    {
+      "name": "decade",
+      "usedPct": 3
+    }
+  ],
+  "readAt": 1794999880000
+}

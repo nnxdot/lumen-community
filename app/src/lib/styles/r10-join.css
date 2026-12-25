@@ -1,0 +1,32 @@
+/* Round 10, the join (docs/reports/R10-JOIN.md): where the list's half and the thread's half of the locked screen meet.
+   Only the chosen row carries the soft fill at rest (the ink at 8%); a row under the pointer a lighter one (4%), so a
+   hovered row never reads as a second chosen one. A row on a computer that can't be reached keeps its muted title and
+   its "Offline" (devices/far.css) but not a ground of its own, which on the locked list read as chosen. */
+.lst .irw[data-far] .ir.r10:not(.sel):not(.pk9) {
+  background: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* As heavy as the far row's rule above, and after it, so a far row lights under the pointer too. */
+  .lst .irw .ir.r10:not(.sel):not(.pk9):hover {
+    background: color-mix(in srgb, var(--color-tx) 4%, transparent);
+  }
+  .lst .ir.r10.sel:not(.pk9):hover {
+    background: var(--color-raise);
+  }
+}
+
+/* Codex's mark is a white tile (static/agents/, used unchanged): on a computer's light grounds the tile met the ground
+   and only its pale glyph showed. The tile gets an edge that reads (the ink at 30%, about 2:1 on the list's ground, as
+   a mark's edge needs, not text's 4.5:1) wherever a computer shows it: the list's rows, its foot, its pop-ups, the
+   thread's column and the message box. A phone and the Fold are not touched. */
+:root:not([data-theme='dark']) body .win.noside img.agi[src$='/codex.svg'],
+:root:not([data-theme='dark']) body .pl-pop img.agi[src$='/codex.svg'] {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-tx) 30%, transparent);
+}
+
+/* The usage card stands 8 px over the foot's rule, as usage-open.png has it (14 px over its key; a pop-up above a
+   key stands 8 px over the key, which left the card 2 px off the rule). The machines list keeps the 8 over its key. */
+.pl-usepop.pl-pop {
+  margin-bottom: 6px;
+}

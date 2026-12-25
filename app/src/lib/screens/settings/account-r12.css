@@ -1,0 +1,187 @@
+/* r12-settings: Settings → Account, calm. A reading width; the signed-out and the signed-in states both open on a
+   face (40 px, round) beside or above who it is; one main key; the rest quiet words. Values from UI-RULES.md's scales;
+   colours from the tokens. */
+.sett .acct.ac12 {
+  max-width: 560px;
+}
+.sett .ac12 .acface {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--color-tile-account);
+  color: var(--color-on-fill);
+  font-size: 16px;
+  font-weight: 600;
+}
+.sett .ac12 .acface.off {
+  background: var(--color-key-soft);
+  color: var(--color-m1);
+}
+/* Signed out: the face, "Not signed in", one line, the key, then the promise and two disclosures. */
+.sett .ac12 .acout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 6px;
+}
+.sett .ac12 .acout .hd {
+  margin: 12px 0 2px;
+  font-size: 15px;
+  color: var(--color-tx);
+}
+.sett .ac12 .aclead {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-tx);
+  max-width: 52ch;
+}
+.sett .ac12 .ackeys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.sett .ac12 .acsmall {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-m1);
+  max-width: 60ch;
+  overflow-wrap: anywhere;
+}
+.sett .ac12 .acprob {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-tx);
+  max-width: 60ch;
+}
+.sett .ac12 .acprob svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-amber);
+}
+.sett .ac12 .acmore {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-rule);
+  align-self: stretch;
+}
+.sett .ac12 .acdisc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.sett .ac12 .acdisc[aria-expanded='true'] {
+  color: var(--color-tx);
+}
+.sett .ac12 .acwhat {
+  margin: -4px 0 0 18px;
+}
+.sett .ac12 .acadv {
+  align-self: stretch;
+  margin: -4px 0 0 18px;
+  max-width: 420px;
+}
+.sett .ac12 .acadv .lab {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-m2);
+  margin: 0 0 6px;
+}
+.sett .ac12 .acadv .field {
+  width: 100%;
+}
+.sett .ac12 .acadv .acsmall {
+  margin-top: 6px;
+}
+/* The code step: the code alone in its box, then its two keys, then the wait. */
+.sett .ac12 .acstep {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sett .ac12 .acstep > .hd {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--color-tx);
+}
+.sett .ac12 .acodebox {
+  margin-top: 14px;
+  padding: 14px 22px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-12);
+  background: var(--color-pop);
+}
+.sett .ac12 .acodebox .code {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-tx);
+  user-select: all;
+}
+.sett .ac12 .acwait {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.sett .ac12 .acwait .acspin {
+  display: inline-flex;
+  color: var(--color-m1);
+}
+.sett .ac12 .acstep .acsmall {
+  margin-top: 4px;
+}
+.sett .ac12 .acstep .ackeys:last-child {
+  margin-top: 14px;
+}
+/* Signed in: who, with Sign out at the right. */
+.sett .ac12 .acwho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+.sett .ac12 .acwho .aat b {
+  font-size: 14px;
+}
+.sett .ac12 .acomps .fl.sw {
+  border-bottom: 1px solid var(--color-rule);
+}
+.sett .ac12 .acomps .fl.sw + .acomp {
+  border-top: 0;
+}
+.sett .ac12 .acfoot {
+  gap: 20px;
+  margin-top: 20px;
+  padding-left: 2px;
+}
+.sett .ac12 .acfoot .lk {
+  font-size: 12.5px;
+}
+/* A phone and a Fold: the keys a finger's height, the code's box as wide as the page allows. */
+.ph .sett .ac12 .ackeys .btn,
+.fd .sett .ac12 .ackeys .btn {
+  height: 44px;
+}

@@ -1,0 +1,42 @@
+{
+  "status": "SUCCESS",
+  "command": {
+    "name": "usage",
+    "data": {
+      "groups": [
+        {
+          "name": "Gemini Models",
+          "description": "Models within this group: Alpha, Beta, Gamma, Orchestrator (Neon), Delta, Epsilon",
+          "buckets": [
+            {
+              "window": "weekly",
+              "remaining_fraction": 0.6543,
+              "reset_time": "2025-01-08T00:00:00Z"
+            },
+            {
+              "window": "5h",
+              "remaining_fraction": 0.8766,
+              "reset_time": "2025-01-03T05:00:00Z"
+            }
+          ]
+        },
+        {
+          "name": "Claude and GPT models",
+          "description": "Models within this group: Claude Opus 5.5, Claude Sonnet 5.5",
+          "buckets": [
+            {
+              "window": "weekly",
+              "remaining_fraction": 0.6,
+              "reset_time": "2025-01-09T00:00:00Z"
+            },
+            {
+              "window": "5h",
+              "remaining_fraction": 1.0,
+              "reset_time": "1970-01-01T00:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

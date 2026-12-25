@@ -1,0 +1,196 @@
+{
+ "about": "Round 23, lane themes: themes at the edges of what the checks let through (square and round corners, compact and roomy, pixel icons and an icon set, every shipped font, extreme passing colours with dark words on light fills, the stylesheet layer on the hooks). Each must pass the checks (app/tests/theme-guards.test.ts) and still draw today's screens (the lane's pictures, r23-themes).",
+ "themes": [
+  {
+   "format": "lumen-theme/1",
+   "by": "agent",
+   "fonts": {
+    "body": "JetBrains Mono",
+    "mono": "JetBrains Mono",
+    "title": "Silkscreen",
+    "titleCase": "upper"
+   },
+   "shape": {
+    "radius": 0
+   },
+   "density": "compact",
+   "rules": "hairline",
+   "icons": "pixel",
+   "material": "none",
+   "motion": "dissolve",
+   "background": null,
+   "id": "stress-square",
+   "name": "Square compact pixel",
+   "modes": {
+    "light": {},
+    "dark": {}
+   }
+  },
+  {
+   "format": "lumen-theme/1",
+   "by": "agent",
+   "fonts": {
+    "body": "Figtree",
+    "mono": "JetBrains Mono",
+    "title": "Figtree",
+    "titleCase": "none"
+   },
+   "shape": {
+    "radius": 1
+   },
+   "density": "roomy",
+   "rules": "none",
+   "icons": "solar",
+   "material": "none",
+   "motion": "normal",
+   "background": null,
+   "id": "stress-round",
+   "name": "Round roomy",
+   "modes": {
+    "light": {},
+    "dark": {}
+   }
+  },
+  {
+   "format": "lumen-theme/1",
+   "by": "agent",
+   "fonts": {
+    "body": "Figtree",
+    "mono": "JetBrains Mono",
+    "title": "Figtree",
+    "titleCase": "none"
+   },
+   "shape": {
+    "radius": 0.4
+   },
+   "density": "normal",
+   "rules": "hairline",
+   "icons": "solar",
+   "material": "none",
+   "motion": "normal",
+   "background": null,
+   "id": "stress-extreme",
+   "name": "Extreme but passing",
+   "modes": {
+    "light": {
+     "g": "#ffffff",
+     "side": "#ffffff",
+     "tx": "#000000",
+     "m1": "#3d3d3d",
+     "m2": "#4a4a4a",
+     "acc": "#ffd400",
+     "acc-hov": "#ffe34d",
+     "acc-on": "#000000",
+     "acc-tx": "#5c4a00",
+     "acc-pale": "#fff6c2",
+     "acc-ring": "#ffe680",
+     "send": "#ffd400",
+     "send-hov": "#ffe34d",
+     "send-tx": "#000000",
+     "on-fill": "#000000",
+     "fill-green": "#8fe3b0",
+     "fill-red": "#ffb1a8",
+     "fill-amber": "#ffd08a",
+     "fill-grey": "#d7d2c8",
+     "key": "#e9e4da"
+    },
+    "dark": {
+     "g": "#000000",
+     "side": "#000000",
+     "tx": "#ffffff",
+     "m1": "#c8c8c8",
+     "m2": "#b0b0b0",
+     "acc": "#00ffd0",
+     "acc-hov": "#5cffe0",
+     "acc-on": "#000000",
+     "acc-tx": "#00ffd0",
+     "acc-pale": "#003b31",
+     "acc-ring": "#00695a",
+     "send": "#00ffd0",
+     "send-hov": "#5cffe0",
+     "send-tx": "#000000"
+    }
+   }
+  },
+  {
+   "format": "lumen-theme/1",
+   "by": "agent",
+   "fonts": {
+    "body": "Figtree",
+    "mono": "JetBrains Mono",
+    "title": "Figtree",
+    "titleCase": "none"
+   },
+   "shape": {
+    "radius": 1
+   },
+   "density": "normal",
+   "rules": "hairline",
+   "icons": "solar",
+   "material": "none",
+   "motion": "normal",
+   "background": null,
+   "id": "stress-layer",
+   "name": "Stylesheet layer on every hook",
+   "modes": {
+    "light": {},
+    "dark": {}
+   },
+   "css": ".card { border: 2px dashed var(--color-acc); border-radius: 24px; padding: 14px }\n.srow:hover { background-color: var(--color-sel) }\n.chip { text-transform: uppercase; letter-spacing: 2px; font-weight: 700 }\n.pop { border: 2px solid var(--color-tx); border-radius: 0 }\n.hd { font-family: var(--font-title); letter-spacing: 1px; text-transform: uppercase }\n.k:focus-visible { outline-color: var(--color-red) }\n.sdlg { border-radius: 24px }\n.toast { border-radius: 24px; font-weight: 700 }\n.bub { border-radius: 20px }\n.lst .srow.sel { background-color: var(--color-acc-pale) }\n"
+  },
+  {
+   "format": "lumen-theme/1",
+   "by": "agent",
+   "fonts": {
+    "body": "Figtree",
+    "mono": "JetBrains Mono",
+    "title": "Figtree",
+    "titleCase": "none"
+   },
+   "shape": {
+    "radius": 0.4
+   },
+   "density": "normal",
+   "rules": "hairline",
+   "icons": "set",
+   "material": "none",
+   "motion": "normal",
+   "background": null,
+   "id": "stress-set",
+   "name": "An icon set (Tabler)",
+   "modes": {
+    "light": {},
+    "dark": {}
+   },
+   "iconSet": {
+    "set": "tabler",
+    "map": {}
+   }
+  },
+  {
+   "format": "lumen-theme/1",
+   "by": "agent",
+   "fonts": {
+    "body": "Silkscreen",
+    "mono": "JetBrains Mono",
+    "title": "Silkscreen",
+    "titleCase": "upper"
+   },
+   "shape": {
+    "radius": 0.4
+   },
+   "density": "roomy",
+   "rules": "hairline",
+   "icons": "solar",
+   "material": "none",
+   "motion": "normal",
+   "background": null,
+   "id": "stress-silk",
+   "name": "Silkscreen everywhere",
+   "modes": {
+    "light": {},
+    "dark": {}
+   }
+  }
+ ]
+}

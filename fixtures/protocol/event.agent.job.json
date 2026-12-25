@@ -1,0 +1,34 @@
+{
+  "event": "agent.job",
+  "seq": 412,
+  "data": {
+    "job": {
+      "id": "aj_Q3sd",
+      "agentId": "claude",
+      "kind": "signIn",
+      "state": "working",
+      "startedAt": 1764068400000,
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Sign in to Claude Code with your Claude plan",
+          "command": "claude auth login --claudeai",
+          "state": "working",
+          "output": [
+            "Opening the sign-in page…",
+            "https://claude.ai/oauth/authorize?code=true&client_id=x",
+            "Paste code here if prompted"
+          ]
+        },
+        {
+          "id": "look",
+          "title": "See that Claude Code is signed in",
+          "state": "waiting"
+        }
+      ],
+      "way": "plan",
+      "link": "https://claude.ai/oauth/authorize?code=true&client_id=x",
+      "asks": "Paste code here if prompted"
+    }
+  }
+}

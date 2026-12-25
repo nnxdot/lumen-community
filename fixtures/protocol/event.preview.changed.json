@@ -1,0 +1,7 @@
+{
+  "event": "preview.changed",
+  "seq": 44,
+  "data": {
+    "threadId": "t_1"
+  }
+}

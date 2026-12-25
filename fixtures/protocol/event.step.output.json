@@ -1,0 +1,13 @@
+{
+  "event": "step.output",
+  "seq": 513,
+  "data": {
+    "threadId": "t-Zp4mQ1",
+    "entryId": "e-a1",
+    "stepId": "s-3",
+    "lines": [
+      "PASS src/upload.test.ts",
+      "Tests: 12 passed"
+    ]
+  }
+}

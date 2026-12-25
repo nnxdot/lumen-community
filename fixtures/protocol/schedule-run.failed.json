@@ -1,0 +1,10 @@
+{
+  "id": "sr-a2",
+  "scheduleId": "sc-n1",
+  "dueAt": 1795510800000,
+  "at": 1795510800000,
+  "state": "failed",
+  "threadId": "t-Q2",
+  "detail": "npm test exited with 1",
+  "endedAt": 1795510860000
+}

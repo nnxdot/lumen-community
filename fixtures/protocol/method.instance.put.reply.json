@@ -1,0 +1,53 @@
+{
+  "instance": {
+    "id": "claude~work",
+    "base": "claude",
+    "name": "Claude Code (work)",
+    "home": "/Users/dev/Library/Application Support/LumenNext/instances/claude-work",
+    "env": [
+      "CLAUDE_CONFIG_DIR"
+    ]
+  },
+  "agent": {
+    "id": "claude~work",
+    "name": "Claude Code (work)",
+    "mark": "CC",
+    "installed": true,
+    "version": "2.1.40",
+    "models": [
+      {
+        "id": "opus",
+        "name": "Opus"
+      },
+      {
+        "id": "sonnet",
+        "name": "Sonnet"
+      }
+    ],
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "max"
+    ],
+    "access": {
+      "plan": "asks",
+      "acceptEdits": "asks",
+      "auto": "reviewed",
+      "fullAccess": "unasked"
+    },
+    "can": [
+      "steer",
+      "images",
+      "files",
+      "fork",
+      "effort",
+      "plan",
+      "commands",
+      "tools"
+    ],
+    "problem": "not-signed-in",
+    "signIn": "claude /login",
+    "base": "claude"
+  }
+}

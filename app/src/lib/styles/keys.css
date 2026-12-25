@@ -1,0 +1,289 @@
+/* ---------- 66: the keys as one set (round 5, lane p6; docs/reports/R5-P6.md) ----------
+   One family for the whole app, by restyling the classes the screens already use; no screen's markup changes for it.
+   Loaded last (app.css), so it wins over inbox.css, requests.css and shell.css at the same weight; a screen's own,
+   more particular rule (a phone's 52 px key, the composer's) still wins over these.
+
+   - The one to press, .btn.pri: filled with the accent, white words, its icon first (47). A request's green Allow
+     (.btn.pri.allow) and red Deny (.btn.out.deny) stay as polish 30 drew them.
+   - The others, .btn.out: a soft fill and no outline, with its icon.
+   - Quiet ones, .lk: words only; a soft fill under the pointer and on focus, drawn behind the words by ::before, so
+     the key's own box (and the line it sits in) is the same size as before.
+   - A danger one: .lk.red red words with a soft red fill under the pointer; .btn.danger (the one to press in a
+     dialog that removes something) red words on the soft red fill, a little stronger under the pointer.
+   - Icon-only, .ib: a round key. The window's own keys (.winkey) keep their shape.
+   - Close on a dialog or a pane: .btn.cls, a round 34 px key with ✕; Esc is in its tooltip as a keycap.
+   - A choice of a few: .seg3, a segmented control whose chosen segment is white and raised.
+   - Sizes: 34 px (radius 10) and the small .sm 28 px (radius 8). The focus ring is the app's (.k:focus-visible).
+   Every colour is a token; the soft fills' hover is the soft fill made 0.035 darker in OKLab lightness at each
+   accent's own hue (worked out for this lane; text on it holds 4.5:1: ink 12.9:1, --m1 5.3:1 or more). Since round 14's
+   Warm paper the soft fill is the same warm grey in every accent (--m1 5.2:1 on its hover). */
+:root {
+  --color-key-soft: var(--color-s2);
+  --color-key-soft-hov: #dbd7cf;
+  --color-key-red: var(--color-redbg);
+  --color-key-red-hov: #f8e6e3;
+}
+:root[data-accent='blue'] {
+  --color-key-soft-hov: #dbd7cf;
+}
+:root[data-accent='plum'] {
+  --color-key-soft-hov: #dbd7cf;
+}
+:root[data-accent='orange'] {
+  --color-key-soft-hov: #dbd7cf;
+}
+:root[data-accent='ink'] {
+  --color-key-soft-hov: #dbd7cf;
+}
+
+/* Sizes */
+.btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-10);
+  border: 0;
+}
+.btn.sm {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--radius-8);
+  font-size: 12.5px;
+}
+.btn .ic {
+  width: 15px;
+  height: 15px;
+}
+.btn.sm .ic {
+  width: 14px;
+  height: 14px;
+}
+
+/* The others. Round 26 (lane look, item 39; Sam: "All these gray ass buttons gotta be changed", drawing
+   r26-notes/10-keys.html): a soft key is the card with a 1 px line (no grey fill any more), the soft fill under the
+   pointer. */
+.btn.out {
+  border: 0;
+  background: var(--color-raise);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-tx);
+}
+.btn.out .kbd {
+  background: var(--color-g);
+}
+.btn.out[aria-expanded='true'],
+.btn.out[data-state='open'] {
+  background: var(--color-key-soft-hov);
+}
+/* 30: Deny stays white with its red edge and words. */
+.btn.out.deny {
+  background: var(--color-raise);
+  box-shadow: none;
+  border: 1px solid var(--color-denyline);
+}
+
+/* A danger one to press: red words and a red line on the card (round 26). */
+.btn.danger {
+  background: var(--color-raise);
+  box-shadow: inset 0 0 0 1px var(--color-redline);
+  color: var(--color-red);
+}
+/* The main key not available: the accent, faded (round 26), never a grey key. */
+.btn.pri[aria-disabled='true'],
+.send[aria-disabled='true'],
+:root .vtype .send[aria-disabled='true'] {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  /* inbox.css gives a grey key opacity 1 at this weight; this sheet comes after it. The message box's own Send keeps
+     its whole key with a faint arrow (r14-thread.css, a heavier rule). */
+  opacity: 0.4;
+}
+.k[aria-disabled='true'] {
+  opacity: 0.4;
+}
+
+/* The split key (a review's Merge): the two halves at the family's radius */
+.split > .btn:first-child {
+  border-radius: var(--radius-10) 0 0 var(--radius-10);
+}
+.split > .btn + .btn {
+  border-radius: 0 var(--radius-10) var(--radius-10) 0;
+  padding: 0 9px;
+}
+
+/* Icon-only: a round key. Round 26 (lane look, item 39), one family:
+   - a key in a bar (heads, the bottom bar, the Preview bar, list tools): no disc at rest, its icon in the second grey;
+     the soft disc and the text colour under the pointer; the accent's tint with the accent's icon while its pane or
+     pop-up is open;
+   - a key standing alone (the message box's +, Stop, the arrow beside Allow, a question's more key): the card with a
+     1 px line, its icon in the text colour (.k-alone, and the keys named below);
+   - the one main action (Send, New thread): the accent with its words colour (their own rules). */
+.ib {
+  border-radius: var(--radius-pill);
+}
+.winkey.ib {
+  border-radius: 0;
+}
+.ib.on,
+.ib[aria-expanded='true'],
+.ib[data-state='open'] {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+:root .k-alone,
+:root .comp.ftb .ctb .catt.k,
+:root .det .cwrap .comp.pc .cr .catt.k,
+:root .comp.ftb .cend .stop.k,
+:root .det .cwrap .comp.pc .cr .stop.k,
+:root .ph .comp.ftb .cend .sendr > .stop.k,
+:root .r10arrow.k,
+:root .msg.q .qmore {
+  background: var(--color-raise);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-tx);
+}
+:root :is(.k-alone, .det .cwrap .comp.pc .cr .catt.k, .comp.ftb .ctb .catt.k, .r10arrow.k, .msg.q .qmore):is([aria-expanded='true'], [data-state='open']) {
+  background: var(--color-acc-pale);
+  box-shadow: inset 0 0 0 1px var(--color-acc-ring);
+  color: var(--color-acc-tx);
+}
+
+/* Close on a dialog or a pane: a round key with ✕ (its Esc in the tooltip) */
+.btn.cls {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-m1);
+}
+
+/* A disclosure in an already padded panel can use the panel's gutter for
+   its highlight. Reserve this space in both states to keep columns aligned. */
+.k.inset-row {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  width: calc(100% + 16px);
+  border-radius: var(--radius-10);
+}
+.k.inset-toggle {
+  margin-inline: -6px;
+  padding-inline: 6px;
+  border-radius: var(--radius-7);
+}
+
+/* Quiet ones: words, a soft fill behind them under the pointer and on focus */
+.lk {
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--color-tx);
+  position: relative;
+  z-index: 0;
+}
+.lk::before {
+  content: '';
+  position: absolute;
+  inset: -4px -7px;
+  border-radius: var(--radius-8);
+  z-index: -1;
+  pointer-events: none;
+}
+.lk.k:is([aria-expanded='true'], [data-state='open']) {
+  background: transparent;
+}
+.lk.k:is([aria-expanded='true'], [data-state='open'])::before {
+  background: var(--sel);
+}
+.lk.k:focus-visible::before {
+  background: var(--color-key-soft);
+}
+.lk.red {
+  color: var(--color-red);
+}
+.lk.red.k:focus-visible::before {
+  background: var(--color-key-red);
+}
+.toast .lk {
+  font-weight: 600;
+}
+.toast .lk.k:focus-visible::before {
+  background: color-mix(in srgb, var(--color-on-fill) 14%, transparent);
+}
+
+/* A choice of a few: segmented, the chosen one white and raised */
+.seg3 {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-10);
+  background: var(--color-key-soft);
+  font-size: 12.5px;
+}
+.seg3 > button {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius-8);
+  color: var(--color-m1);
+  white-space: nowrap;
+}
+.seg3 > button.on {
+  background: var(--color-chosen);
+  color: var(--color-tx);
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shade) 14%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-shade) 5%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn.out:not([aria-disabled='true']):hover {
+    background: var(--color-key-soft);
+  }
+  .ib:where(:not(.on, .winkey, [aria-expanded='true'], [data-state='open'], [aria-disabled='true'])):hover {
+    background: var(--color-key-soft);
+    color: var(--color-tx);
+  }
+  :root :is(.k-alone, .comp.ftb .ctb .catt.k, .det .cwrap .comp.pc .cr .catt.k, .comp.ftb .cend .stop.k, .det .cwrap .comp.pc .cr .stop.k, .r10arrow.k, .msg.q .qmore):not([aria-expanded='true']):not([data-state='open']):not([aria-disabled='true']):hover {
+    background: var(--color-key-soft);
+  }
+  .btn.out.deny:not([aria-disabled='true']):hover {
+    background: var(--color-redbg);
+  }
+  .btn.danger:not([aria-disabled='true']):hover {
+    background: var(--color-key-red-hov);
+  }
+  .btn.cls:hover {
+    background: var(--color-key-soft);
+    color: var(--color-tx);
+  }
+  .lk:not([aria-disabled='true']):hover {
+    text-decoration: none;
+  }
+  .lk:not([aria-disabled='true']):hover::before {
+    background: var(--color-key-soft);
+  }
+  .lk.red:not([aria-disabled='true']):hover::before {
+    background: var(--color-key-red);
+  }
+  .toast .lk:hover::before {
+    background: color-mix(in srgb, var(--color-on-fill) 14%, transparent);
+  }
+  .seg3 > button:not(.on):not([aria-disabled='true']):hover {
+    color: var(--color-tx);
+    background: var(--color-key-soft-hov);
+  }
+}
+
+/* A phone's and a Fold's small keys: 28 px drawn, 44 px to a finger (phone.css gives every key 7 px above and below). */
+.ph .btn.sm::after {
+  inset: -8px 0;
+}
+
+/* Close reads as Close: the icon set's ✕ is a disc with a cross in it (Solar's duotone), which at 16 px in the second
+   grey read as a grey dot. In a Close key the disc is left out and the cross drawn at the size of the key's other
+   glyphs; under the mouse the key's own round fill is the disc. (Pixel and other icon sets draw their own ✕.) */
+.btn.cls .ic.sol[data-i='x'] > g > path:first-child,
+.ntx .ic.sol[data-i='x'] > g > path:first-child {
+  display: none;
+}
+.btn.cls .ic.sol[data-i='x'],
+.ntx .ic.sol[data-i='x'] {
+  transform: scale(1.6);
+}

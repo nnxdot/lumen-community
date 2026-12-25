@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Requested when scanning a pairing code or taking a photo from the composer. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- To hear that the network changed and try the computer again at once. A normal permission: never asked. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- The one haptic: an 8 ms tick when a row's swipe passes its line and on a long press (navigator.vibrate in
+         phone/gesture.ts and context/press.ts). The web view vibrates only with this. A normal permission: never asked. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Round 9, lane voice: to hear her for dictation and calls with a bot, on the phone (Speech.kt). Asked for only
+         when she first presses the mic key. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- The system's recogniser and voices, which Android 11 and newer hide from an app that does not name them. -->
+    <queries>
+        <!-- WebView checks for a camera handler before launching the capture intent. -->
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+    <!-- Notices (docs/NOTIFY.md), from the notification plugin. Asked for once, the first time the phone reaches its
+         computer in front. The plugin also asks to start at boot and to keep the phone awake, for notices scheduled
+         ahead, which Lumen Next never makes: both are taken out, with the receiver that would use them. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" tools:node="remove" />
+    <!-- Stay connected and the check every 15 minutes (docs/NOTIFY.md, round 9): a foreground service under one quiet
+         notice, only while she has it on; the check's place kept across a reboot, and the service started again after
+         one and after an update; the one nudge to set battery use to Unrestricted (Android's own question). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Round 23, live cards (docs/LIVE.md, LiveCard.kt): Android 16 promotes an ongoing notification to a Live Update
+         (the status bar's chip, the lock screen) only for an app that names this. A normal permission: never asked. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.lumen_next"
+        android:usesCleartextTraffic="${usesCleartextTraffic}"
+        android:networkSecurityConfig="${networkConfig}">
+        <!-- Round 24 (item 5): a fold or an unfold changes the screen's size, layout and, between the Fold's two screens,
+             its density; none of them may restart the activity, or its web view and what she typed go with it. What a fold
+             or a dock changes is handled in place (the page reflows itself). A new font size still restarts it, so the
+             web view takes the size; an edit survives that too (screens/files/kept.ts). -->
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|density|layoutDirection|navigation|colorMode|touchscreen"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:label="@string/main_activity_title"
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- lumen-next:// links (src/links.rs): they open a place and never do anything by themselves. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="lumen-next" />
+            </intent-filter>
+            <!-- A pairing code read by the phone's own camera: an App Link once the site vouches for this app
+                 (https://lumen.nnx.fyi/.well-known/assetlinks.json with fyi.nnx.lumen.next and its release key). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="lumen.nnx.fyi" android:path="/next/pair" />
+            </intent-filter>
+            <!-- Round 19 (addons-phone): one "Lumen" target in the share sheet, for text and links (src/share.rs). It
+                 opens the app's share sheet (its add-ons' share parts and Send to a thread) and sends nothing by itself. -->
+            <intent-filter android:label="@string/share_target">
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <data android:mimeType="text/plain" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+
+        <receiver android:name=".HomeWidget" android:exported="false" android:label="Lumen activity">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/lumen_widget" />
+        </receiver>
+
+        <service
+            android:name=".StayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the end-to-end encrypted connection to the user's own paired computer open while they choose Stay connected, so an agent that needs an answer is reported without a push service." />
+        </service>
+        <service
+            android:name=".StayCheck"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".StayBoot" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- A notice's keys (Allow once, Deny, Reply, a choice, Stop, Mark done), answered without opening the app. -->
+        <receiver android:name=".PushActionReceiver" android:exported="false" />
+        <!-- Round 23: a live card she swiped away stays away until what it shows changes. -->
+        <receiver android:name=".LiveDismissed" android:exported="false" />
+        <!-- Quick Settings tiles: they open a place, as a link does. -->
+        <service
+            android:name=".NewThreadTile"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_lumen"
+            android:label="@string/tile_new"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service
+            android:name=".InboxTile"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_lumen"
+            android:label="@string/tile_inbox"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+
+        <receiver android:name="app.tauri.notification.LocalNotificationRestoreReceiver" tools:node="remove" />
+        <receiver android:name="app.tauri.notification.TimedNotificationPublisher" tools:node="remove" />
+
+        <provider
+          android:name="androidx.core.content.FileProvider"
+          android:authorities="${applicationId}.fileprovider"
+          android:exported="false"
+          android:grantUriPermissions="true">
+          <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

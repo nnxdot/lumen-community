@@ -1,0 +1,813 @@
+/* R22: Settings → Agents per computer (drawings r22-agents p1-*) and the update key (foot-*). Only the app's tokens. */
+
+/* The head: chooser, summary, keys; one row, one height (34). */
+.avh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+  min-width: 0;
+}
+.avh-sum {
+  font-size: 13px;
+  color: var(--m2);
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.avh-keys {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.avh-n {
+  margin-left: 2px;
+  font-weight: 650;
+}
+.avc-u,
+.avl-to {
+  color: var(--color-acc-tx);
+}
+.avc-s {
+  color: var(--color-amber);
+}
+.avc-f {
+  color: var(--color-red);
+}
+.avh.phone {
+  flex-direction: column;
+  align-items: stretch;
+}
+.avh.phone .avh-keys > :global(*),
+.avh.phone .avh-keys > * {
+  flex: 1;
+  justify-content: center;
+}
+.avh-off {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--m1);
+  background: var(--color-s2);
+  border-radius: var(--radius-10);
+  padding: 10px 12px;
+  margin: 0 0 12px;
+}
+.avh-off .ic {
+  flex: none;
+  margin-top: 2px;
+}
+.avh-miss {
+  font-size: 13px;
+  color: var(--m2);
+  margin: 10px 4px 0;
+}
+
+/* The chooser key (computer) and card (phone). */
+.avc-key.k {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: var(--radius-10);
+  background: var(--color-key-soft);
+  font-size: 13.5px;
+  max-width: 340px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .avc-key.k:hover {
+    background: var(--color-key-soft-hov);
+  }
+}
+.avc-this {
+  color: var(--m2);
+  white-space: nowrap;
+}
+.avc-card.k {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-12);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  text-align: left;
+}
+.avc-cw {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.avc-cw b {
+  font-size: 15px;
+}
+.avc-cs {
+  font-size: 13px;
+  color: var(--m2);
+}
+.avc-find {
+  height: 30px;
+  border-radius: var(--radius-8);
+  background: var(--color-s2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px;
+  color: var(--m2);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.avc-find input {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-tx);
+}
+.avc-fn {
+  font-size: 12px;
+}
+.avc-scroll {
+  overflow-y: auto;
+  min-height: 0;
+}
+.avc-gh {
+  display: flex;
+  padding: 9px 9px 3px;
+  font-size: 12px;
+  color: var(--m2);
+}
+.avc-gn {
+  margin-left: auto;
+}
+.avc-r.k {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: var(--radius-8);
+  font-size: 13px;
+  text-align: left;
+}
+.avc-r.k:focus-visible,
+.avc-r.k.on {
+  background: var(--color-hov);
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .avc-r.k:hover {
+    background: var(--color-hov);
+    outline: none;
+  }
+}
+.avc-r.k.off .avc-nm {
+  color: var(--m2);
+}
+.avc-nm {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 600;
+}
+.avc-st {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--m2);
+  min-width: 0;
+  flex: 0 1 auto;
+  text-align: right;
+}
+.avc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  flex: none;
+}
+.avc-dot.off {
+  background: var(--color-dot-off);
+}
+.avc-sheet .avc-r.k {
+  height: 44px;
+  font-size: 14px;
+}
+
+/* The list: one card, a row per agent. */
+.avlist {
+  border-radius: var(--radius-12);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  overflow: hidden;
+}
+.avl {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 12px 8px 14px;
+  border-top: 1px solid var(--color-rule);
+}
+.avl:first-child {
+  border-top: 0;
+}
+.avl-hit.k {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .avl-hit.k:hover {
+    background: var(--color-hov);
+  }
+}
+.avl-hit.k:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-blue);
+}
+.avl > :not(.avl-hit) {
+  position: relative;
+  pointer-events: none;
+}
+.avl .avl-key button,
+.avl .avl-key [data-tip] {
+  pointer-events: auto;
+}
+.avl-mk {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-8);
+  background: var(--color-s2);
+}
+.avl-w {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.avl-n {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+}
+.avl-s {
+  font-size: 12.5px;
+  color: var(--m2);
+}
+.avl-ver {
+  flex: none;
+  width: 148px;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--m1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.avl-ar {
+  color: var(--m2);
+}
+.avl-to {
+  font-weight: 650;
+}
+.avl-left {
+  flex: none;
+  width: 180px;
+}
+/* r24-usage: the key stands before the limit and the version, as wide as it is, so those two keep one column. */
+.avl-key {
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.avl-key:empty {
+  display: none;
+}
+.avl-with {
+  font-size: 12.5px;
+  color: var(--m2);
+}
+.avl-run {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--m1);
+  min-width: 0;
+}
+.avl.stale .avl-n b,
+.avl.off .avl-n b {
+  color: var(--m1);
+}
+.avl.phone {
+  min-height: 56px;
+  gap: 10px;
+}
+.avl.phone .avl-v {
+  font-size: 12.5px;
+}
+
+/* An agent's page. */
+.avp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 14px;
+  min-width: 0;
+}
+.avp-back.k {
+  max-width: 200px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.avp-sl {
+  color: var(--m2);
+}
+.avp-mk {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.avp-nm {
+  font-size: 16px;
+  min-width: 0;
+}
+.avp-v {
+  font-size: 12.5px;
+  color: var(--m1);
+  white-space: nowrap;
+}
+.avp-vline {
+  margin: -6px 0 10px;
+  font-size: 13px;
+  color: var(--m1);
+}
+.avp-wide {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.avp-h {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--m1);
+  margin: 18px 2px 8px;
+}
+.avp-card {
+  border-radius: var(--radius-12);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  overflow: hidden;
+}
+.avp-r {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 13.5px;
+}
+.avp-card > :first-child {
+  border-top: 0;
+}
+.avp-l {
+  flex: none;
+  width: 150px;
+  color: var(--m1);
+}
+.avp-val {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.avp-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.avp-dot {
+  color: var(--m2);
+}
+.avp-card .quiet {
+  color: var(--m2);
+}
+.avp-env {
+  padding: 0;
+}
+/* The environment line (AgentEnvPart) as one of the page's rows: its label in the label column, Change at the end. */
+.avp-env .aekv.kv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  min-height: 46px;
+  padding: 6px 14px;
+  font-size: 13.5px;
+}
+.avp-env .aekv dt {
+  flex: none;
+  width: 150px;
+  margin: 0;
+  padding: 0;
+  color: var(--m1);
+  font-size: 13.5px;
+}
+.avp-env .aekv dd {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+.avp-env .aechg {
+  margin-left: auto;
+}
+.avp.phone .avp-env .aekv dt {
+  width: 110px;
+}
+.avp-env:empty {
+  display: none;
+}
+.avp-hold {
+  padding: 8px 14px;
+}
+.avp-picks :global(.r9w),
+.avp-picks .r9w {
+  max-width: 260px;
+}
+.avp-picks.ro {
+  pointer-events: none;
+  opacity: 0.7;
+}
+.avp-fix:empty {
+  display: none;
+}
+.avp.phone .avp-l {
+  width: 110px;
+}
+.avp.phone .avp-r {
+  flex-wrap: wrap;
+}
+
+/* The update key in the list's foot, left of Boat's and the machines key. Round 27 (Sam's 58; drawing
+   3-foot-updates): of the foot's own family, 28 px high, never shrunk; its red point (one failed) inside its corner on
+   its own fill, not hanging off it over the next key. */
+.pl-upk.k {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:28px;
+  padding:0 5px;
+  gap:2px;
+  flex:none;
+  border-radius:var(--radius-14);
+  color:var(--color-acc-tx);
+  background:var(--color-acc-pale);
+}
+.pl-upk.k .num {
+  display:grid;
+  place-items:center;
+  min-width:18px;
+  height:18px;
+  padding:0 4px;
+  font:650 11.5px/1 var(--font-sans);
+  border-radius:var(--radius-10);
+  background:var(--color-acc);
+  color:var(--color-acc-on);
+}
+.pl-upk.k.failed .num { color:var(--color-red); background:var(--color-redbg); }
+.pl-upk.k.on { box-shadow:inset 0 0 0 1px var(--color-acc); }
+@media (hover:hover) and (pointer:fine) {
+  .pl-upk.k:hover { background:var(--color-acc-ring); }
+}
+.pl-upk.k svg { transition:transform 220ms var(--ease-out); }
+:root:not([data-effects='off']) .pl-upk.k:is(:hover,.on) svg { transform:translate(1px,-2px); }
+:root .pop.pl-pop.upd-popw { max-width:none; border-radius:var(--radius-14); padding:8px; }
+.upd-pop {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.upd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content:space-between;
+  padding: 2px 10px 6px;
+}
+.upd-head b {
+  letter-spacing:-.02em;
+  font-size: 18px;
+  display: block;
+}
+.upd-head span {
+  font-size: 12.5px;
+  color: var(--m2);
+}
+.upd-head .avc-f { color:var(--color-red); }
+.upd-head > svg { max-width:36%; height:auto; }
+@media(max-height:520px) {
+  .upd-head > svg { display:none; }
+  .upd-head b { font-size:14px; }
+}
+.upd-scroll {
+  overflow-y: auto;
+  min-height: 0;
+}
+.upd-gh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  font-size: 12.5px;
+  background: color-mix(in srgb,var(--color-acc) 7%,transparent);
+  border-radius: var(--radius-8);
+  margin-top: 4px;
+}
+.upd-gh .ic { color:var(--color-acc-tx); }
+.upd-gh b {
+  font-weight: 650;
+}
+.upd-gh span {
+  color: var(--m2);
+}
+.upd-gh .upd-gn {
+  margin-left:auto;
+  color:var(--color-acc-tx);
+  font-weight:600;
+}
+.upd-r {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  min-height: 52px;
+}
+.upd-r .upd-sub { overflow-wrap:anywhere; }
+.upd-r .upd-mk { color:var(--color-acc-tx); background:var(--color-acc-pale); }
+.upd-r .upd-mk.agent { background:var(--color-raise); }
+.upd-popw .upd-r .btn.out { border:none; border-radius:var(--radius-10); background:var(--color-acc-pale); color:var(--color-acc-tx); }
+.upd-popw .upd-r.failed .btn.out { background:var(--color-redbg); color:var(--color-red); }
+.upd-popw .upd-r .btn.out:hover { box-shadow:inset 0 0 0 1px currentColor; }
+.upd-restart { min-width:0; overflow-wrap:anywhere; }
+.upd-foot .lk { flex:none; }
+.upd-r + .upd-r {
+  border-top: 1px solid var(--color-rule);
+}
+.upd-mk {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-8);
+  background: var(--color-s2);
+}
+.upd-w {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.upd-w b {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.upd-sub {
+  font-size: 12px;
+  color: var(--m2);
+}
+.upd-sub.bad {
+  color: var(--color-red);
+}
+.upd-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 4px;
+  border-top: 1px solid var(--color-rule);
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--m2);
+}
+.upd-foot .sp {
+  flex: 1;
+}
+/* The phone's row on the Machines page. */
+.upd-row.k {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-12);
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  text-align: left;
+  margin: 0 0 12px;
+}
+.upd-row .upd-w b {
+  color: var(--color-acc-tx);
+}
+.upd-row em {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-red);
+  flex: none;
+}
+/* In the sheet, "on 2 computers" sits right under the sheet's own title ("7 updates"), on its edge. */
+.ph .sheet.upd-sheet > h5 {
+  margin-bottom: 2px;
+}
+.upd-sheet .upd-head {
+  padding: 0 4px 10px;
+}
+.upd-sheet .upd-all {
+  width: 100%;
+  justify-content: center;
+  margin: 4px 0 8px;
+}
+
+/* The computer's name is the last to give way (a wide font, Phosphor's mono, cut it to "M…"); the summary goes first. */
+.avc-key.k {
+  flex: 0 0 auto;
+}
+.avc-key b {
+  flex: 0 1 auto;
+  min-width: 6ch;
+}
+.avl-key .lk {
+  white-space: nowrap;
+}
+
+/* Round 25, lane fix, item 3: an update under way says where it stands, with its bar (ui/UpdBar.svelte) under its
+   words; the share at the right where it is known; one that just finished says so for a few seconds. */
+.upd-w .ubar {
+  margin-top: 4px;
+}
+.upd-pg {
+  color: var(--color-m1);
+}
+.upd-pct {
+  flex: none;
+  min-width: 4ch;
+  text-align: right;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.upd-sub.ok {
+  color: var(--color-green);
+}
+.upd-done .upd-ok {
+  flex: none;
+  color: var(--color-green);
+}
+/* An update's words under way or failed may take two lines (a failure's reason is what she needs to read). */
+.upd-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+/* A failure's reason is read whole, however many lines it takes. */
+.upd-sub.bad.upd-2 {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+}
+
+/* Round 27 (lane updates, Sam's 59; drawing 3-foot-updates): the pop-up's last row, Update all and Not now. */
+.upd-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 4px;
+  border-top: 1px solid var(--color-rule);
+  margin-top: 4px;
+}
+.upd-foot + .upd-acts {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 6px;
+}
+.upd-acts .sp {
+  flex: 1;
+}
+.upd-nn.btn {
+  gap: 4px;
+  flex: none;
+}
+.upd-nn.btn > .ic:last-child {
+  color: var(--color-m2);
+  margin-right: -2px;
+}
+.upd-nnm .pi .mq {
+  color: var(--color-m2);
+  font-size: 12px;
+}
+.upd-sheet .upd-acts .upd-nn.btn {
+  height: 44px;
+  padding: 0 16px;
+}
+/* Settings, About, while the updates wait: until when, what is ready, Resume. */
+.upd-wait {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.upd-wait.card {
+  margin-bottom: 12px;
+}
+.upd-wic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-8);
+  display: grid;
+  place-items: center;
+  background: var(--color-amberbg);
+  color: var(--color-amber);
+}
+/* A head on two lines or more (a phone, a long date): the mark stays by its first line. */
+.upd-wait .upd-wic {
+  align-self: flex-start;
+}
+.upd-ww {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.upd-ww b {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-tx);
+}
+.upd-ww span {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--color-m1);
+}
+.upd-wait .btn {
+  flex: none;
+}
+
+.pi:has(.agent-purpose) { height:auto; min-height:52px; }
+.agent-purpose { display:grid; gap:3px; padding-block:5px; line-height:1.3; white-space:normal; }
+.agent-purpose b { font-weight:550; }
+.agent-purpose small { color:var(--color-m1); font-size:12px; }
+
+.avp .avp-h {
+  display:flex; align-items:center; gap:8px; color:var(--color-tx);
+  font-size:14px; font-weight:600; overflow-wrap:anywhere;
+}
+.avp .avp-h .ic { flex:none; color:var(--color-acc-tx); }
+.avp .avp-h:has(+ .avp-hold) .ic { color:var(--color-amber); }
+.avp .avp-h:has(+ .avp-picks) .ic { color:var(--color-edited); }
+.avp .avp-card { background:var(--color-raise); box-shadow:inset 0 0 0 1px var(--color-rule); }
+.avp .avp-ok { color:var(--color-green); font-weight:600; }
+.avp .avp-card .lk:not(.red) { color:var(--color-acc-tx); font-weight:550; }
+.avp .avp-hold { display:grid; gap:10px; padding:12px; }
+.avp .avp-hold :is(.anote2,.accnote.oncard) {
+  display:flex; gap:8px; align-items:flex-start; margin:0; padding:0; line-height:1.5;
+  overflow-wrap:anywhere; color:var(--color-m1); font-size:13px;
+}
+.avp .avp-hold :is(.lvn,.accnote.oncard) {
+  padding:9px 10px; background:var(--color-amberbg); border-radius:var(--radius-8); color:var(--color-tx);
+}
+.avp .avp-hold .ic { margin-top:2px; flex:none; color:var(--color-amberlab); }
+.avp .avp-missing { display:grid; gap:8px; color:var(--color-m1); font-size:12.5px; }
+.avp .avp-missing ul { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:0; }
+.avp .avp-missing li { padding:4px 9px; border-radius:var(--radius-8); background:var(--color-s1); overflow-wrap:anywhere; }
+.avp .avp-fix .afix { display:flex; align-items:center; gap:8px; padding:10px; border-radius:var(--radius-12); background:var(--color-raise); }
+.avp .avp-fix .afq { flex:1; font-size:12.5px; color:var(--color-m1); overflow-wrap:anywhere; min-width:0; }
+.avp .avp-fix .afq code { color:var(--color-tx); }
+.avp.phone .avp-fix .afix { flex-wrap:wrap; }
+.avp.phone .avp-fix .afix .btn { width:100%; justify-content:center; min-height:44px; }
+.avp.phone .avp-head { flex-wrap:wrap; }
+.avp.phone .avp-nm { max-width:calc(100% - 38px); }
+.avp.phone .avp-back.k { max-width:46%; }
+.sdlg .sett .avp .avp-card .btn.sel.r9w {
+  width:auto; color:var(--color-acc-tx); border-color:transparent;
+  box-shadow:none; background:transparent; padding-inline:8px; gap:8px;
+}
+.sdlg .sett .avp .avp-card .btn.sel.r9w:is(:hover,[aria-expanded=true]) { background:var(--color-acc-pale); }

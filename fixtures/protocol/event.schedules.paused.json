@@ -1,0 +1,7 @@
+{
+  "event": "schedules.paused",
+  "seq": 612,
+  "data": {
+    "paused": true
+  }
+}

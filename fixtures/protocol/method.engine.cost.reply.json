@@ -1,0 +1,10 @@
+{
+  "engine": {
+    "cpuMs": 1250,
+    "memBytes": 19922944
+  },
+  "app": {
+    "cpuMs": 3400,
+    "memBytes": 32505856
+  }
+}

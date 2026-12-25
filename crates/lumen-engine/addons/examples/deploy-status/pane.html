@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Deploys</title>
+<style>
+  /* The kit draws text, fields, keys and tables in the theme that is on; this only lays them out. */
+  body { margin: 0; padding: calc(var(--spacing, 4px) * 3); }
+  header { display: flex; align-items: center; gap: 8px; }
+  header h1 { flex: 1; margin: 0; }
+  .sub { color: var(--color-m1); margin: 2px 0 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; padding: 8px 0; border-bottom: 1px solid var(--color-rule); }
+  li .what { overflow-wrap: anywhere; }
+  li .when, li .more { color: var(--color-m2); }
+  li .more { grid-column: 2 / 4; overflow-wrap: anywhere; font-family: var(--font-mono); }
+  .ok { color: var(--color-green); }
+  .bad { color: var(--color-red); }
+  .working { color: var(--color-amber); }
+  .info { color: var(--color-m1); }
+  details { margin-top: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
+  input[type="text"], select { width: 100%; box-sizing: border-box; }
+  .help { color: var(--color-m2); }
+  .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Deploys</h1>
+  <button type="button" class="secondary" id="again" aria-label="Refresh"><lumen-icon name="refresh-cw"></lumen-icon></button>
+</header>
+<p class="sub" id="state" role="status">Reading…</p>
+<ul id="list"></ul>
+<details id="setup">
+  <summary>Set up</summary>
+  <form id="f" class="grid">
+    <label for="provider">Where you deploy</label>
+    <select id="provider"><option value="vercel">Vercel</option><option value="netlify">Netlify</option></select>
+    <label for="project" id="projectLabel">Project (name or id; leave empty for all)</label>
+    <input type="text" id="project" autocomplete="off" spellcheck="false">
+    <label for="team" id="teamLabel">Team id (optional)</label>
+    <input type="text" id="team" autocomplete="off" spellcheck="false">
+    <p class="help">Grant this add-on the host (api.vercel.com or api.netlify.com) and set DEPLOY_TOKEN on its page in Settings → Add-ons. The token stays on your computer.</p>
+    <div class="row"><button type="submit">Save</button></div>
+  </form>
+</details>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const ICON = { ok: "circle-check", bad: "circle-x", working: "loader-circle", info: "circle-dot" };
+  function ago(ms) {
+    if (!ms) return "";
+    const m = Math.round((Date.now() - ms) / 60000);
+    if (m < 1) return "now";
+    if (m < 60) return m + " min ago";
+    if (m < 48 * 60) return Math.round(m / 60) + " h ago";
+    return new Date(ms).toLocaleDateString();
+  }
+  function labels() {
+    const n = $("provider").value === "netlify";
+    $("projectLabel").textContent = n ? "Site (its name or id)" : "Project (name or id; leave empty for all)";
+    $("team").hidden = $("teamLabel").hidden = n;
+  }
+  async function load() {
+    const state = $("state");
+    state.textContent = "Reading…";
+    try {
+      const r = await lumen.call("deployments", {});
+      state.textContent = r.deploys.length ? r.provider : r.provider + ": no deploys yet.";
+      $("list").replaceChildren(...r.deploys.map((d) => {
+        const li = document.createElement("li");
+        const icon = document.createElement("lumen-icon");
+        icon.setAttribute("name", ICON[d.tone] || ICON.info);
+        icon.className = d.tone;
+        const what = document.createElement("span"); what.className = "what"; what.textContent = d.what;
+        const when = document.createElement("span"); when.className = "when"; when.textContent = ago(d.at);
+        const more = document.createElement("span"); more.className = "more";
+        const st = document.createElement("span"); st.className = d.tone; st.textContent = d.state.toLowerCase();
+        more.append(st, document.createTextNode([d.branch, d.url, d.note].filter(Boolean).map((x) => " · " + x).join("")));
+        li.append(icon, what, when, more);
+        return li;
+      }));
+    } catch (e) {
+      $("list").replaceChildren();
+      state.textContent = String(e && e.message ? e.message : e);
+      $("setup").open = true;
+    }
+  }
+  $("provider").addEventListener("change", labels);
+  $("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    await lumen.call("setConfig", { provider: $("provider").value, project: $("project").value, team: $("team").value });
+    load();
+  });
+  $("again").addEventListener("click", load);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  (async () => {
+    try {
+      const c = await lumen.call("getConfig", {});
+      $("provider").value = c.provider; $("project").value = c.project; $("team").value = c.team;
+    } catch (e) { /* the form starts empty */ }
+    labels();
+    load();
+  })();
+</script>
+</body>
+</html>

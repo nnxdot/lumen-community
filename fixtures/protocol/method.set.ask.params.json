@@ -1,0 +1,11 @@
+{
+  "addresses": [
+    "192.168.1.20:47611",
+    "Sams-Mac-Mini.local:47611"
+  ],
+  "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "relay": {
+    "address": "relay.example",
+    "hostId": "7k2pqz4fmx3wq4b6tn5rdc5vye2jhs4a"
+  }
+}

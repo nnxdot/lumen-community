@@ -1,0 +1,16 @@
+{
+  "hook": {
+    "id": "hk-1",
+    "name": "Deploy failed",
+    "botId": "b-Sc2",
+    "text": "Tell me what failed in the deploy.",
+    "access": "plan",
+    "on": true,
+    "perHour": 20,
+    "createdAt": 1764000000000,
+    "lastAt": 1764000300000,
+    "count": 3,
+    "refused": 1
+  },
+  "url": "http://127.0.0.1:52811/hook/hk-1/4f8Qz1x0aB3cD5eF7gH9iJ1kL3mN5oP7"
+}

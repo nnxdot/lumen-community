@@ -1,0 +1,6 @@
+{
+  "onPath": true,
+  "added": true,
+  "command": "~/.local/bin/lumen",
+  "file": "~/.zshrc"
+}

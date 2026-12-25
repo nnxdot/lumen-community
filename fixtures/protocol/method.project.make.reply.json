@@ -1,0 +1,13 @@
+{
+  "project": {
+    "id": "p_new1",
+    "name": "new-idea",
+    "path": "/Users/dev/Developer/new-idea",
+    "machineId": "m_mac01",
+    "color": "#2f9e8f",
+    "order": 0,
+    "isGit": false,
+    "branch": "main",
+    "working": 0
+  }
+}

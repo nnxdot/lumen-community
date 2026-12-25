@@ -1,0 +1,81 @@
+// A project's memory (docs/MEMORY.md): its words. A module of its own: it loads with the memory's screens, never in
+// the first page.
+import { n0, plural } from './words';
+
+const kb = (bytes: number) => {
+  const k = bytes / 1024;
+  return `${k >= 10 || Number.isInteger(k) ? Math.round(k) : k.toFixed(1)} KB`;
+};
+
+export const WM = {
+  memory: 'Memory',
+  title: (project: string) => `Memory for ${project}`,
+  back: 'Projects',
+  switchOn: 'Give these notes to every agent',
+  switchText: "Every new conversation in this project starts with the notes that are on, whichever agent it is. They are kept by Lumen, not in the project's folder.",
+  offText: 'Memory is off for this project. Agents are given nothing from it.',
+  used: (bytes: number) => `${kb(bytes)} of 8 KB given to each new conversation`,
+  usedTip: 'At most 8 KB is given. When the notes are longer, the newest come first.',
+  given: (notes: number) => `${plural(notes, 'note', 'notes')} given`,
+  leftOut: (n: number) => `${n0(n)} older ${n === 1 ? 'note is' : 'notes are'} left out to keep it under 8 KB.`,
+  notesHead: 'Notes',
+  count: (n: number) => `${n0(n)} of 200`,
+  add: 'Add a note',
+  addTitle: 'Add a note',
+  editTitle: 'Change the note',
+  save: 'Save',
+  cancel: 'Cancel',
+  noteLabel: 'The note',
+  placeholder: 'Use pnpm, never npm.',
+  chars: (n: number) => `${n0(n)} of 2,000`,
+  tooLong: 'A note is at most 2,000 characters.',
+  over: (n: number) => `A note is at most 2,000 characters. This one is ${plural(n, 'character', 'characters')} over.`,
+  showAll: 'Show all',
+  showLess: 'Show less',
+  needText: 'Write the note first.',
+  notRead: "This project's memory could not be read.",
+  full: 'This memory holds 200 notes, its most. Delete one to add another.',
+  empty: 'No notes yet.',
+  emptyText: 'Add the rules and decisions every agent here should know. Agents can also offer a note at the end of a reply; nothing is kept until you save it.',
+  on: 'On',
+  off: 'Off',
+  turnOn: (t: string) => `Give this note: ${t}`,
+  edit: 'Change',
+  remove: 'Delete',
+  removed: 'Note deleted.',
+  up: 'Move up',
+  down: 'Move down',
+  byYou: 'You',
+  byAgent: (agent: string) => `Offered by ${agent}`,
+  inThread: (title: string) => `in ${title}`,
+  changed: 'changed',
+  files: (names: string[]) =>
+    `This folder has ${names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`}. Agents read ${names.length === 1 ? 'it' : 'them'} themselves; Lumen does not read or change ${names.length === 1 ? 'it' : 'them'}.`,
+  saved: 'Saved to the memory.',
+  savedOff: (project: string) => `Saved. Memory is off for ${project}, so agents are not given it yet.`,
+  // in a thread
+  remember: 'Remember this',
+  rememberIn: (project: string) => `Remember this in ${project}`,
+  rememberedIn: (project: string) => `Remembered in ${project}.`,
+  noProject: 'Only a thread in a project has a memory.',
+  threadMenu: (n: number | undefined) => (n === undefined ? 'Memory' : `Memory · ${plural(n, 'note', 'notes')}`),
+  threadTitle: 'Memory in this thread',
+  threadGiven: (agent: string, n: number) => `${agent} was given ${plural(n, 'note', 'notes')} from this project's memory.`,
+  threadNone: (agent: string) => `${agent} was given nothing from this project's memory yet.`,
+  threadLeft: (n: number) => `${n0(n)} older ${n === 1 ? 'note was' : 'notes were'} left out to keep it under 8 KB.`,
+  threadSwitch: 'This thread takes the memory',
+  threadSwitchText: 'When this is off, its agent is told once that the notes no longer apply.',
+  projectOff: (project: string) => `Memory is off for ${project}.`,
+  openList: 'Open the notes',
+  close: 'Close',
+  // offers under a reply
+  offersHead: (agent: string, n: number) => `Project memory · ${plural(n, 'note', 'notes')} from ${agent}`,
+  viewNotes: 'View notes',
+  saveOffer: 'Save',
+  editOffer: 'Edit',
+  dismiss: 'Dismiss',
+  offerSaved: 'Saved',
+  offerDismissed: 'Dismissed',
+  // the command menu
+  menuItem: 'Project memory',
+};

@@ -1,0 +1,30 @@
+{
+  "type": "notice",
+  "id": "e-w1",
+  "at": 1795000050000,
+  "notice": "helpers-told",
+  "agentId": "claude",
+  "detail": "Gemini finished, Gemini 2 waits for you, Codex failed. Lumen told Claude Code.",
+  "helpers": [
+    {
+      "name": "Gemini",
+      "agentId": "gemini",
+      "model": "gemini-3-pro",
+      "outcome": "finished",
+      "threadId": "t-h1"
+    },
+    {
+      "name": "Gemini 2",
+      "agentId": "gemini",
+      "outcome": "waiting",
+      "threadId": "t-h2"
+    },
+    {
+      "name": "Codex",
+      "agentId": "codex",
+      "outcome": "failed",
+      "threadId": "t-r9",
+      "computer": "workpc"
+    }
+  ]
+}

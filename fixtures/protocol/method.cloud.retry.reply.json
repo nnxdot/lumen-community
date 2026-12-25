@@ -1,0 +1,26 @@
+{
+  "server": {
+    "id": "c_3q8z1m",
+    "provider": "digitalocean",
+    "name": "lumen-p4k2ve",
+    "size": {
+      "id": "s-2vcpu-4gb",
+      "cpus": 2,
+      "memoryGb": 4.0,
+      "diskGb": 80,
+      "monthly": {
+        "amount": 24.0,
+        "currency": "USD"
+      },
+      "places": [
+        "blr1"
+      ]
+    },
+    "place": {
+      "id": "blr1",
+      "name": "Bangalore 1"
+    },
+    "askedAt": 1795000900000,
+    "stage": "asked"
+  }
+}

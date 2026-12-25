@@ -1,0 +1,33 @@
+.bcwrap .delivery-check {
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  border-radius: var(--b47-round);
+  border: 1px solid var(--b47-rim);
+  background: var(--b47-wash);
+  margin-bottom: 6px;
+}
+.bcwrap .delivery-check:has(button) {
+  --b47-art: url("./art/mail.svg");
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: linear-gradient(105deg, var(--color-amberbg), var(--b47-paper));
+  border-color: var(--color-amberline);
+  color: var(--b47-ink);
+}
+.bcwrap .delivery-check:has(button)::before {
+  width: 31px;
+  height: 29px;
+}
+.bcwrap .delivery-check button.lk {
+  margin: 0;
+  background: var(--b47-paper);
+  border-color: var(--color-amberline);
+  color: var(--color-amber);
+}
+.bcwrap .delivery-check button:first-of-type {
+  margin-inline-start: auto;
+}

@@ -1,0 +1,261 @@
+/* Round 26 (lane newthread; drawing r26-notes/6-new-thread.html, "The agent picker, with favourites"): the agent's,
+   model's and effort's one pop-up (screens/compose/ModelMenu.svelte), as two columns where it lists the agents: the
+   agents down the left (Favourites first where she has any), the chosen one's models on the right with a star on
+   each, effort under them. One height while it is open, so moving between agents moves nothing. On a phone and the
+   Fold the sheet's agents are one row of keys that scrolls sideways over the models. Colours from the theme's tokens,
+   corners from its radius tokens; the pop-up's own shadow and motion are the pop-up's (styles/inbox.css). */
+
+:root .pop.mmenu.r26.cols:not(.msheet) {
+  width: min(520px, calc(100vw - 16px));
+  min-width: 0;
+  max-width: none;
+  height: min(440px, calc(100vh - 32px), var(--bits-popover-content-available-height, 100vh));
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+.pop.mmenu.r26 .mcols {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+}
+.pop.mmenu.r26 .mleft {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-ground-list);
+  border-right: 1px solid var(--color-rule);
+}
+.pop.mmenu.r26 .mleft .mlock {
+  margin: 6px 6px 0;
+}
+.pop.mmenu.r26 .mtabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pop.mmenu.r26 .mtab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+  height: 32px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--radius-item);
+  background: none;
+  color: var(--color-tx);
+  font: 400 13px var(--font-sans);
+  text-align: left;
+  cursor: default;
+  position: relative;
+}
+.pop.mmenu.r26 .mtab > .ell {
+  min-width: 0;
+}
+.pop.mmenu.r26 .mtab[aria-selected='true'] {
+  background: var(--color-pop);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+/* The agent in use, while Favourites is in view. */
+.pop.mmenu.r26 .mtab.chosen:not([aria-selected='true']) {
+  color: var(--color-acc-tx);
+  font-weight: 600;
+}
+.pop.mmenu.r26 .mtab[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.pop.mmenu.r26 .mtab :is(.mtfi, .mts) {
+  color: var(--color-amber);
+  flex: none;
+}
+.pop.mmenu.r26 .mtab .mts {
+  margin-left: auto;
+}
+.pop.mmenu.r26 .mtab :is(.mq, .nleft) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pop.mmenu.r26 .mtab:focus-visible,
+.pop.mmenu.r26 .mstar:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pop.mmenu.r26 .mtab:not([aria-disabled='true']):not([aria-selected='true']):hover {
+    background: var(--color-hov);
+  }
+}
+.pop.mmenu.r26 .mright {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+}
+/* The agent's name over its models, what is left of its limit and its star. */
+.pop.mmenu.r26 .mhd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-right: 2px;
+}
+.pop.mmenu.r26 .mhd .pgh {
+  min-width: 0;
+}
+.pop.mmenu.r26 .mhd .nleft {
+  flex: none;
+  padding-top: 4px;
+}
+/* A row and its star: the star shows on the row under the pointer, on the keyboard's, and always once it is on. */
+.pop.mmenu.r26 .mrow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.pop.mmenu.r26 .mrow > .pi {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pop.mmenu.r26 .mstar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-item);
+  background: none;
+  color: var(--color-m2);
+  opacity: 0;
+  cursor: default;
+}
+.pop.mmenu.r26 .mstar.on {
+  color: var(--color-amber);
+  opacity: 1;
+}
+.pop.mmenu.r26 .mhd .mstar,
+.pop.mmenu.r26 .mrow:focus-within .mstar {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Under the pointer only (UI-RULES: every :hover inside this query), so a tap leaves no star lit. */
+  .pop.mmenu.r26 .mrow:hover .mstar {
+    opacity: 1;
+  }
+  .pop.mmenu.r26 .mstar:hover {
+    background: var(--color-hov);
+    color: var(--color-amber);
+  }
+}
+@media (hover: none) {
+  .pop.mmenu.r26 .mstar:not(.on) {
+    opacity: 0.6;
+  }
+}
+/* A starred model's agent, quiet at the row's right. */
+.pop.mmenu.r26 .mfa {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 45%;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+
+/* ---------- a phone and the Fold: the sheet ---------- */
+/* One height while it is up (most of the screen), so another agent's models never move its top. */
+:root .pop.mmenu.r18.msheet.r26.cols {
+  height: min(680px, calc(100dvh - env(safe-area-inset-top, 0px) - 56px));
+}
+:root[data-posture='table'] .pop.mmenu.r18.msheet.r26.cols {
+  height: calc(100dvh - var(--fold-y, 0px) - 12px);
+}
+/* It rises as every phone sheet does (phone/gesture.ts `sheet`, which also lets it be dragged away), not twice. */
+.pop.mmenu.r18.msheet.r26[data-state='open'] {
+  animation: none;
+}
+.pop.mmenu.msheet.r26 .mcols {
+  display: flex;
+  flex-direction: column;
+}
+.pop.mmenu.msheet.r26 > .mlock {
+  margin: 0 0 8px;
+}
+.pop.mmenu.msheet.r26 .mleft {
+  flex: none;
+  background: none;
+  border-right: 0;
+  border-bottom: 1px solid var(--color-rule);
+  margin: 0 -10px;
+}
+.pop.mmenu.msheet.r26 .mtabs {
+  flex-direction: row;
+  gap: 6px;
+  padding: 0 10px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.pop.mmenu.msheet.r26 .mtab {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--color-line);
+  white-space: nowrap;
+  font-size: 14px;
+}
+.pop.mmenu.msheet.r26 .mtab[aria-selected='true'] {
+  border-color: var(--color-acc);
+  box-shadow: inset 0 0 0 1px var(--color-acc);
+}
+.pop.mmenu.msheet.r26 .mtab .mts {
+  margin-left: 0;
+}
+.pop.mmenu.msheet.r26 .mright {
+  flex: 1 1 auto;
+  padding: 4px 0 0;
+}
+/* A finger's star: 44 px. */
+.pop.mmenu.msheet.r26 .mstar {
+  width: 44px;
+  height: 44px;
+}
+
+:root body[data-layout=phone] .pop.mmenu.r18.msheet.r26.r27 {
+  inset:var(--phone-top,0px) 0 auto; margin:0; border-radius:0; box-sizing:border-box;
+  width:100%; max-width:100%; height:var(--phone-height,100dvh); max-height:var(--phone-height,100dvh);
+  padding-top:max(6px,env(safe-area-inset-top)); padding-bottom:max(10px,env(safe-area-inset-bottom));
+  padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));
+}
+.msheet .pick39 {display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.msheet .pick39 button,.msheet .mstar {min-width:44px;min-height:44px}
+.msheet .pick39 strong {min-width:0}
+
+.pop.mmenu.r27 .model39 {display:flex;align-items:center;gap:6px;flex:none;min-width:0;padding:6px 8px;color:var(--color-m1);font-size:13px;font-weight:600}
+.pop.mmenu.r27 .model39 > :last-child:not(.ell) {flex:none;color:var(--color-acc-tx)}
+.pop.mmenu.r27.msheet .mtabs {scrollbar-width:thin;scrollbar-color:var(--color-ctl) transparent}
+.pop.mmenu.r27.msheet .mtabs::-webkit-scrollbar {display:block;height:4px}
+.pop.mmenu.r27.msheet .mtabs::-webkit-scrollbar-thumb {background:var(--color-ctl);border-radius:var(--radius-pill)}
+.pop.mmenu.r27.msheet .mtab {min-height:44px}
+@media(max-height:520px) {
+  :root body[data-layout] .pop.mmenu.msheet.r27 {overflow-y:auto}
+  :root body[data-layout] .pop.mmenu.msheet.r27 .mcols {min-height:290px}
+}

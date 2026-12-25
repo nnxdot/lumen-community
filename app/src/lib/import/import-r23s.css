@@ -1,0 +1,42 @@
+/* Round 23 settings (lane rest), Import as drawn (r23-settings index.html "import", polish 21): Import all beside the
+   head, and an up-to-date source's quiet chip (pressed, it looks for new). Tokens only (docs/THEMES.md). */
+.imp .imph {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 10);
+}
+.imp .imph .impall {
+  flex: none;
+}
+.imp .impok {
+  flex: none;
+  height: 26px;
+  cursor: pointer;
+  color: var(--color-green);
+  border-color: var(--color-greenline);
+  background: var(--color-greenbg);
+}
+.imp .impok:hover {
+  border-color: var(--color-green);
+}
+/* Polish 21: the bar while it runs, in the accent on the theme's own track. */
+.imp .impbar {
+  height: 5px;
+  background: var(--color-s2);
+}
+.imp .impbar i {
+  background: var(--color-acc);
+}
+/* The row's line never runs under its key: clipped on a computer, wrapped on a phone and a Fold, each piece whole. */
+.imp .impr .impw {
+  overflow: hidden;
+}
+.imp .impr .impw > span {
+  white-space: nowrap;
+}
+.ph .imp .impr .impw,
+.fd .imp .impr .impw {
+  flex-wrap: wrap;
+  white-space: normal;
+}

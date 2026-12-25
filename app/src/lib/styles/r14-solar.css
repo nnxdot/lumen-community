@@ -1,0 +1,430 @@
+/* Round 14, lane solar (docs/reports/R14-SOLAR.md): the UI matched to Solar Bold Duotone, Sam's concept 5 ("yes do all
+   together"; lumen-next-drawings/r14-solar-ui/5-together*.png). Four parts, as the drawing's parts 1 to 4:
+   1. coloured icons: an icon takes its meaning's colour, a neutral one stays in the muted text colour;
+   2. soft shapes: round pills and keys, the cards, the message box and menus at 18 px, the small icon keys as soft discs;
+   3. two-tone surfaces: what is chosen a light tint of its colour under the full colour; progress and the context ring
+      a full colour on a track of the same colour; Send a solid key (its tokens, dark.css);
+   4. no borders: fill steps in place of the 1 px lines of cards, the request box, the sub-agents card and the message
+      box; the dividers left at half.
+   Lane thread's structure stays: the floating toolbar, the context ring and the one-click questions. Every colour is a
+   token; every rule starts at :root so it holds over the stylesheets that load later at the same specificity. */
+
+:root {
+  /* The strength of a two-tone surface (light; dark below): a chosen place or chip, a chosen row (quieter, so one thing leads), a soft key
+     and its hover, a progress track, a divider left at half. */
+  --duo-on: 7%;
+  --duo-row: 7%;
+  --duo-key: 7%;
+  --duo-key-hov: 12%;
+  --duo-track: 25%;
+  --duo-half: 50%;
+  /* The radii of concept 5: a card, the message box and a menu; a chosen row; a menu's item. */
+  --radius-soft: 18px;
+  --radius-row: 16px;
+  --radius-item: 12px;
+}
+/* Dark carries the drawing's stronger tints; light's are lighter so the accent's words on them hold 4.5:1 in every
+   accent. Round 26: 7%, down from 10%: on lane look's darker list ground teal's words were 4.41:1 and orange's 4.46:1
+   at 10%; at 7% they are 4.6:1. */
+:root[data-theme='dark'] {
+  --duo-on: 18%;
+  --duo-row: 10%;
+}
+
+/* ---------- 1. coloured icons ---------- */
+/* A neutral icon in a quiet place: the muted text colour (the place strip, the bar's keys, the list's keys). */
+:root .pl-k.k:not(.on) > .ic.sol,
+:root .pl-title .pl-search .ic.sol,
+:root .pl-fkey .ic.sol,
+:root .pl-set .ic.sol,
+:root .dh .ib.k:not(.on) > .ic.sol,
+:root .dh .lskey .ic.sol,
+:root .dh .pjrun .ic.sol {
+  color: var(--color-m2);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .pl-k.k:not(.on):hover > .ic.sol,
+  :root .dh .ib.k:not(.on):hover > .ic.sol {
+    color: var(--color-m1);
+  }
+}
+/* An icon's meaning: read blue, edited violet, ran in the working teal, sub-agents and bots in the bots' violet; asks
+   amber, asks you blue, failed red, review and done green, working teal; close (0-fixed) in the text colour. At no specificity (:where), so an icon a
+   component colours itself (a done step's green tick, a failure's red) keeps its colour, and after it, at none either,
+   what keeps the colour it is drawn in: the keys that act, menus (the command menu's icons are one quiet colour, lane
+   desk's 15), a project tile and the access level's own colour. The step lines' colours are a little softer, so a
+   turn isn't busy. */
+:where(.ic.sol[data-i='eye'], .ic.sol[data-i='message-square'], .ic.sol[data-i='message-square-text']) {
+  color: var(--color-ask);
+}
+:where(.ic.sol[data-i='pencil'], .ic.sol[data-i='square-pen']) {
+  color: var(--color-edited);
+}
+:where(.ic.sol[data-i='terminal'], .ic.sol[data-i='loader-circle']) {
+  color: var(--color-acc-tx);
+}
+:where(.ic.sol[data-i='git-fork'], .ic.sol[data-i='bot']) {
+  color: var(--color-bot);
+}
+:where(.ic.sol[data-i='shield-alert']) {
+  color: var(--color-amber);
+}
+:where(.ic.sol[data-i='circle-x']) {
+  color: var(--color-red);
+}
+:where(.ic.sol[data-i='git-pull-request'], .ic.sol[data-i='circle-check']) {
+  color: var(--color-green);
+}
+:where(.ic.sol[data-i='x']) {
+  color: var(--color-tx);
+}
+:where(:is(.send, .pl-new, .pri, .danger, .r10allow, .r10arrow, .r10key, .btn, .pop, .menu, [role='menu'], [role='listbox'], .pji, .acc-chip, .accm) .ic.sol) {
+  color: inherit;
+}
+/* A turn's step lines and the sub-agents card colour their icons grey themselves: there the meaning wins, a little
+   softer, so a turn isn't busy (the drawing's "fewer colours at once"). */
+:root :is(.wd .ts, .tl .e, .hb) .ic.sol[data-i='eye'] {
+  color: var(--color-ask);
+}
+:root :is(.wd .ts, .tl .e, .hb) .ic.sol:is([data-i='pencil'], [data-i='square-pen']) {
+  color: var(--color-edited);
+}
+:root :is(.wd .ts, .tl .e, .hb) .ic.sol:is([data-i='terminal'], [data-i='loader-circle']) {
+  color: var(--color-acc-tx);
+}
+:root :is(.wd .ts, .tl .e, .hb) .ic.sol[data-i='git-fork'] {
+  color: var(--color-bot);
+}
+:root :is(.wd .ts, .tl .e, .hb) .ic.sol:is([data-i='eye'], [data-i='pencil'], [data-i='terminal']) {
+  opacity: 0.85;
+}
+/* The bar's thread heading keeps its quiet grey for each icon (the drawing's top bar stays neutral). */
+:root .dh .crumb .ic.sol {
+  color: var(--color-m2);
+}
+/* The fixes (0-fixed): the message box's + as a full disc in the text colour (close, above). */
+:root .ctb .catt .ic.sol[data-i='plus'] {
+  color: var(--color-tx);
+}
+
+/* ---------- 2. soft shapes ---------- */
+/* Keys and pills fully round: the app's buttons, icon keys, chips and the thread's keys (rows, cards, pictures and
+   switches drawn as keys keep their own corners). */
+:root .k:is(.btn, .ib, .chip, .chipst, .qchip, .r10key, .r10skip, .send, .stop, .catt, .deny, .allow, .pnext, .sdtk, .mdl, .accm),
+:root :is(.stl, .cpill, .wpb) {
+  border-radius: 999px;
+}
+:root .pl-k.k,
+:root .pl-chip.k,
+:root .pl-new.k,
+:root .pl-pick.k {
+  border-radius: 999px;
+}
+/* A card, the message box, a bubble, the request box and a menu at the drawing's corners; a menu's items inside it. */
+:root :is(.hb, .card, .plancard, .comp, .bub, .r10blk, .pop, .menu, [role='menu'], [role='listbox']),
+:root .det .cwrap .comp.pc {
+  border-radius: var(--radius-soft);
+}
+:root .pop :is(.pi, [role='menuitem'], [role='option']) {
+  border-radius: var(--radius-item);
+}
+/* The message box's toolbar and the bar's pane keys: one soft pill each, their keys round inside. */
+:root .comp.ftb .ctbw > .cr.ctb,
+:root .dh .tkeys {
+  border-radius: 999px;
+}
+:root .comp.ftb .ctbw > .cr.ctb {
+  padding: 2px 4px;
+}
+:root .comp.ftb .ctb :is(.catt, .accm, .mdl.agm),
+:root .det .cwrap .comp.pc .cr :is(.catt, .accm, .mdl.agm),
+:root .dh .tkeys > .ib.k {
+  border-radius: 999px;
+}
+/* A row is round only where it has a ground (chosen, under the pointer); a phone's flat dividers stay straight. */
+:root .lst .ir.r10.sel {
+  border-radius: var(--radius-row);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .lst .ir.r10:hover {
+    border-radius: var(--radius-row);
+  }
+}
+/* The small icon keys of the bar and the box: soft discs. The list's own keys stay bare, so its strip isn't a row of
+   discs. The bar's two keep their 28 px (the drawing's 32 folded the bar's pane keys into More beside an open
+   Preview); Stop in the box is 32. */
+:root .dh .lskey.k,
+:root .dh .pjrun.k {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+}
+:root .dh .lskey.k,
+:root .dh .pjrun.k,
+:root .comp.ftb .cend .stop {
+  padding: 0;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  color: var(--color-m1);
+}
+:root .comp.ftb .cend .stop {
+  background: var(--color-raise);
+  color: var(--color-tx);
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+}
+:root .ph .comp.ftb .cend .sendr > .stop {
+  width: 36px;
+  height: 36px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .dh .lskey.k:hover,
+  :root .dh .pjrun.k:hover,
+  :root .comp.ftb .cend .stop:hover {
+    background: var(--color-key-soft);
+    color: var(--color-tx);
+  }
+}
+/* A label beside an icon, one weight heavier. */
+:root .k:is(.btn, .chip, .chipst, .qchip, .r10key, .pnext, .mdl, .accm):has(> .ic.sol) {
+  font-weight: 600;
+}
+:root .pl-chip.k,
+:root .wpb {
+  font-weight: 600;
+}
+
+/* ---------- 3. two-tone surfaces ---------- */
+/* The chosen place and chip: the accent's tint under the accent's words and icon (over a window's material,
+   material.css's opaque fill stays under them). */
+:root .pl-k.k.on,
+:root .pl-chip.k.on,
+:root span.pl-chip.on {
+  background: color-mix(in srgb, var(--color-acc) var(--duo-on), transparent);
+  color: var(--color-acc-tx);
+}
+/* Over a window's material: the same tint of the accent, laid opaque on the list's ground as material.css lays the ink. */
+:root[data-material='on'] .win:not(.lspeek) > .lst :is(.pl-k.k.on, .pl-chip.k.on, span.pl-chip.on) {
+  background: linear-gradient(color-mix(in srgb, var(--color-acc) var(--duo-on), transparent) 0 0), var(--color-ground-list);
+}
+:root .pl-k.k.on .ic.sol,
+:root .pl-chip.k.on .ic.sol,
+:root [aria-current='page'] > .ic.sol {
+  color: var(--color-acc-tx);
+}
+/* The chosen row. Round 27 (Sam's 65, drawing r27-notes/1-row-highlight.html, B): a raised card with no colour, the
+   raised ground with a hairline edge (styles/shell.css), over a window's material too, where it stands opaque. */
+:root .lst .ir.r10.sel {
+  background: var(--color-raise);
+  box-shadow: var(--sel-card);
+}
+:root[data-material='on'] .win:not(.lspeek) > .lst .ir.r10.sel:not(.pk9) {
+  background: var(--color-raise);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-material='on'] .win:not(.lspeek) > .lst .ir.r10.sel:not(.pk9):hover {
+    background: var(--color-raise);
+  }
+}
+/* A status chip: its own colour's tint under its colour (the tokens it had); in a list's row it stays a coloured word. */
+:root .stl:is(.amber, .red, .green, .blue) {
+  padding: 1px 8px;
+}
+:root .ir .stl {
+  padding: 0;
+}
+/* Progress, two-tone: a sub-agent's segment a tint of its colour while it runs and the full colour while it writes;
+   done green, failed red, not started the ink's track. */
+:root .hb .hseg i {
+  background: color-mix(in srgb, var(--color-tx) 12%, transparent);
+}
+:root .hb .hseg i.s-running {
+  background: color-mix(in srgb, var(--color-acc-tx) var(--duo-track), transparent);
+}
+:root .hb .hseg i.s-running.on {
+  background: var(--color-acc-tx);
+}
+:root .hb .hseg i.s-ok {
+  background: var(--color-green);
+}
+:root .hb .hseg i.s-failed {
+  background: var(--color-red);
+}
+/* The context ring: its track the same colour as its fill, at a quarter. */
+:root .cring .cgt {
+  stroke: color-mix(in srgb, var(--color-meter-ok) var(--duo-track), transparent);
+}
+:root .cring.cg-mid .cgt {
+  stroke: color-mix(in srgb, var(--color-meter-mid) var(--duo-track), transparent);
+}
+:root .cring.cg-low .cgt {
+  stroke: color-mix(in srgb, var(--color-meter-low) var(--duo-track), transparent);
+}
+
+/* ---------- 4. no borders ---------- */
+/* The sub-agents card: raised by its fill, its head a step above, the lines between its rows at half. */
+:root .hb {
+  border-color: transparent;
+  background: var(--color-raise, var(--color-s1));
+}
+:root .hb .hh {
+  border-bottom-color: transparent;
+  background: var(--color-raise-bar, var(--color-s1));
+}
+:root .hb .ha + .ha {
+  border-top-color: color-mix(in srgb, var(--color-line) var(--duo-half), transparent);
+}
+/* A card in a thread (a plan, a check's result, the plan to approve): its fill alone, its head a step above. */
+:root .card,
+:root .plancard {
+  border-color: transparent;
+}
+/* (A card tinted by its meaning, a request's amber or a failure's red, keeps its tint as its fill.) */
+:root .card:not([class*='t-']),
+:root .plancard {
+  background: var(--color-raise, var(--color-s1));
+}
+:root .card .ph2 {
+  border-bottom-color: transparent;
+  background: var(--color-raise-bar, var(--color-s1));
+}
+:root .plancard .plh {
+  border-bottom-color: transparent;
+}
+/* New thread's box and any other box without the floating toolbar: its fill alone too. */
+:root .comp:not(.ftb, .lit) {
+  border-color: transparent;
+}
+
+/* The message box: its fill alone, the toolbar on it a step apart; focus a soft ring of the accent. Words in it still
+   light it in the accent, and the beam still goes round it while the agent works. */
+:root .win .comp.ftb:not(.lit),
+:root .ph .comp.ftb:not(.lit),
+:root .win .comp.ftb:not(.lit):not(:focus-within),
+:root .ph .comp.ftb:not(.lit):not(:focus-within) {
+  border-color: transparent;
+  box-shadow: none;
+}
+/* (On a window's material the box keeps the material's own ground: material.css's rule is the more specific.) */
+/* The draft, suggestions and inline controls share the validated raise
+   ground. Older themes can carry a toolbar color from another palette. */
+:root .comp:not(.ftb),
+:root .comp.ftb {
+  background: var(--color-raise, var(--color-s1));
+}
+:root .win .comp.ftb:not(.lit):focus-within,
+:root .ph .comp.ftb:not(.lit):focus-within,
+:root .comp:not(.ftb, .lit):focus-within {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-acc) 35%, transparent);
+}
+:root .comp.ftb .ctbw > .cr.ctb {
+  background: var(--color-raise, var(--color-s1));
+}
+/* The request box: a fill of the amber over the raised ground; while it waits its amber edge is the beam's. */
+:root .r10blk {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-amber) 9%, var(--color-raise, var(--color-s1)));
+}
+/* The dividers left: at half. */
+:root .dh,
+:root .dh.lsk {
+  border-bottom-color: color-mix(in srgb, var(--color-rule) var(--duo-half), transparent);
+}
+:root .pl-foot {
+  border-top-color: color-mix(in srgb, var(--color-rule) var(--duo-half), transparent);
+}
+
+/* ---------- 7. a request's keys (Sam's pick E, r14-allow/e-icon-keys-*.png) ---------- */
+/* Allow a solid round pill (the ink key) with Solar's check-circle before its words; the reach arrow its own 40 px
+   round soft key; Deny a round pill on the red's own tint (--color-redbg, made to hold the red's words at 4.5:1; the
+   drawing's 12% of the red fell to 4.37:1 in light). All three 40 px high, 10 px apart; no key caps (A and D are in each
+   key's tooltip and name). On a phone and the Fold 44 px, a finger's height. */
+:root .r10keys {
+  gap: 10px;
+}
+:root .r10split {
+  gap: 10px;
+  height: 40px;
+}
+:root :is(.r10allow, .r10arrow, .r10deny).k {
+  height: 40px;
+  min-height: 40px;
+  border-radius: 999px;
+  box-shadow: none;
+  font: 600 14px var(--font-sans);
+}
+:root .r10split:not(.solo) .r10allow.k,
+:root .r10allow.k {
+  gap: 8px;
+  padding: 0 18px 0 11px;
+  border-radius: 999px;
+  background: var(--color-ink-key);
+  color: var(--color-ink-key-tx);
+}
+:root .r10arrow.k {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+  border-left: 0;
+  background: var(--color-raise);
+  color: var(--color-tx);
+}
+:root .r10deny.k {
+  gap: 8px;
+  padding: 0 18px 0 11px;
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+:root :is(.r10allow, .r10deny) > .ic.sol {
+  color: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .r10allow.k:hover {
+    background: var(--color-ink-key-hov);
+  }
+  :root .r10arrow.k:hover {
+    background: var(--color-key-soft);
+  }
+  :root .r10deny.k:hover {
+    background: color-mix(in srgb, var(--color-red) 10%, var(--color-redbg));
+  }
+}
+:root .r10arrow.k[data-state='open'] {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+:root .ph .r10split,
+:root .ph :is(.r10allow, .r10deny).k {
+  height: 44px;
+  min-height: 44px;
+}
+:root .ph .r10arrow.k {
+  width: 44px;
+  height: 44px;
+}
+/* A phone's and the Fold's request page and a phone thread's request card: the same two keys (their reach is the
+   page's own row until lane phone's request takes the computer's look). */
+:root .pkeys .two :is(.yes.allow, .no.deny).k,
+:root .askc .keys :is(.btn.pri.allow, .btn.out.deny).k {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 0;
+  box-shadow: none;
+  gap: 8px;
+}
+:root .pkeys .two .yes.allow.k,
+:root .askc .keys .btn.pri.allow.k {
+  background: var(--color-ink-key);
+  color: var(--color-ink-key-tx);
+}
+:root .pkeys .two .no.deny.k,
+:root .askc .keys .btn.out.deny.k {
+  background: var(--color-redbg);
+  color: var(--color-red);
+}
+:root :is(.pkeys .two, .askc .keys) :is(.allow, .deny) > .ic.sol {
+  color: inherit;
+}

@@ -1,0 +1,10 @@
+[package]
+name = "lumen-agent-setup"
+description = "Agent installation plans and terminal text parsing, independent of the running engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+lumen-proto.workspace = true

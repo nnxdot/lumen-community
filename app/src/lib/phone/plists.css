@@ -1,0 +1,80 @@
+/* Lane A, the lists on a phone and an open Fold (POLISH.md 1, 11, 17, 19, 23, 39, 54; Next/docs/reports/R4-LISTS.md).
+   Loaded with the phone's and the Fold's layouts; what they share with a computer is in styles/lists.css. */
+
+/* 23 with 1: the line leads with the agent's mark and name in ink, then the state's label. */
+.ph .pr .s {
+  position: relative;
+}
+.ph .pr .agp {
+  color: var(--color-tx);
+  font-weight: 500;
+}
+.ph .pr .agp .agi {
+  vertical-align: -1px;
+}
+.ph .pr .rl-old {
+  white-space: normal;
+  bottom: 0;
+}
+
+/* 23 with 17: how long a request or a question has waited. */
+.ph .pr .a.wt {
+  color: var(--color-amber);
+  font-weight: 600;
+}
+.ph .pr.k:active .a.wt {
+  color: var(--color-amberlab);
+}
+
+/* 11: the tabs' counts as coloured pills. */
+.ph .ptabs .cpill {
+  margin-right: -4px;
+}
+
+/* 23: 16 px counts on the tab bar's Inbox and Review, beside the icon. */
+.ph .tcap .tbd {
+  position: absolute;
+  top: 3px;
+  left: calc(50% + 6px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font: 600 10.5px/16px var(--font-sans);
+  font-style: normal;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-needtx);
+  background: var(--color-needbg);
+}
+.ph .tcap .tbd.chg {
+  color: var(--color-chgtx);
+  background: var(--color-chgbg);
+}
+
+/* 19: a project's group head with its count at the right. */
+.ph .gh.gp {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.ph .gh .gn {
+  font-size: 13px;
+}
+
+/* 39: the Threads list's state chips, as the tab pills. */
+.ph .ptabs.st > * {
+  gap: 6px;
+}
+.ph .ptabs.st .c {
+  color: inherit;
+}
+
+/* 11 and 23 on the Fold's rail: Inbox's count in the colours of what needs you, and Review's in green. */
+.fd .rail .bdg {
+  color: var(--color-needtx);
+  background: var(--color-needbg);
+}
+.fd .rail .bdg.chg {
+  color: var(--color-chgtx);
+  background: var(--color-chgbg);
+}

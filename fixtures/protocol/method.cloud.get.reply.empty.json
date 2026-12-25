@@ -1,0 +1,16 @@
+{
+  "ready": "no-keystore",
+  "relay": false,
+  "providers": [
+    {
+      "provider": "hetzner",
+      "token": false
+    },
+    {
+      "provider": "digitalocean",
+      "token": false,
+      "problem": "DigitalOcean can't be reached now."
+    }
+  ],
+  "servers": []
+}

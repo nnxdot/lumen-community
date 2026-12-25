@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Checklist</title>
+<style>
+  /* The kit draws text, checkboxes and the progress bar in the theme that is on; this only lays them out. */
+  body { margin: 0; padding: calc(var(--spacing, 4px) * 2) calc(var(--spacing, 4px) * 3); }
+  .head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .head h1 { flex: 1; margin: 0; font-size: 1em; }
+  .head span { color: var(--color-m2); }
+  progress { width: 100%; }
+  ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  li { padding: 3px 0; }
+  label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+  label input { flex: none; margin: 0.2em 0 0; }
+  label span { overflow-wrap: anywhere; }
+  li.on label span { color: var(--color-m2); text-decoration: line-through; }
+  li.note { color: var(--color-m1); padding-left: 0; }
+</style>
+</head>
+<body>
+<div class="head"><h1 id="title">Checklist</h1><span id="count" aria-live="polite"></span></div>
+<progress id="bar" max="1" value="0" aria-label="Done"></progress>
+<ul id="items"></ul>
+<script>
+  // The block's text: "- [ ] step" or "- [x] step" lines, "# A title" for a title, anything else a note.
+  const block = (lumen.block && lumen.block.text) || "";
+  const key = "ticks:" + ((lumen.block && lumen.block.entryId) || "") + ":" + hash(block);
+  const items = [];
+  let title = "Checklist";
+  for (const raw of block.split("\n")) {
+    const l = raw.trim();
+    if (!l) continue;
+    const m = /^(?:[-*+]|\d+[.)])\s*\[( |x|X)\]\s*(.*)$/.exec(l);
+    if (m) items.push({ text: m[2], on: m[1] !== " " });
+    else if (/^#+\s+/.test(l)) title = l.replace(/^#+\s+/, "");
+    else items.push({ note: l.replace(/^[-*+]\s+/, "") });
+  }
+  function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function count() {
+    const steps = items.filter((i) => !i.note), on = steps.filter((i) => i.on).length;
+    document.getElementById("count").textContent = steps.length ? on + " of " + steps.length : "";
+    const bar = document.getElementById("bar"); bar.max = Math.max(1, steps.length); bar.value = on;
+    bar.hidden = steps.length === 0;
+  }
+  function draw() {
+    document.getElementById("title").textContent = title;
+    const ul = document.getElementById("items");
+    ul.replaceChildren(...items.map((it, i) => {
+      const li = document.createElement("li");
+      if (it.note) { li.className = "note"; li.textContent = it.note; return li; }
+      li.className = it.on ? "on" : "";
+      const label = document.createElement("label");
+      const box = document.createElement("input"); box.type = "checkbox"; box.checked = it.on;
+      const words = document.createElement("span"); words.textContent = it.text;
+      box.addEventListener("change", () => { it.on = box.checked; li.className = it.on ? "on" : ""; count(); save(); });
+      label.append(box, words); li.append(label); return li;
+    }));
+    count();
+    if (lumen.resize) lumen.resize(Math.min(1200, document.documentElement.scrollHeight));
+  }
+  async function save() {
+    try { await lumen.storage.set(key, items.map((i) => !!i.on)); } catch (e) { /* kept in this card until it can be */ }
+  }
+  (async () => {
+    try {
+      const kept = await lumen.storage.get(key);
+      if (Array.isArray(kept) && kept.length === items.length) kept.forEach((on, i) => { items[i].on = !!on; });
+    } catch (e) { /* no storage: the block's own ticks */ }
+    draw();
+  })();
+</script>
+</body>
+</html>

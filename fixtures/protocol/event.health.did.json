@@ -1,0 +1,15 @@
+{
+  "event": "health.did",
+  "seq": 512,
+  "data": {
+    "entries": [
+      {
+        "id": "did_Ab12",
+        "at": 1795300000000,
+        "check": "leftovers",
+        "outcome": "done",
+        "words": "Leftover files: Took out 2 leftover files."
+      }
+    ]
+  }
+}

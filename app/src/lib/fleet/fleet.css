@@ -1,0 +1,402 @@
+/* Machines dashboard (fleet/Machines.svelte): native Settings visual grammar using theme tokens only. */
+.fleet {
+  container-type: inline-size;
+  color: var(--color-tx);
+  min-width: 0;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.fleet * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* ---------- Header & Navigation Bar ---------- */
+.fleet .fl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 30px;
+  margin-bottom: 6px;
+}
+.fleet .fl-heading {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-m1);
+  margin: 0;
+}
+/* Native button family matching Settings (keys.css), self-contained for phone tab too */
+.fleet .fl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: var(--color-raise);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-tx);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fleet .fl-btn.pri {
+  background: var(--color-acc);
+  box-shadow: none;
+  color: var(--color-acc-on);
+  font-weight: 600;
+}
+.fleet .fl-btn.danger {
+  background: var(--color-raise);
+  box-shadow: inset 0 0 0 1px var(--color-redline);
+  color: var(--color-red);
+}
+.fleet .fl-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.fleet .fl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: var(--radius-7);
+  background: transparent;
+  color: var(--color-acc-tx);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.fleet .fl-link.red {
+  color: var(--color-red);
+}
+.fleet .fl-link:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.fleet .fl-spin {
+  display: inline-flex;
+  animation: fl-spin 1s linear infinite;
+}
+@keyframes fl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleet .fl-spin {
+    animation: none;
+  }
+}
+
+:root[data-effects='off'] .fleet .fl-spin,
+:root[data-look-motion='dissolve'] .fleet .fl-spin { animation: none; }
+
+/* Status banner */
+.fleet .fl-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-10);
+  background: var(--color-s1);
+  color: var(--color-m1);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.fleet .fl-notice.warn {
+  border-color: var(--color-amberline);
+  background: var(--color-amberbg);
+  color: var(--color-tx);
+}
+.fleet .fl-notice > .ic {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-m1);
+}
+.fleet .fl-notice.warn > .ic {
+  color: var(--color-amber);
+}
+.fleet .fl-notice .fl-notice-body {
+  flex: 1;
+  min-width: 0;
+}
+.fleet .fl-notice .fl-notice-body b {
+  display: block;
+  font-weight: 600;
+  color: var(--color-tx);
+  margin-bottom: 2px;
+}
+
+/* ---------- Section Headings & Cards (matching Settings .hd + .card) ---------- */
+.fleet .fl-card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-12);
+  background: var(--color-g);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.fleet > .fl-card:last-child {
+  margin-bottom: 0;
+}
+.fleet .fl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  min-width: 0;
+}
+.fleet .fl-card > .fl-row + .fl-row,
+.fleet .fl-card > .fl-item + .fl-item {
+  border-top: 1px solid var(--color-rule);
+}
+.fleet .fl-grow {
+  flex: 1;
+  min-width: 0;
+}
+.fleet .fl-sub {
+  display: block;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.fleet .fl-muted {
+  color: var(--color-m2);
+}
+
+.fleet .fl-hosts {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+.fleet .host {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  font-weight: 500;
+}
+.fleet .host + .host {
+  border-top: 1px solid var(--color-rule);
+}
+.fleet .host svg {
+  flex: none;
+}
+.fleet .fl-local {
+  color: var(--color-m1);
+  font-size: 12px;
+  font-weight: 400;
+  flex: none;
+}
+/* Only the update controls are interactive. Computer names remain plain text. */
+.fleet .fl-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  margin-bottom: 5px;
+  color: var(--color-m1);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.fleet .fl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.fleet .fl-row .d24pr {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+.fleet .fl-more {
+  width: 36px;
+  height: 36px;
+  color: var(--color-m1);
+}
+.fleet .fl-package {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+.fleet .fl-machine {
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.fleet .fl-head .fl-link { padding-right: 1px; }
+.fleet .fl-head .fl-link > span { display: inline-flex; }
+.fleet .fl-card:has(+ .fl-details) { margin-bottom: 5px; }
+/* Updates View */
+.fleet .fl-lead {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  line-height: 1.5;
+}
+.fleet .fl-check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+.fleet .fl-card > .fl-check-row + .fl-check-row,
+.fleet .fl-card > .fl-check-row + .fl-row,
+.fleet .fl-card > .fl-row + .fl-check-row {
+  border-top: 1px solid var(--color-rule);
+}
+.fleet input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-acc);
+  flex: none;
+  margin: 0;
+}
+.fleet .fl-queue-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-head);
+}
+.fleet .fl-input {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-8);
+  background: var(--color-g);
+  color: var(--color-tx);
+  font: inherit;
+  font-size: 12.5px;
+  max-width: 100%;
+}
+.fleet .fl-timing {
+  position: relative;
+  display: grid;
+  max-width: 100%;
+}
+.fleet .fl-timing select {
+  appearance: none;
+  padding-inline-end: 32px;
+}
+.fleet .fl-timing > span {
+  position: absolute;
+  inset-inline-end: 10px;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.fleet .fl-queue-bar .fl-btn.pri {
+  margin-left: auto;
+}
+.fleet .fl-job {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-8);
+  background: var(--color-s1);
+  font-size: 12px;
+}
+.fleet .fl-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  color: var(--color-m1);
+  font-size: 13px;
+}
+.fleet .fl-empty .ic {
+  color: var(--color-green);
+  flex: none;
+}
+
+/* Focus & Hover */
+.fleet button:focus-visible,
+.fleet input:focus-visible,
+.fleet select:focus-visible {
+  outline: 2px solid var(--color-acc-tx);
+  outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet .fl-check-row:hover {
+    background: var(--color-hov);
+  }
+  .fleet .fl-btn:not(.pri):not(.danger):not(:disabled):hover {
+    background: var(--color-key-soft);
+  }
+  .fleet .fl-btn.pri:not(:disabled):hover {
+    background: var(--color-acc-hov);
+  }
+  .fleet .fl-btn.danger:not(:disabled):hover {
+    background: var(--color-redbg);
+  }
+  .fleet .fl-details:hover,
+  .fleet .fl-link:hover {
+    background: var(--color-key-soft);
+  }
+
+}
+
+/* Touch Targets */
+@media (pointer: coarse) {
+  .fleet .fl-btn,
+  .fleet .fl-details,
+  .fleet .fl-more,
+  .fleet .fl-link {
+    min-height: 40px;
+  }
+  .fleet .fl-input {
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* Responsive Container Breakpoints (tested at 1280px, 390px, 320px) */
+@container (max-width: 380px) {
+  .fleet .fl-queue-bar > :is(.fl-input, .fl-timing) { flex: 1 1 auto; }
+  .fleet .fl-queue-bar .fl-btn.pri {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+.fleet .fl-device { grid-template-columns: auto minmax(0, 1fr) auto; }
+.fleet .fl-logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-12);
+  color: var(--color-acc-tx);
+  background: var(--color-acc-pale);
+}
+.fleet .fl-offer { display: flex; align-items: center; flex-wrap: wrap; padding: 0 14px 8px; gap: 8px; }
+.fleet .fl-offer .fl-check-row { flex: 1 1 140px; padding: 0; }
+.fleet .fl-jobs { padding: 0 14px 8px; }
+.fleet .fl-device { cursor: default; }

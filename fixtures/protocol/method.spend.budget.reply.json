@@ -1,0 +1,9 @@
+{
+  "budgets": [
+    {
+      "usd": 50.0,
+      "spent": 41.25,
+      "level": "warn"
+    }
+  ]
+}

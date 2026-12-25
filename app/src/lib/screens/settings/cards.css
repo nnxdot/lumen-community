@@ -1,0 +1,617 @@
+/* Settings' cards (round 5, lane p6; POLISH.md 66, 67, 68; docs/reports/R5-P6.md): Agents, Projects, Devices with its
+   pairing, and About. Loaded with Settings (state/lazy.svelte.ts), after settings.css, never in the first page. Every
+   colour is a token; the keys are the app's (styles/keys.css). */
+
+/* ---------- 66: Agents ---------- */
+.sett .acard .ah {
+  padding: 14px 16px 12px;
+  gap: 12px;
+  align-items: center;
+}
+.atile {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-10);
+  background: var(--color-s1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.anm {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.anl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sett .acard .ah .anl b {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.sett .acard .ah .vs {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.aleft.stack {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+.aleft b {
+  font-weight: 600;
+}
+.aleft .awin {
+  color: var(--color-m1);
+}
+.aleft.stack .abar {
+  width: 180px;
+  height: 5px;
+}
+.sett .acard .kv {
+  border-top: 0;
+  padding: 2px 16px 8px;
+  align-items: center;
+}
+.sett .acard .cmd {
+  margin: 0 16px 10px;
+  border: 0;
+  border-radius: var(--radius-8);
+}
+.sett .acard > .snote {
+  padding: 0 16px 8px;
+}
+.mchips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.mchip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-8);
+  background: var(--color-s1);
+  color: var(--color-tx);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.sett .mchips .lk.mmore {
+  color: var(--color-acc-tx);
+  font-weight: 600;
+  margin-left: 6px;
+}
+.sett .acard .srow {
+  border-top: 0;
+  padding: 2px 16px 14px;
+}
+.sdlg .sett .acard .srow {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+.sdlg .sett .acard .srow .sctl {
+  justify-self: start;
+  justify-content: flex-start;
+}
+.sdlg .sett .acard .btn.sel {
+  justify-self: start;
+  min-width: 0;
+  max-width: 300px;
+}
+.sett .btn.sel .cap {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-m1);
+  flex: none;
+}
+.sett .acard .fl.end {
+  border-top: 1px solid var(--color-rule);
+  padding: 10px 16px;
+}
+
+/* ---------- 67: Projects ---------- */
+.pcards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.sett .pcard {
+  margin: 0;
+  padding: 12px 14px 12px 6px;
+  gap: 12px;
+  border-top: 1px solid transparent;
+  overflow: visible;
+  background: var(--color-g);
+  position: relative;
+}
+.pcards.dragging .pcard:not(.lifted) {
+  transition: transform 0.18s var(--ease-out);
+}
+.pcard.lifted {
+  z-index: 2;
+  box-shadow: var(--shadow-menu);
+}
+.pgrip {
+  width: 22px;
+  height: 40px;
+  border-radius: var(--radius-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-m2);
+  cursor: grab;
+  touch-action: none;
+  flex: none;
+}
+.pcards.dragging,
+.pcards.dragging .pgrip {
+  cursor: grabbing;
+  user-select: none;
+}
+.sett .pcard .ib.sw {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-12);
+}
+.sett .pcard .pn {
+  gap: 2px;
+}
+.sett .pcard .pn b {
+  font-size: 14px;
+}
+.sett .pcard .pn .mono {
+  font-size: 12.5px;
+  color: var(--color-m1);
+}
+.pchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+  min-width: 0;
+}
+.pchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-7);
+  background: var(--color-s1);
+  color: var(--color-m1);
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.pchip .ic {
+  color: var(--color-m2);
+  flex: none;
+}
+.pchip.pbr {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.pchip .bm {
+  display: inline-flex;
+  min-width: 0;
+}
+.pchip .bm .ma {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.pchip .bm .mb {
+  flex: none;
+}
+.sett .pcard .pk {
+  gap: 6px;
+  align-self: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pgrip:hover,
+  .pchip.pmem:hover {
+    background: var(--color-key-soft-hov);
+    color: var(--color-tx);
+  }
+}
+.ph .sett .pcard {
+  flex-wrap: wrap;
+  padding: 12px 12px 12px 4px;
+}
+.ph .sett .pcard .pn {
+  flex: 1 1 calc(100% - 110px);
+}
+.ph .sett .pcard .pk {
+  width: 100%;
+  justify-content: flex-end;
+}
+.ph .pgrip {
+  height: 44px;
+  width: 28px;
+  position: relative;
+}
+.ph .pgrip::after {
+  content: '';
+  position: absolute;
+  inset: 0 -8px;
+}
+.ph .pchip.pmem {
+  position: relative;
+}
+.ph .pchip.pmem::after {
+  content: '';
+  position: absolute;
+  inset: -10px -2px;
+}
+
+/* ---------- 67: Devices ---------- */
+.dvp .pairing {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+}
+.dvp .pairing.on {
+  align-items: flex-start;
+}
+.dvp .qrbox {
+  flex: none;
+  min-width: 140px;
+  min-height: 140px;
+}
+.dvp .qrbox .qr {
+  display: block;
+  width: 140px;
+  height: 140px;
+  border-radius: var(--radius-8);
+}
+.dvtile {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-10);
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.dvp .pw {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-m1);
+  line-height: 1.45;
+}
+.dvp .pw .pwt {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-tx);
+  margin-bottom: 3px;
+}
+.dvp .pw p {
+  margin: 0 0 6px;
+}
+.dvp .pw .dim {
+  color: var(--color-m2);
+  font-size: 12.5px;
+}
+/* The pairing link stays inside its card, cut with an ellipsis (its whole text in the tooltip). */
+.dvp .pw .plink .ell {
+  display: block;
+  max-width: 100%;
+}
+.dvp .pw .keys {
+  margin: 10px 0 0;
+  gap: 16px;
+}
+.dvp .pw .keys .lk {
+  margin: 0;
+}
+.dvp .dvrows .dvrow {
+  padding: 13px 16px;
+  gap: 14px;
+  font-size: 13px;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+}
+.dvp .dvrow > .ic {
+  flex: none;
+  color: var(--color-m2);
+}
+.dvp .dvrow > .ic.on {
+  color: var(--color-acc-tx);
+}
+.dvp .swt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.dvp .swt b {
+  font-weight: 600;
+  color: var(--color-tx);
+  font-size: 13.5px;
+}
+.dvp .swt > span {
+  color: var(--color-m1);
+  font-size: 12.5px;
+}
+.dvp .swt > .mono {
+  font-size: 12px;
+  color: var(--color-tx);
+}
+.dvp .dvk {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+.dvp .dvnote {
+  align-items: flex-start;
+  gap: 8px;
+  /* Sam's 78: a note under its switch reads from the left (inbox.css's .note centres its words). */
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-m1);
+  padding: 0 16px 12px 48px;
+  margin-top: -4px;
+  border-top: 0;
+}
+.dvp .dvnote > .ic {
+  flex: none;
+  margin-top: 2px;
+}
+.dvp .rlbox {
+  padding: 0 16px 12px 48px;
+}
+.dvp .rlt {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-m1);
+}
+.dvp .rlf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dvp .rlf .field {
+  flex: 1;
+  min-width: 0;
+}
+.dvp .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.dvp .dot.off {
+  background: var(--color-dot-off);
+}
+.ph .dvp .pairing {
+  flex-wrap: wrap;
+}
+.ph .dvp .pairing:not(.on) > .btn {
+  width: 100%;
+  justify-content: center;
+}
+.ph .dvp .dvrows .dvrow {
+  flex-wrap: wrap;
+}
+.ph .dvp .dvk {
+  margin-left: 32px;
+}
+
+/* ---------- 68: About ---------- */
+.abhead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  padding: 22px 24px;
+  border-radius: var(--radius-14);
+  /* The accent under its gradient: white holds 4.5:1 on both of its steps (checked by contrast.mjs on the colour). */
+  background-color: var(--color-acc);
+  background-image: linear-gradient(135deg, var(--color-acc) 0%, var(--color-acc-hov) 100%);
+  color: var(--color-acc-on);
+  margin-bottom: 12px;
+}
+.sett .abhead .abmark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  color: var(--color-acc-on);
+  min-width: 0;
+}
+.abtile {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-14);
+  background: color-mix(in srgb, var(--color-on-fill) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-on-fill) 22%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.abname {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.abv {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.abv b {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-shade) 22%, transparent);
+}
+.abv small {
+  font-size: 12.5px;
+}
+.abline {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13.5px;
+  padding-left: 70px;
+}
+.abtiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.abt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-lift);
+  background: var(--color-g);
+  min-width: 0;
+}
+.abk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-m1);
+}
+.abk .ic {
+  color: var(--color-m2);
+}
+.abt b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sett .ablive {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  margin-bottom: 10px;
+}
+.ablive b {
+  color: var(--color-tx);
+  font-weight: 600;
+  font-size: 13px;
+}
+.ablive .gd {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+  flex: none;
+  margin-right: -6px;
+}
+.ablive .sp {
+  flex: 1;
+}
+.sett .abdata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px 10px 16px;
+}
+.abdl {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.abdl dt {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  flex: none;
+}
+.abdl dd {
+  margin: 0;
+  font-size: 12.5px;
+  min-width: 0;
+}
+.abkeys {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.ph .abhead {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 18px;
+}
+.ph .abv {
+  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
+}
+.ph .abline {
+  padding-left: 0;
+}
+.ph .abtiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ph .abkeys {
+  margin-left: 0;
+}
+.sett .pjh {
+  align-items: center;
+}
+.sett .pjh .pjhelp {
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.abtx {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.sett .abhead .abline {
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ph .sett .pjh {
+  flex-wrap: wrap;
+}
+.ph .sett .pjh .pjhelp {
+  order: 3;
+  flex-basis: 100%;
+}
+.ph .dvp .dn .ell {
+  white-space: normal;
+}

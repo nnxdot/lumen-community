@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "repo": "facebook/react",
+      "number": 13968,
+      "kind": "pr",
+      "state": "merged",
+      "title": "React Hooks"
+    },
+    {
+      "repo": "BurntSushi/ripgrep",
+      "kind": "repo",
+      "title": "ripgrep recursively searches directories for a regex pattern"
+    },
+    {
+      "repo": "acme/private",
+      "number": 1,
+      "kind": "none"
+    }
+  ]
+}

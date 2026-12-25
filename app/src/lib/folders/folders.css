@@ -1,0 +1,237 @@
+/* Round 28 (lane folders, Sam's 105; drawing r28-notes/22-folders.html, her picks her/105-folder-*.png): a folder's
+   row, its threads behind a thin line, a thread dragged onto a folder or a thread, and the icon sheet. On a computer, a
+   phone and the Fold. Colours are theme tokens only, radii radius tokens, spacing multiples of --spacing; the row keeps
+   the theme hook .ir (and .k), the compact line the group head's .gh classes; motion through --ease-out, still under
+   reduced motion and Effects: Off. */
+
+/* ---------- comfortable: the folder's tile, its name in bold, what's inside under it, its count and chevron ---------- */
+.ir.fdr {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 32) minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: calc(var(--spacing) * 10);
+  row-gap: calc(var(--spacing) * 1);
+  align-items: center;
+  /* Item 122: the arrow ends 14 from the list's right edge, as the group heads' do (4 on a phone, below). */
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 14) calc(var(--spacing) * 8) calc(var(--spacing) * 10);
+  border-radius: var(--radius-12);
+  width: 100%;
+  text-align: left;
+}
+.ir.fdr > .fdi {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  width: calc(var(--spacing) * 32);
+  height: calc(var(--spacing) * 32);
+  border-radius: var(--radius-10);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-s2);
+  color: var(--color-acc-tx);
+  transition: transform 220ms var(--ease-out);
+}
+.ir.fdr > .fdi > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ir.fdr > .fdt {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+  font-weight: 700;
+  font-size: var(--text-14_5);
+  color: var(--color-tx);
+}
+.ir.fdr > .fdn {
+  grid-row: 1;
+  grid-column: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  font-size: var(--text-12);
+  color: var(--color-m2);
+}
+.ir.fdr > .fds {
+  grid-row: 2;
+  grid-column: 2 / 4;
+  min-width: 0;
+  font-size: var(--text-13);
+  color: var(--color-m1);
+}
+.ir.fdr .fdp.am {
+  color: var(--color-amber);
+  font-weight: 600;
+}
+.ir.fdr .fdp.rd {
+  color: var(--color-red);
+  font-weight: 600;
+}
+.ir.fdr .fdd {
+  margin: 0 calc(var(--spacing) * 3);
+}
+/* Open is not chosen: the keys' pressed look (.k[aria-expanded='true'], styles/inbox.css) is not a folder's. A mouse
+   still gets the rows' hover (a touch's hover sticks after a tap, so it gets none). */
+.ir.fdr.k[aria-expanded='true'],
+.gh.r28fc.k[aria-expanded='true'] {
+  background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ir.fdr.k[aria-expanded='true']:hover,
+  .gh.r28fc.k[aria-expanded='true']:hover {
+    background: var(--color-hov);
+  }
+}
+.ir.fdr > .u,
+.gh.r28fc > .u {
+  position: absolute;
+  left: calc(var(--spacing) * 1);
+  top: 50%;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  margin-top: calc(var(--spacing) * -3);
+  border-radius: 50%;
+  background: var(--color-blue);
+}
+/* On a phone the compact line starts where the rows' pictures do: its dot goes where the rows' dots are. */
+.gh.r28fc.r28ph > .u {
+  left: calc(var(--spacing) * -9);
+}
+/* The chevron points down while open, right while closed (her pictures). */
+.ir.fdr .fch,
+.gh.r28fc > .fch {
+  transition: transform 150ms var(--ease-out);
+}
+.ir.fdr.shut .fch,
+.gh.r28fc.shut > .fch {
+  transform: rotate(-90deg);
+}
+.ir.fdr.r28ph {
+  grid-template-columns: calc(var(--spacing) * 36) minmax(0, 1fr) auto;
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 4) calc(var(--spacing) * 10) calc(var(--spacing) * 12);
+}
+.ir.fdr.r28ph > .fdi {
+  width: calc(var(--spacing) * 36);
+  height: calc(var(--spacing) * 36);
+}
+.ir.fdr.r28ph > .fdt {
+  font-size: var(--text-15);
+}
+
+/* ---------- compact: a variation of a group's head line ---------- */
+.gh.fold.r27g.r28fc {
+  position: relative;
+  color: var(--color-tx);
+}
+.gh.fold.r27g.r28fc.shut > .ell {
+  color: var(--color-tx);
+}
+.gh.fold.r27g.r28fc > .r28ci {
+  flex: none;
+  color: var(--color-m2);
+}
+.gh.fold.r27g.r28fc > .r28fp {
+  flex: none;
+  width: calc(var(--spacing) * 16);
+  height: calc(var(--spacing) * 16);
+  border-radius: var(--radius-4);
+  object-fit: cover;
+}
+
+/* ---------- an open folder's threads, behind a thin line ---------- */
+.r28in {
+  margin-left: calc(var(--spacing) * 25);
+  padding-left: calc(var(--spacing) * 8);
+  border-left: 1.5px solid var(--color-rule);
+}
+.r28in.r28new {
+  animation: r28in 200ms var(--ease-out) both;
+}
+@keyframes r28in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * -6));
+  }
+}
+
+/* Keep the highlighted destination readable while the drag action is shown. */
+.r27ghost.r28over > * { visibility: hidden; }
+
+/* ---------- a drag: the folder (or the thread) it would go into lights up; a thread that went in, its tile nods ---------- */
+.vi.r28drop .ir.fdr,
+.vi.r28drop .gh.r28fc,
+.vi.r28drop .ir:not(.fdr) {
+  background: var(--color-acc-pale);
+  box-shadow: 0 0 0 1.5px var(--color-acc);
+}
+.ir.fdr.got > .fdi {
+  animation: r28got 360ms var(--ease-out);
+}
+@keyframes r28got {
+  40% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r28in.r28new,
+  .ir.fdr.got > .fdi {
+    animation: none;
+  }
+  .ir.fdr .fch,
+  .gh.r28fc > .fch,
+  .ir.fdr > .fdi {
+    transition: none;
+  }
+}
+:root[data-effects='off'] .r28in.r28new,
+:root[data-effects='off'] .ir.fdr.got > .fdi {
+  animation: none;
+}
+:root[data-effects='off'] .ir.fdr .fch,
+:root[data-effects='off'] .gh.r28fc > .fch {
+  transition: none;
+}
+
+/* ---------- the icon sheet ---------- */
+.r28ics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--spacing) * 40), 1fr));
+  gap: calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * 10) 0 calc(var(--spacing) * 12);
+}
+.r28ics > .k {
+  display: grid;
+  place-items: center;
+  height: calc(var(--spacing) * 40);
+  border-radius: var(--radius-10);
+  background: var(--color-s1);
+  color: var(--color-m1);
+}
+.r28ics > .k.on {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+  box-shadow: 0 0 0 1.5px var(--color-acc);
+}
+.r28ick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 8);
+  justify-content: flex-end;
+}
+.r28icp {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 10);
+  margin-top: calc(var(--spacing) * 8);
+  color: var(--color-m1);
+  font-size: var(--text-13);
+}
+.r28icp > img {
+  width: calc(var(--spacing) * 40);
+  height: calc(var(--spacing) * 40);
+  border-radius: var(--radius-10);
+  object-fit: cover;
+}

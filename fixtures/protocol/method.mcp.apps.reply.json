@@ -1,0 +1,10 @@
+{
+  "cards": [
+    {
+      "id": "app_a",
+      "entryId": "e_a",
+      "server": "docs",
+      "tool": "view"
+    }
+  ]
+}

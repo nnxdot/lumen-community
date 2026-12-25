@@ -1,0 +1,12 @@
+/* Round 18 (lane picker, Sam: "the attachment key in a thread's composer is too dark"). Under the Solar icons the
+   message box's + was a full disc in the text's own ink (styles/r14-solar.css, "the fixes (0-fixed)"), the one key of
+   the toolbar drawn in --color-tx where the access key and the agent's key are in the muted ink. It takes their ink,
+   in both themes, and their ink under the pointer. */
+:root .comp .ctb .catt .ic.sol[data-i='plus'] {
+  color: var(--color-m1);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root .comp .ctb .catt:hover .ic.sol[data-i='plus'] {
+    color: var(--color-tx);
+  }
+}

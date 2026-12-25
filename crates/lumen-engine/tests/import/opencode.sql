@@ -1,0 +1,10 @@
+-- OpenCode's newer tables (opencode.db), as its columns are named; made-up rows only.
+CREATE TABLE session(id TEXT PRIMARY KEY, project_id TEXT, parent_id TEXT, directory TEXT, title TEXT, time_created INTEGER, time_updated INTEGER);
+CREATE TABLE session_v2(id TEXT PRIMARY KEY, project_id TEXT, parent_id TEXT, directory TEXT, title TEXT, time_created INTEGER, time_updated INTEGER, time_archived INTEGER);
+CREATE TABLE session_message(id TEXT PRIMARY KEY, session_id TEXT, type TEXT, seq INTEGER, time_created INTEGER, time_updated INTEGER, data TEXT);
+INSERT INTO session_v2 VALUES('ses_one','prj','' ,'@HOME@/code/site','Dark mode for the site',1795800000000,1795800060000,NULL);
+UPDATE session_v2 SET parent_id=NULL WHERE id='ses_one';
+INSERT INTO session_v2 VALUES('ses_child','prj','ses_one','@HOME@/code/site','A sub-agent',1795800010000,1795800020000,NULL);
+INSERT INTO session_message VALUES('msg_1','ses_one','user',1,1795800000000,1795800000000,'{"text": "Add a dark mode", "files": [], "time": {"created": 1795800000000}}');
+INSERT INTO session_message VALUES('msg_2','ses_one','assistant',2,1795800001000,1795800050000,'{"model": {"id": "claude-opus-5-5", "providerID": "anthropic"}, "time": {"created": 1795800001000, "completed": 1795800050000}, "content": [{"type": "reasoning", "text": "..."}, {"type": "text", "text": "Reading the styles."}, {"type": "tool", "id": "call_a", "name": "read", "executed": true, "state": {"status": "completed", "input": {"filePath": "@HOME@/code/site/style.css"}, "content": [{"type": "text", "text": "body{}"}]}, "time": {"start": 1795800002000, "end": 1795800003000}}, {"type": "tool", "id": "call_b", "name": "bash", "executed": true, "state": {"status": "error", "input": {"command": "npm run lint"}, "error": "lint failed"}, "time": {"start": 1795800004000, "end": 1795800009000}}, {"type": "text", "text": "Dark mode is in."}]}');
+INSERT INTO session_message VALUES('msg_3','ses_one','idle',3,1795800051000,1795800051000,'{"time": {"created": 1795800051000}, "outcome": "ok"}');

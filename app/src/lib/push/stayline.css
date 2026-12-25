@@ -1,0 +1,38 @@
+/* Round 15 (lane phone, 8): Stay connected's one line at the top of a phone's or a Fold's list, where the offline line
+   sits (offline.css .offl), in its style: a card of the list's own ground with its words in two lines at most, and
+   its two keys under them. */
+.stay15 {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 8px;
+  align-items: start;
+  margin: 0 0 8px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: var(--s1);
+  color: var(--tx);
+  font-size: 13.5px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.stay15 > .ic {
+  margin-top: 1px;
+  color: var(--color-needtx);
+}
+.stay15 .stlw {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stay15 .stlk {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stay15 .stlk .btn {
+  min-height: 36px;
+}
+.stay15 .stln {
+  color: var(--m1);
+}

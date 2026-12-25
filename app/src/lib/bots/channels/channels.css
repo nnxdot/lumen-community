@@ -1,0 +1,418 @@
+/* A bot outside the app (docs/CHANNELS.md): its channels, webhooks, schedules and repositories in its Settings, and who
+   made a schedule in Schedules. Loaded with them. Values from UI-RULES.md's scales; colours from the tokens. Every class
+   starts with chn- so none meets another stylesheet's. */
+
+.chn-list,
+.chn-hooks,
+.chn-scheds {
+  padding: 0;
+  overflow: hidden;
+}
+.chn-card + .chn-card,
+.chn-hook + .chn-hook,
+.chn-hook + .chn-form {
+  border-top: 1px solid var(--rule);
+}
+.chn-row,
+.chn-hookrow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 9px 12px;
+  text-align: left;
+  color: var(--tx);
+  background: none;
+  border: 0;
+}
+.chn-hookrow {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chn-row:hover {
+    background: var(--hov);
+  }
+}
+.chn-ic {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-8);
+  background: var(--s1);
+  color: var(--m1);
+}
+.chn-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+.chn-txt b {
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+.chn-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-12);
+  color: var(--m1);
+  min-width: 0;
+}
+.chn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-dot-off);
+  flex: none;
+}
+.chn-st.t-g .chn-dot {
+  background: var(--color-dot-on);
+}
+.chn-st.t-a {
+  color: var(--color-amberlab);
+}
+.chn-st.t-a .chn-dot,
+.t-a > .chn-dot {
+  background: var(--color-amber);
+}
+.chn-st .t-a {
+  color: var(--color-amberlab);
+}
+.chn-st.t-r {
+  color: var(--color-red);
+}
+.chn-st.t-r .chn-dot {
+  background: var(--color-red);
+}
+.chn-handle {
+  font-size: var(--text-12);
+  color: var(--m2);
+  max-width: 160px;
+}
+.chn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 12px 12px 50px;
+}
+.chn-body .snote,
+.chn-hooks .snote,
+.chn-scheds .snote {
+  margin: 0;
+}
+.chn-prob {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.chn-tok .field {
+  font-family: var(--font-mono);
+  min-width: 0;
+}
+.chn-keys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.chn-keys > .snote:first-child {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.chn-keys > .sp {
+  flex: 1;
+}
+.chn-kept {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.chn-code,
+.chn-addr {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-amberline);
+  background: var(--color-amberbg);
+  border-radius: var(--radius-10);
+}
+.chn-addr {
+  margin: 0 12px 12px 50px;
+  border-color: var(--line);
+  background: var(--s1);
+}
+.chn-codehd {
+  font-size: var(--text-11);
+  font-weight: 600;
+  color: var(--m1);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.chn-digits {
+  font-family: var(--font-mono);
+  font-size: var(--text-20);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--tx);
+}
+.chn-digits i {
+  display: inline-block;
+  width: 10px;
+}
+.chn-url {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  color: var(--tx);
+  background: var(--g);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-6);
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.chn-owner {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: var(--text-13);
+}
+.chn-sub {
+  margin: 4px 0 0;
+  font-size: var(--text-12);
+  font-weight: 600;
+  color: var(--m1);
+}
+.chn-lv {
+  align-self: flex-start;
+}
+.chn-face {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.chn-face svg {
+  flex: none;
+  margin-top: 2px;
+}
+.chn-hookkeys {
+  padding: 0 12px 10px 50px;
+}
+.chn-hookkeys .snote {
+  flex: 1 1 160px;
+}
+.chn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+.chn-lab {
+  margin: 0;
+}
+.chn-when {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.chn-add {
+  margin: 10px 12px;
+  align-self: flex-start;
+}
+.chn-hooks,
+.chn-scheds {
+  display: flex;
+  flex-direction: column;
+}
+.chn-none {
+  padding: 12px 12px 0;
+}
+.chn-proj {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  flex: none;
+}
+.chn-repos .fl.sw {
+  align-items: center;
+}
+
+
+/* A phone and a Fold: a finger's room for the small keys. */
+.ph .chn-row {
+  min-height: 56px;
+}
+@media (pointer: coarse) {
+  .chn-body {
+    padding-left: 12px;
+  }
+  .chn-addr,
+  .chn-hookkeys {
+    margin-left: 12px;
+    padding-left: 12px;
+  }
+  .chn-addr {
+    margin-left: 12px;
+  }
+  .chn-hookkeys {
+    padding-left: 12px;
+  }
+}
+
+/* Inside a bot's Settings card the notes and switch rows sit on the body's own left edge (settings.css pads them for a
+   card of their own), with one gap between them. */
+.botset .card .chn-body .snote,
+.botset .card .chn-code .snote,
+.botset .card .chn-addr .snote,
+.botset .card .chn-form .snote,
+.botset .card .chn-hookkeys .snote,
+.botset .card .chn-none.snote {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+.botset .card .chn-none.snote {
+  padding: 12px 12px 0;
+}
+.botset .card .chn-body .fl.sw {
+  width: 100%;
+  padding: 8px 0;
+}
+.chn-repos .fl.sw {
+  width: 100%;
+}
+/* A project's row: its icon beside its name, as the page's other rows (bots.css's `.botset .swt` stacks a switch's
+   words, so this says it at the same weight). */
+.chn-projrow,
+.botset .swt.chn-projrow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.chn-what {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.chn-acts {
+  display: inline-flex;
+  gap: 14px;
+  margin-left: auto;
+}
+@media (pointer: coarse) {
+  .chn-tok {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+/* Pass 2: one line for a row's state, a phone's row without the bot's handle, forms with their labels above, two
+   options a row, a webhook's text in two lines at most. */
+.chn-st .ell {
+  min-width: 0;
+}
+.chn-list {
+  container-type: inline-size;
+}
+@container (max-width: 440px) {
+  .chn-handle {
+    display: none;
+  }
+  .chn-row {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+  }
+}
+.chn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.chn-field .sl {
+  width: auto;
+}
+.botset .opts.chn-when {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.chn-what {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* A webhook's and a schedule's switch, as Settings' switches (its own copy of Schedules' rules). */
+.chn-sw {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: none;
+  border: 0;
+}
+.chn-sw .bx {
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--ctl);
+  position: relative;
+  transition: background-color 0.15s;
+}
+.chn-sw .bx::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-knob);
+  transition: transform 0.15s var(--ease-out);
+}
+.chn-sw[aria-checked='true'] .bx {
+  background: var(--color-acc);
+}
+.chn-sw[aria-checked='true'] .bx::after {
+  transform: translateX(12px);
+  background: var(--color-knob-on);
+}
+
+/* A bot's Settings draws its checkbox rows (the repositories it works on, the projects and threads it watches) with
+   Memory's box (settings.css `.mem .bx`): it had none, so a row's tick floated and an unticked row's name moved left. */
+/* Each switch and checkbox row of a card on the page takes the card's width, as Settings' rows do, so a switch sits at
+   the right edge and the rules between rows run across. */
+.botset .card > .fl.sw {
+  width: 100%;
+}
+.botset .sw[role='checkbox'] {
+  gap: 10px;
+}
+.botset .sw[role='checkbox'] .bx {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ctl);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-acc-on);
+  flex: none;
+}
+.botset .sw[role='checkbox'] .bx.on {
+  background: var(--color-acc);
+  border-color: var(--color-acc);
+}
+.botset .sw[role='checkbox'] .bx .ic {
+  stroke-width: 3.2;
+}

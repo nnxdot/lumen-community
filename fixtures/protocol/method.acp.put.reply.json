@@ -1,0 +1,16 @@
+{
+  "agent": {
+    "id": "acp:goose",
+    "name": "Goose",
+    "mark": "AC",
+    "installed": false,
+    "models": [],
+    "access": {
+      "plan": "unknown",
+      "acceptEdits": "unknown",
+      "auto": "unknown",
+      "fullAccess": "unasked"
+    },
+    "can": []
+  }
+}

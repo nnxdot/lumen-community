@@ -1,0 +1,30 @@
+{
+  "agentId": "claude",
+  "machine": "Mac mini",
+  "install": {
+    "id": "script",
+    "label": "Claude Code's own installer",
+    "commands": [
+      "curl -fsSL https://claude.ai/install.sh | bash"
+    ]
+  },
+  "signIn": [
+    {
+      "id": "plan",
+      "label": "Your Claude plan",
+      "detail": "Pro or Max, with your Claude account.",
+      "commands": [
+        "claude auth login --claudeai"
+      ]
+    },
+    {
+      "id": "console",
+      "label": "An Anthropic Console account",
+      "detail": "Billed by use, to that account.",
+      "commands": [
+        "claude auth login --console"
+      ]
+    }
+  ],
+  "site": "https://code.claude.com/docs"
+}

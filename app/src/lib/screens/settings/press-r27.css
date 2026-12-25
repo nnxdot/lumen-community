@@ -1,0 +1,38 @@
+/* Round 27 (Sam's 82): a Settings row held down. Every key scales to 0.97 while pressed (styles/inbox.css `.k:active`),
+   rows too, so a row as wide as its card shrank off the card's edges and corners and showed its hover fill as a flat
+   block with square corners (her picture: Pets' Move). Rows do not scale (UI-RULES.md section 7): a pressed row stays
+   where it is and fills, the selected fill on a computer and the hover fill on a phone or a Fold, both from the theme's
+   tokens; it fills to the card's own edges, and the first and last rows take the card's corners. Keys inside a row (a
+   button, an icon key, a link, a chip) keep their own press. */
+.sett :is(.card, .uset, .pcard) > .k:not(.btn, .ib, .lk, .chip, .send, .stop),
+.sett .k:is(.fl, .srow, .dvrow, .avl-hit, .pko, .abrow) {
+  transform: none;
+}
+:root .sett :is(.card, .uset, .pcard) > .k:not(.btn, .ib, .lk, .chip, .send, .stop):active,
+:root .sett .k:is(.fl, .srow, .dvrow, .avl-hit, .pko, .abrow):active {
+  transform: none;
+  background: var(--color-sel);
+}
+:root .ph .sett :is(.card, .uset, .pcard) > .k:not(.btn, .ib, .lk, .chip, .send, .stop):active,
+:root .ph .sett .k:is(.fl, .srow, .dvrow, .avl-hit, .pko, .abrow):active {
+  background: var(--color-hov);
+}
+.sett :is(.card, .uset, .pcard) > .k:not(.btn, .ib, .lk, .chip, .send, .stop):first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.sett :is(.card, .uset, .pcard) > .k:not(.btn, .ib, .lk, .chip, .send, .stop):last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+/* The access levels side by side (Threads, Keys, Add-ons): a level not in use fills while held; the one in use keeps
+   its own tint. The ladder clips to its own corners. */
+.sett .thladder > .thl.k {
+  transform: none;
+}
+:root .sett .thladder > .thl.k:not(.on):not([aria-disabled='true']):active {
+  background: var(--color-sel);
+}
+:root .ph .sett .thladder > .thl.k:not(.on):not([aria-disabled='true']):active {
+  background: var(--color-hov);
+}

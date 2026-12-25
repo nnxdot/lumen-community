@@ -1,0 +1,12 @@
+{
+  "project": {
+    "id": "p_made1",
+    "name": "tide-notes",
+    "path": "/Users/dev/Developer/tide-notes",
+    "machineId": "m_mac01",
+    "color": "#2f9e8f",
+    "order": 3,
+    "isGit": false,
+    "working": 0
+  }
+}

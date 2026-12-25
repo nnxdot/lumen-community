@@ -1,0 +1,147 @@
+/* Round 11 (lane r11-bar): the thread's bar on a computer, and the thread list hidden. Values from UI-RULES.md: the
+   bar 46 px, its icon keys 28 px with 2 px between, quiet (no outline), lit with --sel while their pane shows. */
+
+/* ---------- the list's key at the bar's left ---------- */
+/* The key stands 12 px in, where the bar's words began at 28: the title follows it. */
+.dh.lsk {
+  padding-left: 12px;
+}
+.dh .lskey {
+  margin-right: -2px;
+}
+
+/* ---------- the list hidden by the person or by a narrow window ---------- */
+.win.noside.lsout,
+.win.noside.lspeek {
+  grid-template-columns: 0 0 minmax(0, 1fr);
+}
+.win.lsout > .lst {
+  visibility: hidden;
+  overflow: hidden;
+  border-right: 0;
+}
+/* A narrow window: the list shown over the thread, until a thread is chosen or the key is pressed again. */
+.win.lspeek > .lst {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(var(--list-w), calc(100% - 56px));
+  z-index: 30;
+  box-shadow: var(--shadow-pop);
+}
+.win.lspeek > .det {
+  grid-column: 3;
+}
+/* A Mac's traffic lights sit over the bar's start when nothing of the window is left of it (round 12: a pane beside
+   the thread no longer puts the list aside). */
+.win.noside:is(.lsout, .lspeek) > .det > .dh.lsk {
+  padding-left: calc(12px + var(--inset-left));
+}
+.win.noside.lsout > .det > .dh:not(.lsk) {
+  padding-left: calc(28px + var(--inset-left));
+}
+
+/* ---------- a narrow bar: the project's name gives way before the title ---------- */
+/* Design pass 2: at 640 with a pane open the worst data's crumb (project, chevron, state) ran under the Run key and the
+   title was gone, and a Side by Side column's title was cut to one letter beside a whole project name. The project's
+   name now shrinks first (its icon stays), then the title; whatever still does not fit is clipped at the crumb's end,
+   never drawn over a key. */
+.dh.lsk .crumb,
+.win .sbs .dh:not(.sbh) .crumb {
+  overflow: clip;
+}
+.dh.lsk .crumb .cp,
+.win .sbs .dh:not(.sbh) .crumb .cp {
+  flex: 0 1000 auto;
+  min-width: 0;
+}
+
+/* Design pass 2: on a Mac Side by Side's bar starts after the traffic lights when the list is out (round 12: it no
+   longer takes the whole window). */
+.win:is(.lsout, .lspeek):has(> .det > .sbs) > .det > .sbs > .sbh {
+  padding-left: calc(12px + var(--inset-left));
+}
+
+/* ---------- the tools as keys, before More ---------- */
+.dh .tkeys {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+.dh .tkeys.folded {
+  display: none;
+}
+
+/* ---------- room for the window's keys only in the bar under them (Windows and Linux) ---------- */
+/* A pane at the right has the bar under the window's keys: the thread's bar beside it keeps no room. */
+/* Round 17 (lane compose, Sam's 13): GitHub's pane too (.ghv.pane, inside the thread's pane), which this left out, so
+   the thread's keys stopped 140 px short of its edge, far to the left, and the pane's own keys sat under the window's. */
+.det.wkeys-on:has(> .pvw, > .fsw, > .sdw, .ghv.pane) > .dh {
+  --inset-right: 0px;
+}
+/* The pane's bar keeps the room and a clear gap, with a 1 px rule between its last key and the window's. */
+.det.wkeys-on > .pvw > .pvbar {
+  padding-right: calc(var(--inset-right) + 14px);
+}
+.det.wkeys-on > .fsw .fsbar,
+.det.wkeys-on > .sdw .sdh,
+.det.wkeys-on > .sbs > .sbh {
+  padding-right: calc(var(--inset-right) + 14px);
+}
+.det.wkeys-on:has(> .pvw, > .fsw, > .sdw, > .sbs, .ghv.pane) > .wkeys::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--rule);
+}
+
+/* ---------- More's submenus ---------- */
+.pop .pi.sub[data-state='open'] {
+  background: var(--hov);
+}
+.pop .pi.sub .subch {
+  margin-right: -3px;
+  color: var(--m2);
+}
+
+/* A Preview pane whose bar is short of room (the narrow window, beside the window's keys): the address gives way. */
+.pvbar .pvform.tight {
+  min-width: 64px;
+}
+
+/* The thread's More menu never runs past the window: in a short window its list scrolls (its submenus are portalled,
+   so they are not cut by it). Round 26 (lane head, C3): nor under Android's gesture or navigation bar. A Fold opened
+   wide (1,040 px or more) is the computer's layout, and the page is drawn under the bar there (MainActivity's edge to
+   edge): the room the menu is given was measured to the screen's edge, so its last row (Delete) lay under the bar. */
+.pop.tmore {
+  max-height: calc(var(--bits-dropdown-menu-content-available-height, var(--bits-floating-available-height, 80vh)) - 8px - env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- a pane beside the thread never takes the window from it ---------- */
+/* Its width (dragged, remembered, including side chats) is capped so the thread keeps 280 px, the pane never under
+   320: the window can be made narrower than it was when the width was set. */
+.win .det:has(> .pvw) {
+  padding-right: min(var(--pvw, 480px), max(320px, 100% - 280px));
+}
+.win .det > .pvw {
+  width: min(var(--pvw, 480px), max(320px, 100% - 280px));
+}
+.win .det:has(> .fsw) {
+  padding-right: min(var(--fsw, 480px), max(320px, 100% - 280px));
+}
+.win .det > .fsw {
+  width: min(var(--fsw, 480px), max(320px, 100% - 280px));
+}
+.win .det:has(> .sdw:not(.whole)) {
+  padding-right: var(--sdw, 400px);
+}
+.win .det > .sdw:not(.whole) {
+  width: var(--sdw, 400px);
+}

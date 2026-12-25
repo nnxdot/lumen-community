@@ -1,0 +1,16 @@
+{
+  "format": "lumen-addon/1",
+  "id": "openrouter-credits",
+  "name": "OpenRouter credits",
+  "version": "1.0.0",
+  "description": "Shows how much of your OpenRouter credit is used, beside the agents' usage. Your API key stays on your computer.",
+  "author": "Lumen",
+  "licence": "MIT",
+  "credits": [],
+  "icon": "icon:s-gauge",
+  "logic": "logic.js",
+  "parts": [
+    { "kind": "usage", "id": "credits", "on": ["all"], "label": "OpenRouter", "handler": "credits", "every": 600 }
+  ],
+  "permissions": { "net": ["openrouter.ai"], "secrets": ["OPENROUTER_API_KEY"] }
+}

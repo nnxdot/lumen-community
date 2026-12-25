@@ -1,0 +1,6 @@
+<resources>
+  <color name="widget_surface">#fbfaf7</color>
+  <color name="widget_text">#1a1917</color>
+  <color name="widget_secondary">#4b4741</color>
+  <color name="widget_link">#0c6f61</color>
+</resources>

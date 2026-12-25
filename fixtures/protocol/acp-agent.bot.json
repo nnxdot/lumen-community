@@ -1,0 +1,10 @@
+{
+  "id": "lumi",
+  "name": "Lumi",
+  "command": "lumi",
+  "arguments": [
+    "acp"
+  ],
+  "env": [],
+  "bot": true
+}

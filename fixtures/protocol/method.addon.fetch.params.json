@@ -1,0 +1,8 @@
+{
+  "id": "deploys",
+  "url": "https://api.vercel.com/v6/deployments",
+  "method": "GET",
+  "headers": {
+    "Authorization": "Bearer {{secret:VERCEL_TOKEN}}"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "setId": "B8wU3m3o0ZK4bZr9qkzJ6pYQm7d8a2cX1t5uVwq2v1n",
+  "me": "s-Al9q2",
+  "members": [
+    {
+      "id": "s-Al9q2",
+      "kind": "computer",
+      "name": "Sams-Mac-Mini",
+      "os": "mac",
+      "addedAt": 1794913500000,
+      "addedBy": "s-Al9q2",
+      "machine": "m-Mac1",
+      "online": true,
+      "link": "this",
+      "reach": {
+        "addresses": [
+          "192.168.1.20:47611",
+          "Sams-Mac-Mini.local:47611"
+        ],
+        "relay": {
+          "address": "relay.example",
+          "hostId": "7k2pqz4fmx3wq4b6tn5rdc5vye2jhs4a"
+        },
+        "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "at": 1795000000000
+      },
+      "self": true
+    },
+    {
+      "id": "s-Pc7x",
+      "kind": "computer",
+      "name": "workpc",
+      "os": "windows",
+      "addedAt": 1794913700000,
+      "addedBy": "s-Al9q2",
+      "machine": "m-Pc2",
+      "online": true,
+      "link": "relay",
+      "reach": {
+        "addresses": [
+          "10.0.0.7:47611",
+          "workpc.local:47611"
+        ],
+        "relay": {
+          "address": "relay.example",
+          "hostId": "q4b6tn5rdc5vye2jhs4a7k2pqz4fmx3w"
+        },
+        "fingerprint": "Zr9qkzJ6pYQm7d8a2cX1t5uVwq2v1nB8wU3m3o0ZK4b",
+        "at": 1795000001000
+      }
+    },
+    {
+      "id": "s-Sv3",
+      "kind": "computer",
+      "name": "wysi-727",
+      "os": "linux",
+      "addedAt": 1794914000000,
+      "addedBy": "s-Pc7x",
+      "machine": "m-Sv3",
+      "online": false,
+      "link": "unreachable",
+      "since": 1794999000000,
+      "why": "nothing answers at 10.0.0.9:47611; the relay says it is not connected (asleep, off, or Lumen Next is closed)",
+      "reach": {
+        "addresses": [
+          "10.0.0.9:47611"
+        ],
+        "at": 1794990000000
+      }
+    },
+    {
+      "id": "d-Fq9zL2",
+      "kind": "device",
+      "name": "Sam's Fold",
+      "os": "android",
+      "addedAt": 1794913600000,
+      "addedBy": "s-Al9q2",
+      "online": true,
+      "lastSeenAt": 1795000009000
+    },
+    {
+      "id": "d-Hh7",
+      "kind": "device",
+      "name": "iPad",
+      "os": "ios",
+      "addedAt": 1795000000000,
+      "addedBy": "s-Pc7x",
+      "online": false
+    }
+  ],
+  "guests": [
+    {
+      "id": "d-Gu1",
+      "name": "Sam's phone",
+      "os": "android",
+      "pairedAt": 1795000100000,
+      "online": false
+    }
+  ]
+}

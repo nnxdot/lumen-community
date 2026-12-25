@@ -1,0 +1,554 @@
+/* Schedules (docs/SCHEDULES.md): the place on a computer, the pages on a phone and a Fold, the form. Loaded with
+   them. Every value from UI-RULES.md's scales; colours from the tokens. */
+
+/* ---------- a computer: the list and the chosen schedule, in the place of the list and the detail ---------- */
+.schplace {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: var(--list-w) minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+  background: var(--g);
+}
+.schcol {
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--color-ground-list);
+}
+.schcol .schl {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px 8px 12px;
+}
+.schright {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--color-ground-detail);
+}
+.schright .schd {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 28px 28px;
+}
+.schpick {
+  color: var(--m2);
+  font-size: 13px;
+  padding: 24px 28px;
+  margin: 0;
+}
+
+/* ---------- a row ---------- */
+.schr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-radius: 9px;
+  margin-bottom: 2px;
+}
+.schr.on {
+  background: var(--g);
+  box-shadow: var(--shadow-row);
+}
+.schb {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 10px;
+  row-gap: 1px;
+  padding: 9px 4px 9px 10px;
+  text-align: left;
+  min-width: 0;
+  border-radius: 9px;
+  color: var(--tx);
+}
+.schi {
+  grid-row: 1 / span 3;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--s1);
+  color: var(--m1);
+}
+.scht {
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.schdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  flex: none;
+}
+.schw {
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.schn {
+  font-size: 12px;
+  color: var(--m2);
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.schr.off .scht,
+.schr.off .schw {
+  color: var(--m2);
+}
+.schlast {
+  font-weight: 600;
+  flex: none;
+}
+.t-ok {
+  color: var(--color-green);
+}
+.t-bad {
+  color: var(--color-red);
+}
+.t-warn {
+  color: var(--color-amber);
+}
+.t-live {
+  color: var(--color-acc-tx);
+}
+.t-plain {
+  color: var(--m2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .schr:not(.on):hover {
+    background: var(--hov);
+  }
+}
+
+/* ---------- the switch (as Settings' switches) ---------- */
+.schsw {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.schsw .bx {
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--ctl);
+  position: relative;
+  transition: background-color 0.15s;
+}
+.schsw .bx::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-knob);
+  transition: transform 0.15s var(--ease-out);
+}
+.schsw[aria-checked='true'] .bx {
+  background: var(--color-acc);
+}
+.schsw[aria-checked='true'] .bx::after {
+  transform: translateX(12px);
+  background: var(--color-knob-on);
+}
+
+/* ---------- empty ---------- */
+.schempty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 10px;
+  color: var(--m1);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.schempty b {
+  color: var(--tx);
+  font-size: 14px;
+}
+.schempty .btn {
+  margin-top: 6px;
+}
+
+/* ---------- a schedule ---------- */
+.schbanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-amberline);
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+  font-size: 12.5px;
+}
+.schdh {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+}
+.schdt {
+  flex: 1;
+  min-width: 0;
+}
+.schdt h2 {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.schdt p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.sep {
+  color: var(--m2);
+  padding: 0 6px;
+}
+.schwhy {
+  font-size: 12.5px;
+  color: var(--m1);
+  margin: 8px 0 0;
+}
+.schwhy.bad,
+.sched-ed .bad,
+.schnext .bad {
+  color: var(--color-red);
+}
+.schkeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.schkv {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+.schkv dt {
+  color: var(--m2);
+}
+.schkv dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.schtext {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  background: var(--s1);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 6px 8px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+.schruns {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.schrun {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+.schrun:last-child {
+  border-bottom: 0;
+}
+.schrun .rdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.schrun .rw {
+  font-weight: 500;
+  min-width: 0;
+}
+.schrun .rn {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--m2);
+}
+.schrun .rt {
+  color: var(--m2);
+  font-size: 12px;
+}
+.schrun .rd {
+  grid-column: 2 / -1;
+  color: var(--m1);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.schrun .btn {
+  grid-column: 2 / -1;
+  justify-self: start;
+}
+.schnone {
+  margin: 0;
+  padding: 12px;
+  color: var(--m2);
+  font-size: 13px;
+}
+
+/* ---------- the form ---------- */
+.dialog.schdlg {
+  width: 640px;
+  margin-left: -320px;
+}
+.sched-ed .lab {
+  display: block;
+  font-size: 12px;
+  color: var(--m2);
+  font-weight: 500;
+  margin: 10px 0 4px;
+}
+.sched-ed .field {
+  width: 100%;
+}
+.sched-ed .hint {
+  font-size: 12.5px;
+  color: var(--m1);
+  margin: 6px 0 0;
+}
+.sched-ed h4.hd {
+  margin-top: 16px;
+}
+.schprompt {
+  position: relative;
+}
+.schprompt .cpop {
+  bottom: calc(100% + 4px);
+  top: auto;
+  left: 0;
+  right: 0;
+}
+.schasks {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-amberline);
+  background: var(--color-amberbg);
+  color: var(--color-amberlab);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.schasks .ic {
+  flex: none;
+  margin-top: 1px;
+}
+.schkinds {
+  padding: 2px 0 8px;
+}
+.schrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.schrow .lab {
+  margin: 0;
+  width: 56px;
+  flex: none;
+}
+.schrow .field {
+  width: auto;
+  flex: 0 1 240px;
+}
+.schrow .field.schnum {
+  flex: 0 0 84px;
+}
+.schunit {
+  font-size: 13px;
+  color: var(--m1);
+}
+.schdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.schnext {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--m1);
+}
+.schnext p {
+  margin: 2px 0;
+}
+.schnext b {
+  color: var(--tx);
+  font-weight: 600;
+}
+.schmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--m1);
+  min-height: 30px;
+}
+.schopts {
+  grid-template-columns: 1fr 1fr;
+}
+.schsaid {
+  font-size: 12.5px;
+  margin: 12px 0 0;
+}
+.schfoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- a phone and a Fold ---------- */
+.psch {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--g);
+}
+.pschtop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: calc(8px + var(--sat, 0px)) 12px 8px;
+  min-height: 56px;
+  flex: none;
+}
+.pschtop h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  min-width: 0;
+}
+.psch.fold .pschtop h1 {
+  font-size: 17px;
+}
+.pschbody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px calc(24px + var(--sab, 0px));
+}
+.psch .schd {
+  padding: 0;
+}
+.psch .schdh {
+  margin-top: 4px;
+}
+.psch .schkeys .btn {
+  height: 44px;
+}
+.psch .schb {
+  padding: 11px 4px;
+}
+.psch .schr {
+  border-radius: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.psch .schr.on {
+  box-shadow: none;
+  background: var(--sel);
+}
+.psch .schrow .field {
+  flex: 1 1 auto;
+}
+.psch .schopts {
+  grid-template-columns: 1fr;
+}
+.psch .none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--m2);
+  padding-top: 30vh;
+  font-size: 14px;
+}
+.psch .chip {
+  min-height: 32px;
+}
+.psch.fold[data-side='right'] .pschbody {
+  padding-top: 16px;
+}
+
+/* ---------- r11-more: the project key and the one agent key (the composer's), side by side ---------- */
+.schselrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.schsel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+}
+.sched-ed .schsel :is(.schpk, .schag) {
+  max-width: 100%;
+}
+.sched-ed .schag .ell {
+  min-width: 0;
+}
+.sched-ed .schag .agn {
+  font-weight: 500;
+}
+.sched-ed .schag .mdx {
+  color: var(--color-m2);
+}
+.ph .sched-ed .schsel :is(.schpk, .schag) {
+  height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+/* Menus opened inside the schedule's dialog (the project key, the agent key) stand above it, as New thread's do. */
+body:has(.schdlg) .pop {
+  z-index: 45;
+}

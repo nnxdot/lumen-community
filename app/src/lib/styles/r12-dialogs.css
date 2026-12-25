@@ -1,0 +1,118 @@
+/* r12-settings (UI-RULES.md, "Dialogs and pages"): a real dialog on a computer, over the main window, sits centred in
+   the window on a scrim over all of it. Inside Settings a flow is a page instead (screens/settings/SetPage.svelte).
+   Plain materials: no blur, so a later choice of translucency is applied to these rules alone.
+   Round 26 (lane pop, Sam's 23, drawing 9-popups): every pop-up comes in and goes out the same way. It grows out of
+   the key that opened it in 220 ms from 90% (ease-out) and goes back toward it in 140 ms (ease-in); Bits UI keeps a
+   closing one drawn until its animation ends, and a closing one takes no clicks (styles/inbox.css has the .pop,
+   .menu, .dialog and .scrim rules). Behind a dialog the page steps back to 98.5%. Transform and opacity only. */
+body:not([data-layout]) .dialog {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+/* Settings' pop-up is centred by its transform, so its own keyframes carry the centring. */
+body:not([data-layout]) .sdlg {
+  box-shadow: var(--shadow-menu);
+  transform-origin: 50% 65%;
+}
+body:not([data-layout]) .sdlg[data-state='open'] {
+  animation: sdlg-in 0.22s var(--ease-out);
+}
+body:not([data-layout]) .sdlg[data-state='closed'] {
+  animation: sdlg-out 0.14s var(--ease-in) forwards;
+  pointer-events: none !important;
+}
+@keyframes sdlg-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+@keyframes sdlg-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+}
+
+/* Behind a dialog (not a menu, not the command menu) the page steps back to 98.5% and comes forward as it closes. */
+body:not([data-layout]) .win {
+  transform-origin: 50% 40%;
+  transition: scale 0.14s var(--ease-in);
+}
+body:not([data-layout]):has(> .scrim[data-state='open'] ~ :is(.dialog, .sdlg)) .win {
+  scale: 0.985;
+  transition: scale 0.22s var(--ease-out);
+}
+/* On Windows and Linux Settings keeps the window's own keys above its scrim (settings.css); a page that stepped back
+   would carry them under it, so there the page holds still. While Settings is open they take the pointer. */
+body:not([data-layout]):has(> .sdlg) .win:has(.wkeys) {
+  scale: none !important;
+}
+body:has(> .sdlg) .wkeys {
+  pointer-events: auto;
+}
+
+/* A dialog's title bar: its title and its own close key, on a rule (ui/DialogHead.svelte; round 9's dialogs). */
+:root .dialog :is(.dlh, .r9dh) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -16px -16px 14px;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--color-rule);
+  flex: none;
+}
+:root .dialog :is(.dlh, .r9dh) :is(h2, [role='heading']) {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Its close key to a finger (UI-RULES rule 11): a dialog's keys answer 7 px above and below on a phone and the Fold
+   (screens/work.css); the round 34 px key also answers 5 px each side, in the bar's own padding, so it is 44 px both
+   ways, drawn as before. */
+:root :is([data-layout='phone'], [data-layout='fold']) .dialog :is(.dlh, .r9dh) .btn.cls::after {
+  inset: -7px -5px;
+}
+
+/* A phone's and a Fold's sheets: the same family of shadow, cast upward. */
+:root .ph .sheet {
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Effects Off: no movement, a short fade. */
+:root[data-effects='off'] body :is(.pop, .dialog, .menu, .sdlg)[data-state='open'] {
+  animation: fade 0.12s ease;
+}
+:root[data-effects='off'] body :is(.pop, .dialog, .menu, .sdlg)[data-state='closed'] {
+  animation: fade-out 0.1s ease forwards;
+}
+:root[data-effects='off'] body .win {
+  scale: none !important;
+  transition: none !important;
+}
+/* The Phosphor look's dissolve (phosphor.css): Settings and the command menu dissolve in as its dialogs and menus do,
+   and what closes goes at once. */
+:root[data-look-motion='dissolve'] body :is(.sdlg, .menu)[data-state='open'] {
+  animation: phos-dissolve 200ms linear both;
+}
+:root[data-look-motion='dissolve'] body :is(.pop, .dialog, .menu, .sdlg, .scrim)[data-state='closed'] {
+  animation: none;
+}
+:root[data-look-motion='dissolve'] body .win {
+  scale: none !important;
+  transition: none !important;
+}
+/* Rule 9: a pop-up a key opened appears at once, its scrim too, and one a key closes leaves at once. */
+:root[data-input='key'] body :is(.pop, .dialog, .menu, .sdlg, .scrim):is([data-state='open'], [data-state='closed']) {
+  animation: none;
+}
+:root[data-input='key'] body .win {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body .win {
+    scale: none !important;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "request",
+  "id": "q-9",
+  "threadId": "t-Zp4mQ1",
+  "at": 1795000009000,
+  "tool": "edit",
+  "path": "src/upload.ts",
+  "scopes": [
+    "once",
+    "thread"
+  ]
+}

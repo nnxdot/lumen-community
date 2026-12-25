@@ -1,0 +1,10 @@
+{
+  "id": "codex~personal",
+  "base": "codex",
+  "name": "Codex (personal)",
+  "home": "/home/dev/.codex-personal",
+  "env": [
+    "CODEX_HOME"
+  ],
+  "program": "/opt/codex/bin/codex"
+}

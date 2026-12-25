@@ -1,0 +1,11 @@
+{
+  "on": true,
+  "level": "",
+  "alwaysAsk": false,
+  "never": [
+    {
+      "name": "Passwords"
+    }
+  ],
+  "alwaysApps": []
+}

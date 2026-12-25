@@ -1,0 +1,9 @@
+{
+  "agentId": "claude~work",
+  "values": [
+    {
+      "key": "ANTHROPIC_API_KEY",
+      "secret": true
+    }
+  ]
+}

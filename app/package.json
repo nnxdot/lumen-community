@@ -1,0 +1,46 @@
+{
+  "name": "lumen-next-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 47720 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 47721 --strictPort",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --incremental",
+    "check:fresh": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "dev:tauri": "vite dev --port 47723 --strictPort",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@iconify-json/solar": "1.2.16",
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/kit": "3.2.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@tauri-apps/cli": "2.12.4",
+    "@types/markdown-it": "14.1.2",
+    "@types/markdown-it-footnote": "3.0.4",
+    "@types/node": "24.19.2",
+    "commonmark-spec": "0.31.2",
+    "playwright-core": "1.65.1",
+    "svelte": "5.57.3",
+    "svelte-check": "4.7.8",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "@tauri-apps/api": "2.12.4",
+    "@tauri-apps/plugin-barcode-scanner": "2.5.3",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "bits-ui": "2.21.0",
+    "markdown-it": "14.1.0",
+    "markdown-it-footnote": "4.0.0",
+    "qrcode-generator": "2.0.4"
+  }
+}

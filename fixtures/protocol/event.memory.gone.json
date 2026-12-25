@@ -1,0 +1,15 @@
+{
+  "event": "memory",
+  "seq": 531,
+  "data": {
+    "projectId": "p-Rk3vX9",
+    "on": true,
+    "given": {
+      "notes": 1,
+      "bytes": 690,
+      "left": 0
+    },
+    "count": 2,
+    "gone": "mn-a1"
+  }
+}

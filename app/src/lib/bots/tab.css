@@ -1,0 +1,7 @@
+/* Round 9: the Bots tab's and rail item's count, in the bots' colour (UI-RULES.md section 2, `bot`), with the card's
+   ink on it as a small badge has in dark (rule 14). With the tab bar, in the phone's code. */
+.ph .tcap .tbd.bot,
+.fd .rail .bdg.bot {
+  color: var(--color-g);
+  background: var(--color-bot);
+}

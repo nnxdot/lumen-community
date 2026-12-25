@@ -1,0 +1,40 @@
+{
+  "id": "muse",
+  "name": "Muse",
+  "mark": "MU",
+  "installed": true,
+  "version": "0.9.1",
+  "problem": "not-signed-in",
+  "models": [
+    {
+      "id": "muse-spark-1.4",
+      "name": "Muse Spark 1.4"
+    },
+    {
+      "id": "muse-spark-1.3",
+      "name": "Muse Spark 1.3"
+    }
+  ],
+  "defaultModel": "muse-spark-1.4",
+  "efforts": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "reviewed",
+    "fullAccess": "unasked"
+  },
+  "can": [
+    "files",
+    "effort",
+    "tools"
+  ],
+  "signIn": "muse login",
+  "accessNotes": {
+    "acceptEdits": "Muse can't ask you while it works here, so at this level it runs no commands at all: it reads, edits files and answers.",
+    "auto": "Muse's own judge decides what it may run; nobody can be asked here, so what the judge refuses is refused."
+  }
+}

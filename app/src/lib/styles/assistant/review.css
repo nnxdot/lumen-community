@@ -1,0 +1,127 @@
+:root .dialog.compare-dialog > .dlh {
+  background: var(--b47-wash);
+  gap: 10px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--b47-rim);
+}
+:root .dialog.compare-dialog > .dlh > :is(h2, [role="heading"]) {
+  flex: 1;
+  letter-spacing: -0.18px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.dialog > .compare {
+  max-height: min(77dvh, calc(100dvh - 132px));
+  gap: 12px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root .dialog.compare-dialog {
+  --b47-art: url("./art/review.svg");
+}
+.dialog .compare {
+  background: var(--b47-soft);
+  border: var(--b47-hair);
+  border-radius: var(--b47-round);
+  padding: 12px;
+  gap: 10px;
+}
+.dialog .compare > b {
+  display: block;
+  font-size: 13px;
+  color: var(--b47-brand);
+  line-height: 1.5;
+  text-align: center;
+}
+.dialog .compare .picture {
+  box-shadow:
+    0 0 0 1px var(--color-rule),
+    0 3px 10px color-mix(in srgb, var(--color-tx) 5%, transparent);
+  line-height: 1;
+}
+.dialog .compare .picture img {
+  max-height: 39dvh;
+  object-fit: contain;
+}
+.dialog .compare .picture i {
+  border-left-color: var(--b47-brand);
+}
+.dialog .compare label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.dialog .compare p {
+  line-height: 1.5;
+  color: var(--b47-muted);
+  font-size: 13px;
+}
+.dialog .compare [role="alert"] {
+  color: var(--color-red);
+}
+.dialog .compare label:has(input[type="range"]) {
+  padding: 5px 11px;
+  border: var(--b47-hair);
+  border-radius: var(--b47-round);
+  background: var(--b47-paper);
+  color: var(--b47-brand);
+}
+.dialog .compare label:has(.field) {
+  border-radius: var(--b47-round);
+  border: var(--b47-hair);
+  background: var(--b47-paper);
+  padding: 8px 10px;
+}
+.dialog .compare label:has(:checked) {
+  border-color: var(--b47-rim);
+  background: var(--b47-tint);
+}
+.dialog .compare label button.lk.k,
+.memory-edit .bo-row button.lk.k {
+  color: var(--color-red);
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 6px;
+}
+.dialog .compare .buttons {
+  padding-top: 10px;
+  border-top: var(--b47-hair);
+  gap: 6px;
+}
+.dialog .compare .buttons .lk {
+  margin-inline-start: auto;
+}
+.dialog .compare .buttons .btn {
+  min-height: max(34px, var(--b47-hit, 0px));
+}
+@media (max-width: 580px) {
+  .dialog .compare label .field {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .dialog .compare label .lk {
+    margin-inline-start: auto;
+  }
+  .dialog .compare .buttons > * {
+    flex: auto;
+  }
+  .dialog .compare {
+    padding: 8px;
+  }
+  .dialog .compare .buttons button.lk {
+    margin: 0;
+  }
+}
+:root .dialog.compare-dialog {
+  width: min(94vw, 610px);
+}
+:root .dialog.compare-dialog .compare input {
+  accent-color: var(--color-acc);
+}
+:root .compare button.picture:disabled {
+  opacity: 1;
+}
+:root .dialog .compare .buttons .lk {
+  border-radius: var(--radius-pill);
+}

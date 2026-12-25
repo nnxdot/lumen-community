@@ -1,0 +1,24 @@
+{
+  "id": "t-Sd7kQ2",
+  "projectId": "p-Rk3vX9",
+  "machineId": "m-7Hq2LkP0aZ",
+  "title": "Side chat",
+  "agentId": "claude",
+  "model": "opus",
+  "access": "plan",
+  "createdAt": 1795000010000,
+  "updatedAt": 1795000012000,
+  "run": "idle",
+  "attention": {
+    "kind": "none",
+    "at": 1795000012000
+  },
+  "unread": false,
+  "done": false,
+  "queued": 0,
+  "pinned": false,
+  "sideOf": {
+    "threadId": "t-Zp4mQ1",
+    "kind": "chat"
+  }
+}

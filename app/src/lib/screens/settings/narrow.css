@@ -1,0 +1,145 @@
+/* r13-desk, Sam's 14: Settings in a narrow window (about 620 px wide) put each row's words in a column one letter wide
+   (About's version line, Notifications' Quiet hours, General's rows) and laid Projects' New thread over the branch.
+   Settings' pane and a page inside it are a container; where it is under 560 px wide (a window under about 830 px)
+   every row that sets its words beside its control sets the control under its words instead, at the card's width, as
+   a phone's rows do. Above it nothing here applies. Named through the pane's id, so these win over the rows' own rules
+   whatever order the section's stylesheets load in. Loaded with Settings' pop-up (SettingsDialog.svelte). */
+.sdlg #set-pane,
+.sdlg .spage {
+  container: setpane / inline-size;
+}
+@container setpane (max-width: 559.5px) {
+  /* A row: its words, then its control under them at the card's width. */
+  :is(#set-pane, .spage) .srow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(#set-pane, .spage) .srow > :is(.btn.sel, .seg3, .sfield, .sctl) {
+    justify-self: stretch;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+  :is(#set-pane, .spage) .srow > .sctl {
+    justify-content: flex-start;
+  }
+  :is(#set-pane, .spage) .srow > .seg3 {
+    display: flex;
+  }
+  :is(#set-pane, .spage) .srow > .seg3 > button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* Round 18 (steady): Appearance's Theme keys share the row but none is narrower than its words (at 620 px "Match the
+     system" was cut in a third of the row). */
+  :is(#set-pane, .spage) .srow > .seg3.thpics > button {
+    min-width: max-content;
+  }
+  :is(#set-pane, .spage) .srow > .accs {
+    justify-self: start;
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+  /* An agent's rows (Model, Effort, its values) keep their short label column: the label is a word. */
+  :is(#set-pane, .spage) :is(.agent, .acpf) .srow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* An agent's head: its name, state and version, then what is left of its limit on a line of its own. */
+  #set-pane .arow .ah {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  #set-pane .arow .ah > .sp {
+    display: none;
+  }
+  #set-pane .arow .ah > :is(.aleft, .afr) {
+    flex: 1 0 calc(100% - 26px);
+    margin-left: 26px;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  #set-pane .arow .ah .aleft .abar {
+    flex: 0 1 110px;
+  }
+  /* Its models, then Starts on and its two keys under them, wrapping. */
+  #set-pane .arow .am {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  #set-pane .arow .am > .ams {
+    flex: 1 0 100%;
+    white-space: normal;
+  }
+  #set-pane .arow .am .btn.sel.r9w {
+    max-width: 100%;
+  }
+  #set-pane .arow .cmd.sgn {
+    flex-wrap: wrap;
+  }
+  /* Projects: the help under the two keys; a project's keys on a line of their own under its name and chips. */
+  #set-pane .pjh {
+    flex-wrap: wrap;
+  }
+  #set-pane .pjh .pjhelp {
+    order: 3;
+    flex-basis: 100%;
+  }
+  /* Notifications: Quiet hours' words beside its switch, its two times under them. */
+  #set-pane .nt .qrow {
+    flex-wrap: wrap;
+  }
+  #set-pane .nt .qrow .swt {
+    flex-basis: calc(100% - 50px);
+  }
+  #set-pane .nt .qtimes {
+    order: 3;
+    width: 100%;
+  }
+  #set-pane .nt .qtimes .qt {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  /* About: the mark and the name, then the update's state and Check now on a line of their own. */
+  #set-pane .abban {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    row-gap: 12px;
+  }
+  #set-pane .abban > .sp {
+    display: none;
+  }
+  #set-pane .abban .abtx2 {
+    grid-column: 2 / 4;
+  }
+  #set-pane .abban .abst {
+    grid-column: 1 / 3;
+  }
+  #set-pane .abban .abchk {
+    grid-column: 3;
+  }
+  /* A line with its words and a key beside them (Voice's Download speech, Tools' Add, Health's Check now and Send a
+     report, Devices' Pair a phone and a device's Rename and Remove): the words keep the line, the keys go under them
+     at the right. */
+  #set-pane :is(.fl, .hlrow, .hlsum, .pairing, .pjhome):has(> :is(.btn, .hlsk, .dvk)) {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  #set-pane :is(.fl, .hlrow, .hlsum, .pairing, .pjhome):has(> :is(.btn, .hlsk, .dvk)) > :is(.swt, .pn, .hlst, .pw, .pjht) {
+    flex: 1 1 calc(100% - 60px);
+  }
+  #set-pane :is(.fl, .hlrow, .hlsum, .pairing, .pjhome) > :is(.btn, .hlsk, .dvk) {
+    margin-left: auto;
+  }
+  /* Notifications' two choices for closing the window: one under the other. */
+  #set-pane .sopts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The theme's three pictures keep their whole names. */
+  #set-pane .thpic .thn {
+    white-space: normal;
+  }
+  #set-pane .srow > .accs {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "family": "IBM Plex Sans",
+  "faces": [
+    { "weight": "400", "style": "normal", "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153", "data": "d09GMgABAAAAAAA" },
+    { "weight": "700", "style": "italic", "data": "d09GMgABAAAAAAB" }
+  ]
+}

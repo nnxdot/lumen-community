@@ -1,0 +1,8 @@
+{
+  "event": "pet.drawn",
+  "seq": 122,
+  "data": {
+    "id": "t_pd91",
+    "answer": "```json\n{\"palette\":{\"a\":\"#e8894a\",\"s\":\"#c96d32\",\"c\":\"#f7d9c4\"},\"moods\":{}}\n```"
+  }
+}

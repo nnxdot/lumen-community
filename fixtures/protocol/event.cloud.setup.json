@@ -1,0 +1,101 @@
+{
+  "event": "cloud",
+  "seq": 62,
+  "data": {
+    "cloud": {
+      "ready": "yes",
+      "relay": true,
+      "providers": [
+        {
+          "provider": "hetzner",
+          "token": false
+        },
+        {
+          "provider": "digitalocean",
+          "token": true
+        }
+      ],
+      "servers": [
+        {
+          "id": "c_9d4w2x",
+          "provider": "digitalocean",
+          "name": "lumen-d7vpyt",
+          "size": {
+            "id": "s-2vcpu-4gb",
+            "cpus": 2,
+            "memoryGb": 4.0,
+            "diskGb": 80,
+            "monthly": {
+              "amount": 24.0,
+              "currency": "USD"
+            },
+            "places": [
+              "blr1"
+            ]
+          },
+          "place": {
+            "id": "blr1",
+            "name": "Bangalore 1"
+          },
+          "askedAt": 1795000000000,
+          "runningAt": 1795000060000,
+          "stage": "setting-up",
+          "power": "on",
+          "problem": "It has been trying to join your devices for 10 minutes. Its last word: “lumen-engine: joining: the relay: the host is not connected; trying again in 160 s”",
+          "setup": {
+            "steps": [
+              {
+                "id": "downloaded",
+                "state": "done",
+                "startedAt": 1795000060000,
+                "endedAt": 1795000150000,
+                "limitSecs": 480
+              },
+              {
+                "id": "checked",
+                "state": "done",
+                "startedAt": 1795000150000,
+                "endedAt": 1795000151000,
+                "limitSecs": 120
+              },
+              {
+                "id": "installed",
+                "state": "done",
+                "startedAt": 1795000151000,
+                "endedAt": 1795000160000,
+                "limitSecs": 360
+              },
+              {
+                "id": "started",
+                "state": "done",
+                "startedAt": 1795000160000,
+                "endedAt": 1795000161000,
+                "limitSecs": 120
+              },
+              {
+                "id": "joined",
+                "state": "late",
+                "startedAt": 1795000161000,
+                "limitSecs": 600,
+                "why": "It has been trying to join your devices for 10 minutes."
+              },
+              {
+                "id": "ready",
+                "state": "waiting",
+                "limitSecs": 180
+              }
+            ],
+            "log": [
+              "lumen-cloud: the set-up script (version 1) is signed by key d3135bfe33614aa6",
+              "The engine (build 1 for linux-x86_64) is signed by the owner's key.",
+              "lumen-engine: joining: the relay: the host is not connected; trying again in 160 s"
+            ],
+            "heardAt": 1795000800000,
+            "script": 1,
+            "engineBuild": 1
+          }
+        }
+      ]
+    }
+  }
+}

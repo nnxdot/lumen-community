@@ -1,0 +1,11 @@
+{
+  "code": "K7Q2MZ4XWA3PB6RJ5TN2LC7YDE",
+  "device": {
+    "name": "Sam's Fold",
+    "os": "android"
+  },
+  "client": {
+    "name": "lumen-next-app",
+    "version": "0.1.0"
+  }
+}

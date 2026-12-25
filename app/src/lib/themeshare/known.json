@@ -1,0 +1,584 @@
+{
+ "about": "Round 18, lane themeshare: what Lumen knows to credit in a theme, read by the engine (lumen-proto themeshare.rs, include_str) and the app (themeshare/known.ts). googleFonts: the curated list agents and Appearance offer (any Google Fonts family name still works); shipped: the fonts the app carries; iconSets: the icon sets a theme may name, 'packaged' ones carried whole by the engine (crates/lumen-engine/iconsets/, made by app/tools/iconsets/build.mjs).",
+ "shipped": [
+  {
+   "family": "Figtree",
+   "kind": "sans",
+   "author": "Erik Kennedy",
+   "licence": "OFL-1.1",
+   "link": "https://github.com/erikdkennedy/figtree"
+  },
+  {
+   "family": "JetBrains Mono",
+   "kind": "mono",
+   "author": "JetBrains, Philipp Nurullin, Konstantin Bulenkov",
+   "licence": "OFL-1.1",
+   "link": "https://github.com/JetBrains/JetBrainsMono"
+  },
+  {
+   "family": "Silkscreen",
+   "kind": "pixel",
+   "author": "Jason Kottke",
+   "licence": "OFL-1.1",
+   "link": "https://kottke.org/plus/type/silkscreen/"
+  }
+ ],
+ "googleFonts": [
+  {
+   "family": "Inter",
+   "kind": "sans",
+   "author": "Rasmus Andersson",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Nunito",
+   "kind": "sans",
+   "author": "Vernon Adams, Cyreal, Jacques Le Bailly",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Lato",
+   "kind": "sans",
+   "author": "Łukasz Dziedzic",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Open Sans",
+   "kind": "sans",
+   "author": "Steve Matteson",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Source Sans 3",
+   "kind": "sans",
+   "author": "Paul D. Hunt",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "IBM Plex Sans",
+   "kind": "sans",
+   "author": "Mike Abbink, Bold Monday",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Work Sans",
+   "kind": "sans",
+   "author": "Wei Huang",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "DM Sans",
+   "kind": "sans",
+   "author": "Colophon Foundry",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Manrope",
+   "kind": "sans",
+   "author": "Mikhail Sharanda",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Plus Jakarta Sans",
+   "kind": "sans",
+   "author": "Tokotype",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Outfit",
+   "kind": "sans",
+   "author": "Smartsheet Inc, Rodrigo Fuenzalida",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Space Grotesk",
+   "kind": "sans",
+   "author": "Florian Karsten",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Rubik",
+   "kind": "sans",
+   "author": "Hubert and Fischer, Meir Sadan, Cyreal, Daniel Grumer, Omaima Dajani",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Karla",
+   "kind": "sans",
+   "author": "Jonny Pinhorn",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Montserrat",
+   "kind": "sans",
+   "author": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Poppins",
+   "kind": "sans",
+   "author": "Indian Type Foundry, Jonny Pinhorn, Ninad Kale",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Public Sans",
+   "kind": "sans",
+   "author": "USWDS, Dan Williams, Pablo Impallari, Rodrigo Fuenzalida",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Atkinson Hyperlegible",
+   "kind": "sans",
+   "author": "Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Linus Boman, Theodore Petrosky",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Lexend",
+   "kind": "sans",
+   "author": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Mulish",
+   "kind": "sans",
+   "author": "Vernon Adams, Cyreal, Jacques Le Bailly",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Barlow",
+   "kind": "sans",
+   "author": "Jeremy Tribby",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Sora",
+   "kind": "sans",
+   "author": "Jonathan Barnbrook, Julián Moncada",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Merriweather",
+   "kind": "serif",
+   "author": "Sorkin Type",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Lora",
+   "kind": "serif",
+   "author": "Cyreal",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Playfair Display",
+   "kind": "serif",
+   "author": "Claus Eggers Sørensen",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Source Serif 4",
+   "kind": "serif",
+   "author": "Frank Grießhammer",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "IBM Plex Serif",
+   "kind": "serif",
+   "author": "Mike Abbink, Bold Monday",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Libre Baskerville",
+   "kind": "serif",
+   "author": "Impallari Type",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "EB Garamond",
+   "kind": "serif",
+   "author": "Georg Duffner, Octavio Pardo",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Crimson Pro",
+   "kind": "serif",
+   "author": "Jacques Le Bailly",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Fraunces",
+   "kind": "serif",
+   "author": "Undercase Type, Phaedra Charles, Flavia Zimbardi",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Newsreader",
+   "kind": "serif",
+   "author": "Production Type",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Literata",
+   "kind": "serif",
+   "author": "TypeTogether",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Spectral",
+   "kind": "serif",
+   "author": "Production Type",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "DM Serif Display",
+   "kind": "serif",
+   "author": "Colophon Foundry",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Fira Code",
+   "kind": "mono",
+   "author": "The Mozilla Foundation, Telefonica S.A., Nikita Prokopov",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "kind": "mono",
+   "author": "Mike Abbink, Bold Monday",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Source Code Pro",
+   "kind": "mono",
+   "author": "Paul D. Hunt",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Space Mono",
+   "kind": "mono",
+   "author": "Colophon Foundry",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Inconsolata",
+   "kind": "mono",
+   "author": "Raph Levien",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "DM Mono",
+   "kind": "mono",
+   "author": "Colophon Foundry",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Red Hat Mono",
+   "kind": "mono",
+   "author": "MCKL",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Martian Mono",
+   "kind": "mono",
+   "author": "Roman Shamin, Evil Martians",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Fira Mono",
+   "kind": "mono",
+   "author": "Carrois Apostrophe",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Azeret Mono",
+   "kind": "mono",
+   "author": "Displaay, Martin Vácha",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Geist Mono",
+   "kind": "mono",
+   "author": "Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Anonymous Pro",
+   "kind": "mono",
+   "author": "Mark Simonson",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Victor Mono",
+   "kind": "mono",
+   "author": "Rune Bjørnerås",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Bebas Neue",
+   "kind": "display",
+   "author": "Ryoichi Tsunekawa",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Archivo Black",
+   "kind": "display",
+   "author": "Omnibus-Type",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Righteous",
+   "kind": "display",
+   "author": "Astigmatic",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Abril Fatface",
+   "kind": "display",
+   "author": "TypeTogether",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Bungee",
+   "kind": "display",
+   "author": "David Jonathan Ross",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Lobster",
+   "kind": "display",
+   "author": "Impallari Type",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Anton",
+   "kind": "display",
+   "author": "Vernon Adams",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Syne",
+   "kind": "display",
+   "author": "Bonjour Monde, Lucas Descroix, George Triantafyllakos",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Unbounded",
+   "kind": "display",
+   "author": "NaN",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Major Mono Display",
+   "kind": "display",
+   "author": "Emre Parlak",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Monoton",
+   "kind": "display",
+   "author": "Vernon Adams",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Orbitron",
+   "kind": "display",
+   "author": "Matt McInerney",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Audiowide",
+   "kind": "display",
+   "author": "Astigmatic",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Press Start 2P",
+   "kind": "pixel",
+   "author": "CodeMan38",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "VT323",
+   "kind": "pixel",
+   "author": "Peter Hull",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Pixelify Sans",
+   "kind": "pixel",
+   "author": "Stefie Justprince",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Tiny5",
+   "kind": "pixel",
+   "author": "Stefan Schmidt",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Jersey 10",
+   "kind": "pixel",
+   "author": "Sarah Cadigan-Fried",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "DotGothic16",
+   "kind": "pixel",
+   "author": "Fontworks Inc.",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Sixtyfour",
+   "kind": "pixel",
+   "author": "Jens Kutílek",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Handjet",
+   "kind": "pixel",
+   "author": "Rosetta, David Březina",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Caveat",
+   "kind": "handwriting",
+   "author": "Impallari Type",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Patrick Hand",
+   "kind": "handwriting",
+   "author": "Patrick Wagesreiter",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Kalam",
+   "kind": "handwriting",
+   "author": "Indian Type Foundry",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Indie Flower",
+   "kind": "handwriting",
+   "author": "Kimberly Geswein",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Shadows Into Light",
+   "kind": "handwriting",
+   "author": "Kimberly Geswein",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Gochi Hand",
+   "kind": "handwriting",
+   "author": "HT Fonts",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Architects Daughter",
+   "kind": "handwriting",
+   "author": "Kimberly Geswein",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Dancing Script",
+   "kind": "handwriting",
+   "author": "Impallari Type",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Pacifico",
+   "kind": "handwriting",
+   "author": "Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Gaegu",
+   "kind": "handwriting",
+   "author": "JIKJI SOFT",
+   "licence": "OFL-1.1"
+  },
+  {
+   "family": "Comic Neue",
+   "kind": "handwriting",
+   "author": "Craig Rozynski, Hrant Papazian",
+   "licence": "OFL-1.1"
+  }
+ ],
+ "iconSets": [
+  {
+   "set": "solar",
+   "name": "Solar (Bold Duotone)",
+   "author": "480 Design",
+   "licence": "CC-BY-4.0",
+   "link": "https://www.figma.com/community/file/1166831539721848736"
+  },
+  {
+   "set": "pixel",
+   "name": "Phosphor's pixel icons",
+   "author": "Lumen",
+   "licence": "",
+   "link": ""
+  },
+  {
+   "set": "lucide",
+   "name": "Lucide",
+   "author": "Lucide Contributors",
+   "licence": "ISC",
+   "link": "https://github.com/lucide-icons/lucide",
+   "package": "@iconify-json/lucide",
+   "version": "1.2.163",
+   "packaged": true
+  },
+  {
+   "set": "tabler",
+   "name": "Tabler Icons",
+   "author": "Paweł Kuna",
+   "licence": "MIT",
+   "link": "https://github.com/tabler/tabler-icons",
+   "package": "@iconify-json/tabler",
+   "version": "1.2.49",
+   "packaged": true
+  },
+  {
+   "set": "ph",
+   "name": "Phosphor Icons",
+   "author": "Phosphor Icons",
+   "licence": "MIT",
+   "link": "https://github.com/phosphor-icons/core",
+   "package": "@iconify-json/ph",
+   "version": "1.2.2",
+   "packaged": true
+  },
+  {
+   "set": "mdi",
+   "name": "Material Design Icons",
+   "author": "Pictogrammers",
+   "licence": "Apache-2.0",
+   "link": "https://github.com/Templarian/MaterialDesign",
+   "package": "@iconify-json/mdi",
+   "version": "1.2.3",
+   "packaged": true
+  },
+  {
+   "set": "bi",
+   "name": "Bootstrap Icons",
+   "author": "The Bootstrap Authors",
+   "licence": "MIT",
+   "link": "https://github.com/twbs/icons",
+   "package": "@iconify-json/bi",
+   "version": "1.2.7",
+   "packaged": true
+  },
+  {
+   "set": "material-symbols",
+   "name": "Material Symbols",
+   "author": "Google",
+   "licence": "Apache-2.0",
+   "link": "https://github.com/google/material-design-icons",
+   "package": "@iconify-json/material-symbols",
+   "version": "1.2.101",
+   "packaged": true
+  }
+ ]
+}

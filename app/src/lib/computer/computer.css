@@ -1,0 +1,607 @@
+/* r27-computer (item 76, drawing 14-computer-use.html): Settings, Tools "Use this computer", the request card, the
+   live card and a thread's or bot's own row. Tokens only (docs/THEMES.md); each part has a hook class a theme's css
+   layer may name (cucard, curq, culive, cupill). Motion through the app's tokens, with reduced motion and effects off. */
+
+/* ---------- Settings, Tools ---------- */
+.cucard {
+  padding: calc(var(--spacing) * 16) calc(var(--spacing) * 18);
+  margin-top: calc(var(--spacing) * 10);
+  overflow: visible;
+}
+.cucard .cuhead {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 10);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cucard .cuic {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-10);
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.cucard .cut {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.cucard .cut b {
+  font: 600 14.5px/20px var(--font-sans);
+  color: var(--color-tx);
+}
+.cucard .cut small {
+  font: 400 12.5px/17px var(--font-sans);
+  color: var(--color-m2);
+}
+.cucard .culine {
+  margin: calc(var(--spacing) * 10) 0 calc(var(--spacing) * 2);
+  font: 400 13px/19px var(--font-sans);
+  color: var(--color-m1);
+}
+.cucard .cunote {
+  display: flex;
+  gap: calc(var(--spacing) * 6);
+  align-items: flex-start;
+  margin: calc(var(--spacing) * 10) 0 0;
+  font: 400 12.5px/18px var(--font-sans);
+  color: var(--color-m1);
+}
+.cucard .cusec {
+  margin: calc(var(--spacing) * 14) 0 calc(var(--spacing) * 6);
+  font: 600 11.5px/16px var(--font-sans);
+  color: var(--color-m2);
+}
+.cucard .culvs {
+  border-radius: var(--radius-10);
+  box-shadow: 0 0 0 1px var(--color-rule);
+  overflow: hidden;
+}
+.cucard .culv {
+  display: flex;
+  gap: calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 7) calc(var(--spacing) * 10);
+  font: 400 13px/18px var(--font-sans);
+}
+.cucard .culv + .culv {
+  border-top: 1px solid var(--color-rule);
+}
+.cucard .culvn {
+  width: 84px;
+  flex: none;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.cucard .culvv {
+  color: var(--color-m1);
+  min-width: 0;
+}
+.cucard .cucap {
+  margin-top: calc(var(--spacing) * 10);
+  border-radius: var(--radius-10);
+  box-shadow: 0 0 0 1px var(--color-rule);
+}
+.cucard .curow {
+  width: 100%;
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 12);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.cucard .curow + .curow {
+  border-top: 1px solid var(--color-rule);
+}
+.cucard .curow.pkrow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 12);
+}
+.cucard .curow > .sl {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+:root .cucard .cupk {
+  width: 190px;
+  min-width: 190px;
+  max-width: 190px;
+  flex: none;
+  justify-content: space-between;
+}
+.cucard .cusw .bx {
+  justify-self: end;
+}
+.cucard .cuchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 6);
+}
+.cucard .cuchip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  max-width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4) calc(var(--spacing) * 3) calc(var(--spacing) * 5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+  color: var(--color-tx);
+  font: 400 12.5px/18px var(--font-sans);
+}
+.cucard .cuai {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: var(--radius-8);
+  background: var(--color-fill-grey);
+  color: var(--color-on-fill);
+}
+.cucard .cuai.ok {
+  background: var(--color-fill-green);
+}
+.cucard .cux {
+  width: 22px;
+  height: 22px;
+  color: var(--color-m2);
+}
+.cucard .cuadd {
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 10) calc(var(--spacing) * 3) calc(var(--spacing) * 8);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-m1);
+  cursor: pointer;
+}
+.cucard .cuform {
+  padding-right: calc(var(--spacing) * 2);
+  box-shadow: inset 0 0 0 1px var(--color-acc);
+}
+.cucard .cuform input {
+  width: 140px;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-tx);
+  font: inherit;
+}
+.cucard .cufixed {
+  display: flex;
+  gap: calc(var(--spacing) * 9);
+  align-items: flex-start;
+  margin-top: calc(var(--spacing) * 12);
+  padding: calc(var(--spacing) * 9) calc(var(--spacing) * 10);
+  border-radius: var(--radius-10);
+  background: var(--color-acc-pale);
+  color: var(--color-tx);
+  font: 400 12.5px/18px var(--font-sans);
+}
+.cucard .cufi {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-acc-tx);
+}
+.cucard .cupr {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 8);
+  min-height: 36px;
+  padding: calc(var(--spacing) * 5) 0;
+  font: 400 13px/18px var(--font-sans);
+  color: var(--color-tx);
+}
+.cucard .cupr + .cupr {
+  border-top: 1px solid var(--color-rule);
+}
+.cucard .cuprn {
+  min-width: 0;
+}
+.cucard .cuprn small {
+  margin-left: calc(var(--spacing) * 4);
+  font-size: 11.5px;
+  color: var(--color-m2);
+}
+.cucard .cuok {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--color-green);
+}
+.cucard .cunyet {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--color-amber);
+  white-space: nowrap;
+}
+.cucard .cupr .btn {
+  white-space: nowrap;
+}
+
+/* ---------- The level pill, shared by the request card and the live card ---------- */
+.culvl {
+  flex: none;
+  padding: 2px calc(var(--spacing) * 8);
+  border-radius: var(--radius-pill);
+  background: var(--color-s2);
+  color: var(--color-m1);
+  font: 600 11px/16px var(--font-sans);
+  white-space: nowrap;
+}
+
+/* ---------- The request card ---------- */
+.curq {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 11) calc(var(--spacing) * 12);
+  border-radius: var(--radius-14);
+  background: var(--color-raise);
+  /* Sam (2026-12-07): no lifted shadow, and it ends above the message box as every request does (.r10ask's 20 px). */
+  box-shadow: 0 0 0 1px var(--color-line);
+  margin-bottom: 20px;
+  min-width: 0;
+}
+.curq .curqh {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 10);
+  min-width: 0;
+}
+.curq .cuappi {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-10);
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.curq .cuht {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.curq .cuht b {
+  font: 600 14px/19px var(--font-sans);
+  color: var(--color-tx);
+}
+.curq .cuht small {
+  font: 400 12px/16px var(--font-sans);
+  color: var(--color-m2);
+}
+.curq .cuwhy {
+  margin: 0;
+  font: 400 13px/19px var(--font-sans);
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.curq .cumore {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  margin: 0;
+  font: 500 12.5px/18px var(--font-sans);
+  color: var(--color-amber);
+}
+.curq .curqk {
+  display: flex;
+  gap: calc(var(--spacing) * 8);
+  align-items: center;
+}
+.curq .curqk .sp {
+  flex: 1;
+}
+.curq .cuallow {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--radius-10);
+  overflow: hidden;
+}
+.curq .cuallow > .btn {
+  border-radius: 0;
+}
+.curq .cuarrow {
+  padding-left: calc(var(--spacing) * 6);
+  padding-right: calc(var(--spacing) * 8);
+  border-left: 1px solid var(--color-acc-hov);
+}
+.curq.big .curqk {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.curq.big .curqk .btn {
+  justify-content: center;
+  min-height: 44px;
+  font-size: 14px;
+  border-radius: var(--radius-10);
+}
+.curq.big .curqk .sp {
+  display: none;
+}
+.cuscope b {
+  display: block;
+  font-weight: 600;
+}
+.cuscope small {
+  display: block;
+  color: var(--color-m2);
+  font-size: 11.5px;
+}
+
+/* ---------- The live card ---------- */
+.culive {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 9);
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 12);
+  border-radius: var(--radius-14);
+  background: var(--color-raise);
+  box-shadow: 0 0 0 1px var(--color-line);
+  min-width: 0;
+}
+/* r29-computer: the card keeps its distance from what follows it in the thread (a request, the next reply): it is
+   the last child of its own wrapper, so the gap is its own. */
+.culive {
+  margin-bottom: calc(var(--spacing) * 10);
+}
+.culive .culh {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 7);
+  min-width: 0;
+  white-space: nowrap;
+}
+.culive .culh b {
+  font: 600 13.5px/19px var(--font-sans);
+  color: var(--color-tx);
+}
+.culive .culh .m2 {
+  font: 400 12px/17px var(--font-sans);
+  color: var(--color-m2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.culive .culh .sp {
+  flex: 1;
+}
+.curec {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-red);
+  box-shadow: 0 0 0 3px var(--color-redbg);
+  animation: curec 1.6s var(--ease-out) infinite;
+}
+/* r29-computer (item 128): the done state: the dot holds still and grey, no timer, no Stop. */
+.curec.done {
+  background: var(--color-m2);
+  box-shadow: 0 0 0 3px var(--color-s2);
+  animation: none;
+}
+@keyframes curec {
+  50% {
+    opacity: 0.45;
+  }
+}
+.custop {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 5);
+  padding: calc(var(--spacing) * 5) calc(var(--spacing) * 10);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-fill-red);
+  color: var(--color-on-fill);
+  font: 600 12px/16px var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.custop:hover {
+  background: var(--color-key-red-hov);
+}
+.culive .cushot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 220px;
+  align-self: flex-start;
+  border-radius: var(--radius-8);
+  box-shadow: 0 0 0 1px var(--color-line);
+  background: var(--color-s1);
+}
+.culive .custeps {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 12.5px/18px var(--font-sans);
+}
+.culive .custeps li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 7);
+  min-width: 0;
+  color: var(--color-m1);
+}
+.culive .custeps li > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.culive .custeps li.done svg,
+.culive .custeps .cudone {
+  color: var(--color-green);
+  flex: none;
+}
+.culive .custeps li.failed {
+  color: var(--color-red);
+}
+.culive .custeps li.now {
+  color: var(--color-tx);
+  font-weight: 600;
+}
+.cuspin {
+  width: 11px;
+  height: 11px;
+  margin: 0 1px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-acc-ring);
+  border-top-color: var(--color-acc);
+  animation: cuspin 0.9s linear infinite;
+}
+@keyframes cuspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cucard .cuhead:disabled {
+  cursor: default;
+}
+.cucard .cuhead:disabled .bx {
+  opacity: 0.5;
+}
+
+/* ---------- A thread's or bot's own row, and the card's arrow menu: items with a line under the name ---------- */
+.pop.cusub .pi.tall,
+.pop.cumenu .pi.tall {
+  height: auto;
+  min-height: 30px;
+  padding: calc(var(--spacing) * 5) calc(var(--spacing) * 10);
+}
+.pop.cusub .pi .pi2,
+.pop.cumenu .pi .pi2 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pop.cusub .pi .pi2 b,
+.pop.cumenu .pi .pi2 b {
+  font-weight: 500;
+}
+.pop.cusub .pi .pi2 small,
+.pop.cumenu .pi .pi2 small {
+  font-size: 12px;
+  color: var(--color-m1);
+  white-space: normal;
+}
+.pop.cusub {
+  max-width: min(340px, calc(100vw - 16px));
+}
+
+/* Reduced motion, and the app's effects off: the dot and the spinner hold still. */
+@media (prefers-reduced-motion: reduce) {
+  .curec,
+  .cuspin {
+    animation: none;
+  }
+}
+:root[data-effects='off'] .curec,
+:root[data-effects='off'] .cuspin {
+  animation: none;
+}
+
+/* A phone: the request card's keys are the big pair; the card's rows keep to the width. */
+@media (max-width: 520px) {
+  .cucard {
+    padding: calc(var(--spacing) * 14);
+  }
+  .cucard .culv {
+    flex-direction: column;
+    gap: 0;
+  }
+  .cucard .culvn {
+    width: auto;
+  }
+  .cucard .cupr {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- On the computer: the ring and the pill (ComputerOverlay.svelte, the shell's own windows) ---------- */
+:root[data-cuoverlay],
+:root[data-cuoverlay] body {
+  background: transparent;
+  overflow: hidden;
+}
+.curing {
+  position: fixed;
+  inset: 0;
+  border: 4px solid var(--color-acc);
+  border-radius: var(--radius-14);
+  box-shadow: inset 0 0 0 1px var(--color-acc-ring);
+  pointer-events: none;
+}
+.cupill {
+  position: fixed;
+  inset: 4px;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 8);
+  padding: 0 calc(var(--spacing) * 6) 0 calc(var(--spacing) * 14);
+  border-radius: var(--radius-pill);
+  background: var(--color-raise);
+  color: var(--color-tx);
+  /* r29-computer (item 126): the pill's window is only 4px larger than the pill, so a wide drop shadow was cut off at
+     the window's edge into a hard grey box round it on Windows. A ring and a shadow that fit in those 4px. */
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 1px 3px var(--color-shade);
+  font-size: 13px;
+  white-space: nowrap;
+  min-width: 0;
+}
+.cupill .cupw {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cupill .cupst {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  height: 30px;
+  padding: 0 calc(var(--spacing) * 12);
+  border-radius: var(--radius-pill);
+  background: var(--color-fill-red);
+  color: var(--color-on-fill);
+  font-weight: 600;
+  flex: none;
+}
+.cupill .cupst:hover:not(:disabled) {
+  background: var(--color-key-red-hov);
+}
+.cupill .cupst:disabled {
+  opacity: 0.6;
+}

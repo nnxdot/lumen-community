@@ -1,0 +1,490 @@
+/* Round 14 (lane r14-thread, docs/reports/R14-THREAD.md): the computer's thread bar (1, 3), the message box everywhere
+   as a floating toolbar with the context ring round Send, and a question answered with one click (25). Values from
+   Sam's drawings (r14-thread-polish/s-bar.png, s-keys.png, k-a.png; r14-composer/cp-floattb.png, cx-m2.png; r14-major/
+   p-ques.png). Colours by token only: the Send key (--color-send, -send-tx, -send-hov) and the toolbar
+   (--color-raise-bar, --color-raise-line) name lane warm's tokens with today's as their fallback; the box's own ground
+   is left to the theme (lane warm's --color-raise), and neither the box nor the toolbar takes a shadow. */
+
+/* ---------- 1: the running pill stays whole; the title has its room before anything else shortens ---------- */
+/* What gives way in a short bar, in order: the project's name (r11-bar.css), the title down to its least, the tool keys
+   (they fold into More, bar/ToolKeys.svelte), and only then the pill's words (effects.css capped the pill at 46% of
+   the bar, which cut it while the title still had letters to give). With no chip beside a working title, a title of a
+   usual length is whole at 1,200 px. */
+.dh > .wpl {
+  flex: 0 1 auto;
+  max-width: none;
+}
+/* The crumb shrinks a hundred thousand times as fast as the pill: it reaches its least first, then the pill gives way.
+   At a thousand the pill still took a fraction of a pixel of a long title's shrink, enough for its words to end in an
+   ellipsis at twice the scale; at this the pill's share is under the browser's least step. */
+.dh:has(> .wpl) > .crumb {
+  flex-shrink: 100000;
+  min-width: 120px;
+}
+
+/* ---------- 3, take A: the pane keys in one soft group, the open one lit; Run set apart ---------- */
+.dh .tkeys {
+  padding: 2px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-tx) 6%, transparent);
+}
+/* The open pane's key: a soft fill on the group's, its icon in the working teal (files.css lit it in the accent's pale
+   tint; this is the bar's one look for every pane). */
+.dh .tkeys > .ib.on {
+  background: color-mix(in srgb, var(--color-tx) 9%, transparent);
+  color: var(--color-acc-tx);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dh .tkeys > .ib:hover {
+    background: color-mix(in srgb, var(--color-tx) 9%, transparent);
+  }
+}
+/* The Run key before the group, set apart by a 1 px divider 6 px from each (the bar's 8 px gap and 5 px of margin). */
+.dh .pjrun ~ .tkeys {
+  position: relative;
+  margin-left: 5px;
+}
+.dh .pjrun ~ .tkeys::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: var(--color-line);
+}
+
+/* ---------- the message box: words, Stop and a round Send; its settings on a toolbar on its top edge ---------- */
+/* The size query that folds the keys moved from the box (turn.css named the box) to the toolbar's band, so the box is
+   no layer of its own. The toolbar is not lifted over the beam: anything drawn over the beam's turning light made the
+   page busier by 2 to 4% of a core while it turned (perf, r5p2perf: the beam's budget is 2%). Instead the beam leaves
+   out the toolbar's rectangle (below), so the toolbar reads as on top of the box's edge and nothing moves over it. */
+.comp.pc.ftb {
+  container-type: normal;
+}
+.comp.ftb > .cin {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 8px;
+}
+/* New thread's big box keeps its own row inside it (lane desk); the wrapper is no box there. */
+.comp.big > .cin {
+  display: contents;
+}
+/* Attachments, and (Sam, 2026-12-04) what a named model or project does: each a whole row of its own above the words.
+   Without it the mentions' line sat beside the text as a column, leaving a wide empty gap. */
+.comp.ftb > .cin > :is(.atr, .mnr) {
+  flex: 1 0 100%;
+}
+.comp.ftb > .cin > .mnr {
+  padding: 0 0 4px;
+}
+.comp.ftb > .cin > .draft-field {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  align-self: stretch;
+}
+/* The box is flat (Sam, 2026-11-30, on the phone's picture: "the composer itself should have the flat design"): its 1 px
+   edge on the ground, no lifted shadow on a computer (shell.css) and no soft one on a phone (phone.css). Typing still
+   darkens the edge, words in it still light it in the accent with its ring (thread.css), and the beam goes round it. */
+.win .comp.ftb:not(.lit),
+.ph .comp.ftb:not(.lit) {
+  box-shadow: none;
+}
+.win .comp.ftb:not(.lit):not(:focus-within),
+.ph .comp.ftb:not(.lit):not(:focus-within) {
+  border-color: var(--color-raise-line, var(--color-line));
+}
+.ph .comp.ftb.lit,
+.ph .comp.ftb.lit:focus-within {
+  box-shadow: 0 0 0 3px var(--color-acc-ring);
+}
+/* The box: room above the words for the half of the toolbar that is inside it. */
+.det .cwrap .comp.pc.ftb {
+  padding: 30px 10px 10px 16px;
+}
+.ph .comp.ftb {
+  padding: 32px 8px 8px 14px;
+}
+
+/* The toolbar: an opaque raised surface on the box's top edge, 13 px in from its left, a third of it above the edge.
+   The beam round the box (ui/Beam.svelte, measured on the box's border box) is cut where the toolbar is: from 13 px in
+   to the toolbar's width (--ctbw, written by Composer.svelte when the toolbar's size changes), from 11 px above the
+   edge to the toolbar's foot, its glow outside the box kept (it reaches about 12 px: 2 px out and a 5 px blur). */
+.bmh:has(> .comp.ftb) > .bmr {
+  clip-path: polygon(
+    evenodd,
+    -16px -16px,
+    calc(100% + 16px) -16px,
+    calc(100% + 16px) calc(100% + 16px),
+    -16px calc(100% + 16px),
+    -16px -16px,
+    13px -11px,
+    calc(13px + var(--ctbw, 0px)) -11px,
+    calc(13px + var(--ctbw, 0px)) var(--ctbh, 23px),
+    13px var(--ctbh, 23px),
+    13px -11px
+  );
+}
+.ph .bmh:has(> .comp.ftb) > .bmr {
+  --ctbh: 25px;
+}
+/* The band: as wide as the box less its inset, the toolbar's height; it takes no pointer of its own. A
+   computer's box folds its keys by the band's width (turn.css, r10-thread.css); a phone's and the Fold's are fitted by
+   phone/fit-row.ts, as before. */
+.comp.ftb > .cin > .ctbw {
+  position: absolute;
+  top: -42px;
+  left: -4px;
+  right: 0;
+  height: 34px;
+  pointer-events: none;
+}
+.comp.pc.ftb > .cin > .ctbw {
+  container: cbox / inline-size;
+}
+.ph .comp.ftb > .cin > .ctbw {
+  top: -44px;
+  left: -2px;
+  height: 36px;
+}
+.comp.ftb .ctbw > .cr.ctb {
+  pointer-events: auto;
+  display: inline-flex;
+  max-width: 100%;
+  height: 34px;
+  margin: 0;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 12px;
+  /* Lane warm's toolbar ground and edge (a step lighter than the box), today's soft fill and line until the join. Flat,
+     as the box (Sam, 2026-11-30, "the composer itself should have the flat design"): its line, no shadow, so lane
+     warm's --shadow-raise-bar is not used here. */
+  background: var(--color-raise-bar, var(--color-s1));
+  box-shadow: 0 0 0 1px var(--color-raise-line, var(--color-line));
+  cursor: default;
+}
+.ph .comp.ftb .ctbw > .cr.ctb {
+  height: 36px;
+}
+/* Never see-through: on Mica the thread's soft fill is frosted (material.css), so the toolbar takes the opaque one. */
+:root[data-material='on'] .comp.ftb .ctbw > .cr.ctb {
+  --color-s1: var(--mat-s10);
+  --s1: var(--mat-s10);
+}
+/* Its keys: quiet, 30 px, no fill and no outline until a mouse is over them or their menu is open, as round 10 drew
+   them in the row (r10-thread.css); the same on a phone and the Fold, where their hit boxes stay 44 px. */
+.comp.ftb .ctb :is(.catt, .accm, .mdl.agm) {
+  height: 30px;
+  min-height: 30px;
+  border-radius: 9px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--color-m1);
+}
+.ph .comp.ftb .ctb :is(.catt, .accm, .mdl.agm) {
+  height: 32px;
+  min-height: 32px;
+}
+.comp.ftb .ctb .catt {
+  width: 30px;
+  min-width: 30px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+.ph .comp.ftb .ctb .catt {
+  width: 32px;
+  min-width: 32px;
+}
+.comp.ftb .ctb .catt .ic {
+  width: 17px;
+  height: 17px;
+}
+.ph .comp.ftb .ctb .accm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px 0 8px;
+}
+.ph .comp.ftb .ctb .accm .acc-chip {
+  background: none;
+  border: 0;
+  padding: 0;
+  height: auto;
+  gap: 6px;
+  color: var(--color-m1);
+  font: 500 14px var(--font-sans);
+}
+.ph .comp.ftb .ctb .accm .chev {
+  margin-left: 0;
+}
+.ph .comp.ftb .ctb .mdl.agm {
+  padding: 0 6px 0 8px;
+  gap: 7px;
+  font-size: 14px;
+}
+.ph .comp.ftb .ctb[data-fit~='acc'] .accm {
+  padding: 0 4px 0 7px;
+}
+/* The access level's icon in its level's colour on a phone too (a computer's is r10-thread.css). */
+.ph .comp.ftb .ctb .accm .acc-chip.lv-plan .ic {
+  color: var(--color-lv-plan);
+}
+.ph .comp.ftb .ctb .accm .acc-chip.lv-edit .ic {
+  color: var(--color-lv-edit);
+}
+.ph .comp.ftb .ctb .accm .acc-chip.lv-auto .ic {
+  color: var(--color-lv-auto);
+}
+.ph .comp.ftb .ctb .accm .acc-chip.lv-full .ic {
+  color: var(--color-lv-full);
+}
+@media (hover: hover) and (pointer: fine) {
+  .comp.ftb .ctb :is(.catt, .accm, .mdl.agm):hover {
+    background: var(--color-hov);
+  }
+}
+.comp.ftb .ctb :is(.catt, .accm, .mdl.agm)[data-state='open'] {
+  background: var(--color-sel);
+}
+
+/* The box's end: dictation, Stop, and the round Send in its ring. */
+.comp.ftb .cend {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+.comp.ftb .sendr {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+.comp.ftb .sendr > :not(.cring) {
+  position: relative;
+  z-index: 1;
+}
+.comp.ftb .cend .send {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--color-send, var(--color-acc));
+  color: var(--color-send-tx, var(--color-acc-on));
+}
+.comp.ftb .cend .send .ic {
+  width: 17px;
+  height: 17px;
+}
+/* With nothing to send the key stays whole, as drawn (cx-m2.png, fx-fc.png), and only its arrow is faint. */
+.comp.ftb .cend .send[aria-disabled='true'] {
+  background: var(--color-send, var(--color-acc));
+  color: var(--color-send-tx, var(--color-acc-on));
+  opacity: 1;
+}
+.comp.ftb .cend .send[aria-disabled='true'] .ic {
+  opacity: 0.55;
+}
+.comp.ftb .cend .stop {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: none;
+  border: 0;
+  color: var(--color-m1);
+}
+.comp.ftb .cend .stop .ic {
+  width: 11px;
+  height: 11px;
+}
+/* A phone's one round key is Stop while the box is empty: as round as Send, on the soft fill. */
+.ph .comp.ftb .cend .sendr > .stop {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-s1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .comp.ftb .cend .send:not([aria-disabled='true']):hover {
+    background: var(--color-send-hov, var(--color-acc-hov));
+  }
+  .comp.ftb .cend .stop:hover {
+    background: var(--color-hov);
+  }
+}
+
+/* The context ring (compose/ContextGauge.svelte): 2 px, 2 px out from the key's edge; the meter's green, then amber at
+   60%, red at 85%. Its own corners take the pointer, so the tooltip says it there too; the key is above it. */
+.cring {
+  position: absolute;
+  inset: -4px;
+  display: block;
+  border-radius: 50%;
+}
+.cring svg {
+  display: block;
+}
+.cring circle {
+  fill: none;
+  stroke-width: 2;
+}
+.cring .cgt {
+  stroke: var(--color-line);
+}
+.cring .cgf {
+  stroke: var(--color-meter-ok);
+  stroke-linecap: round;
+}
+.cring.cg-mid .cgf {
+  stroke: var(--color-meter-mid);
+}
+.cring.cg-low .cgf {
+  stroke: var(--color-meter-low);
+}
+
+/* ---------- 25: a question answered with one click ---------- */
+.r10qk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.r10q + .r10qk {
+  margin-top: 12px;
+}
+.r10qc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 9px 14px 9px 12px;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--color-tx);
+  background: var(--color-s1);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .r10qc:hover {
+    background: var(--color-sel);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+}
+.r10qc:active {
+  background: var(--color-sel);
+}
+.r10qc.going {
+  background: var(--color-sel);
+  box-shadow: inset 0 0 0 1px var(--color-ctl);
+}
+.r10qn {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--color-sel);
+  color: var(--color-m1);
+  font: 600 12px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  .r10qc:hover .r10qn {
+    background: var(--color-raise-bar, var(--color-pop));
+  }
+}
+.r10qc .r10ot b {
+  font: 600 14px/1.4 var(--font-sans);
+}
+.r10qc .r10ot small {
+  font: 400 13px/1.4 var(--font-sans);
+  color: var(--color-m1);
+}
+.r10qc > .r10qa {
+  flex: none;
+  color: var(--color-m2);
+}
+.r10qc .cb {
+  flex: none;
+}
+.r10qh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  min-width: 0;
+}
+.r10qh > p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--color-m2);
+}
+.r10qh .r10skip {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: 600 13px var(--font-sans);
+  color: var(--color-tx);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .r10qh .r10skip:hover {
+    background: var(--color-key-soft);
+  }
+}
+.r10qh .btn {
+  height: 30px;
+}
+/* A phone and the Fold: the same keys, a finger's height. */
+.ph .r10qc {
+  min-height: 60px;
+  padding: 10px 14px 10px 12px;
+}
+.ph .r10qc .r10ot b {
+  font-size: 15px;
+}
+.ph .r10qc .r10ot small {
+  font-size: 14px;
+}
+.ph .r10qh .r10skip {
+  position: relative;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.ph .r10qh .r10skip::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* Dictation's listening pill (voice/voice.css) stands 10 px above the toolbar: it is placed from the box's inner
+   wrapper now, 33 px under the box's top on a phone and 31 on a computer, the toolbar 11 px over that top, the pill
+   36 px tall. */
+.ph .comp.ftb .vdstrip {
+  bottom: auto;
+  top: -90px;
+}
+.comp.pc.ftb .vdstrip {
+  bottom: auto;
+  top: -88px;
+}
+
+/* A box in a sheet (a phone's New thread) keeps room above it for the toolbar's upper half and a gap: what is over
+   it (the chips of where it runs) is never under the toolbar. */
+.ph .sheet .comp.ftb {
+  margin-top: 24px;
+}

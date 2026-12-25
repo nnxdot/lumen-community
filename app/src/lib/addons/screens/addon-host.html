@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"></head>
+<body>
+<script>
+// Round 19's join (ADDONS.md §1.1): the page an add-on's screen runs in, in the real app. Served by the shell at its
+// card origin's `/addon` path (src-tauri/src/card.rs) under ADDONS.md §1.1's exact policy (addon-csp.txt) as its
+// header, inside a frame sandboxed with scripts alone (an opaque origin). It takes one message from the frame's
+// parent, the add-on's page as the app made it (frame-doc.ts: the policy, Lumen's kit, lumen.js, then the add-on's
+// own), and writes it with nothing before it, so the page is drawn in standards mode as its own doctype says.
+(function () {
+  'use strict';
+  // What a policy cannot close: a peer connection (WebRTC) reaches the network by STUN and TURN.
+  ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel', 'RTCIceCandidate', 'RTCSessionDescription'].forEach(function (k) {
+    try { Object.defineProperty(window, k, { value: undefined, writable: false, configurable: false }); } catch (e) {}
+  });
+  try { if (navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: false }); } catch (e) {}
+  var parent_ = window.parent, done = false;
+  addEventListener('message', function (e) {
+    if (done || e.source !== parent_) return;
+    var d = e.data;
+    if (!d || typeof d.lumenCard !== 'string') return;
+    done = true;
+    document.open();
+    document.write(d.lumenCard);
+    document.close();
+  });
+  parent_.postMessage({ lumenCardReady: true }, '*');
+})();
+</script>
+</body></html>

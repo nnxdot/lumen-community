@@ -1,0 +1,107 @@
+// Round 26, lane settings: the words of an agent's program row (item 17), its sign-in box (item 18), a picture's
+// effect in Appearance (item 29), and the Cloud page and New cloud server (items 40 and 41).
+
+export const WR26S = {
+  // ---- item 17: an agent's program ----
+  copyPath: 'Copy the path',
+  pathCopied: 'Copied the path.',
+  noneFound: (computer: string) => (computer ? `Lumen found none on ${computer}.` : 'Lumen found none.'),
+  looking: 'Looking…',
+  chosenTip: (path: string) => `${path}. You chose this one.`,
+  unread: "Lumen couldn't say where it is.",
+
+  // ---- item 18: the sign-in box ----
+  signInSteps: (name: string, computer: string) => `Sign in to ${name} in a terminal on ${computer}, then Check again.`,
+  runThis: 'Run this',
+  checkAgain: 'Check again',
+  checking: 'Checking…',
+  stillOut: (name: string) => `${name} still isn't signed in.`,
+  nowIn: (name: string) => `${name} is signed in.`,
+
+  // ---- lane helpers: the access helpers start at (Settings → Threads) ----
+  helpersAt: 'Helpers start at',
+  helpersHelp: 'The access of a helper an agent starts for part of its work.',
+  asAgentAsks: 'As the agent asks',
+  asAgentAsksSub: 'The agent chooses up to the main thread’s access level.',
+  helpersKey: (level: string) => `Helpers start at: ${level}`,
+
+  // ---- C4: the group of this device's own parts, by the device it is on ----
+  hereGroup: (d: 'computer' | 'phone' | 'tablet') => (d === 'phone' ? 'This phone and yours' : d === 'tablet' ? 'This tablet and yours' : 'This computer and yours'),
+
+  // ---- item 29: a picture's effect ----
+  effect: 'Effect',
+  effectHelp: 'What is done to the picture',
+  effects: { translucent: 'See-through', lake: 'Dots', dunes: 'Dunes', glow: 'Glow', tide: 'Tide' } as Record<string, string>,
+  effectDoes: {
+    translucent: 'The picture blurred behind the app, as Lake has it.',
+    lake: "Dots by the picture's light and dark.",
+    dunes: "Flat bands of dots, as Dunes' hills.",
+    glow: 'Dots that fade from the top corner, as Glow.',
+    tide: 'Bands of dots in waves, as Tide.',
+  } as Record<string, string>,
+  addPicture: 'Add a picture',
+
+  // ---- items 40 and 41: Cloud ----
+  noServers: 'No servers yet',
+  noServersLine: 'A new one sets itself up in about five minutes and joins your devices by itself, with no code to type.',
+  newServer: 'New server',
+  yourServers: 'Your servers',
+  lookAgain: 'Look again',
+  open: 'Open',
+  openTip: (name: string) => `The agents on ${name}`,
+  chooseSub: 'Choose a subscription',
+  stop: 'Stop',
+  start: 'Start',
+  delete: 'Delete',
+  more: (name: string) => `More for ${name}`,
+  running: 'Running',
+  stopped: 'Stopped',
+  threadsWorking: (n: number) => (n === 1 ? '1 thread working' : `${n} threads working`),
+  nothingRuns: 'Nothing running',
+  aMonth: (m: string) => `${m} a month`,
+  providers: 'Providers',
+  ready: 'Ready',
+  noToken: 'No token',
+  notSignedIn: 'Not signed in',
+  needsNew: 'Needs a new token',
+  needsSignIn: 'Needs a new sign-in',
+  readyLine: "Its token is kept in your computer's keychain.",
+  azureReadyLine: (who: string) => `Signed in as ${who}.`,
+  hetznerNeeds: 'Paste an API token from the Hetzner console.',
+  doNeeds: 'Paste an API token from the DigitalOcean control panel.',
+  azureNeeds: 'Sign in with the Microsoft account that pays for it.',
+  azureChoose: 'Choose the subscription its servers are billed to.',
+  addToken: 'Add a token',
+  newToken: 'New token',
+  remove: 'Remove',
+  signInMs: 'Sign in with Microsoft',
+  signOut: 'Sign out',
+  choose: 'Choose',
+  foot: 'A server installs security updates by itself, and restarts for them when nothing has run for half an hour. Lumen never sees your bill or your token.',
+
+  // ---- New cloud server ----
+  back: 'Back to Cloud',
+  provider: 'Provider',
+  size: 'Size',
+  place: 'Place',
+  name: 'Name',
+  nameHelp: 'Lowercase letters, numbers and dashes. Left empty, Lumen gives it one.',
+  nameBad: 'A name is lowercase letters, numbers and dashes, starts with a letter, and is at most 40 long.',
+  addTokenIn: 'Add a token',
+  signIn: 'Sign in',
+  nearest: 'nearest',
+  suggested: 'Suggested',
+  perMonth: 'a month',
+  yourServer: 'Your server',
+  billedBy: (p: string) => `Billed by ${p}`,
+  create: 'Create server',
+  creating: 'Asking…',
+  facts: [
+    'Ready in about five minutes',
+    'Ubuntu 24.04 behind a firewall that lets nothing in, with SSH off',
+    "Checks its set-up against Lumen's signature, then joins your devices with a one-time code",
+  ],
+  noPrice: 'No price given',
+  pick: 'Pick a size and a place.',
+  disk: (gb: number) => `${gb} GB disk`,
+};

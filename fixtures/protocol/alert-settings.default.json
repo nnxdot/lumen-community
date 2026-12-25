@@ -1,0 +1,9 @@
+{
+  "kinds": {
+    "request": true,
+    "question": true,
+    "failure": true,
+    "review": true
+  },
+  "paused": false
+}

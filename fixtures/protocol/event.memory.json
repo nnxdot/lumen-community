@@ -1,0 +1,21 @@
+{
+  "event": "memory",
+  "seq": 530,
+  "data": {
+    "projectId": "p-Rk3vX9",
+    "on": true,
+    "given": {
+      "notes": 2,
+      "bytes": 742,
+      "left": 0
+    },
+    "count": 3,
+    "note": {
+      "id": "mn-a1",
+      "text": "Use pnpm, never npm.",
+      "on": true,
+      "by": "person",
+      "at": 1795000000000
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "all",
+  "needs": true,
+  "fails": true,
+  "finishes": false,
+  "limitPct": 80
+}

@@ -1,0 +1,9 @@
+{
+  "id": "al_note",
+  "threadId": "t-Zp4mQ1",
+  "kind": "note",
+  "at": 1795000009000,
+  "title": "Fix the flaky upload test",
+  "agentId": "claude",
+  "detail": "The migration is done: 42 tables moved, 0 errors."
+}

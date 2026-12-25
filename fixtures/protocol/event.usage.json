@@ -1,0 +1,35 @@
+{
+  "event": "usage",
+  "seq": 507,
+  "data": {
+    "usage": [
+      {
+        "agentId": "claude",
+        "readable": true,
+        "windows": [
+          {
+            "name": "5h",
+            "usedPct": 41.5,
+            "resetsAt": 1795007200000
+          },
+          {
+            "name": "week",
+            "usedPct": 12.25
+          },
+          {
+            "name": "week",
+            "usedPct": 66.5,
+            "resetsAt": 1795259200000,
+            "model": "opus"
+          }
+        ],
+        "readAt": 1794999880000
+      },
+      {
+        "agentId": "codex",
+        "readable": false,
+        "windows": []
+      }
+    ]
+  }
+}

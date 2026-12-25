@@ -1,0 +1,23 @@
+{
+  "setId": "o0ZK4bZr9qkzJ6pYQm7d8a2cX1t5uVwq2v1nB8wU3m3",
+  "me": "s-Al9q2",
+  "members": [
+    {
+      "id": "s-Al9q2",
+      "kind": "computer",
+      "name": "Sams-Mac-Mini",
+      "os": "mac",
+      "addedAt": 1794913500000,
+      "addedBy": "s-Al9q2",
+      "machine": "m-Mac1",
+      "online": true,
+      "link": "this",
+      "reach": {
+        "addresses": [],
+        "at": 1795000000000
+      },
+      "self": true
+    }
+  ],
+  "guests": []
+}

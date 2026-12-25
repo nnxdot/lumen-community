@@ -1,0 +1,103 @@
+/* The agent details share the usage panel's scroll area on every layout. */
+.tu-agent .checks {
+  --b47-art: url("./art/agent.svg");
+  grid-template-columns: minmax(0, 1fr);
+}
+.tu-agent .checks > section > b {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.tu-agent .checks > section {
+  padding: 13px 14px;
+  background: var(--b47-soft);
+  border: var(--b47-hair);
+  color: var(--b47-muted);
+  font-size: 13px;
+}
+.tu-agent .checks > section b {
+  color: var(--b47-ink);
+  font-size: 15px;
+}
+.tu-agent .checks > section button.lk {
+  margin-top: 4px;
+  background: var(--b47-paper);
+}
+.tu-agent .checks small {
+  display: block;
+  opacity: 1;
+  font-size: 12px;
+  color: var(--b47-muted);
+  line-height: 1.5;
+}
+.tu-agent .checks > details {
+  border: var(--b47-hair);
+  border-radius: var(--b47-round);
+  padding-inline: 13px;
+}
+.tu-agent .checks > details p {
+  padding-block: 8px;
+  border-top: var(--b47-hair);
+  margin: 0;
+  font-size: 13px;
+}
+.tu-agent .checks > details p:first-of-type {
+  color: var(--b47-muted);
+}
+.tu-agent .checks > details p b {
+  color: var(--b47-brand);
+  display: block;
+}
+.tu-agent .checks > label {
+  font-size: 13px;
+  font-weight: 650;
+  display: grid;
+  gap: 5px;
+}
+.tu-agent .checks > .buttons {
+  display: flex;
+  gap: 8px;
+}
+.tu-agent .checks > .buttons .btn {
+  flex: auto;
+}
+.tu-agent .checks > .lk.k {
+  width: 100%;
+}
+.tu-agent .checks > small {
+  padding-inline: 2px;
+}
+:root .tu-agent .checks > section small {
+  margin-top: 7px;
+}
+:root .tu-agent .checks > section p {
+  margin-block: 4px;
+}
+:root .tu-agent .checks > section button.lk {
+  min-height: max(32px, var(--b47-hit, 0px));
+}
+:root .tu-agent .checks > .lk.k {
+  background: var(--b47-soft);
+  border-color: var(--color-rule);
+}
+:root .tu-agent .checks > .lk.k:hover {
+  background: var(--b47-tint);
+}
+@media (max-width: 480px) {
+  :root .tu-agent > .checks > .buttons {
+    flex-wrap: wrap;
+  }
+  :root .tu-agent .checks > section button.lk {
+    min-height: 44px;
+  }
+}
+:root .tu-agent .checks > .buttons .btn {
+  white-space: normal;
+  min-width: 0;
+  min-height: max(36px, var(--b47-hit, 0px));
+  height: auto;
+  padding-block: 7px;
+}
+:root .tu-agent .checks > section button.lk {
+  border-radius: var(--radius-pill);
+}

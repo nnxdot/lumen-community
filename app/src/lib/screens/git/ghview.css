@@ -1,0 +1,251 @@
+/* Round 16, lane ghlinks: a GitHub link opened in Lumen. The computer's pane beside the thread has Files' frame (its
+   bar 46 px with 28 px icon keys and one labelled key, the quiet edge with its grip, the ground and the 1 px rule);
+   the phone's and the Fold's page has the place's nav row; the window of its own fills its window. The pages inside
+   are the Repository's own (git.css). Every value from UI-RULES.md; colours from the tokens. */
+
+/* ---------- a computer's pane ---------- */
+.det:has(> .ghv.pane) {
+  position: relative;
+  padding-right: var(--ghw, 520px);
+}
+.ghv {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--g);
+}
+.ghv.pane {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--ghw, 520px);
+  border-left: 1px solid var(--rule);
+  z-index: 2;
+}
+.ghv.win {
+  position: fixed;
+  inset: 0;
+}
+.ghgrip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -5px;
+  width: 9px;
+  cursor: col-resize;
+  z-index: 3;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ghknob {
+  width: 4px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--ctl);
+  transition: background-color 150ms var(--ease-out);
+}
+.ghv.dragging .ghknob {
+  background: var(--m2);
+}
+.ghgrip:focus-visible {
+  outline: none;
+}
+.ghgrip:focus-visible .ghknob {
+  background: var(--m2);
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ghgrip:hover .ghknob {
+    background: var(--m2);
+  }
+}
+.ghbar {
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid var(--rule);
+  user-select: none;
+  min-width: 0;
+  color: var(--m1);
+}
+.ghbar > .ic:first-child {
+  flex: none;
+}
+.ghbar > .ib:first-child {
+  margin-left: -6px;
+}
+.ghbar .ib,
+.ghbar .btn {
+  flex: none;
+}
+.ghbar .sp {
+  flex: 1;
+}
+.ghtitle {
+  min-width: 0;
+  font-size: 13px;
+  margin-left: 4px;
+  color: var(--tx);
+  font-weight: 600;
+}
+/* The repository's name cut first; the issue's number (or the commit, or the file) kept whole after it. */
+.ghname {
+  display: flex;
+  min-width: 0;
+  gap: 0.35em;
+}
+.ghname > .ell {
+  min-width: 0;
+}
+.ghsuf {
+  flex: none;
+  white-space: nowrap;
+}
+.ghnav .ghname {
+  justify-content: center;
+}
+
+.ghbar .ghopen {
+  height: 28px;
+  padding: 0 10px;
+  gap: 6px;
+  font-size: 12.5px;
+  margin: 0 2px;
+}
+/* A Mac's window of its own: its keys sit over the bar's left. */
+.ghv.win .ghbar {
+  padding-left: calc(14px + var(--inset-left, 0px));
+}
+.ghscroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px 40px;
+}
+.ghscroll .gpage {
+  max-width: 760px;
+}
+
+/* ---------- what a page can't show ---------- */
+.ghprob {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--m1);
+}
+.ghprob > .ic {
+  color: var(--m2);
+}
+.ghsay {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--tx);
+  max-width: 520px;
+  overflow-wrap: anywhere;
+}
+.ghprob .gkeys {
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.ghdet {
+  font-size: 12.5px;
+  color: var(--m1);
+  max-width: 100%;
+}
+.ghdet summary {
+  cursor: pointer;
+  width: fit-content;
+  border-radius: 5px;
+}
+.ghdet p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.ghaway {
+  margin: 0 0 16px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--m1);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--sel);
+  max-width: 760px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- a phone and the Fold's right page ---------- */
+.ghpage {
+  position: absolute;
+  inset: 0;
+  /* Over the page's own nav row and message box (5 and 6), under a sheet's scrim (30). */
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  background: var(--g);
+}
+.ghv.page {
+  flex: 1;
+}
+.ghv.page .ghscroll {
+  padding: 8px 20px calc(40px + var(--sab, 0px));
+}
+.ghv.page .ghsay {
+  font-size: 15px;
+  line-height: 22px;
+}
+.ghv.page .ghprob .btn {
+  min-height: 44px;
+}
+
+/* ---------- Round 17 (github): the head under the window's own keys (Windows and Linux), at every width ---------- */
+/* Her picture 08: the pane's bar never kept the room the window's keys take (r11-bar.css names Preview's, Files' and
+   a side chat's panes, not this one), so Open in browser and Close sat under them, and the thread's bar beside it kept
+   that room for nothing (her picture 13's keys "far to the left"). */
+.det.wkeys-on:has(> .ghv.pane) > .dh {
+  --inset-right: 0px;
+}
+.det.wkeys-on > .ghv.pane > .ghbar {
+  padding-right: calc(var(--inset-right) + 14px);
+}
+.det.wkeys-on:has(> .ghv.pane) > .wkeys::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--rule);
+}
+/* Where the bar is short of room, Open in browser is its icon (named for a screen reader and its tooltip). */
+.ghbar {
+  container-type: inline-size;
+}
+@container (max-width: 400px) {
+  .ghbar .ghopen {
+    width: 28px;
+    padding: 0;
+    justify-content: center;
+  }
+  .ghbar .ghopen > span {
+    display: none;
+  }
+}
+/* The head's name at its narrowest: cut inside its own box, never under the keys after it. */
+.ghbar .ghtitle {
+  overflow: hidden;
+}

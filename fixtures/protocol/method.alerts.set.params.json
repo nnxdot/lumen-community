@@ -1,0 +1,10 @@
+{
+  "kinds": {
+    "failure": false
+  },
+  "quiet": {
+    "from": 1320,
+    "to": 420
+  },
+  "paused": false
+}

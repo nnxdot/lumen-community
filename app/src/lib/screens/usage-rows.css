@@ -1,0 +1,94 @@
+/* Round 26 (Sam's 37, drawing r26-notes/8-bars-usage.html): an agent's limits as rows, each with its own reset
+   (screens/spend/LimitRows.svelte), in the usage pop-up, its sheet, and Spending's Limits. One grid per agent, so the
+   labels, bars, numbers and resets line up; a group of models' name spans it. Colours from the tokens only. */
+.lrows {
+  display: grid;
+  grid-template-columns: max-content minmax(36px, 1fr) max-content minmax(0, max-content);
+  column-gap: 10px;
+  align-items: center;
+  min-width: 0;
+  font-size: 12.5px;
+}
+.lrw {
+  display: contents;
+}
+.lrw > * {
+  display: flex;
+  align-items: center;
+}
+/* The row's height is its label's; the bar keeps its own. */
+.lrw > .lrl {
+  min-height: 24px;
+}
+.lrl {
+  color: var(--color-m1);
+  white-space: nowrap;
+  min-width: 48px;
+}
+.lrb {
+  height: 5px;
+  min-height: 0;
+  display: block;
+  border-radius: calc(3px * var(--radius-scale, 1));
+  background: var(--color-s2);
+  overflow: hidden;
+}
+.lrb b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+}
+.lrp {
+  justify-content: flex-end;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lrr {
+  min-width: 0;
+  color: var(--color-m2);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lrg {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+.lrg:first-child {
+  margin-top: 2px;
+}
+.lrg b {
+  font-weight: 600;
+  color: var(--color-tx);
+  min-width: 0;
+}
+.lrgn {
+  flex: none;
+  color: var(--color-m2);
+}
+
+/* A narrow column (Spending's Limits): the reset under its bar. */
+.lrows.stack {
+  grid-template-columns: max-content minmax(36px, 1fr) max-content;
+  column-gap: 8px;
+}
+.lrows.stack .lrw > .lrl {
+  min-height: 21px;
+}
+.lrows.stack .lrr {
+  grid-column: 2 / -1;
+  margin: -3px 0 3px;
+  font-size: 11.5px;
+  white-space: normal;
+}
+.lrows.stack .lrr.none {
+  display: none;
+}

@@ -1,0 +1,210 @@
+/* Round 23 (lane shell): Settings → Threads. The defaults drawn as the message box's own bar (polish 5) and access as
+   a ladder (polish 6). Tokens only (THEMES.md), so every look covers it. */
+
+/* 5: the message box, as a new thread will show it: its placeholder, then the bar with the agent's key and the access
+   level's chip. */
+.sett .thr .thbox {
+  margin: 12px 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-14);
+  background: var(--color-g);
+}
+.sett .thr .thph {
+  margin: 0 0 10px;
+  color: var(--color-m2);
+  font-size: 13px;
+}
+.sett .thr .thbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+/* The agent's key: the composer's (agent's mark, then "Claude Code · Opus 5.5 · High"), on the card's own ground. */
+.sett .thr .thagk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 10px 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-pop);
+  box-shadow: 0 0 0 1px var(--color-line);
+  color: var(--color-tx);
+  font-size: 12.5px;
+}
+.sett .thr .thagk .mdlt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sett .thr .thagk .agn {
+  font-weight: 500;
+}
+.sett .thr .thagk .mdx {
+  color: var(--color-m1);
+}
+.sett .thr .thagk .chev {
+  flex: none;
+  color: var(--color-m2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sett .thr .thagk:hover {
+    background: var(--color-hov);
+  }
+}
+.sett .thr .thacc {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+}
+.sett .thr .thnone {
+  color: var(--color-m1);
+  font-size: 12.5px;
+}
+.sett .thr .thhelp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 8px 12px 12px;
+  font-size: 12px;
+  color: var(--color-m2);
+}
+.sett .thr .thq {
+  color: var(--color-m1);
+}
+.sett .thr .thlink {
+  color: var(--color-acc-tx);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 6: the levels side by side, each with what it lets the agent do; the one in use in its level's own tint. */
+.sett .thr .thlrow {
+  border-bottom: 0;
+}
+.sett .thr .thladder {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 12px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-10);
+  overflow: hidden;
+}
+.sett .thr .thl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 12px;
+  text-align: left;
+  min-width: 0;
+  border-left: 1px solid var(--color-rule);
+}
+.sett .thr .thl:first-child {
+  border-left: 0;
+}
+.sett .thr .thlh {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.sett .thr .thin {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-m1);
+}
+.sett .thr .thlw {
+  font-size: 12px;
+  color: var(--color-m1);
+  line-height: 1.35;
+}
+.sett .thr .thl.on.lv-plan {
+  background: var(--color-askbg);
+}
+.sett .thr .thl.on.lv-edit {
+  background: var(--color-amberbg);
+}
+.sett .thr .thl.on.lv-auto {
+  background: var(--color-greenbg);
+}
+.sett .thr .thl.on.lv-full {
+  background: var(--color-redbg);
+}
+.sett .thr .thl[aria-disabled='true'] {
+  cursor: default;
+}
+.sett .thr .thl[aria-disabled='true'] .acc-chip {
+  opacity: 0.55;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sett .thr .thl:not(.on):not([aria-disabled='true']):hover {
+    background: var(--color-hov);
+  }
+}
+/* A narrow pane: two by two. A phone and the Fold: one level a row, so each line of what it does stays whole. */
+@container setpane (max-width: 619.5px) {
+  .sett .thr .thladder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sett .thr .thl:nth-child(3) {
+    border-left: 0;
+  }
+  .sett .thr .thl:nth-child(n + 3) {
+    border-top: 1px solid var(--color-rule);
+  }
+}
+.sett .thr .thladder.touch {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sett .thr .thladder.touch .thl {
+  border-left: 0;
+  border-top: 1px solid var(--color-rule);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+}
+.sett .thr .thladder.touch .thl:first-child {
+  border-top: 0;
+}
+.sett .thr .thladder.touch .thlh {
+  flex: none;
+  flex-wrap: nowrap;
+}
+.sett .thr .thladder.touch .thlw {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+}
+
+/* "Around a thread": one card; each row's switch as the others in Settings. */
+.sett .thar > .srow:first-child,
+.sett .thar > .fl:first-child {
+  border-top: 0;
+}
+
+/* Build 16 (build 15's hit check): on touch, the agent key (28 px) and the access key (26 px) are pressed through an
+   invisible box 44 px tall, without drawing them any bigger (UI-RULES.md rule 11). */
+.sett .thr .thbar.touch .thagk,
+.sett .thr .thbar.touch .thacc {
+  position: relative;
+}
+.sett .thr .thbar.touch .thagk::after,
+.sett .thr .thbar.touch .thacc::after {
+  content: '';
+  position: absolute;
+  inset: -9px 0;
+}
+.sett .thr .thbar.touch {
+  row-gap: 18px;
+}

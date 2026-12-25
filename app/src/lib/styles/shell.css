@@ -1,0 +1,298 @@
+/* The shell's feel (polish lane B, docs/reports/R4-SHELL.md; values noted by Sam on 2026-11-24, POLISH.md).
+   Loaded after inbox.css, so a rule here wins over one of the same weight there; a lane's own, more particular rule
+   (a tinted card's border, the composer lit) still wins over these. Every colour is a kit token. */
+
+/* ---------- 51: cards lift instead of being outlined ----------
+   For the whole app. A card, an option card at rest, the composer's box (a computer's) and the usage card have no
+   outline: the lifted shadow draws their edge, radius 14. Keys are radius 10. The border stays, transparent, so no
+   box changes its size; a lane that tints a card sets its border colour on a rule of its own and gets the tint's
+   edge over the lift. To lift anything else, give it the class `lift` (the kit's), and `lift-sel` for a selected
+   row in any list (6). */
+.card,
+.opt {
+  border-color: transparent;
+  box-shadow: var(--shadow-lift);
+  border-radius: var(--radius-14);
+}
+/* The chosen option keeps its 2 px accent border and no shadow: it is chosen, not lifted. */
+.opt.on {
+  box-shadow: none;
+}
+.win .comp {
+  border-color: transparent;
+  box-shadow: var(--shadow-raise);
+  border-radius: var(--radius-14);
+}
+/* While typing, the composer's edge shows (UI-RULES.md, "Composer border while typing"). */
+.win .comp:focus-within {
+  border-color: var(--color-typing);
+}
+.usage {
+  border-color: transparent;
+  box-shadow: var(--shadow-lift);
+  border-radius: var(--radius-14);
+}
+.win .btn {
+  border-radius: var(--radius-10);
+}
+.lift-sel {
+  background: var(--color-ground-detail);
+  box-shadow: var(--shadow-row);
+}
+
+/* ---------- 6: three grounds, and the row you are on lifts ----------
+   The sidebar on --color-ground-side, the list on --color-ground-list, the detail on --color-ground-detail. The
+   selected row in any list is the white lifted card (`lift-sel`, above). On the sidebar's darker ground the usual
+   hover and selected fills (--hov, --sel) are lighter than the ground itself, so the sidebar has its own two, the
+   ground made 0.014 and 0.026 darker in OKLab lightness at its own hue (worked out by lane B; text on them holds
+   4.5:1, checked in tests/shell.test.ts). Since round 14's Warm paper the ground is the same in every accent, so is the
+   hover. Round 26 (lane look, item 35): the chosen fill is the accent's tint on this ground (8%, tools/accents.mjs). */
+:root {
+  --color-side-hov: #e3e0d9;
+  --color-side-sel: #d5dbd3;
+}
+:root[data-accent='blue'] {
+  --color-side-hov: #e3e0d9;
+  --color-side-sel: #d7d9da;
+}
+:root[data-accent='plum'] {
+  --color-side-hov: #e3e0d9;
+  --color-side-sel: #ded7d7;
+}
+:root[data-accent='orange'] {
+  --color-side-hov: #e3e0d9;
+  --color-side-sel: #e3d8ce;
+}
+:root[data-accent='ink'] {
+  --color-side-hov: #e3e0d9;
+  --color-side-sel: #d7d4ce;
+}
+.side {
+  background: var(--color-ground-side);
+}
+.side .ni.on,
+.side .k[aria-expanded='true'],
+.side .k[data-state='open'],
+.side .ib.on {
+  background: var(--color-side-sel);
+}
+.lst {
+  background: var(--color-ground-list);
+}
+.det {
+  background: var(--color-ground-detail);
+}
+/* Round 27 (Sam's 65, "this thread highlight design is horrendous"; drawing r27-notes/1-row-highlight.html, her
+   choice B): the chosen row is a raised card with no colour, the same in every accent, where it was the accent's pale
+   tint with a 2.5 px leading bar that bent round the row's corners. The raised ground (`raise`, the open page's), a
+   hairline edge (`raise-line`) and, on a light ground, a faint shadow (`shade`); a theme sets those three, or styles
+   the `.ir` hook's `.sel`. One card for the computer's rows, the Fold's and the selected card that slides (lift.ts). */
+:root {
+  --sel-card: 0 0 0 1px var(--color-raise-line), 0 1px 2px color-mix(in srgb, var(--color-shade) 8%, transparent);
+}
+.ir.sel {
+  background: var(--color-raise);
+  box-shadow: var(--sel-card);
+}
+/* An open Fold: the rail on the sidebar's ground, the list on the list's, the right page white; the tapped row is
+   the raised card there too (65) (phone.css loads after this file, hence the :root). A row stays opaque on its ground,
+   so a swipe's colour shows only where the row has moved away. */
+:root .fd .rail {
+  background: var(--color-ground-side);
+}
+:root .fd .rail > .on .pi {
+  background: var(--color-side-sel);
+}
+:root .fd .rail > .k:active .pi {
+  background: var(--color-side-hov);
+}
+:root .fd .flcol,
+:root .fd .flist .pr {
+  background: var(--color-ground-list);
+}
+:root .fd .flist .pr.sel {
+  background: var(--color-raise);
+  box-shadow: var(--sel-card);
+}
+
+/* ---------- 38: New thread and search lead the sidebar ----------
+   Under the mark: a full-width key, 32 px tall, radius 9, in the accent, with a plus; a 32 px search key beside it. */
+.sdtop {
+  display: flex;
+  gap: 6px;
+  padding: 0 10px 12px;
+  flex: none;
+}
+.snew {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.snew .ic,
+.sfind .ic {
+  width: 15px;
+  height: 15px;
+}
+.sfind {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--color-ground-detail);
+  box-shadow: var(--shadow-lift);
+  color: var(--m1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 5, 18, 43: the oil dot, who is at work on a machine, when a limit resets ---------- */
+.side .ni .c.wk,
+.side .ni .c:has(.mwho) {
+  display: inline-flex;
+  align-items: center;
+}
+.odot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+  display: block;
+  flex: none;
+}
+/* The agents at work on a machine (polish 18): their marks at 15 px (a bot's face at 15), 3 px apart, before the dot. */
+.mwho {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 6px;
+}
+.usage .rs {
+  grid-column: 1/3;
+  font-size: 11px;
+  color: var(--m2);
+  margin-top: 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .side .ni:hover,
+  .side .ib:hover {
+    background: var(--color-side-hov);
+  }
+  .side .ni.on:hover {
+    background: var(--color-side-sel);
+  }
+  .ir.sel:hover {
+    background: var(--color-raise);
+  }
+  .snew:hover {
+    background: var(--color-acc-hov);
+  }
+  .sfind:hover {
+    color: var(--tx);
+  }
+  .snew.k:hover,
+  .sfind.k:hover {
+    transition:
+      transform 0.16s var(--ease-out),
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+}
+
+/* ---------- 52: key hints look like keys, everywhere a shortcut is shown ----------
+   Every key hint (Kbd, a tooltip's key, a menu's, the footer's, the command menu's) is drawn as a key: a 1 px
+   --color-ctl border with a 2 px bottom edge, radius 5, weight 600. Inside a main key and a tooltip it keeps its
+   light-on-dark colours and takes the key's shape. */
+.kbd {
+  border-color: var(--ctl);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+.btn.out .kbd,
+.btn.pri[aria-disabled='true'] .kbd {
+  border-color: var(--ctl);
+}
+.btn .kbd,
+.tip .kbd {
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+/* Inside a filled key the cap has no fill of its own, only its edge: the words on it then hold the key's own contrast
+   (a 12% white fill on Allow's green left white at 3.8:1). */
+.btn .kbd {
+  background: transparent;
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.tip .kbd {
+  font-weight: 600;
+}
+
+/* ---------- 28, 58: a toast you notice, rising after a click ----------
+   The dark ground, white words, a 15 px green tick when it reports something done. On a computer, after a click,
+   it rises 8 px with a fade in 200 ms and leaves in 150 ms (Toast.svelte); after a key it appears where it stands. */
+.toast {
+  background: var(--color-key);
+  border-color: var(--color-key);
+  color: var(--color-on-fill);
+}
+.toast .tk {
+  display: inline-flex;
+  color: var(--color-toasttick);
+  margin-right: -6px;
+}
+.toast .lk {
+  color: var(--color-on-fill);
+  text-decoration-color: color-mix(in srgb, var(--color-on-fill) 50%, transparent);
+}
+.toast.rise {
+  animation: trise 0.2s var(--ease-out);
+}
+@keyframes trise {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .toast .lk:hover {
+    color: var(--color-on-fill);
+    text-decoration-color: var(--color-on-fill);
+  }
+}
+.mwho .more {
+  font-size: 11px;
+  color: var(--m2);
+}
+/* The usage bar in the meter's colours (polish 5): green at 50% left or more, amber from 20%, red under 20%. */
+.usage .bar b.mt-ok {
+  background: var(--color-meter-ok);
+}
+.usage .bar b.mt-mid {
+  background: var(--color-meter-mid);
+}
+.usage .bar b.mt-low {
+  background: var(--color-meter-low);
+}
+
+/* ---------- 50: the greys follow the accent ----------
+   The phone's round keys and up-and-down capsule in its nav row, and the reach page's quiet keys, were a fixed
+   #f3f3f1 / #f4f4f2 that did not follow the accent: now the accent's quiet fill. (phone.css loads after this file,
+   hence the :root.) */
+:root .ph .rb,
+:root .ph .cap2,
+:root .ph .reach .big.no,
+:root .ph .reach .big.red {
+  background: var(--color-s1);
+}

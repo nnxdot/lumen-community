@@ -1,0 +1,626 @@
+/* PROJECTS.md (round 9, lane projects): Add a project, a clone's progress, a project's scripts, its Always Allowed list
+   and a phone's Run. Loaded with their sheets (state/lazy.svelte.ts, ProjectsSheets). Every value from UI-RULES.md. */
+
+.pjnew form,
+.pjscripts form {
+  display: flex;
+  flex-direction: column;
+}
+.pjlab {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-m1);
+}
+.pjnew .opts.pjways {
+  margin: 0 0 2px;
+}
+.pjnew .opt b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1px;
+}
+.pjnew .opt b .ic {
+  color: var(--color-m1);
+}
+.pjnew .opt small {
+  display: block;
+  font-size: 12.5px;
+}
+.pjhelp {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-m2);
+  overflow-wrap: anywhere;
+}
+.pjnote {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-m1);
+  overflow-wrap: anywhere;
+}
+.pjnote.first {
+  margin: 0 0 12px;
+}
+
+/* Which computer */
+.pjfield .pjlab {
+  margin-top: 0;
+}
+.pjmachines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.pjm {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--color-tx);
+  background: var(--color-g);
+  min-width: 0;
+}
+.pjm .ic {
+  flex: none;
+  color: var(--color-m1);
+}
+.pjm.on {
+  border-color: var(--color-acc);
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.pjm.on .ic {
+  color: var(--color-acc-on);
+}
+.pjm .dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-dot-on);
+}
+.pjm .dot.off {
+  background: var(--color-dot-off);
+}
+.pjm:disabled {
+  opacity: 0.45;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pjm:not(.on):not(:disabled):hover {
+    background: var(--color-hov);
+  }
+}
+
+/* Into */
+.pjinto {
+  display: flex;
+  flex-direction: column;
+}
+.pjpath {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-head);
+  min-width: 0;
+}
+.pjpath .ic {
+  flex: none;
+  color: var(--color-m1);
+}
+.pjpath code {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--color-tx);
+  direction: ltr;
+}
+.pjpath .lk {
+  flex: none;
+  padding: 0 8px;
+}
+.pjwill {
+  font-family: inherit;
+}
+.pjwarn,
+.pjl {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-tx);
+  overflow-wrap: anywhere;
+}
+.pjwarn .ic {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-amber);
+}
+.pjl.quiet,
+.pjl.wait {
+  color: var(--color-m1);
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* What happened */
+.pjend {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: var(--color-tx);
+}
+.pjjob .pjend {
+  margin: 0 0 10px;
+}
+.pjend .ic {
+  flex: none;
+  margin-top: 1px;
+}
+.pjend.done {
+  border-color: var(--color-greenline);
+  background: var(--color-greenbg);
+}
+.pjend.done .ic {
+  color: var(--color-green);
+}
+.pjend.failed {
+  border-color: var(--color-redline);
+  background: var(--color-redbg);
+}
+.pjend.failed .ic {
+  color: var(--color-red);
+}
+.pjend.stopped {
+  border-color: var(--color-amberline);
+  background: var(--color-amberbg);
+}
+.pjend.stopped .ic {
+  color: var(--color-amber);
+}
+
+/* A clone */
+.pjsrc {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--color-tx);
+  min-width: 0;
+}
+.pjsrc .ic {
+  flex: none;
+  color: var(--color-m2);
+  align-self: center;
+}
+.pjsrc code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+.pjout {
+  margin: 0;
+  padding: 8px 10px;
+  min-height: 120px;
+  max-height: min(260px, 36vh);
+  overflow: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-8);
+  background: var(--color-s1);
+  color: var(--color-tx);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.pjout .pjbad {
+  display: block;
+  margin: 0 -10px;
+  padding: 0 10px 0 7px;
+  border-left: 3px solid var(--color-red);
+  background: var(--color-badline);
+  font-weight: 600;
+}
+.pjjob[data-state='failed'] .pjout {
+  border-color: var(--color-redline);
+}
+
+/* The keys, kept in view at the foot while what is above scrolls */
+.pjkeys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 10px;
+  position: sticky;
+  bottom: 0;
+  background: var(--color-pop);
+}
+/* What scrolls below the keys (a sheet's bottom padding) is covered too. */
+.pjkeys::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 40px;
+  background: var(--color-pop);
+}
+/* Only tint the sticky row while it actually covers scrolling content.
+   At rest it shares the dialog's single backdrop. */
+:root[data-material='on']:not([data-material-sidebar]) .pjnew .pjkeys {
+  background:var(--mat-panel);
+}
+:root[data-material='on']:not([data-material-sidebar]) .pjnew .pjkeys::after {
+  background:transparent;
+}
+@supports (container-type:scroll-state) {
+  :root[data-material='on']:not([data-material-sidebar]) .pjnew .pjkeys {
+    container-type:scroll-state;
+    background:transparent;
+  }
+  @container scroll-state(stuck: bottom) {
+    :root[data-material='on']:not([data-material-sidebar]) .pjnew .pjkeys::after {
+      inset:0 0 -40px;
+      height:auto;
+      z-index:-1;
+      pointer-events:none;
+      background:var(--mat-overlay);
+      backdrop-filter:blur(16px);
+    }
+  }
+}
+.pjkeys .sp {
+  flex: 1;
+}
+.pjkeys .lk,
+.pjpath .lk {
+  font-size: 12.5px;
+  color: var(--color-m1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-line);
+}
+
+/* Scripts */
+.pjlist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pjsc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  background: var(--color-g);
+}
+.pjsch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pjsch .field {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.pjtick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 4px;
+  font-size: 12.5px;
+  color: var(--color-m1);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pjtick input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--color-acc);
+}
+.pjcmd.field {
+  height: auto;
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  line-height: 19px;
+  resize: none;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+.pjsc .pjhelp {
+  margin-top: 0;
+}
+.pjadd {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+.pjempty {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 12px;
+  border: 1px dashed var(--color-ctl);
+  border-radius: var(--radius-10);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-m1);
+}
+.pjempty .ic {
+  flex: none;
+  color: var(--color-m2);
+  margin-top: 1px;
+}
+.pjsug {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-askline);
+  border-radius: var(--radius-10);
+  background: var(--color-askbg);
+}
+.pjsugh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--color-tx);
+}
+.pjsugr {
+  display: grid;
+  grid-template-columns: minmax(64px, auto) minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 12.5px;
+  color: var(--color-tx);
+}
+.pjsugr em {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ask);
+}
+.pjsugr code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  direction: ltr;
+}
+.pjsug .pjhelp {
+  color: var(--color-m1);
+}
+
+/* Always Allowed */
+.pjg {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-10);
+  background: var(--color-g);
+}
+.pjgt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-m1);
+}
+.pjgt .ic {
+  flex: none;
+}
+.pjg code {
+  padding: 5px 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--color-tx);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+
+/* A phone's Run */
+.pjrows {
+  display: flex;
+  flex-direction: column;
+}
+.pjrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 4px;
+  text-align: left;
+  color: var(--color-tx);
+  border-bottom: 1px solid var(--color-rule);
+}
+.pjrow .ic {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-acc-tx);
+}
+.pjrow .pjrt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.pjrow b {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.pjrow code {
+  font-size: 13px;
+  color: var(--color-m1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  direction: ltr;
+}
+.pjedit {
+  margin-top: 14px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* On a phone and a Fold: fields at 16 px (iOS zooms into anything smaller), keys as the sheets' own. */
+.r9sheet.pjnew .field,
+.r9sheet.pjscripts .field {
+  font-size: 16px;
+  height: 44px;
+}
+.r9sheet.pjscripts .pjcmd.field {
+  height: auto;
+  min-height: 44px;
+  line-height: 22px;
+  padding: 10px 12px;
+}
+.r9sheet .pjkeys {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.r9sheet .pjkeys .sp {
+  display: none;
+}
+.r9sheet .pjkeys .btn {
+  flex: 1;
+  height: 50px;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  justify-content: center;
+}
+.r9sheet .pjkeys .lk {
+  flex-basis: 100%;
+  text-align: center;
+  min-height: 44px;
+}
+.r9sheet .pjm {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+/* A phone: the three ways in a row, each its icon and its word; what each is goes under the row as the field's help. */
+.r9sheet.pjnew .opts.pjways {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.r9sheet.pjnew .opt {
+  justify-content: center;
+  align-items: center;
+  padding: 0 6px;
+  min-height: 50px;
+  border-radius: 12px;
+}
+.r9sheet.pjnew .opt.on {
+  padding: 0 5px;
+}
+.r9sheet.pjnew .opt .r,
+.r9sheet.pjnew .opt small {
+  display: none;
+}
+.r9sheet.pjnew .opt b {
+  margin: 0;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.r9sheet.pjnew .opt.on b,
+.r9sheet.pjnew .opt.on b .ic {
+  color: var(--color-acc-tx);
+}
+.pjwaysub {
+  display: none;
+}
+.r9sheet .pjwaysub {
+  display: block;
+  margin: 6px 0 2px;
+}
+/* The keyboard open over the page: the sheet sits on it, its keys in view. */
+.ph[data-kb='open'] .sheet.pjnew,
+.ph[data-kb='open'] .sheet.pjscripts {
+  bottom: calc(var(--kb) - 40px);
+  padding-bottom: 52px;
+  max-height: calc(100% - var(--kb) - var(--sat) - 24px + 40px);
+}
+.r9sheet .pjlab {
+  font-size: 14px;
+}
+.r9sheet .pjhelp,
+.r9sheet .pjnote {
+  font-size: 14px;
+}
+.r9sheet .pjpath {
+  min-height: 44px;
+}
+.r9sheet .pjpath code {
+  font-size: 14px;
+}
+.r9sheet .pjtick {
+  height: 44px;
+  font-size: 14px;
+}
+.r9sheet .pjtick input {
+  width: 20px;
+  height: 20px;
+}
+.r9sheet .pjsch .ib {
+  width: 44px;
+  height: 44px;
+}
+.r9sheet .pjg {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.r9sheet .pjg .pjgt {
+  grid-column: 1 / -1;
+  height: 20px;
+}
+.r9sheet .pjg code {
+  font-size: 14px;
+  line-height: 20px;
+}
+.r9sheet .pjg .btn {
+  height: 44px;
+}
+.r9sheet .pjadd {
+  height: 44px;
+}

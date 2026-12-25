@@ -1,0 +1,43 @@
+{
+  "id": "claude~2",
+  "name": "Claude Code 2",
+  "mark": "CC",
+  "installed": true,
+  "version": "2.1.40",
+  "models": [
+    {
+      "id": "opus",
+      "name": "Opus"
+    },
+    {
+      "id": "sonnet",
+      "name": "Sonnet"
+    }
+  ],
+  "efforts": [
+    "low",
+    "medium",
+    "high",
+    "max"
+  ],
+  "access": {
+    "plan": "asks",
+    "acceptEdits": "asks",
+    "auto": "reviewed",
+    "fullAccess": "unasked"
+  },
+  "can": [
+    "steer",
+    "images",
+    "files",
+    "fork",
+    "effort",
+    "plan",
+    "commands",
+    "tools"
+  ],
+  "problem": "not-signed-in",
+  "signIn": "claude /login",
+  "base": "claude",
+  "tint": 1
+}

@@ -1,0 +1,43 @@
+{
+  "commit": {
+    "id": "9b1d2c4e6f708192a3b4c5d6e7f809125f0c3e8a",
+    "short": "9b1d2c4",
+    "subject": "Merge branch 'side'",
+    "at": 1795602030000,
+    "author": "Sam",
+    "parents": [
+      "5f0c3e8a9b1d2c4e6f708192a3b4c5d6e7f80912",
+      "a3b4c5d6e7f809125f0c3e8a9b1d2c4e6f708192"
+    ],
+    "refs": [
+      "HEAD -> main",
+      "origin/main",
+      "tag: v1"
+    ],
+    "body": "It keeps both.",
+    "committedAt": 1795602031000,
+    "files": [
+      {
+        "path": "src/upload.ts",
+        "status": "modified",
+        "add": 4,
+        "del": 1
+      },
+      {
+        "path": "src/new.ts",
+        "from": "src/old.ts",
+        "status": "renamed",
+        "add": 0,
+        "del": 0
+      },
+      {
+        "path": "logo.png",
+        "status": "added",
+        "add": 0,
+        "del": 0,
+        "binary": true
+      }
+    ],
+    "moreFiles": 12
+  }
+}

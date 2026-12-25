@@ -1,0 +1,43 @@
+{
+  "event": "schedule",
+  "seq": 614,
+  "data": {
+    "schedule": {
+      "id": "sc-9",
+      "name": "Fix CI",
+      "projectId": "p-Rk3vX9",
+      "agentId": "claude",
+      "model": "opus",
+      "effort": "high",
+      "access": "auto",
+      "worktree": true,
+      "text": "Check the nightly build and fix what failed. Start with @ci/nightly.yml",
+      "when": {
+        "kind": "ci"
+      },
+      "thread": "new",
+      "overlap": "skip",
+      "catchUp": 60,
+      "dayMost": 24,
+      "on": true,
+      "by": "agent",
+      "createdAt": 1795392000000,
+      "updatedAt": 1795392000000,
+      "failures": 1,
+      "last": {
+        "id": "sr-a2",
+        "scheduleId": "sc-n1",
+        "dueAt": 1795510800000,
+        "at": 1795510800000,
+        "state": "failed",
+        "threadId": "t-Q2",
+        "detail": "npm test exited with 1",
+        "endedAt": 1795510860000
+      },
+      "look": "failed",
+      "hookId": "hk-2",
+      "byId": "t-7",
+      "byName": "Nightly build \u00b7 24 Nov"
+    }
+  }
+}

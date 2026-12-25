@@ -1,0 +1,61 @@
+/* Round 18, lane polish (Sam: "in Fold / tablet view since controls are at the top for tabs we could easily have usage
+   at the bottom left like on PC"): the computer's list foot (places/ListFoot.svelte, places.css .pl-foot) at the foot of
+   the open Fold's and a tablet's list page, above the gesture line. The list above it ends at its top rule. Its keys
+   are the computer's to the eye and 44 px tall to a finger. */
+.fd .half.l > .flcol.f14 {
+  bottom: calc(45px + var(--sab));
+}
+.fd .half.l > .ffoot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: var(--sab);
+  background: var(--color-g);
+}
+.fd .ffoot .pl-foot.pl-ffoot {
+  height: 45px;
+  padding: 0 12px 0 10px;
+  border-top: 1px solid var(--color-rule);
+}
+.fd .ffoot .pl-ffoot .pl-use.k,
+.fd .ffoot .pl-ffoot .pl-mach.k {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  justify-content: center;
+}
+.fd .ffoot .pl-ffoot .pl-set.k {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+}
+.fd .ffoot .pl-ffoot .upk9.btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+}
+/* Round 29 (Sam's 134: "the computer button has the update button under and its covering the '1 offline'", and the
+   keys at the right past the screen's edge on an open foldable). The update key had no box of its own in the row
+   (`.pl-upd` is `display: contents`): here it has one, 44 px, in its place left of Boat's and the machines key, so
+   nothing can draw it over the next key. The machines key's words give way when even one usage mark would not fit
+   beside them (ListFoot's `bare`); and if the marks are still wider than their room, they are cut at the key's edge,
+   never the keys at the right. */
+.fd .ffoot .pl-ffoot .pl-upd:has(.upk9) {
+  display: inline-flex;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+.fd .ffoot .pl-ffoot .pl-upd .updline {
+  position: static;
+  flex: none;
+}
+.fd .ffoot .pl-ffoot .pl-mach.bare .pl-mw {
+  display: none;
+}
+.fd .ffoot .pl-ffoot .pl-use.k {
+  flex: 0 1 auto;
+  overflow: hidden;
+}

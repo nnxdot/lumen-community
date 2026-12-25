@@ -1,0 +1,48 @@
+{
+  "branches": [
+    {
+      "name": "main",
+      "current": true,
+      "remote": false,
+      "at": 1795602030000,
+      "subject": "Make the review faster",
+      "upstream": "origin/main",
+      "against": "origin/main",
+      "ahead": 1,
+      "behind": 0
+    },
+    {
+      "name": "lumen/fix-the-upload-ab12c",
+      "current": false,
+      "remote": false,
+      "at": 1795598430000,
+      "subject": "Retry the upload",
+      "against": "main",
+      "ahead": 3,
+      "behind": 1,
+      "threadId": "t-Zp4mQ1"
+    },
+    {
+      "name": "old",
+      "current": false,
+      "remote": false,
+      "at": 1795515630000,
+      "subject": "x",
+      "upstream": "origin/old",
+      "gone": true,
+      "ahead": 0,
+      "behind": 0
+    },
+    {
+      "name": "origin/main",
+      "current": false,
+      "remote": true,
+      "at": 1795602030000,
+      "subject": "Make the review faster",
+      "ahead": 0,
+      "behind": 0
+    }
+  ],
+  "default": "main",
+  "dirty": 2
+}

@@ -1,0 +1,5 @@
+xcuserdata/
+# Xcode's build folder; scripts/build.mjs --ios makes it a link to the external drive.
+build
+build-out/
+Externals

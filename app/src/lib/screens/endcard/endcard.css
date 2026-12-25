@@ -1,0 +1,339 @@
+/* Round 28 (item 100, her pick B in r28-notes/20-end-strips.html): the one card at a thread's end, above the message
+   box. Every row has the same parts in the same places: a mark, a bold title with quiet words after it, one key and an
+   end slot that is always there, so the keys line up in one column; hairlines between the rows. A lone row is the
+   card with one row. Theme tokens only; the hook a theme may name is `endc` (format.ts CSS_HOOKS), and the keys are
+   `.k` as everywhere. */
+
+/* Its place: after the box in the page's order (the beam measures the box, its wrapper's first child), drawn above
+   it, the box's width (as THREAD-44's strip was, turn.css). */
+.bmh:has(> .endc > .endr) {
+  display: flex;
+  flex-direction: column;
+}
+.bmh > .endc {
+  order: -1;
+}
+.bmh:has(> .endc > .endr) > .comp,
+.bmh:has(> .endc > .endr) > .chint {
+  width: 100%;
+}
+.endc {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-radius: var(--radius-12);
+  font-size: 12.5px;
+}
+/* No row, no card (a theme's border on it never draws a line of its own). */
+.endc:not(:has(> .endr)) {
+  display: none;
+}
+/* The card's ground and edge while at least one row stays; a last row that leaves floats off as a card of its own. */
+.endc:has(> .endr:not(.lv)) {
+  margin-bottom: calc(var(--spacing) * 8);
+  background: var(--color-raise);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+/* ---------- a row ---------- */
+.endr {
+  position: relative;
+  min-width: 0;
+  transform-origin: 30% 50%;
+}
+.endr + .endr::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--spacing) * 11);
+  right: calc(var(--spacing) * 11);
+  height: 1px;
+  background: var(--color-rule);
+  pointer-events: none;
+}
+/* Lifting off: above the rest, on its own ground with its own shadow; no hairline on it or under it. */
+.endr.lv {
+  z-index: 2;
+  pointer-events: none;
+}
+.endr.lv::before,
+.endr.lv + .endr::before {
+  opacity: 0;
+}
+.endr.lv .eri {
+  background: var(--color-raise);
+  border-radius: var(--radius-12);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 10px 24px -4px color-mix(in srgb, var(--color-shade) 22%, transparent);
+}
+.eri {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 9);
+  min-height: 40px;
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 7) calc(var(--spacing) * 6) calc(var(--spacing) * 11);
+  box-sizing: border-box;
+  min-width: 0;
+}
+/* A row with the agent's own words under its title (item 118): the mark, the title, the key and the end slot on the
+   first line, the words across the row's whole width under them, so a narrow row or a long key never squeezes them. */
+.eri.etwo {
+  display: grid;
+  grid-template-columns: 18px minmax(min(7em, 100%), 1fr) minmax(0, max-content) 24px;
+  column-gap: calc(var(--spacing) * 9);
+  align-items: start;
+}
+.eri.etwo > .etx {
+  display: contents;
+}
+.eri.etwo > .emk {
+  grid-area: 1 / 1;
+}
+.eri.etwo .etl {
+  grid-area: 1 / 2;
+  align-self: center;
+}
+.eri.etwo > .ekey {
+  grid-area: 1 / 3;
+}
+.eri.etwo > .eend {
+  grid-area: 1 / 4;
+}
+.eri.etwo .ecq.emsg {
+  grid-area: 2 / 2 / 3 / 5;
+  /* Close under the title: the first line is the key's height. */
+  margin-top: calc(var(--spacing) * -3);
+}
+.ph .eri.etwo .ecq.emsg {
+  margin-top: calc(var(--spacing) * -5);
+}
+.emk {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 28px;
+  color: var(--color-m1);
+}
+.emk.amb {
+  color: var(--color-amber);
+}
+.emk.grn {
+  color: var(--color-green);
+}
+.emk.acc {
+  color: var(--color-acc-tx);
+}
+/* The title and its words: one line, the words cut at their end where it is short. */
+.etx {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 28px;
+}
+.etl {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--spacing) * 6);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  line-height: 18px;
+  color: var(--color-m1);
+}
+.etl > b {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--color-tx);
+}
+.etl > .ew {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Item 118: the agent's own words on its limit, its quiet line, wrapping neatly under the title; its links underlined. */
+.ecq.emsg {
+  display: block;
+  margin-top: calc(var(--spacing) * 2);
+  padding-bottom: calc(var(--spacing) * 3);
+  color: var(--color-m1);
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ecq .eclk {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 2px;
+}
+.ecq .eclk:hover {
+  color: var(--color-tx);
+  text-decoration-color: currentColor;
+}
+
+/* The one key: a soft pill, 28 px (the split one two halves of one pill). */
+.ekey {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+}
+.endc .ekb {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 5);
+  height: 28px;
+  padding: 0 calc(var(--spacing) * 11);
+  border-radius: var(--radius-pill);
+  background: var(--color-key-soft);
+  color: var(--color-tx);
+  box-shadow: none;
+  font: 600 12px/28px var(--font-sans);
+  white-space: nowrap;
+}
+/* A long key (Goes on at 6:30 PM) gives way before a short title does: its words end in an ellipsis. */
+.endc .ekey {
+  max-width: 100%;
+}
+.endc .ekb {
+  max-width: 100%;
+  min-width: 0;
+}
+.endc .ekb > .ell {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.endc .ekb.chev {
+  padding-right: calc(var(--spacing) * 8);
+}
+.endc .ekb.go {
+  background: var(--color-acc);
+  color: var(--color-acc-on);
+}
+.endc .ekb.on {
+  background: var(--color-acc-pale);
+  color: var(--color-acc-tx);
+}
+.endc .ekb:disabled {
+  opacity: 0.6;
+}
+.endc .esplit {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+}
+.endc .esplit > .ekb:first-child {
+  padding-right: calc(var(--spacing) * 9);
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+}
+.endc .esplit > .ekb:last-child {
+  width: 28px;
+  padding: 0 calc(var(--spacing) * 2) 0 0;
+  justify-content: center;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  box-shadow: inset 1px 0 0 var(--color-rule);
+}
+@media (hover: hover) and (pointer: fine) {
+  .endc .ekb:hover:not(:disabled) {
+    background: var(--color-key-soft-hov);
+  }
+  .endc .ekb.go:hover:not(:disabled) {
+    background: var(--color-acc-hov);
+  }
+  .endc .ekb.on:hover:not(:disabled) {
+    background: var(--color-acc-ring);
+  }
+}
+/* Held: the split key stays whole. */
+.endc .esplit > .ekb.k:active {
+  transform: none;
+}
+/* The end slot: always there, 24 px, so the keys line up. */
+.eend {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 28px;
+}
+.endc .eend > .ib {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-8, 8px);
+  color: var(--color-m2);
+}
+.endc .eend > .ib:hover {
+  color: var(--color-tx);
+}
+
+/* An earlier reply that ended on a limit, in the thread above (AgentMsg): its quiet line, not a red block. */
+.limpast {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 7);
+  margin-top: calc(var(--spacing) * 6);
+  color: var(--color-m1);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.limpast > .ic {
+  flex: none;
+  margin-top: calc(var(--spacing) * 1);
+  color: var(--color-amber);
+}
+
+/* Move to's menu (the limit row's key): its first item, going on by itself at the reset. */
+.pop.limpop .limlater {
+  font-weight: 500;
+}
+
+/* ---------- a phone and the Fold: the rows a finger's size ---------- */
+.ph .endc {
+  border-radius: var(--radius-16);
+  font-size: 13.5px;
+}
+.ph .eri {
+  min-height: 48px;
+  gap: calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 7) calc(var(--spacing) * 6) calc(var(--spacing) * 7) calc(var(--spacing) * 12);
+}
+.ph .etx {
+  min-height: 34px;
+}
+.ph .etl {
+  line-height: 20px;
+}
+.ph .emk {
+  height: 34px;
+}
+.ph .endc .ekb {
+  height: 34px;
+  font-size: 13px;
+  line-height: 34px;
+}
+.ph .endc .esplit > .ekb:last-child {
+  width: 34px;
+}
+.ph .eend {
+  width: 28px;
+  height: 34px;
+}
+.ph .endc .eend > .ib {
+  width: 28px;
+  height: 28px;
+}
+.ph .eri.etwo {
+  grid-template-columns: 18px minmax(min(7em, 100%), 1fr) minmax(0, max-content) 28px;
+  column-gap: calc(var(--spacing) * 10);
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "look",
+  "at": 1795356120000,
+  "checks": [
+    {
+      "id": "engine",
+      "title": "The engine",
+      "level": "ok",
+      "words": "0.1.0 (build 214) answers, running for 3 h 2 min."
+    },
+    {
+      "id": "disk",
+      "title": "Disk space",
+      "level": "ok",
+      "words": "72.4 GB free."
+    },
+    {
+      "id": "folder",
+      "title": "Lumen's folder",
+      "level": "warn",
+      "words": "Other users of this computer can look inside Lumen's data folder.",
+      "fix": "Make it this user's alone."
+    },
+    {
+      "id": "database",
+      "title": "Threads and projects",
+      "level": "ok",
+      "words": "Saved whole: SQLite's own check finds nothing wrong."
+    },
+    {
+      "id": "leftovers",
+      "title": "Leftover files",
+      "level": "warn",
+      "words": "3 leftover files from earlier runs.",
+      "fix": "Take them out."
+    },
+    {
+      "id": "agents",
+      "title": "Agents",
+      "level": "warn",
+      "words": "2 agents ready; Cursor signed out.",
+      "fix": "Look for them again.",
+      "go": "agents"
+    }
+  ]
+}
