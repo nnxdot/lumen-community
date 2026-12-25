@@ -5,13 +5,17 @@ Private staging snapshot of the Lumen Next client and local engine, derived from
 ## Contents
 
 - `app/` contains the Svelte UI, Tauri shell and native Android and iOS projects.
-- `crates/lumen-engine/` runs local projects, coding agents, Prism and add-ons. Prism currently lives in `src/agents/harness/` and uses the engine’s tool and permission system.
+- `crates/lumen-engine/` runs local projects, coding agents, Prism and add-ons.
 - `crates/lumen-proto/`, `lumen-client`, `lumen-relay-link`, `lumen-tls` and `lumen-update` implement the protocol, pairing, network clients and update verification.
 - `crates/lumen-relay/` provides a [self-hosted transport](docs/RELAY.md).
 - `cloud/` contains the scripts the app uses to set up user-provided machines.
 - `fixtures/` holds test inputs. Tests that require private hosted services or release signing stay upstream.
 
 Hosted accounts, billing, enterprise servers, managed bots, analytics collection, deployment and release signing are outside this repository. Teams stays disabled. Some clients and protocol types for hosted features remain so the app can compile. Those features may be unavailable.
+
+## Prism
+
+Prism has its own [private repository](https://github.com/nnxdot/prism) and command-line client. This checkout includes the harness and tool adapter from [Prism f2f2e54a](https://github.com/nnxdot/prism/tree/f2f2e54adc3455a8fbe446303d0b659698e68ae9) in `crates/lumen-engine/src/agents/harness/` and `crates/lumen-engine/src/tools/prism.rs`. Building Lumen requires no separate Prism checkout. When updating Prism, review both paths together and update this revision link.
 
 ## Local checks
 
