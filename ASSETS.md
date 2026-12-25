@@ -5,7 +5,7 @@ The Community code license covers original software. All rights in the original 
 | Material | Source or terms |
 | --- | --- |
 | App icons, launcher and favicon artwork in `app/src-tauri/icons`, Android mipmaps, Apple AppIcon and `app/static` | Reserved Lumen branding |
-| `app/static/lake-dawn.webp` and `app/static/lumi-discord.webp` | Reserved artwork |
+| `app/static/lake-dawn.webp`, `app/static/lumi-discord.webp` and the generated watercolor `docs/art/lakeside.webp` | Reserved artwork |
 | [Lake photo](app/src/lib/dots/CREDITS.md) and [notification sounds](app/src/lib/notify/audio/CREDITS.md) | CC0, with sources in each credit file |
 | [Figtree](app/src/lib/fonts/figtree-OFL.txt), [JetBrains Mono](app/src/lib/fonts/jetbrainsmono-OFL.txt) and [Silkscreen](app/src/lib/fonts/silkscreen-OFL.txt) | SIL Open Font License 1.1 |
 | [Agent icons](app/static/agents/NOTICE) and [cloud provider icons](app/static/clouds/NOTICE) | See individual credits and terms. Marks belong to their owners. |
