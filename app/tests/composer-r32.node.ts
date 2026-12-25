@@ -52,11 +52,11 @@ test('links round trip Unicode and reject oversized, malformed and active contex
   const link = promptLink(extra)!;
   assert.deepEqual(readPrompt(link), p);
   assert.equal(readPrompt(link + '&send=1'), null);
-  assert.equal(readPrompt('lumen-next://prompt?d=__'), null);
+  assert.equal(readPrompt('lumen-community://prompt?d=__'), null);
   assert.equal(promptLink({ text: 'x'.repeat(2000) }), null);
   assert.equal(promptLink({ text: '@[work](lumen:thread/123)' }), null);
   assert.equal(promptLink({ text: 'a', repo: '/home/checkout' }), null);
-  const encode = (obj: unknown) => 'lumen-next://prompt?d=' + Buffer.from(JSON.stringify(obj)).toString('base64url');
+  const encode = (obj: unknown) => 'lumen-community://prompt?d=' + Buffer.from(JSON.stringify(obj)).toString('base64url');
   for (const bad of [null, { ...p, access: 'auto' }, { ...p, send: true }, { text: 3 }, { text: 'x\0y' }]) {
     assert.equal(readPrompt(encode(bad)), null);
   }

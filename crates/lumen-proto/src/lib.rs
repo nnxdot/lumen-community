@@ -2004,11 +2004,11 @@ pub struct EngineFile {
     pub protocol: u32,
 }
 
-/// The engine's own folder: `LUMEN_NEXT_HOME`, or the platform's application data folder plus
+/// The engine's own folder: `LUMEN_COMMUNITY_HOME`, or the platform's application data folder plus
 /// `LumenCommunity`.
 pub fn data_dir() -> Option<std::path::PathBuf> {
     use std::path::PathBuf;
-    if let Some(home) = std::env::var_os("LUMEN_NEXT_HOME").filter(|v| !v.is_empty()) {
+    if let Some(home) = std::env::var_os("LUMEN_COMMUNITY_HOME").filter(|v| !v.is_empty()) {
         return Some(PathBuf::from(home));
     }
     let base: Option<PathBuf> = if cfg!(windows) {

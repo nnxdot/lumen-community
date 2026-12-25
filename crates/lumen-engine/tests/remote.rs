@@ -191,7 +191,7 @@ async fn pairing_works_and_the_device_is_listed() {
     let pairing = st.pairing.clone().unwrap();
     // The link as REMOTE.md writes it.
     let link = PairLink::parse(&pairing.link).unwrap();
-    assert!(pairing.link.starts_with("lumen-next://pair?v=1&a="));
+    assert!(pairing.link.starts_with("lumen-community://pair?v=1&a="));
     assert!(link.addresses.len() <= 6 && !link.addresses.is_empty());
     assert!(link.addresses.iter().all(|a| a.ends_with(&format!(":{}", st.port.unwrap()))));
     assert_eq!(link.code.len(), 26);

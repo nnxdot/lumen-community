@@ -29,6 +29,6 @@ it('leaves typeahead and repeating keys alone and matches platform copy keys', (
   expect(menuChord({ ...key, altKey: true, key: '®' }, 'mac')).toBe('Alt+R');
   expect(menuChord({ ...key, key: 'c', metaKey: true }, 'mac')).toBe('Meta+C');
   expect(menuChord({ ...key, key: 'c', ctrlKey: true }, 'linux')).toBe('Control+C');
-  expect(threadLink('t-12_ab')).toBe('lumen-next://thread/t-12_ab');
+  expect(threadLink('t-12_ab')).toBe('lumen-community://thread/t-12_ab');
   for (const bad of ['', 't?allow=1', 'a/b', 'x'.repeat(65)]) expect(threadLink(bad)).toBeUndefined();
 });

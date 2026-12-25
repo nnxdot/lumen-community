@@ -22,7 +22,7 @@ async function hello(m: MockEngine) {
   await m.hello({ token: '', client: { name: 't', version: '0' } });
   await m.sync();
 }
-const LINK = 'lumen-next://pair?v=1&a=192.168.1.20:47611,mac-mini.local:47611&f=' + 'A'.repeat(43) + '&c=K7Q2MZ4XWA3PB6RJ5TN2LC7YDE';
+const LINK = 'lumen-community://pair?v=1&a=192.168.1.20:47611,mac-mini.local:47611&f=' + 'A'.repeat(43) + '&c=K7Q2MZ4XWA3PB6RJ5TN2LC7YDE';
 
 describe('the remote methods on the MockEngine', () => {
   it('starts a code (turning the listener on), shows it in the state and the event, and cancels it', async () => {
@@ -94,7 +94,7 @@ describe('the remote methods on the MockEngine', () => {
 describe('what a phone reads', () => {
   it('reads a pairing link, and refuses one that is not', () => {
     expect(readLink(LINK)).toEqual({ addresses: ['192.168.1.20:47611', 'mac-mini.local:47611'], fingerprint: 'A'.repeat(43), code: 'K7Q2MZ4XWA3PB6RJ5TN2LC7YDE' });
-    for (const bad of ['https://x/pair', 'lumen-next://pair?v=2&a=x:1&f=' + 'A'.repeat(43) + '&c=K7Q2MZ4XWA3PB6RJ5TN2LC7YDE', LINK.replace('&f=', '&f=x'), LINK.replace(/c=.*/, 'c=short'), LINK.replace('a=', 'a=1:1,2:2,3:3,4:4,5:5,6:6,')]) expect(readLink(bad)).toBeNull();
+    for (const bad of ['https://x/pair', 'lumen-community://pair?v=2&a=x:1&f=' + 'A'.repeat(43) + '&c=K7Q2MZ4XWA3PB6RJ5TN2LC7YDE', LINK.replace('&f=', '&f=x'), LINK.replace(/c=.*/, 'c=short'), LINK.replace('a=', 'a=1:1,2:2,3:3,4:4,5:5,6:6,')]) expect(readLink(bad)).toBeNull();
   });
   it("reads a transport's status in every form REMOTE.md's words allow", () => {
     expect(readStatus('connected')).toBe('open');

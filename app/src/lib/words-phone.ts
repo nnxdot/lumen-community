@@ -52,7 +52,7 @@ export const WP = {
   tryDemo: 'Try the demo',
   demoText: 'Made-up threads on this phone, with no computer and no network.',
   linkLabel: 'The pairing link',
-  linkPlaceholder: 'lumen-next://pair?…',
+  linkPlaceholder: 'lumen-community://pair?…',
   connect: 'Connect',
   connecting: (m?: string) => (m ? `Connecting to ${m}.` : 'Connecting.'),
   paired: (m: string) => `Paired with ${m}.`,

@@ -57,9 +57,9 @@ function placeOf(r: Taken): OpenMore | undefined {
     case 'new':
       return { place: 'new', ...(s(r.project) ? { project: s(r.project) } : {}) };
     case 'prompt':
-      return s(r.link)?.startsWith('lumen-next://prompt?d=') ? { place: 'prompt', link: s(r.link) } : undefined;
+      return s(r.link)?.startsWith('lumen-community://prompt?d=') ? { place: 'prompt', link: s(r.link) } : undefined;
     case 'pair':
-      return s(r.link)?.startsWith('lumen-next://pair?') ? { place: 'pair', link: s(r.link) } : undefined;
+      return s(r.link)?.startsWith('lumen-community://pair?') ? { place: 'pair', link: s(r.link) } : undefined;
     case 'settings':
       return r.tab === 'account' || r.tab === 'agents' ? { place: 'settings', tab: r.tab, ...(s(r.agent) ? { agent: s(r.agent) } : {}) } : undefined;
     // Round 19 (addons-phone): text shared to Lumen from another app; the page takes it with shell_take_share.

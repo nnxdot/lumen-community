@@ -56,7 +56,7 @@ class HomeWidget : AppWidgetProvider() {
       views.setTextViewText(R.id.widget_activity, if(running < 0) "Open Inbox" else "$running running · ${state.getInt("asks",0)} approvals")
       views.setTextViewText(R.id.widget_quota, if(running>=0 && quota in 0..100) "Lowest quota · $quota% left" else "No quota reported")
       fun open(place:String):PendingIntent {
-        val i = Intent(Intent.ACTION_VIEW,Uri.parse("lumen-next://$place"),c,MainActivity::class.java)
+        val i = Intent(Intent.ACTION_VIEW,Uri.parse("lumen-community://$place"),c,MainActivity::class.java)
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         return PendingIntent.getActivity(c,place.hashCode(),i,PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
       }

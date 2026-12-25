@@ -24,9 +24,9 @@ pub mod swap;
 
 pub use key::{Keys, PqPublicKey, PublicKey};
 
-/// This build's number, from `LUMEN_RELEASE_BUILD` at build time: every release has a larger one than the release before,
+/// This build's number, from `LUMEN_COMMUNITY_RELEASE_BUILD` at build time: every release has a larger one than the release before,
 /// and it is what decides newer and older. A build made without it is build 0, older than any release.
-pub const BUILD: u64 = parse_build(option_env!("LUMEN_RELEASE_BUILD"));
+pub const BUILD: u64 = parse_build(option_env!("LUMEN_COMMUNITY_RELEASE_BUILD"));
 
 /// The version people read (`0.1.0`), with the build after it when there is one: `0.1.0 (build 7)`.
 pub fn version_words(version: &str, build: u64) -> String {
@@ -41,7 +41,7 @@ const fn parse_build(s: Option<&str>) -> u64 {
     while i < b.len() {
         let c = b[i];
         if c < b'0' || c > b'9' {
-            panic!("LUMEN_RELEASE_BUILD must be a whole number");
+            panic!("LUMEN_COMMUNITY_RELEASE_BUILD must be a whole number");
         }
         n = n * 10 + (c - b'0') as u64;
         i += 1;
@@ -49,14 +49,14 @@ const fn parse_build(s: Option<&str>) -> u64 {
     n
 }
 
-/// The public keys this build trusts, from `LUMEN_UPDATE_KEY` at build time (`<key id>:<public key>`, in hex; two
-/// may be given, separated by a comma, while a key is being changed) and `LUMEN_UPDATE_PQ_KEY` (`<key id>:<ML-DSA-65
+/// The public keys this build trusts, from `LUMEN_COMMUNITY_UPDATE_KEY` at build time (`<key id>:<public key>`, in hex; two
+/// may be given, separated by a comma, while a key is being changed) and `LUMEN_COMMUNITY_UPDATE_PQ_KEY` (`<key id>:<ML-DSA-65
 /// key>:<SLH-DSA-SHA2-128s key>`, likewise). No Ed25519 key: this build has updates off. With post-quantum keys,
 /// every signature it checks must be all three (docs/CRYPTO.md, "Releases").
 pub fn built_in_keys() -> Keys {
     Keys {
-        ed: option_env!("LUMEN_UPDATE_KEY").map(PublicKey::parse_list).unwrap_or_default(),
-        pq: option_env!("LUMEN_UPDATE_PQ_KEY").map(PqPublicKey::parse_list).unwrap_or_default(),
+        ed: option_env!("LUMEN_COMMUNITY_UPDATE_KEY").map(PublicKey::parse_list).unwrap_or_default(),
+        pq: option_env!("LUMEN_COMMUNITY_UPDATE_PQ_KEY").map(PqPublicKey::parse_list).unwrap_or_default(),
     }
 }
 
@@ -68,11 +68,11 @@ pub fn pq_sig_url(url: &str) -> String {
 /// The most bytes a post-quantum signature file may be (it is about 22,000).
 pub const PQ_SIG_MOST: u64 = 64 * 1024;
 
-/// Where updates come from: one base address. `LUMEN_UPDATE_URL` when the program runs (tests point it at a folder
+/// Where updates come from: one base address. `LUMEN_COMMUNITY_UPDATE_URL` when the program runs (tests point it at a folder
 /// served on this computer), else the one given at build time. None: updates are off.
 pub fn base_url() -> Option<String> {
-    let run = std::env::var("LUMEN_UPDATE_URL").ok().filter(|u| !u.trim().is_empty());
-    let built = option_env!("LUMEN_UPDATE_URL").map(str::to_string).filter(|u| !u.trim().is_empty());
+    let run = std::env::var("LUMEN_COMMUNITY_UPDATE_URL").ok().filter(|u| !u.trim().is_empty());
+    let built = option_env!("LUMEN_COMMUNITY_UPDATE_URL").map(str::to_string).filter(|u| !u.trim().is_empty());
     run.or(built).map(|u| u.trim().trim_end_matches('/').to_string())
 }
 

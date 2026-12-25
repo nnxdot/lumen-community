@@ -84,9 +84,9 @@ pub async fn self_check(path: &Path, timeout: Duration) -> Result<u64, String> {
     let home = std::env::temp_dir().join(format!("lumen-self-check-{}-{}", std::process::id(), crate::now_ms()));
     let mut cmd = tokio::process::Command::new(path);
     cmd.arg("--self-check")
-        .env("LUMEN_NEXT_HOME", &home)
-        .env_remove("LUMEN_NEXT_PORT")
-        .env_remove("LUMEN_NEXT_REMOTE_PORT")
+        .env("LUMEN_COMMUNITY_HOME", &home)
+        .env_remove("LUMEN_COMMUNITY_PORT")
+        .env_remove("LUMEN_COMMUNITY_REMOTE_PORT")
         .stdin(std::process::Stdio::null())
         .kill_on_drop(true);
     let out = tokio::time::timeout(timeout, cmd.output()).await;

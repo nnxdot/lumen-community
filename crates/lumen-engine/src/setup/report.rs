@@ -98,7 +98,7 @@ impl Scrub {
 
     fn core(&self, c: &str) -> String {
         let lower = c.to_ascii_lowercase();
-        if lower.starts_with("lumen://") || lower.starts_with("lumen-next://") {
+        if lower.starts_with("lumen://") || lower.starts_with("lumen-next://") || lower.starts_with("lumen-community://") {
             return "‹a link›".into();
         }
         for scheme in ["https://", "http://", "wss://", "ws://"] {
@@ -368,6 +368,9 @@ mod tests {
 
     #[test]
     fn keys_tokens_links_and_addresses_never_pass() {
+        for scheme in ["lumen", "lumen-next", "lumen-community"] {
+            assert!(!s(true, true).line(&format!("{scheme}://pair?c=EXAMPLE")).contains("EXAMPLE"));
+        }
         let l = s(true, true).line(
             "token=abc123 Bearer eyJhbGciOiJIUzI1NiJ9xyz sk-ant-api03-abcdefghijklmnop ghp_1234567890abcdefghij sam@example.com lumen://pair?c=AB12 https://relay.nnx.fyi/v1?h=xyz",
         );

@@ -1,5 +1,5 @@
-//! The owner's keys: an Ed25519 key pair whose public half is built into every build (`LUMEN_UPDATE_KEY`), and, from
-//! round 20, a post-quantum pair beside it (`LUMEN_UPDATE_PQ_KEY`: an ML-DSA-65 key and an SLH-DSA-SHA2-128s key,
+//! The owner's keys: an Ed25519 key pair whose public half is built into every build (`LUMEN_COMMUNITY_UPDATE_KEY`), and, from
+//! round 20, a post-quantum pair beside it (`LUMEN_COMMUNITY_UPDATE_PQ_KEY`: an ML-DSA-65 key and an SLH-DSA-SHA2-128s key,
 //! FIPS 204 and FIPS 205). The secret halves stay with the owner, off any machine that builds or serves Lumen.
 //!
 //! **Hybrid** (docs/CRYPTO.md, "Releases"): a build with the post-quantum keys built in takes a thing only when all

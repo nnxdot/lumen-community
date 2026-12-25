@@ -11,7 +11,7 @@
 //   &account=phone|notbuilt (client: the phone's own account, JOIN.md; phone-account.ts says how it behaves)
 //   &material=on|off|system (host with &notify=: the window's material, round 12: on; the switch off; the system's
 //   transparency off); __lumen.shell.systemMaterial(allows) is the system's transparency turned on or off
-// Pairing takes a link of the form lumen-next://pair?v=1&a=…&f=…&c=…, the code decides what happens:
+// Pairing takes a link of the form lumen-community://pair?v=1&a=…&f=…&c=…, the code decides what happens:
 // a code starting with USED is code-used, WRONG wrong-computer, AWAY unreachable; anything else pairs with "Mac mini".
 import type { LiveCardsPrefs, OpenMore, PhoneAccountShell, PushPhoneState, Shell, ShellError, ShellPrefs, StayShell, StayState } from './types';
 import { StandInAccount } from './phone-account';
@@ -22,7 +22,7 @@ const OSES: Os[] = ['mac', 'windows', 'linux', 'android', 'ios'];
 /** What a pairing link carries, or null when it is not one (REMOTE.md, "Pairing"). */
 export function readLink(link: string): { addresses: string[]; fingerprint: string; code: string } | null {
   const t = link.trim();
-  const m = /^lumen-next:\/\/pair\?(.*)$/.exec(t);
+  const m = /^lumen-community:\/\/pair\?(.*)$/.exec(t);
   if (!m) return null;
   const q = new URLSearchParams(m[1]);
   const a = (q.get('a') ?? '').split(',').filter(Boolean);

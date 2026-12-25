@@ -33,7 +33,7 @@ pub fn systemd_unit(exe: &Path, home: &Path) -> String {
          Wants=network-online.target\n\
          \n\
          [Service]\n\
-         Environment=LUMEN_NEXT_HOME={home}\n\
+         Environment=LUMEN_COMMUNITY_HOME={home}\n\
          ExecStart=\"{exe}\" --service --home \"{home}\"\n\
          # A failure, or 75 after an update put a new build in place: start it again.\n\
          Restart=on-failure\n\

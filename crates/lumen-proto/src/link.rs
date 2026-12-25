@@ -1,7 +1,7 @@
 //! The pairing link (REMOTE.md) and the two encodings it uses: base64url without padding for the certificate's
 //! fingerprint and the device token, base32 for the one-time code.
 //!
-//! `lumen-next://pair?v=1&a=192.168.1.20:47611,workpc.local:47611&f=<fingerprint>&c=<code>`, and with a relay
+//! `lumen-community://pair?v=1&a=192.168.1.20:47611,workpc.local:47611&f=<fingerprint>&c=<code>`, and with a relay
 //! (RELAY.md) `&r=<relay>&h=<host id>` after it.
 
 /// At most this many addresses in a link.
@@ -64,7 +64,7 @@ impl PairLink {
     /// Writes the link exactly as REMOTE.md has it.
     pub fn to_link(&self) -> String {
         let mut link = format!(
-            "lumen-next://pair?v=1&a={}&f={}&c={}",
+            "lumen-community://pair?v=1&a={}&f={}&c={}",
             self.addresses.join(","),
             b64url_encode(&self.fingerprint),
             self.code
@@ -83,9 +83,9 @@ impl PairLink {
     pub fn parse(text: &str) -> Result<PairLink, BadLink> {
         let text = text.trim();
         let rest = text
-            .strip_prefix("lumen-next://pair?")
-            .or_else(|| text.strip_prefix("lumen-next://pair/?"))
-            .ok_or(BadLink("it does not start with lumen-next://pair?"))?;
+            .strip_prefix("lumen-community://pair?")
+            .or_else(|| text.strip_prefix("lumen-community://pair/?"))
+            .ok_or(BadLink("it does not start with lumen-community://pair?"))?;
         let (mut v, mut a, mut f, mut c, mut r, mut h, mut p) = (None, None, None, None, None, None, None);
         for part in rest.split('&') {
             let (k, val) = part.split_once('=').unwrap_or((part, ""));
@@ -241,14 +241,14 @@ mod tests {
             pq: None,
         };
         let text = l.to_link();
-        assert!(text.starts_with("lumen-next://pair?v=1&a=192.168.1.20:47611,workpc.local:47611&f="));
+        assert!(text.starts_with("lumen-community://pair?v=1&a=192.168.1.20:47611,workpc.local:47611&f="));
         assert_eq!(PairLink::parse(&text).unwrap(), l);
         // Percent-encoded and lower-case code, with spaces around.
-        let enc = text.replace(':', "%3A").replacen("lumen-next%3A//", "lumen-next://", 1).replace("K7Q2", "k7q2");
+        let enc = text.replace(':', "%3A").replacen("lumen-community%3A//", "lumen-community://", 1).replace("K7Q2", "k7q2");
         assert_eq!(PairLink::parse(&format!("  {enc}\n")).unwrap(), l);
         for bad in [
             "https://example.com",
-            "lumen-next://pair?v=2&a=h:1&f=AAAA&c=K7Q2MZ4XWA3PB6RJ5TN2LC7YDE",
+            "lumen-community://pair?v=2&a=h:1&f=AAAA&c=K7Q2MZ4XWA3PB6RJ5TN2LC7YDE",
             &text.replace("c=K7Q2", "c=K7Q"),
             &text.replace("c=K7Q2", "c=K1Q2"),
             &text.replace(":47611,", ":0,"),

@@ -91,7 +91,7 @@ windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Securit
 webview2-com = "=0.39.1"
 # Win32_System_Power: battery saver, for the window's material (round 12, src/material.rs).
 windows = { version = "0.62", features = ["Win32_Media_Speech", "Win32_System_Com", "Win32_Foundation", "Win32_System_Power", "Win32_UI_Input_KeyboardAndMouse"] }
-# src/links.rs: the lumen-next:// scheme under the user's own classes. src/material.rs: Transparency effects.
+# src/links.rs: the lumen-community:// scheme under the user's own classes. src/material.rs: Transparency effects.
 windows-registry = "0.6"
 # src/material.rs: Windows 11's build, read as window-vibrancy reads it for Mica.
 windows-version = "0.1.7"

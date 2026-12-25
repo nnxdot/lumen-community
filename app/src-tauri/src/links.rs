@@ -1,6 +1,4 @@
-//! Links into Lumen Next (docs/LINKS.md, PLATFORM-05): `lumen-next://thread/<id>`, `lumen-next://inbox`,
-//! `lumen-next://new`, `lumen-next://pair?…`, and a pairing code read by the system's camera as
-//! `https://lumen.nnx.fyi/next/pair?…`. The same places are read under `lumen://`.
+//! Community links only. Official Lumen schemes and web pairing URLs are rejected.
 //!
 //! - **A link never does anything by itself.** It opens a place and waits for the person: a thread, the Inbox, New
 //!   thread, or the pairing screen with the link filled in and a key to press. The old Lumen's action links
@@ -21,14 +19,8 @@ use serde_json::{Value, json};
 
 use crate::log::log;
 
-/// The scheme this app registers. `lumen://` is the current Lumen's on the same computer (its sign-ins come back
-/// through it), so Lumen Next reads it but does not take it.
-#[cfg_attr(not(windows), allow(dead_code))]
-pub const SCHEME: &str = "lumen-next";
-/// The schemes read.
-const SCHEMES: [&str; 2] = ["lumen-next", "lumen"];
-/// The web address a pairing code read by the system's camera opens (an App Link once the site vouches for it).
-pub const WEB_PAIR: &str = "https://lumen.nnx.fyi/next/pair";
+/// Only register and accept the Community scheme.
+pub const SCHEME: &str = "lumen-community";
 /// The longest link read.
 pub const MOST: usize = 2048;
 
@@ -80,20 +72,15 @@ pub fn id_ok(s: &str) -> bool {
     !s.is_empty() && s.len() <= 64 && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 
-/// Reads a link. `None` for anything that is not exactly a place of Lumen Next's.
+/// Reads a link. `None` for anything that is not exactly a place of Lumen Community's.
 pub fn read(text: &str) -> Option<Place> {
     let t = text.trim();
     if t.is_empty() || t.len() > MOST || !t.bytes().all(|b| (0x21..=0x7e).contains(&b)) {
         return None;
     }
-    // The system's camera: the site's pairing address, https only, the exact host and path.
-    if let Some(rest) = t.strip_prefix(WEB_PAIR) {
-        let q = rest.strip_prefix('?').or_else(|| rest.strip_prefix("/?"))?;
-        return pair(q);
-    }
     let (scheme, rest) = t.split_once("://")?;
     let scheme = scheme.to_ascii_lowercase();
-    if !SCHEMES.contains(&scheme.as_str()) {
+    if scheme != SCHEME {
         return None;
     }
     // No fragment, no user, no port: a place, an optional path part and an optional query.
@@ -140,7 +127,7 @@ pub fn read(text: &str) -> Option<Place> {
             if data.is_empty() || !data.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-')) {
                 return None;
             }
-            Some(Place::Prompt(format!("lumen-next://prompt?d={data}")))
+            Some(Place::Prompt(format!("lumen-community://prompt?d={data}")))
         }
         ("pair", None) => pair(query?),
         _ => None,
@@ -149,7 +136,7 @@ pub fn read(text: &str) -> Option<Place> {
 
 /// A pairing link's query, read by the pairing link's own reader and written out again in its form.
 fn pair(query: &str) -> Option<Place> {
-    let link = PairLink::parse(&format!("lumen-next://pair?{query}")).ok()?;
+    let link = PairLink::parse(&format!("lumen-community://pair?{query}")).ok()?;
     Some(Place::Pair(link.to_link()))
 }
 
@@ -159,7 +146,7 @@ static WAITING: Mutex<Option<Place>> = Mutex::new(None);
 /// A link arrived from the system: kept for the UI, which is told (`lumen://open`); the window comes to the front.
 pub fn arrive(text: &str) {
     let Some(place) = read(text) else {
-        log("a link that is not one of Lumen Next's places was dropped");
+        log("a link that is not one of Lumen Community's places was dropped");
         return;
     };
     log(&format!("a link opens {}", place.word()));
@@ -178,7 +165,7 @@ pub fn in_args(args: &[String]) -> Vec<String> {
     args.iter()
         .filter(|a| {
             let l = a.to_ascii_lowercase();
-            SCHEMES.iter().any(|s| l.starts_with(&format!("{s}://"))) || a.starts_with(WEB_PAIR)
+            l.starts_with(&format!("{SCHEME}://"))
         })
         .take(1)
         .cloned()
@@ -198,15 +185,15 @@ pub fn register() {
         if open.get_string("").ok().as_deref() == Some(command.as_str()) {
             return Ok(false);
         }
-        key.set_string("", "URL:Lumen Next")?;
+        key.set_string("", "URL:Lumen Community")?;
         key.set_string("URL Protocol", "")?;
         open.set_string("", &command)?;
         Ok(true)
     })();
     match r {
-        Ok(true) => log("the lumen-next:// links now open this copy of Lumen Next"),
+        Ok(true) => log("the lumen-community:// links now open this copy of Lumen Community"),
         Ok(false) => {}
-        Err(e) => log(&format!("the lumen-next:// links could not be set up: {e}")),
+        Err(e) => log(&format!("the lumen-community:// links could not be set up: {e}")),
     }
 }
 
@@ -243,26 +230,26 @@ mod tests {
 
     #[test]
     fn the_places_read() {
-        assert_eq!(read("lumen-next://bot/b-1"), Some(Place::Bot("b-1".into())));
-        assert!(read("lumen-next://bot/b-1?approve=true").is_none());
-        assert_eq!(read("lumen-next://thread/t-12_ab"), Some(Place::Thread("t-12_ab".into())));
-        assert_eq!(read("lumen-next://thread/t-1/"), Some(Place::Thread("t-1".into())));
-        assert_eq!(read("LUMEN-NEXT://inbox"), Some(Place::Inbox));
-        assert_eq!(read("lumen://inbox"), Some(Place::Inbox));
-        let draft = "lumen-next://prompt?d=eyJ0ZXh0IjoiaGkifQ";
+        assert_eq!(read("lumen-community://bot/b-1"), Some(Place::Bot("b-1".into())));
+        assert!(read("lumen-community://bot/b-1?approve=true").is_none());
+        assert_eq!(read("lumen-community://thread/t-12_ab"), Some(Place::Thread("t-12_ab".into())));
+        assert_eq!(read("lumen-community://thread/t-1/"), Some(Place::Thread("t-1".into())));
+        assert_eq!(read("LUMEN-COMMUNITY://inbox"), Some(Place::Inbox));
+        assert_eq!(read("lumen://inbox"), None);
+        let draft = "lumen-community://prompt?d=eyJ0ZXh0IjoiaGkifQ";
         assert_eq!(read(draft), Some(Place::Prompt(draft.to_string())));
         assert_eq!(read(&format!("{draft}&send=true")), None);
-        assert_eq!(read("lumen-next://prompt?d="), None);
+        assert_eq!(read("lumen-community://prompt?d="), None);
         assert_eq!(read("lumen://prompt?d=x"), None);
-        assert_eq!(read("lumen-next://new"), Some(Place::New(None)));
-        assert_eq!(read("lumen-next://new?project=p-1"), Some(Place::New(Some("p-1".into()))));
-        assert_eq!(read("  lumen-next://inbox\n"), Some(Place::Inbox));
+        assert_eq!(read("lumen-community://new"), Some(Place::New(None)));
+        assert_eq!(read("lumen-community://new?project=p-1"), Some(Place::New(Some("p-1".into()))));
+        assert_eq!(read("  lumen-community://inbox\n"), Some(Place::Inbox));
     }
 
     #[test]
     fn the_old_action_links_open_the_inbox_and_nothing_more() {
-        for l in ["lumen://approve-latest", "lumen://deny-latest", "lumen://stop-all", "lumen-next://stop-all", "lumen://status", "lumen://ask"] {
-            assert_eq!(read(l), Some(Place::Inbox), "{l}");
+        for l in ["lumen://approve-latest", "lumen://deny-latest", "lumen://stop-all", "lumen-community://stop-all", "lumen://status", "lumen://ask"] {
+            assert_eq!(read(l), if l.starts_with("lumen-community://") { Some(Place::Inbox) } else { None }, "{l}");
         }
         // With anything after them they are not read at all.
         assert_eq!(read("lumen://approve-latest/t-1"), None);
@@ -271,60 +258,61 @@ mod tests {
 
     #[test]
     fn a_pairing_link_is_read_by_its_own_reader_and_written_in_its_own_form() {
-        let want = format!("lumen-next://pair?v=1&a=192.168.1.20:47611&f={FP}&c={CODE}");
+        let want = format!("lumen-community://pair?v=1&a=192.168.1.20:47611&f={FP}&c={CODE}");
         assert_eq!(read(&want), Some(Place::Pair(want.clone())));
-        // Percent-encoded, lower-case code, the old scheme, the camera's web address: the same link comes out.
-        let enc = format!("lumen://pair?v=1&a=192.168.1.20%3A47611&f={FP}&c={}", CODE.to_lowercase());
+        // Percent-encoded, lower-case code, Community scheme.
+        let enc = format!("lumen-community://pair?v=1&a=192.168.1.20%3A47611&f={FP}&c={}", CODE.to_lowercase());
         assert_eq!(read(&enc), Some(Place::Pair(want.clone())));
         let web = format!("https://lumen.nnx.fyi/next/pair?v=1&a=192.168.1.20:47611&f={FP}&c={CODE}");
-        assert_eq!(read(&web), Some(Place::Pair(want.clone())));
-        // Only https, only that host and path.
+        assert_eq!(read(&web), None);
+        assert_eq!(read(&want.replace("lumen-community:", "lumen-next:")), None);
+        // Official and lookalike web addresses are excluded.
         assert_eq!(read(&web.replace("https://", "http://")), None);
         assert_eq!(read(&web.replace("lumen.nnx.fyi", "lumen.nnx.fyi.evil.example")), None);
         assert_eq!(read(&web.replace("/next/pair", "/pair")), None);
         // A broken one is not read at all.
-        assert_eq!(read(&format!("lumen-next://pair?v=1&a=x&f={FP}&c={CODE}")), None);
-        assert_eq!(read(&format!("lumen-next://pair?v=2&a=192.168.1.20:47611&f={FP}&c={CODE}")), None);
-        assert_eq!(read("lumen-next://pair"), None);
+        assert_eq!(read(&format!("lumen-community://pair?v=1&a=x&f={FP}&c={CODE}")), None);
+        assert_eq!(read(&format!("lumen-community://pair?v=2&a=192.168.1.20:47611&f={FP}&c={CODE}")), None);
+        assert_eq!(read("lumen-community://pair"), None);
     }
 
     #[test]
     fn hostile_links_are_dropped() {
-        let long = format!("lumen-next://thread/{}", "a".repeat(65));
-        let huge = format!("lumen-next://new?project={}", "a".repeat(MOST));
+        let long = format!("lumen-community://thread/{}", "a".repeat(65));
+        let huge = format!("lumen-community://new?project={}", "a".repeat(MOST));
         for l in [
             "",
-            "lumen-next://",
-            "lumen-next://thread",
-            "lumen-next://thread/",
+            "lumen-community://",
+            "lumen-community://thread",
+            "lumen-community://thread/",
             long.as_str(),
             huge.as_str(),
-            "lumen-next://thread/t-1?allow=1",
-            "lumen-next://thread/../../etc/passwd",
-            "lumen-next://thread/t%2d1",
-            "lumen-next://thread/t-1/allow",
-            "lumen-next://thread/<script>",
-            "lumen-next://thread/t 1",
-            "lumen-next://thread/t-1#x",
-            "lumen-next://user@inbox",
-            "lumen-next://inbox:8080",
-            "lumen-next://inbox?then=stop-all",
-            "lumen-next://new?project=p-1&project=p-2",
-            "lumen-next://new?project=../x",
-            "lumen-next://new?text=rm%20-rf",
-            "lumen-next://new?project",
-            "lumen-next://settings",
-            "lumen-next://approve?id=q-1",
-            "lumen-next://answer/q-1/allow",
+            "lumen-community://thread/t-1?allow=1",
+            "lumen-community://thread/../../etc/passwd",
+            "lumen-community://thread/t%2d1",
+            "lumen-community://thread/t-1/allow",
+            "lumen-community://thread/<script>",
+            "lumen-community://thread/t 1",
+            "lumen-community://thread/t-1#x",
+            "lumen-community://user@inbox",
+            "lumen-community://inbox:8080",
+            "lumen-community://inbox?then=stop-all",
+            "lumen-community://new?project=p-1&project=p-2",
+            "lumen-community://new?project=../x",
+            "lumen-community://new?text=rm%20-rf",
+            "lumen-community://new?project",
+            "lumen-community://settings",
+            "lumen-community://approve?id=q-1",
+            "lumen-community://answer/q-1/allow",
             "javascript://inbox",
             "file://inbox",
             "https://evil.example/next/pair?v=1",
-            "lumen-next:inbox",
-            "lumen-next:///inbox",
-            "lumen-next://inbox\\..",
-            "lumen-next://thread/t\u{0}1",
-            "lumen-next://thread/té",
-            "lumen-next://thread/t\u{202e}1",
+            "lumen-community:inbox",
+            "lumen-community:///inbox",
+            "lumen-community://inbox\\..",
+            "lumen-community://thread/t\u{0}1",
+            "lumen-community://thread/té",
+            "lumen-community://thread/t\u{202e}1",
         ] {
             assert_eq!(read(l), None, "{l:?}");
         }
@@ -333,8 +321,8 @@ mod tests {
     #[test]
     fn a_link_is_found_among_a_programs_arguments() {
         let args: Vec<String> =
-            ["C:\\Lumen\\lumen-next.exe", "--at-login", "lumen-next://inbox", "lumen-next://thread/x"].map(String::from).into();
-        assert_eq!(in_args(&args), vec!["lumen-next://inbox".to_string()]);
+            ["C:\\Lumen\\lumen-next.exe", "--at-login", "lumen-community://inbox", "lumen-community://thread/x"].map(String::from).into();
+        assert_eq!(in_args(&args), vec!["lumen-community://inbox".to_string()]);
         assert!(in_args(&["lumen-next.exe".to_string()]).is_empty());
     }
 

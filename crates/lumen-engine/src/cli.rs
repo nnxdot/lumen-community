@@ -59,7 +59,7 @@ pub fn main(args: Vec<String>) -> ExitCode {
     let json = args.iter().any(|a| a == "--json");
     let args: Vec<String> = args.into_iter().filter(|a| a != "--json").collect();
     let Some(home) = home_of(&args) else {
-        eprintln!("lumen: no data folder: set LUMEN_NEXT_HOME");
+        eprintln!("lumen: no data folder: set LUMEN_COMMUNITY_HOME");
         return ExitCode::from(2);
     };
     let args: Vec<String> = strip_home(args);

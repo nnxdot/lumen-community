@@ -43,7 +43,7 @@ fn words(value: &str, link: bool) -> Option<Offer> {
 }
 
 fn share_link(s: &str) -> Option<Offer> {
-    if s.len() > crate::links::MOST || !s.starts_with("lumen-next://share?") || s.contains('#')
+    if s.len() > crate::links::MOST || !s.starts_with("lumen-community://share?") || s.contains('#')
         || !s.bytes().all(|b| (0x21..=0x7e).contains(&b))
     {
         return None;
@@ -89,7 +89,7 @@ fn parse(args: &[String]) -> Option<Offer> {
     match args {
         [flag, s] if flag == "--share-text" => words(s, false),
         [flag, s] if flag == "--share-url" => words(s, true),
-        [s] if s.starts_with("lumen-next://") => share_link(s),
+        [s] if s.starts_with("lumen-community://") => share_link(s),
         [s] if s.starts_with("https://") || s.starts_with("http://") => words(s, true),
         paths if paths.len() <= 10 => files(paths.iter().map(PathBuf::from).collect()),
         _ => None,
@@ -105,8 +105,8 @@ fn arrive(offer: Option<Offer>) -> bool {
 
 pub fn launch(argv: &[String]) -> bool {
     let args = argv.get(1..).unwrap_or_default();
-    // Pairing URLs still go to links.rs.
-    if matches!(args, [s] if s.starts_with(crate::links::WEB_PAIR)) {
+    // Never import an official pairing secret as a shared URL.
+    if matches!(args, [s] if s.starts_with("https://lumen.nnx.fyi/next/pair")) {
         return false;
     }
     arrive(parse(args))
@@ -196,18 +196,18 @@ mod tests {
     fn links_only_carry_words() {
         for link in [
             "file:///tmp/private.txt",
-            "lumen-next://share?path=%2Ftmp%2Fprivate.txt",
-            "lumen-next://share?url=file:///tmp/a.pdf",
-            "lumen-next://share?text=ok&file=a.pdf",
-            "lumen-next://share?url=javascript:alert(1)",
-            "lumen-next://thread/abc",
+            "lumen-community://share?path=%2Ftmp%2Fprivate.txt",
+            "lumen-community://share?url=file:///tmp/a.pdf",
+            "lumen-community://share?text=ok&file=a.pdf",
+            "lumen-community://share?url=javascript:alert(1)",
+            "lumen-community://thread/abc",
         ] {
             assert!(parse(&[link.into()]).is_none());
         }
-        let plain = parse(&["lumen-next://share?text=%2Ftmp%2Fprivate.txt".into()]).unwrap();
+        let plain = parse(&["lumen-community://share?text=%2Ftmp%2Fprivate.txt".into()]).unwrap();
         assert!(plain.paths.is_empty());
         assert_eq!(plain.text, "/tmp/private.txt");
-        let web = parse(&["lumen-next://share?url=https%3A%2F%2Fexample.invalid".into()]).unwrap();
+        let web = parse(&["lumen-community://share?url=https%3A%2F%2Fexample.invalid".into()]).unwrap();
         assert!(web.paths.is_empty());
         assert_eq!(web.text, "https://example.invalid");
         assert!(parse(&["--share-text".into(), "a".repeat(TEXT_MOST + 1)]).is_none());

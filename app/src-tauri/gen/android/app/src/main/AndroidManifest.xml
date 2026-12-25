@@ -59,20 +59,12 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- lumen-next:// links (src/links.rs): they open a place and never do anything by themselves. -->
+            <!-- lumen-community:// links (src/links.rs): they open a place and never do anything by themselves. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="lumen-next" />
-            </intent-filter>
-            <!-- A pairing code read by the phone's own camera: an App Link once the site vouches for this app
-                 (https://lumen.nnx.fyi/.well-known/assetlinks.json with fyi.nnx.lumen.next and its release key). -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="lumen.nnx.fyi" android:path="/next/pair" />
+                <data android:scheme="lumen-community" />
             </intent-filter>
             <!-- Round 19 (addons-phone): one "Lumen" target in the share sheet, for text and links (src/share.rs). It
                  opens the app's share sheet (its add-ons' share parts and Send to a thread) and sends nothing by itself. -->

@@ -19,12 +19,12 @@ Usage: lumen-engine [options]
        lumen-engine cloud-join <file>   keep a cloud machine's join file for the engine, which joins its owner's
                                 set by itself when it starts (what Cloud's set-up runs; docs/CLOUD.md)
 
-  --home <folder>   data folder (default: LUMEN_NEXT_HOME, or the platform's app data + LumenNext)
-  --port <n>        port on 127.0.0.1 (default: LUMEN_NEXT_PORT, or 47610, or any free port);
+  --home <folder>   data folder (default: LUMEN_COMMUNITY_HOME, or the platform's app data + LumenCommunity)
+  --port <n>        port on 127.0.0.1 (default: LUMEN_COMMUNITY_PORT, or 47610, or any free port);
                     0 takes any free port
-  --remote-port <n> the remote listener's port for other devices (default: LUMEN_NEXT_REMOTE_PORT, or
+  --remote-port <n> the remote listener's port for other devices (default: LUMEN_COMMUNITY_REMOTE_PORT, or
                     the port it had last time, or 47611, or any free port); 0 takes any free port
-  --remote-bind <ip> where the remote listener binds (default: LUMEN_NEXT_REMOTE_BIND, or every
+  --remote-bind <ip> where the remote listener binds (default: LUMEN_COMMUNITY_REMOTE_BIND, or every
                     interface, 0.0.0.0); 127.0.0.1 keeps it on this computer (a relay still works)
   --fake-agent      turn on the scripted fake agent (also LUMEN_NEXT_FAKE=1, never for --parent-stdin or
                     --service, the app's and the service's engines); tests and checkers: every outside
@@ -45,14 +45,14 @@ Usage: lumen-engine [options]
 
 pub(crate) fn main() -> ExitCode {
     let mut home: Option<PathBuf> = None;
-    let mut port: Option<u16> = std::env::var("LUMEN_NEXT_PORT").ok().and_then(|p| p.parse().ok());
+    let mut port: Option<u16> = std::env::var("LUMEN_COMMUNITY_PORT").ok().and_then(|p| p.parse().ok());
     let fake_env = std::env::var("LUMEN_NEXT_FAKE").is_ok_and(|v| v == "1");
     let mut fake = false;
     let mut parent_stdin = false;
     let mut test_clock = std::env::var("LUMEN_NEXT_TEST_CLOCK").is_ok_and(|v| v == "1");
     let mut remote_bind: Option<std::net::IpAddr> =
-        std::env::var("LUMEN_NEXT_REMOTE_BIND").ok().and_then(|p| p.parse().ok());
-    let mut remote_port: Option<u16> = std::env::var("LUMEN_NEXT_REMOTE_PORT").ok().and_then(|p| p.parse().ok());
+        std::env::var("LUMEN_COMMUNITY_REMOTE_BIND").ok().and_then(|p| p.parse().ok());
+    let mut remote_port: Option<u16> = std::env::var("LUMEN_COMMUNITY_REMOTE_PORT").ok().and_then(|p| p.parse().ok());
     let mut join: Option<String> = None;
     let mut service = false;
     let mut self_check = false;
@@ -155,7 +155,7 @@ pub(crate) fn main() -> ExitCode {
         return run_self_check();
     }
     let Some(home) = home.or_else(lumen_proto::data_dir) else {
-        eprintln!("no data folder: set LUMEN_NEXT_HOME or pass --home");
+        eprintln!("no data folder: set LUMEN_COMMUNITY_HOME or pass --home");
         return ExitCode::from(2);
     };
     // HEALTH.md: a panic leaves a crash record in the data folder.
@@ -305,7 +305,7 @@ pub(crate) fn main() -> ExitCode {
 /// `update`, `install`, `uninstall`.
 fn command(cmd: &str, rest: &[String]) -> ExitCode {
     let Some(home) = lumen_proto::data_dir() else {
-        eprintln!("no data folder: set LUMEN_NEXT_HOME");
+        eprintln!("no data folder: set LUMEN_COMMUNITY_HOME");
         return ExitCode::from(2);
     };
     let said = match cmd {
@@ -387,10 +387,10 @@ fn qr_text(text: &str) -> String {
     out
 }
 
-/// `--self-check`: an engine in an empty folder of its own (LUMEN_NEXT_HOME when the caller gives one, which the
+/// `--self-check`: an engine in an empty folder of its own (LUMEN_COMMUNITY_HOME when the caller gives one, which the
 /// update does), on a free port on 127.0.0.1, with nothing turned on; it must answer a connection, then it stops.
 fn run_self_check() -> ExitCode {
-    let home = std::env::var_os("LUMEN_NEXT_HOME")
+    let home = std::env::var_os("LUMEN_COMMUNITY_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| std::env::temp_dir().join(format!("lumen-self-check-{}", std::process::id())));
     let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().expect("the runtime");

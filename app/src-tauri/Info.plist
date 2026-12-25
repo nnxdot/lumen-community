@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Merged by Tauri into the Mac app's own Info.plist.
-     Links: lumen-next:// links open Lumen Next (src/links.rs). The current Lumen's lumen:// is left to it: its
+     Links: lumen-community:// links open Lumen Next (src/links.rs). The current Lumen's lumen:// is left to it: its
      sign-ins come back through that scheme.
      Voice (round 9, lane voice): what the system says when Lumen Next first asks to hear (dictation and calls with a
      bot). Audio stays on this Mac.
@@ -29,10 +29,10 @@
   <array>
     <dict>
       <key>CFBundleURLName</key>
-      <string>fyi.nnx.lumen.next</string>
+      <string>fyi.nnx.lumen.community</string>
       <key>CFBundleURLSchemes</key>
       <array>
-        <string>lumen-next</string>
+        <string>lumen-community</string>
       </array>
     </dict>
   </array>

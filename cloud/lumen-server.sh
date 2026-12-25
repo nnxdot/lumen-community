@@ -168,7 +168,7 @@ user_install() {
   if [ -n "$cloud_join" ]; then
     # A cloud machine: reached through the relay alone, its listener on this machine itself.
     mkdir -p "$HOME/.config/systemd/user/lumen-community-engine.service.d"
-    printf '[Service]\nEnvironment=LUMEN_NEXT_REMOTE_BIND=127.0.0.1\n' \
+    printf '[Service]\nEnvironment=LUMEN_COMMUNITY_REMOTE_BIND=127.0.0.1\n' \
       > "$HOME/.config/systemd/user/lumen-community-engine.service.d/cloud.conf"
     "$work/lumen-engine" cloud-join "$cloud_join"
   fi

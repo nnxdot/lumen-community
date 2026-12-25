@@ -15,5 +15,5 @@ export function menuChord(e: Pick<KeyboardEvent, 'code' | 'key' | 'altKey' | 'ct
 
 // Keep in sync with links.rs id_ok. A thread link grants no access.
 export function threadLink(id: string) {
-  return /^[A-Za-z0-9_-]{1,64}$/.test(id) ? 'lumen-next://thread/' + id : undefined;
+  return /^[A-Za-z0-9_-]{1,64}$/.test(id) ? 'lumen-community://thread/' + id : undefined;
 }

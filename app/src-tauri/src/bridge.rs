@@ -349,9 +349,9 @@ fn options() -> Options {
 
 #[cfg(desktop)]
 /// The bundled engine: `lumen-engine` beside this program (where the bundle puts an `externalBin`), or
-/// `LUMEN_NEXT_ENGINE` for development.
+/// `LUMEN_COMMUNITY_ENGINE` for development.
 fn engine_program() -> Option<PathBuf> {
-    if let Some(p) = std::env::var_os("LUMEN_NEXT_ENGINE").filter(|p| !p.is_empty()) {
+    if let Some(p) = std::env::var_os("LUMEN_COMMUNITY_ENGINE").filter(|p| !p.is_empty()) {
         return Some(PathBuf::from(p));
     }
     let exe = std::env::current_exe().ok()?;

@@ -33,7 +33,7 @@ fn device(app: &tauri::AppHandle, channel: Option<&str>) -> Result<(PathBuf, Tar
 }
 
 fn endpoint() -> Option<reqwest::Url> {
-    let url = reqwest::Url::parse(option_env!("LUMEN_BETA_FEEDBACK_URL")?).ok()?;
+    let url = reqwest::Url::parse(option_env!("LUMEN_COMMUNITY_BETA_FEEDBACK_URL")?).ok()?;
     let loopback = matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"));
     ((url.scheme() == "https" || (loopback && url.scheme() == "http"))
         && url.username().is_empty() && url.password().is_none() && url.query().is_none() && url.fragment().is_none())

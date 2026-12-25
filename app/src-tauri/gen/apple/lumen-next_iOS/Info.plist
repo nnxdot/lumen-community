@@ -44,10 +44,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>fyi.nnx.lumen.next</string>
+			<string>fyi.nnx.lumen.community</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>lumen-next</string>
+				<string>lumen-community</string>
 			</array>
 		</dict>
 	</array>
@@ -56,7 +56,7 @@
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Lumen turns what you say into words when you dictate or talk with a bot.</string>
 	<key>CFBundleDisplayName</key>
-	<string>Lumen</string>
+	<string>Lumen Community</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>

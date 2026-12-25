@@ -3,7 +3,7 @@
 //! loopback address at the link's port, and prints `{"machineName": …, "deviceId": …}`. Nothing else: it never stays
 //! connected, never calls a real service, and is never built into the app.
 //!
-//! `cargo run -p lumen-client --example pair_once -- '<lumen-next://pair?…>' '<device name>'`
+//! `cargo run -p lumen-client --example pair_once -- '<lumen-community://pair?…>' '<device name>'`
 use lumen_client::proto::{DeviceHello, DeviceOs};
 use lumen_client::{Client, Options, PairLink};
 

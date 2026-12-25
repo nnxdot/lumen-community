@@ -58,7 +58,7 @@ impl Setup {
     pub fn none() -> Setup {
         Setup { keys: Keys::default(), base: None, carrier: UpdateCarrier::Engine, exe: None, service: false }
     }
-    /// The key and the address built in (and `LUMEN_UPDATE_URL` when it runs).
+    /// The key and the address built in (and `LUMEN_COMMUNITY_UPDATE_URL` when it runs).
     pub fn from_build(carrier: UpdateCarrier) -> Setup {
         Setup {
             keys: lumen_update::built_in_keys(),

@@ -63,13 +63,13 @@
     // The clipboard may be closed to the page; the field is there either way.
     try {
       const t = await navigator.clipboard?.readText?.();
-      if (t && t.trim().startsWith('lumen-next://')) link = t.trim();
+      if (t && t.trim().startsWith('lumen-community://')) link = t.trim();
     } catch {
       /* typed or pasted by hand */
     }
     queueMicrotask(() => field?.focus());
   }
-  // NOTIFY.md, "Links" (round 9): a pairing link opened from outside (the camera, a lumen-next:// link) fills the
+  // NOTIFY.md, "Links" (round 9): a pairing link opened from outside (the camera, a lumen-community:// link) fills the
   // field; nothing pairs until she presses Connect.
   $effect(() => {
     if (!offered) return;

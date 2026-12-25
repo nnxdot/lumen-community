@@ -28,7 +28,7 @@ mod client;
 mod heard;
 /// The offline copy and the outbox (docs/REMOTE.md, round 9).
 mod keep;
-/// lumen-next:// links (docs/NOTIFY.md, "Links").
+/// lumen-community:// links (docs/NOTIFY.md, "Links").
 mod links;
 /// What a Linux desktop has and lacks: a tray, notifications and their keys (docs/BUILD.md, "Linux").
 #[cfg(target_os = "linux")]
@@ -733,7 +733,7 @@ pub fn run() {
             if desktop_share::launch(&args) {
                 return;
             }
-            // Windows hands a clicked lumen-next:// link to a second launch: it comes here (links.rs).
+            // Windows hands a clicked lumen-community:// link to a second launch: it comes here (links.rs).
             if let Some(l) = links::in_args(&args).first() {
                 links::arrive(l);
                 return;
@@ -920,7 +920,7 @@ pub fn run() {
         // A Mac's Dock icon clicked with no window open.
         #[cfg(target_os = "macos")]
         RunEvent::Reopen { has_visible_windows: false, .. } => window::open(app),
-        // A lumen-next:// link opened on a Mac (the scheme is in Info.plist; links.rs).
+        // A lumen-community:// link opened on a Mac (the scheme is in Info.plist; links.rs).
         #[cfg(target_os = "macos")]
         RunEvent::Opened { urls } => {
             if !desktop_share::opened(&urls) && let Some(u) = urls.first() {

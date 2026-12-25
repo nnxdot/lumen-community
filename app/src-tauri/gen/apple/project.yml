@@ -1,6 +1,6 @@
 name: lumen-next
 options:
-  bundleIdPrefix: fyi.nnx.lumen.next
+  bundleIdPrefix: fyi.nnx.lumen.community
   deploymentTarget:
     iOS: 16.0
 fileGroups: [../../src]
@@ -10,7 +10,7 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: Lumen Next
+      PRODUCT_NAME: Lumen Community
       PRODUCT_BUNDLE_IDENTIFIER: fyi.nnx.lumen.community
 targetTemplates:
   app:

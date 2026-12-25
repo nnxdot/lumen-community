@@ -3,7 +3,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Lumen Next",
+        "title": "Lumen Community",
         "width": 1200,
         "height": 750,
         "minWidth": 640,
@@ -28,7 +28,7 @@
       "icons/icon.png"
     ],
     "publisher": "Lumen",
-    "longDescription": "Lumen Next runs coding agents (Claude Code, Codex, Cursor, OpenCode and any ACP agent) side by side on this computer, and phones steer them.",
+    "longDescription": "Lumen Community runs coding agents (Claude Code, Codex, Cursor, OpenCode and any ACP agent) side by side on this computer, and phones steer them.",
     "linux": {
       "deb": {
         "desktopTemplate": "share.desktop",

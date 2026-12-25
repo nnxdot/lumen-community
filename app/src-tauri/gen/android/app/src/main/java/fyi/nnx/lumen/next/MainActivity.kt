@@ -319,7 +319,7 @@ class MainActivity : TauriActivity() {
       intent.action = Intent.ACTION_MAIN
       return
     }
-    // A lumen-next:// link, or the site's pairing address read by the camera (links.rs reads it; nothing is done by
+    // A lumen-community:// link, or the site's pairing address read by the camera (links.rs reads it; nothing is done by
     // a link but opening a place).
     if (intent?.action == Intent.ACTION_VIEW) {
       intent.dataString?.let { if (it.length <= 6144) nativeLink(it) }

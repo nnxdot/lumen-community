@@ -1,5 +1,14 @@
-# Assets and third-party notices
+# Artwork and third-party material
 
-Original Lumen names, logos, icons, release illustrations and brand artwork are reserved separately from any future software license. Their inclusion for private build testing does not grant permission to distribute them. Before any public distribution, review provenance and redistribution terms, and supply replacement assets where needed.
+The Community code license covers original software. All rights in the original Lumen marks, app icons, illustrations and brand artwork are reserved. No permission to use the Lumen brand for an unofficial release is implied. Before distributing a branded build or redistributing these assets, obtain permission from the rights holder or supply replacements.
 
-Retain applicable third-party terms and attribution. Existing notices include [agent marks](app/static/agents/NOTICE), [provider marks](app/static/clouds/NOTICE), [Winkfold](app/static/winkfold-license.txt), [sound credits](app/src/lib/notify/audio/CREDITS.md) and the [in-app license inventory](app/src/lib/screens/settings/licence-list.json). This inventory is a starting point for review.
+| Material | Source or terms |
+| --- | --- |
+| App icons, launcher and favicon artwork in `app/src-tauri/icons`, Android mipmaps, Apple AppIcon and `app/static` | Reserved Lumen branding |
+| `app/static/lake-dawn.webp` and `app/static/lumi-discord.webp` | Reserved artwork |
+| [Lake photo](app/src/lib/dots/CREDITS.md) and [notification sounds](app/src/lib/notify/audio/CREDITS.md) | CC0, with sources in each credit file |
+| [Figtree](app/src/lib/fonts/figtree-OFL.txt), [JetBrains Mono](app/src/lib/fonts/jetbrainsmono-OFL.txt) and [Silkscreen](app/src/lib/fonts/silkscreen-OFL.txt) | SIL Open Font License 1.1 |
+| [Agent icons](app/static/agents/NOTICE) and [cloud provider icons](app/static/clouds/NOTICE) | See individual credits and terms. Marks belong to their owners. |
+| [Winkfold](app/static/winkfold-license.txt) | MIT |
+
+Keep these notices with distributed material. See also the [in-app dependency inventory](app/src/lib/screens/settings/licence-list.json). Separately fetched tools and third-party packages retain their own licenses.

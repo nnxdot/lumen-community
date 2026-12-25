@@ -208,7 +208,7 @@ impl std::fmt::Debug for Keeper {
 
 #[derive(Debug, Clone)]
 pub struct Options {
-    /// The engine's data folder; `None`: `LUMEN_NEXT_HOME` or the platform's folder.
+    /// The engine's data folder; `None`: `LUMEN_COMMUNITY_HOME` or the platform's folder.
     pub home: Option<PathBuf>,
     pub client_name: String,
     pub client_version: String,

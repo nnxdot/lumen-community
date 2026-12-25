@@ -21,7 +21,7 @@ export const WSETD = {
   join: "Join another computer's set",
   joinText: 'On a computer already in your set, open Devices and show a code. Paste its link here. A server with no screen joins with: lumen-engine join <link>',
   joinLabel: 'The link from the other computer',
-  joinPlaceholder: 'lumen-next://pair?…',
+  joinPlaceholder: 'lumen-community://pair?…',
   joinGo: 'Join',
   joining: 'Joining…',
   joined: 'Joined. This computer is linked with every computer of the set.',

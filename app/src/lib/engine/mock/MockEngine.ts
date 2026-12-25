@@ -709,7 +709,7 @@ export class MockEngine extends FrameEngine {
         const pick = (set: string, n: number) => Array.from({ length: n }, () => set[Math.floor(Math.random() * set.length)]).join('');
         this.code = pick(b32, 26);
         const expiresAt = this.now() + 10 * 60_000;
-        r.pairing = { link: `lumen-next://pair?v=1&a=${r.addresses.join(',')}&f=${pick(b64, 43)}&c=${this.code}${r.relay ? `&r=${r.relay.address}&h=${r.relay.hostId}` : ''}`, expiresAt };
+        r.pairing = { link: `lumen-community://pair?v=1&a=${r.addresses.join(',')}&f=${pick(b64, 43)}&c=${this.code}${r.relay ? `&r=${r.relay.address}&h=${r.relay.hostId}` : ''}`, expiresAt };
         this.expiryTimer = this.later(() => {
           this.clearPairing();
           this.remoteChanged();

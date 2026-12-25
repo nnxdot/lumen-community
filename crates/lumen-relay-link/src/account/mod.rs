@@ -172,12 +172,12 @@ pub struct AskMade {
     pub expires_at: i64,
 }
 
-/// JOIN.md: Lumen's own account service, which is Lumen's relay: `LUMEN_ACCOUNT_SERVICE` when the program runs (tests
+/// JOIN.md: Lumen's own account service, which is Lumen's relay: `LUMEN_COMMUNITY_ACCOUNT_SERVICE` when the program runs (tests
 /// point it at a stand-in on this computer), else the one given at build time. None in this tree: a build without it
 /// says "Lumen's relay isn't set up in this build".
 pub fn built_in_service() -> Option<String> {
-    let run = std::env::var("LUMEN_ACCOUNT_SERVICE").ok().filter(|u| !u.trim().is_empty());
-    let built = option_env!("LUMEN_ACCOUNT_SERVICE").map(str::to_string).filter(|u| !u.trim().is_empty());
+    let run = std::env::var("LUMEN_COMMUNITY_ACCOUNT_SERVICE").ok().filter(|u| !u.trim().is_empty());
+    let built = option_env!("LUMEN_COMMUNITY_ACCOUNT_SERVICE").map(str::to_string).filter(|u| !u.trim().is_empty());
     run.or(built).map(|u| u.trim().to_string())
 }
 

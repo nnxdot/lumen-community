@@ -149,7 +149,7 @@ pub async fn analytics_send(window: tauri::Window, consent: u64, rows: Vec<Row>)
         return Err(());
     }
     let response = client
-        .post(option_env!("COMMUNITY_ANALYTICS_URL").ok_or(())?)
+        .post(option_env!("LUMEN_COMMUNITY_ANALYTICS_URL").ok_or(())?)
         .header("Content-Type", "application/json")
         .body(body)
         .send()

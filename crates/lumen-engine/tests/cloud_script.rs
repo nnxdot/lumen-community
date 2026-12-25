@@ -310,7 +310,7 @@ async fn a_new_machine_checks_the_set_up_and_the_engine_then_sets_itself_up() {
     let joined = std::fs::read_to_string(root.join("home/lumen/.local/share/LumenCommunity/cloud-join.json")).unwrap();
     assert!(joined.contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ"));
     let dropin = root.join("home/lumen/.config/systemd/user/lumen-community-engine.service.d/cloud.conf");
-    assert!(std::fs::read_to_string(dropin).unwrap().contains("LUMEN_NEXT_REMOTE_BIND=127.0.0.1"));
+    assert!(std::fs::read_to_string(dropin).unwrap().contains("LUMEN_COMMUNITY_REMOTE_BIND=127.0.0.1"));
     // Nothing of the code is left where root put it, and the report names its steps with no secret.
     assert!(!root.join("root/lumen-setup").exists(), "the set-up's folder is gone");
     let report = std::fs::read_to_string(root.join("home/lumen/.local/share/LumenCommunity/cloud-setup.json")).unwrap();
@@ -527,7 +527,7 @@ async fn an_existing_machine_gets_the_lumen_user_and_the_engine_and_nothing_of_i
     assert!(j.get("engine").is_none(), "the join file holds the join alone");
     // The engine listens on the machine itself: reached through the relay, no port opened.
     let dropin = root.join("home/lumen/.config/systemd/user/lumen-community-engine.service.d/cloud.conf");
-    assert!(std::fs::read_to_string(dropin).unwrap().contains("LUMEN_NEXT_REMOTE_BIND=127.0.0.1"));
+    assert!(std::fs::read_to_string(dropin).unwrap().contains("LUMEN_COMMUNITY_REMOTE_BIND=127.0.0.1"));
     // The steps, as the app reads them.
     for s in ["downloaded", "checked", "installed", "started"] {
         assert!(said.contains(&format!("lumen-step: {s} done")), "{s}: {said}");

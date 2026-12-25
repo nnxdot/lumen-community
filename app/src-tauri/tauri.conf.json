@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Lumen Next",
+  "productName": "Lumen Community",
   "mainBinaryName": "lumen-next",
   "version": "0.1.0",
-  "identifier": "fyi.nnx.lumen.next",
+  "identifier": "fyi.nnx.lumen.community",
   "build": {
     "frontendDist": "../build",
     "devUrl": "http://127.0.0.1:47723",
@@ -16,7 +16,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Lumen Next",
+        "title": "Lumen Community",
         "width": 1200,
         "height": 750,
         "minWidth": 640,

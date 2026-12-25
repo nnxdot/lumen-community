@@ -1,6 +1,6 @@
 import type { App } from '../../state/app.svelte';
 
-const prefix = 'lumen-next://prompt?d=';
+const prefix = 'lumen-community://prompt?d=';
 export type SharedPrompt = { text: string; repo?: string; model?: string };
 
 // Only words and optional public names travel. Never resolve an embedded thread link on

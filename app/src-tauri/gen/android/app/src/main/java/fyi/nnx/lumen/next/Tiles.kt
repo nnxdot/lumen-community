@@ -26,5 +26,5 @@ abstract class PlaceTile(private val link: String) : TileService() {
   }
 }
 
-class NewThreadTile : PlaceTile("lumen-next://new")
-class InboxTile : PlaceTile("lumen-next://inbox")
+class NewThreadTile : PlaceTile("lumen-community://new")
+class InboxTile : PlaceTile("lumen-community://inbox")

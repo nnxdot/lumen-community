@@ -317,7 +317,7 @@ const ORDER: P.CloudStepId[] = ['downloaded', 'checked', 'installed', 'started',
 const LOG: Record<P.CloudStepId, string[]> = {
   downloaded: ['lumen-cloud: starting the set-up', 'lumen-cloud: downloading https://lumen.nnx.fyi/next/cloud/lumen-server.sh', 'lumen-cloud: downloading https://lumen.nnx.fyi/next/cloud/lumen-server.sh.sig'],
   checked: ['lumen-cloud: the set-up script (version 2) is signed by key d3135bfe33614aa6', 'lumen-cloud: running the set-up', "The engine (build 5 for linux-x86_64) is signed by the owner's key."],
-  installed: ['lumen-kvs9sv will join its owner\'s set when the engine starts.', "Lumen's engine is at /home/lumen/.local/share/LumenNext/bin/lumen-engine.", 'It runs as the systemd user service lumen-engine.service.'],
+  installed: ['lumen-kvs9sv will join its owner\'s set when the engine starts.', "Lumen's engine is at /home/lumen/.local/share/LumenNext/bin/lumen-engine.", 'It runs as the systemd user service lumen-community-engine.service.'],
   started: ['It is started.', 'Set up. The engine joins its owner\'s devices by itself.', '— Lumen engine —', 'lumen-engine 0.1.0 listening on 127.0.0.1:47610 (/home/lumen/.local/share/LumenNext)'],
   joined: ["lumen-engine: lumen-kvs9sv joined its owner's set"],
   ready: [],
@@ -326,7 +326,7 @@ const LOG: Record<P.CloudStepId, string[]> = {
  *  then the engine's journal trying again and again. */
 function lateLog(last: string): string[] {
   const out = ORDER.slice(0, 4).flatMap((id) => LOG[id]);
-  out.push('lumen-cloud: the set-up said: Created symlink /etc/systemd/user/default.target.wants/lumen-engine.service → /home/lumen/.config/systemd/user/lumen-engine.service; the user lumen lingers so the service starts at boot without anyone signing in');
+  out.push('lumen-cloud: the set-up said: Created symlink /etc/systemd/user/default.target.wants/lumen-community-engine.service → /home/lumen/.config/systemd/user/lumen-community-engine.service; the user lumen lingers so the service starts at boot without anyone signing in');
   for (let i = 0; out.length < 59; i++)
     out.push(`lumen-engine: joining: the relay: the host is not connected; trying again in ${[10, 20, 40, 80, 160][Math.min(i, 4)]} s`);
   out.push(last);

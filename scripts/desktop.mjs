@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const app = join(root, 'app');
 const env = { ...process.env, LUMEN_SHELL: 'tauri', LUMEN_DEBUG: '0' };
 for (const name of Object.keys(env)) {
-  if (/^(LUMEN_(ACCOUNT|UPDATE|RELEASE|BETA_|ANALYTICS|PUSH|LIVE_|CLOUD_)|COMMUNITY_ANALYTICS_URL|TAURI_SIGNING)/.test(name)) delete env[name];
+  if (/^(LUMEN_(ACCOUNT|UPDATE|RELEASE|BETA_|ANALYTICS|PUSH|LIVE_|CLOUD_)|LUMEN_COMMUNITY_|TAURI_SIGNING)/.test(name)) delete env[name];
 }
 const run = (cmd,args,cwd=root) => execFileSync(cmd,args,{ cwd,env,stdio:'inherit' });
 const read = (cmd,args) => execFileSync(cmd,args,{ cwd:root,env,encoding:'utf8' });

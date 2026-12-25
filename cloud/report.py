@@ -39,7 +39,7 @@ def steps_and_log():
     except OSError:
         log = []
     try:
-        j = subprocess.run(['journalctl', '-o', 'cat', '--no-pager', '-n', '40', '_SYSTEMD_USER_UNIT=lumen-engine.service'],
+        j = subprocess.run(['journalctl', '-o', 'cat', '--no-pager', '-n', '40', '_SYSTEMD_USER_UNIT=lumen-community-engine.service'],
                            capture_output=True, text=True, timeout=20).stdout.splitlines()
     except Exception:
         j = []

@@ -10,8 +10,8 @@
         android:shortcutLongLabel="@string/shortcut_new_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="lumen-next://new"
-            android:targetPackage="fyi.nnx.lumen"
+            android:data="lumen-community://new"
+            android:targetPackage="fyi.nnx.lumen.community"
             android:targetClass="fyi.nnx.lumen.next.MainActivity" />
     </shortcut>
     <shortcut
@@ -22,8 +22,8 @@
         android:shortcutLongLabel="@string/shortcut_inbox_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:data="lumen-next://inbox"
-            android:targetPackage="fyi.nnx.lumen"
+            android:data="lumen-community://inbox"
+            android:targetPackage="fyi.nnx.lumen.community"
             android:targetClass="fyi.nnx.lumen.next.MainActivity" />
     </shortcut>
 </shortcuts>
